@@ -10,6 +10,8 @@ marca: "90 dias"
 image: "/assets/img/og/noventena-cbs-2027-anterioridade-nonagesimal.png"
 ---
 
+> **Atualização de 25 de dezembro de 2026.** O início da cobrança da CBS passou para 1º de março de 2027, por acordo homologado nas ADIs 8.053 e 8.071. A tese deste texto foi levada ao Supremo nas mesmas ações. O relator, ministro Dias Toffoli, a rejeitou em exame preliminar, inclusive quanto ao art. 195, § 6º, e o Plenário referendou, por maioria, o indeferimento das liminares em 18 de dezembro. O acordo também prevê que o adiamento não reabre prazos de anterioridade. O mérito das ações está pendente. O texto abaixo foi mantido como publicado em novembro.
+
 Em 28 de outubro, o Tribunal de Contas da União aprovou o cálculo da alíquota de referência da CBS para 2027 e chegou a 11,3468%, arredondados para 11,3%. O Senado Federal tem até 15 de dezembro para fixá-la por resolução, e a cobrança está programada para 1º de janeiro, à razão de 11,2%, porque um décimo de ponto percentual caberá ao IBS nos dois primeiros anos. Entre a publicação do ato e o primeiro fato gerador haverá, na melhor das hipóteses, pouco mais de duas semanas. A dúvida que tenho estudado é se a Constituição autoriza esse intervalo.
 
 ## O que a Emenda Constitucional 132 dispensou
