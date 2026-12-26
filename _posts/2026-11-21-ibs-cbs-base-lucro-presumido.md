@@ -12,6 +12,8 @@ arte: cratera
 passo: regime
 ---
 
+> **Atualização de 26 de dezembro de 2026.** Três dados mudaram desde a publicação. O PLP 299/2026 virou a Lei Complementar 239, de 24 de novembro de 2026, que elevou de dez para vinte por cento o acréscimo sobre os percentuais de presunção, com efeitos em 1º de janeiro de 2027 para o IRPJ e em 1º de março para a CSLL. A cobrança da CBS passou para 1º de março de 2027, por acordo homologado no Supremo, ainda sujeito ao Plenário. E a alíquota da CBS para 2027 ficou em 10,4%: com ela, o destaque do exemplo abaixo cai de R$ 2,24 milhões para R$ 2,08 milhões, e o custo do erro, de R$ 244 mil para cerca de R$&nbsp;226 mil. O fundamento da exclusão é o mesmo. O texto abaixo foi mantido como publicado em novembro.
+
 Nas últimas semanas a mesma dúvida chegou a mim por caminhos diferentes, vinda de contadores e de diretores financeiros: a partir de 2027, o IBS e a CBS destacados na nota fiscal entram na receita bruta sobre a qual o lucro presumido calcula o IRPJ e a CSLL? Entendo que não entram, e o fundamento está numa regra que existe desde 2014 e que a reforma tributária deixou intacta. O assunto merece atenção, ainda assim, por uma razão menos jurídica e mais operacional, de que trato ao final.
 
 ## Onde está a regra
