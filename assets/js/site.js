@@ -2,7 +2,12 @@
 (function () {
   var nav = document.getElementById('nav');
 
-  /* No celular o menu rola de lado: a seção aberta já aparece à vista */
+  /* No celular o menu rola de lado: a aba focada pelo teclado vem para o meio */
+  nav.querySelector('.tabs').addEventListener('focusin', function (e) {
+    if (e.target.matches(':focus-visible')) this.scrollLeft = e.target.offsetLeft - this.offsetLeft - (this.clientWidth - e.target.offsetWidth) / 2;
+  });
+
+  /* A seção aberta já aparece à vista */
   var aba = nav.querySelector('.tab[aria-current]');
   if (aba) {
     var faixa = aba.parentNode;
@@ -48,9 +53,9 @@
         var spy = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) {
             if (!e.isIntersecting) return;
-            links.forEach(function (l) { l.classList.toggle('on', l.hash === '#' + e.target.id); });
+            links.forEach(function (l) { l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id); });
           });
-        }, { rootMargin: '-15% 0px -70% 0px' });
+        }, { rootMargin: '-60px 0px -80% 0px' });
         heads.forEach(function (h) { spy.observe(h); });
       }
     }

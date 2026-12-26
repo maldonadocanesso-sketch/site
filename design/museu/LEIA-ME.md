@@ -1,6 +1,6 @@
 # As artes do blog (visual "Museu")
 
-Cada obra tem três recortes em `assets/img/arte/`: `nome.webp` (deitada, topo no computador), `nome-ret.webp` (em pé, celular e blocos) e `nome-min.webp` (miniatura das listas). O nome, a legenda e o texto alternativo ficam em `_data/arte.yml`.
+Cada obra tem três recortes em `assets/img/arte/`: `nome.webp` (deitada, abertura da home e cartão de compartilhamento), `nome-ret.webp` (em pé, prancha do cabeçalho, última entrada da home e abertura da home no celular) e `nome-min.webp` (quadrada, temário da home). O nome, a legenda e o texto alternativo ficam em `_data/arte.yml`.
 
 ## Para criar uma obra nova
 
