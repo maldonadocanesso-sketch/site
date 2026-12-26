@@ -4,26 +4,21 @@ title: "Ideias e indagações"
 description: "Hipóteses em formação, métodos de estudo e perguntas em aberto sobre direito tributário, por Rafael Maldonado Canesso."
 nav: ideias
 ---
-<header class="vitrine secao wrap">
-  {% include obra.html arte="prometeu" %}
+<header class="cabeca wrap">
   <div class="inner">
-    <div class="vitrine-texto">
+    <div class="cabeca-texto">
       <p class="placa">Hipóteses e perguntas</p>
       <h1>Ideias <em>&amp; indagações</em></h1>
       <p class="lede">O laboratório aberto do pensamento: hipóteses em formação, métodos de estudo, provocações e perguntas que ainda estou tentando responder.</p>
     </div>
-    {% include ficha.html arte="prometeu" %}
+    {% include prancha.html arte="prometeu" %}
   </div>
 </header>
 
 <section class="index wrap">
   <div class="inner">
+    {% include temario.html %}
     <h2 class="so-leitor">Entradas</h2>
-    <ol class="rows">
-      {% assign posts = site.posts | where: "categoria", "ideias" %}
-      {% for post in posts %}
-        {% include row.html post=post %}
-      {% endfor %}
-    </ol>
+    {% include lista.html cat="ideias" %}
   </div>
 </section>

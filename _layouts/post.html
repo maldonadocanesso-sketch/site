@@ -4,10 +4,9 @@ layout: default
 {% assign arte = page.arte | default: site.data.arte.padrao[page.categoria] | default: "hefesto" %}
 {% assign minutos = content | number_of_words | divided_by: 190 | at_least: 1 %}
 <article class="post">
-  <header class="vitrine post-head wrap">
-    {% include obra.html arte=arte %}
+  <header class="cabeca post-head wrap">
     <div class="inner">
-      <div class="vitrine-texto">
+      <div class="cabeca-texto">
         <nav class="crumbs placa" aria-label="Você está em">
           <a href="{{ '/' | relative_url }}">Início</a>
           <span aria-hidden="true">/</span>
@@ -21,7 +20,7 @@ layout: default
           <span>{{ minutos }} min de leitura</span>
         </p>
       </div>
-      {% include ficha.html arte=arte %}
+      {% include prancha.html arte=arte %}
     </div>
   </header>
 
@@ -63,25 +62,24 @@ layout: default
 <section class="related wrap" aria-labelledby="h-rel">
   <div class="inner">
     <div class="sec-head">
-      <div>
-        <p class="placa">{{ page.categoria_label | default: "Diário" }}</p>
-        <h2 id="h-rel">Continue <em>por aqui</em></h2>
-      </div>
+      <h2 id="h-rel">Continue por aqui</h2>
       <p><a href="{{ '/diario/' | relative_url }}">Todas as entradas →</a></p>
     </div>
-    <div class="parede iguais">
+    <ol class="rows">
       {% for post in site.posts %}
         {% if post.url != page.url and post.categoria == page.categoria and mostrados < 3 %}
           {% assign mostrados = mostrados | plus: 1 %}
-          {% include tile.html post=post %}
+          {% assign n = site.posts.size | minus: forloop.index0 %}
+          {% include row.html post=post n=n %}
         {% endif %}
       {% endfor %}
       {% for post in site.posts %}
         {% if post.url != page.url and post.categoria != page.categoria and mostrados < 3 %}
           {% assign mostrados = mostrados | plus: 1 %}
-          {% include tile.html post=post %}
+          {% assign n = site.posts.size | minus: forloop.index0 %}
+          {% include row.html post=post n=n %}
         {% endif %}
       {% endfor %}
-    </div>
+    </ol>
   </div>
 </section>

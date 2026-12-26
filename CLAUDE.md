@@ -19,7 +19,7 @@ categoria: doutorado   # doutorado | pratica | ideias
 categoria_label: "Doutorado"   # "Doutorado" | "Da prática" | "Ideias"
 resumo: "Uma frase-isca de até 200 caracteres, sem aspas internas."
 description: "O mesmo texto do resumo (ou versão de até 155 caracteres com o termo que a pessoa digitaria no Google). É o que aparece no resultado da busca."
-marca: "90 dias"   # 1 a 3 palavras curtas em itálico dourado no canto superior direito do quadro do post (um artigo de lei, um número, um prazo)
+marca: "90 dias"   # 1 a 3 palavras curtas (um artigo de lei, um número, um prazo); guardado no post, o design v8 não mostra
 arte: jano   # a escultura do post, uma das chaves de _data/arte.yml (sem ela vale a da categoria)
 image: "/assets/img/og/slug-do-post.jpg"   # cartão de compartilhamento 1200x630, gerado por: node design/museu/cartoes.mjs slug-do-post
 ---
@@ -44,9 +44,9 @@ Todo post tem uma escultura. Escolher em `_data/arte.yml` a que conversa com o t
 - `_posts/` — as entradas do diário (o que cresce no dia a dia)
 - `_data/videos.yml` — catálogo dos 52 vídeos do canal em séries (a página /videos/ e a home leem daqui)
 - `_data/publicacoes.yml` — livro, artigos acadêmicos e colunas do Migalhas (página /publicacoes/)
-- `_layouts/`, `_includes/`, `assets/css/main.css` — o design (v7 "Museu", pedido pelo Rafael em 25/12/2026: a mesma identidade do Museu dos Detalhes Malditos. Galeria à noite, sempre escura: fundo `#0D0B09`, superfícies `#1A1612` e `#221D18`, linhas `#3B3229`, tinta marfim `#EFE7D7`, ouro velho `#C9A55A` e `#E6CB8C`; títulos em Cormorant Garamond com um trecho em itálico dourado, leitura em Source Serif 4, sistema em Inter). Um só botão dourado e um só cartão de borda dourada por tela
-- `_data/arte.yml` — as esculturas (nome, legenda, texto alternativo); `assets/img/arte/` — os três recortes de cada uma; `_includes/obra.html` e `_includes/ficha.html` — a escultura do topo e a etiqueta de museu; `design/museu/` — como criar obra e cartão novos. As esculturas são imagens geradas por IA, e o rodapé diz isso
-- `_includes/row.html` — a linha de post usada em todas as listas; `_includes/tile.html` — o quadro do post, em "Entradas recentes" na home e em "Continue por aqui" no fim de cada post
+- `_layouts/`, `_includes/`, `assets/css/main.css` — o design (v8 "Catálogo", pedido pelo Rafael em 26/12/2026: a v7, toda escura e com escultura em todo bloco, ficou carregada; a v8 junta o índice sóbrio da v6 com a galeria da v7). Papel `#F6F2E9` e `#EDE6D7` para ler e procurar; noite `#0D0B09` só na abertura da home e no rodapé; bronze `#7A5819` em links e rótulos, ouro `#C9A55A` em fios. Títulos em Cormorant Garamond, leitura em Source Serif 4, sistema em Inter e JetBrains Mono para número, data e contagem. **Uma escultura por página**, em prancha no cabeçalho; a home tem o Hefesto, a da última entrada e as três miniaturas do temário. Não acrescentar escultura em lista nem em outra seção
+- `_data/arte.yml` — as esculturas (nome, legenda, texto alternativo); `assets/img/arte/` — os três recortes de cada uma; `_includes/prancha.html` — a escultura com legenda no cabeçalho; `_includes/obra.html` — o Hefesto da home; `design/museu/` — como criar obra e cartão novos. As esculturas são imagens geradas por IA, e o rodapé diz isso
+- `_includes/row.html` — a linha do índice, com o número da entrada (a primeira do diário é a 01 e o número não muda); `_includes/lista.html` — o índice de uma frente; `_includes/temario.html` — a barra Todas, Doutorado, Da prática, Ideias, com a contagem. `/diario/` agrupa as entradas por mês
 - `_includes/schema.html` — dados estruturados do autor (Person) e trilha do post; `_includes/author-box.html` — caixa "Quem escreve" no fim de cada post; `_includes/nav.html` — o menu (um lugar só)
 - `assets/img/og-padrao.jpg` — imagem padrão de compartilhamento (home e seções); `assets/img/og/` — cartões por post
 

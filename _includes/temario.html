@@ -1,0 +1,10 @@
+{%- comment -%} Barra do temário: as frentes com a contagem de entradas {%- endcomment -%}
+{%- assign nd = site.posts | where: "categoria", "doutorado" | size -%}
+{%- assign np = site.posts | where: "categoria", "pratica" | size -%}
+{%- assign ni = site.posts | where: "categoria", "ideias" | size -%}
+<nav class="temario" aria-label="Temário">
+  <a href="{{ '/diario/' | relative_url }}"{% if page.nav == 'diario' %} aria-current="page"{% endif %}>Todas <b>{{ site.posts.size }}</b></a>
+  <a href="{{ '/doutorado/' | relative_url }}"{% if page.nav == 'doutorado' %} aria-current="page"{% endif %}>Doutorado <b>{{ nd }}</b></a>
+  <a href="{{ '/pratica/' | relative_url }}"{% if page.nav == 'pratica' %} aria-current="page"{% endif %}>Da prática <b>{{ np }}</b></a>
+  <a href="{{ '/ideias/' | relative_url }}"{% if page.nav == 'ideias' %} aria-current="page"{% endif %}>Ideias <b>{{ ni }}</b></a>
+</nav>

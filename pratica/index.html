@@ -4,26 +4,21 @@ title: "Prática tributária"
 description: "O que a advocacia tributária do dia a dia ensina: Lei 15.270/2025, dividendos, contencioso e as lições que a doutrina ainda não escreveu."
 nav: pratica
 ---
-<header class="vitrine secao wrap">
-  {% include obra.html arte="temis" %}
+<header class="cabeca wrap">
   <div class="inner">
-    <div class="vitrine-texto">
+    <div class="cabeca-texto">
       <p class="placa">Contencioso e consultoria</p>
       <h1>Da <em>prática</em></h1>
       <p class="lede">O que o dia a dia do direito tributário vem me ensinando: problemas reais que chegam à mesa, soluções que funcionaram e lições que a doutrina ainda não escreveu.</p>
     </div>
-    {% include ficha.html arte="temis" %}
+    {% include prancha.html arte="temis" %}
   </div>
 </header>
 
 <section class="index wrap">
   <div class="inner">
+    {% include temario.html %}
     <h2 class="so-leitor">Entradas</h2>
-    <ol class="rows">
-      {% assign posts = site.posts | where: "categoria", "pratica" %}
-      {% for post in posts %}
-        {% include row.html post=post %}
-      {% endfor %}
-    </ol>
+    {% include lista.html cat="pratica" %}
   </div>
 </section>

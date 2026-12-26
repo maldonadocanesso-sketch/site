@@ -1,0 +1,6 @@
+{%- comment -%} A única escultura da página, em prancha de catálogo; recebe arte="chave", de _data/arte.yml {%- endcomment -%}
+{%- assign o = site.data.arte.obras[include.arte] -%}
+<figure class="prancha">
+  <img src="{{ '/assets/img/arte/' | append: include.arte | append: '-ret.webp' | relative_url }}" alt="{{ o.alt }}" width="900" height="1125">
+  <figcaption><b>{{ o.nome }}</b> {{ o.nota }}</figcaption>
+</figure>
