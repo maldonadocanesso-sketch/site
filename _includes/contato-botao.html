@@ -1,0 +1,25 @@
+{%- comment -%}
+O botão de contato, um só para o blog inteiro. Com contato.whatsapp_empresa preenchido no _config.yml abre o WhatsApp;
+vazio, abre o e-mail. Recebe:
+  assunto   completa "Quero conversar sobre ..." e vai no assunto do e-mail
+  origem    de onde a pessoa escreve (sem ela, vale o fim do endereço da página)
+  botao     o texto do botão (opcional)
+  mensagem  troca a primeira frase inteira (opcional)
+  campos    linhas para a pessoa preencher no e-mail, separadas por | (opcional)
+A origem fica sempre no fim do link: o site.js acrescenta ali o canal (YouTube, Instagram ou LinkedIn).
+{%- endcomment -%}
+{%- assign ct_zap = site.contato.whatsapp_empresa | default: "" | remove: "+" | remove: " " | remove: "-" | remove: "(" | remove: ")" -%}
+{%- assign ct_email = site.contato.email | default: site.author.email -%}
+{%- assign ct_assunto = include.assunto | default: "um assunto tributário" -%}
+{%- assign ct_frase = "Olá, Rafael. Quero conversar sobre " | append: ct_assunto | append: "." -%}
+{%- assign ct_frase = include.mensagem | default: ct_frase | url_encode | replace: "+", "%20" -%}
+{%- assign ct_pagina = page.url | split: "/" | last | default: "inicio" -%}
+{%- assign ct_origem = include.origem | default: ct_pagina -%}
+{%- assign ct_origem = "Vim do Diário Tributário: " | append: ct_origem | url_encode | replace: "+", "%20" -%}
+{%- if ct_zap != "" -%}
+<a class="botao cheio" data-contato="whatsapp" href="https://wa.me/{{ ct_zap }}?text={{ ct_frase }}%0A%0A{{ ct_origem }}" target="_blank" rel="noopener">{{ include.botao | default: "Escrever para mim" }}</a>
+{%- else -%}
+{%- assign ct_titulo = "Diário Tributário: " | append: ct_assunto | url_encode | replace: "+", "%20" -%}
+{%- assign ct_campos = include.campos | default: "" | split: "|" -%}
+<a class="botao cheio" data-contato="email" href="mailto:{{ ct_email }}?subject={{ ct_titulo }}&amp;body={{ ct_frase }}%0D%0A%0D%0A{% for c in ct_campos %}{{ c | url_encode | replace: '+', '%20' }}%3A%20%0D%0A{% endfor %}{% if ct_campos.size > 0 %}%0D%0A{% endif %}{{ ct_origem }}">{{ include.botao | default: "Escrever para mim" }}</a>
+{%- endif -%}

@@ -1,0 +1,19 @@
+{%- comment -%}
+O próximo passo, no fim do artigo ou da conta. A chave vem de include.passo, do `passo` do front matter
+ou da categoria do post; os textos moram em _data/passos.yml. Aceita também origem="...".
+{%- endcomment -%}
+{%- assign ps_padrao = site.data.passos.padrao[page.categoria] | default: "empresa" -%}
+{%- assign ps_chave = include.passo | default: page.passo | default: ps_padrao -%}
+{%- assign ps = site.data.passos.textos[ps_chave] | default: site.data.passos.textos[ps_padrao] -%}
+{%- assign ps_zap = site.contato.whatsapp_empresa | default: "" -%}
+<aside class="passo" aria-labelledby="h-passo">
+  <div class="passo-texto">
+    <h2 id="h-passo">{{ ps.titulo }}</h2>
+    <p>{{ ps.texto }}</p>
+  </div>
+  <div class="passo-acao">
+    {% if ps.url %}<a class="botao cheio" href="{{ ps.url | relative_url }}">{{ ps.botao }}</a>
+    {% else %}{% include contato-botao.html assunto=ps.assunto origem=include.origem botao=ps.botao mensagem=ps.mensagem campos=ps.campos %}
+    {% if ps_zap == "" %}<p class="arq">{{ site.contato.email | default: site.author.email }}</p>{% endif %}{% endif %}
+  </div>
+</aside>

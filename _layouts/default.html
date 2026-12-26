@@ -27,6 +27,7 @@
         <small>Rafael Maldonado Canesso</small>
       </a>
       <nav class="tabs" aria-label="Seções">{% include nav.html %}</nav>
+      <a class="nav-contato" href="{{ '/comece/' | relative_url }}#empresa">Contato</a>
     </div>
     <div id="progress" aria-hidden="true"></div>
   </header>
@@ -41,7 +42,7 @@
         <div class="footer-about">
           <p class="placa">Diário Tributário</p>
           <p>O diário de estudos de Rafael Maldonado Canesso, advogado tributarista, mestre pelo IBDT e doutorando na PUC-SP.</p>
-          <a class="botao" href="{{ '/sobre/' | relative_url }}">Quem escreve →</a>
+          <div class="acoes"><a class="botao" href="{{ '/sobre/' | relative_url }}">Quem escreve →</a> <a class="botao" href="{{ '/comece/' | relative_url }}#empresa">Contato</a></div>
         </div>
         <nav class="footer-col" aria-label="Seções (rodapé)">
           <p class="placa">Seções</p>
@@ -54,6 +55,7 @@
           <p class="placa">Acervo</p>
           <a href="{{ '/videos/' | relative_url }}">Vídeos</a>
           <a href="{{ '/publicacoes/' | relative_url }}">Publicações</a>
+          <a href="{{ '/ferramentas/' | relative_url }}">Ferramentas</a>
           <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         </nav>
         <nav class="footer-col" aria-label="Fora daqui">
@@ -61,7 +63,6 @@
           <a href="{{ site.youtube_channel }}" target="_blank" rel="noopener me">YouTube</a>
           <a href="{{ site.migalhas_author }}" target="_blank" rel="noopener me">Migalhas</a>
           <a href="https://www.linkedin.com/in/rafael-maldonado-canesso-8198a0201/" target="_blank" rel="noopener me">LinkedIn</a>
-          <a href="mailto:{{ site.author.email }}">Contato</a>
         </nav>
       </div>
       <div class="footer-foot">

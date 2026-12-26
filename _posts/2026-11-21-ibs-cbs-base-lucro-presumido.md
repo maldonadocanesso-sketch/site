@@ -9,6 +9,7 @@ description: "IBS e CBS entram na base do lucro presumido? Não: o art. 12, § 4
 marca: "§ 4º"
 image: "/assets/img/og/ibs-cbs-base-lucro-presumido.jpg"
 arte: cratera
+passo: regime
 ---
 
 Nas últimas semanas a mesma dúvida chegou a mim por caminhos diferentes, vinda de contadores e de diretores financeiros: a partir de 2027, o IBS e a CBS destacados na nota fiscal entram na receita bruta sobre a qual o lucro presumido calcula o IRPJ e a CSLL? Entendo que não entram, e o fundamento está numa regra que existe desde 2014 e que a reforma tributária deixou intacta. O assunto merece atenção, ainda assim, por uma razão menos jurídica e mais operacional, de que trato ao final.

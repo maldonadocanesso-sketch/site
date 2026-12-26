@@ -6,6 +6,13 @@ author:
   email: "maldonadocanesso@gmail.com"
   url: "https://veigalaw.github.io/diario-tributario/sobre/"
 
+# Para onde vão os botões de contato (_includes/contato-botao.html).
+# whatsapp_empresa: só números, com 55 e DDD. Preenchido, os botões abrem o WhatsApp; vazio, abrem o e-mail.
+# email: vazio, vale o author.email de cima.
+contato:
+  whatsapp_empresa: ""
+  email: ""
+
 # Cartão grande ao compartilhar: twitter:card vai direto no _layouts/default.html
 # (sem conta no X, o bloco twitter: do jekyll-seo-tag gerava "@" vazio).
 

@@ -1,4 +1,4 @@
-/* Diário Tributário: menu no celular, progresso de leitura, sumário e copiar link */
+/* Diário Tributário: menu no celular, progresso de leitura, sumário, copiar link e origem do contato */
 (function () {
   var nav = document.getElementById('nav');
 
@@ -59,6 +59,20 @@
         heads.forEach(function (h) { spy.observe(h); });
       }
     }
+  }
+
+  /* Quem chega com ?de=yt, ig ou li: o canal fica guardado só nesta sessão do navegador
+     e entra no fim do texto pronto dos botões de contato. Nada é enviado a terceiros. */
+  var canais = { yt: 'YouTube', ig: 'Instagram', li: 'LinkedIn' };
+  var de = (/[?&]de=(yt|ig|li)(?=&|$)/.exec(location.search) || [])[1];
+  try {
+    if (de) sessionStorage.setItem('diario-de', de);
+    else de = sessionStorage.getItem('diario-de');
+  } catch (e) { /* navegador sem armazenamento: vale só nesta página */ }
+  if (canais[de]) {
+    document.querySelectorAll('a[data-contato]').forEach(function (a) {
+      a.href += encodeURIComponent(' (' + canais[de] + ')');
+    });
   }
 
   /* Copiar link do post */

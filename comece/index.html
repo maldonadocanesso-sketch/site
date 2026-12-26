@@ -1,0 +1,75 @@
+---
+layout: default
+title: "Comece por aqui"
+description: "As contas do estoque e da dívida ativa, os textos dos vídeos e o contato de Rafael Maldonado Canesso, advogado tributarista, para empresa, contador e aula."
+nav: comece
+---
+<header class="cabeca wrap">
+  <div class="inner">
+    <div class="cabeca-texto">
+      <p class="placa">Rafael Maldonado Canesso</p>
+      <h1>Comece <em>por aqui</em></h1>
+      <p class="lede">Advogado tributarista (OAB/SP 462.853), mestre pelo IBDT e doutorando na PUC-SP.</p>
+      <nav class="temario" aria-label="Nesta página">
+        <a href="#contas">As contas</a>
+        <a href="#videos">Dos vídeos</a>
+        <a href="#falar">Falar comigo</a>
+      </nav>
+    </div>
+    {% include prancha.html arte="colunas" %}
+  </div>
+</header>
+
+<section class="index wrap" id="contas" aria-labelledby="h-contas">
+  <div class="inner">
+    <div class="sec-head">
+      <h2 id="h-contas">As contas</h2>
+      <p>Funcionam no seu aparelho. Os números que você digita não são enviados a ninguém.</p>
+    </div>
+    {% include contas.html %}
+  </div>
+</section>
+
+<section class="index faixa wrap" id="videos" aria-labelledby="h-dos-videos">
+  <div class="inner">
+    <div class="sec-head">
+      <h2 id="h-dos-videos">Dos vídeos</h2>
+      <p>O texto completo de cada vídeo. <a href="{{ '/diario/' | relative_url }}">Todas as entradas →</a></p>
+    </div>
+    <ol class="rows">
+      {% assign com_video = 0 %}
+      {% for post in site.posts %}
+        {% if com_video < 3 and post.content contains 'class="video-embed' %}
+          {% assign com_video = com_video | plus: 1 %}
+          {% assign n = site.posts.size | minus: forloop.index0 %}
+          {% include row.html post=post n=n %}
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="index wrap" id="falar" aria-labelledby="h-falar">
+  <div class="inner">
+    <div class="sec-head"><h2 id="h-falar">Falar comigo</h2></div>
+    <div class="portas">
+      <section class="porta" id="empresa">
+        <h3>Tenho uma empresa</h3>
+        <p>Dá para conversar sobre preço e contrato com a CBS, dívida com a União, lucro distribuído e tributo pago a mais. Conte o que a empresa faz e qual é a dúvida, sem mandar documento no primeiro contato.</p>
+        {% include contato-botao.html assunto="a minha empresa" origem="comece-empresa" botao="Escrever sobre a minha empresa" campos="O que a empresa faz|Minha dúvida" %}
+      </section>
+      <section class="porta" id="contador">
+        <h3>Sou contador</h3>
+        <p>Os textos e as contas daqui podem ser repassados aos seus clientes. Quando um caso pedir conversa, ela pode ser com você junto.</p>
+        {% include contato-botao.html assunto="um caso de cliente" mensagem="Olá, Rafael. Sou contador e quero conversar sobre um caso de cliente." origem="comece-contador" botao="Escrever como contador" campos="O assunto|Minha dúvida" %}
+      </section>
+      <section class="porta" id="aula">
+        <h3>Quero uma aula ou palestra</h3>
+        <p>Dá para combinar aula ou palestra sobre a reforma tributária, a tributação de dividendos e o contencioso. Diga o tema, a data e quem vai assistir.</p>
+        {% include contato-botao.html assunto="aula ou palestra" mensagem="Olá, Rafael. Quero combinar uma aula ou palestra." origem="comece-aula" botao="Combinar uma aula" campos="Tema|Data|Quem vai assistir" %}
+      </section>
+    </div>
+    {% assign zap = site.contato.whatsapp_empresa | default: "" %}
+    {% if zap == "" %}<p class="nota">Os botões abrem o seu e-mail com a mensagem começada. Se preferir, escreva para {{ site.contato.email | default: site.author.email }}.</p>{% endif %}
+  </div>
+</section>

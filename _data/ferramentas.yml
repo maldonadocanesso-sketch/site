@@ -1,0 +1,7 @@
+# As contas do diário. Aparecem em /comece/ e em /ferramentas/ (_includes/contas.html), nesta ordem.
+- nome: "Crédito de CBS sobre o estoque"
+  texto: "Uma estimativa do crédito que a lei dá sobre a mercadoria comprada antes da CBS e ainda guardada na empresa. A mesma página faz a conta do ICMS-ST de São Paulo."
+  url: "/ferramentas/estoque/"
+- nome: "Dívida ativa da União"
+  texto: "Entrada, número de parcelas e limite de desconto no edital de negociação da PGFN."
+  url: "/ferramentas/divida-ativa/"

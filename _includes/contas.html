@@ -1,0 +1,15 @@
+{%- comment -%} As contas do diário, em lista; lê _data/ferramentas.yml {%- endcomment -%}
+<ol class="rows contas-lista">
+  {% for f in site.data.ferramentas %}
+  <li>
+    <a class="row" href="{{ f.url | relative_url }}">
+      <span class="row-no">0{{ forloop.index }}</span>
+      <span class="row-main">
+        <h3>{{ f.nome }}</h3>
+        <span class="row-sum">{{ f.texto }}</span>
+      </span>
+      <span class="row-ir"><span class="ler">Fazer a conta →</span></span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>

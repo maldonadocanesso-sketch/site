@@ -1,0 +1,319 @@
+---
+layout: default
+title: "Simulador da dívida ativa da União: desconto e parcelas"
+description: "Simule a negociação da dívida ativa na PGFN: desconto máximo, entrada e parcelas do Edital 6/2026, com adesão até 29/01/2027. Sem cadastro."
+nav: ferramentas
+image: "/assets/img/og-padrao.jpg"
+---
+{%- comment -%}
+Números do Edital PGDAU 6/2026 (DOU 01/06/2026) com a prorrogação do Edital PGDAU 10/2026 (DOU 01/10/2026), conferidos em 26/12/2026.
+Se a PGFN prorrogar de novo: mudar data-ate em #prazo, as datas do texto e a description. Se sair edital novo: rever REGRAS no script e a tabela.
+{%- endcomment -%}
+<style>
+  .pares { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .letras label { flex: 1 1 44px; padding-inline: 8px; }
+  .letras label:last-child { flex: 2 1 96px; }
+  .conta [hidden], #prazo [hidden] { display: none; }
+  .conta .resultado .nota { max-width: 68ch; }
+  .conta .resultado .fio { border-top: 1px solid var(--linha); padding-top: 18px; }
+  .conta .resultado .botao { justify-self: start; background: var(--papel-3); }
+  #prazo { max-width: 820px; margin-bottom: 22px; display: grid; gap: 4px; }
+  #aviso { font-size: 1rem; color: var(--tinta-2); }
+  #prazo h2 { font-size: 1.6rem; }
+  #copia { width: 100%; min-height: 220px; margin-top: 10px; padding: 12px 14px; border: 1px solid #8d816e; border-radius: 4px; background: #fff; color: var(--tinta); font: 400 .9rem/1.5 var(--sistema); }
+  .tabela { width: 100%; border-collapse: collapse; margin: 1.6em 0; font: 400 .92rem/1.45 var(--sistema); font-variant-numeric: tabular-nums lining-nums; }
+  .tabela th { text-align: left; font-weight: 600; color: var(--tinta); }
+  .tabela th, .tabela td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  .tabela thead th { border-bottom-color: var(--tinta); }
+  .tabela tbody th { font-weight: 500; }
+  .tabela :is(th, td):last-child { padding-right: 0; }
+  @media (max-width: 480px) {
+    .tabela { font-size: .84rem; }
+    .tabela th, .tabela td { padding-right: 10px; }
+    .conta .resultado .botao { justify-self: stretch; min-height: 50px; }
+  }
+</style>
+
+<header class="cabeca wrap">
+  <div class="inner">
+    <div class="cabeca-texto">
+      <nav class="crumbs placa" aria-label="Você está em"><a href="{{ '/' | relative_url }}">Início</a> <span aria-hidden="true">/</span> <a href="{{ '/ferramentas/' | relative_url }}">Ferramentas</a></nav>
+      <h1>A conta da <em>dívida ativa</em></h1>
+      <p class="lede">Quanto a dívida com a União pode cair, qual é a entrada e em quantas parcelas cabe o resto, pelo edital de negociação da PGFN. Os números saem do Regularize, o portal da PGFN.</p>
+    </div>
+    {% include prancha.html arte="sisifo" %}
+  </div>
+</header>
+
+<div class="list-wrap wrap"><div class="inner">
+
+  <div id="prazo" data-ate="2027-01-29T19:00:00-03:00">
+    <div data-aberto>
+      <p class="placa">Adesão até 29/01/2027, às 19h</p>
+      <p class="nota">Horário de Brasília. Vale para dívida inscrita até 03/07/2026.</p>
+    </div>
+    <div data-encerrado hidden>
+      <h2>Prazo encerrado</h2>
+      <p class="nota">A adesão ao Edital PGDAU 6/2026 terminou em 29/01/2027, às 19h. A conta continua aqui como referência. Antes de usar os números, veja na <a href="https://www.gov.br/pgfn/pt-br/servicos/orientacoes-contribuintes/acordo-de-transacao" target="_blank" rel="noopener">página de negociações da PGFN</a> se há edital novo.</p>
+    </div>
+  </div>
+
+  <form class="conta" id="conta" novalidate>
+    <h2>Seus números</h2>
+
+    <div class="campos">
+      <div class="campo">
+        <label for="total">Total da dívida inscrita</label>
+        <span class="em-reais"><input id="total" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="total-nota"></span>
+        <p class="nota" id="total-nota">O valor consolidado, somando todas as inscrições na dívida ativa da União. Dívida estadual tem regra própria.</p>
+      </div>
+      <div class="campo">
+        <label for="acr">Quanto disso é multa, juros e encargo</label>
+        <span class="em-reais"><input id="acr" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="acr-nota"></span>
+        <p class="nota" id="acr-nota">No Regularize, abra Consultar Dívida Ativa e clique no número da inscrição. Em branco ou com zero, a conta usa 40% do total.</p>
+      </div>
+    </div>
+
+    <fieldset class="campo">
+      <legend>Tipo de empresa</legend>
+      <div class="opcoes pares">
+        <label><input type="radio" name="tipo" value="geral" checked> Regra geral</label>
+        <label><input type="radio" name="tipo" value="me"> ME ou EPP</label>
+        <label><input type="radio" name="tipo" value="rj"> Em recuperação judicial</label>
+        <label><input type="radio" name="tipo" value="rjme"> ME ou EPP em recuperação judicial</label>
+      </div>
+      <p class="nota">A regra geral é a das empresas que não são ME nem EPP. Pessoa física, MEI, cooperativa, Santa Casa, organização da sociedade civil e instituição de ensino seguem a regra da ME e EPP.</p>
+    </fieldset>
+
+    <div class="campos">
+      <fieldset class="campo">
+        <legend>É contribuição previdenciária?</legend>
+        <div class="opcoes">
+          <label><input type="radio" name="prev" value="nao" checked> Não</label>
+          <label><input type="radio" name="prev" value="sim"> Sim</label>
+        </div>
+        <p class="nota">A parte da empresa e a descontada do empregado. Se houver dos dois tipos, faça uma conta para cada um.</p>
+      </fieldset>
+      <fieldset class="campo" id="classe">
+        <legend>Classificação na PGFN</legend>
+        <div class="opcoes letras">
+          <label><input type="radio" name="classe" value="A"> A</label>
+          <label><input type="radio" name="classe" value="B"> B</label>
+          <label><input type="radio" name="classe" value="C"> C</label>
+          <label><input type="radio" name="classe" value="D"> D</label>
+          <label><input type="radio" name="classe" value="?" checked> Não sei</label>
+        </div>
+        <p class="nota">No Regularize, em Negociar Dívida, Acesso ao Sistema de Negociações, Capacidade de Pagamento.</p>
+      </fieldset>
+      <div class="campo" id="classe-rj" hidden>
+        <p class="nota">Na recuperação judicial o edital trata a dívida como irrecuperável, e a classificação não muda a conta. A recuperação precisa constar no CNPJ até o dia da adesão.</p>
+      </div>
+    </div>
+
+    <div class="resultado" aria-live="polite">
+      <p class="nota inteira" id="aviso">Preencha o total da dívida e a conta aparece aqui.</p>
+      <div class="inteira" data-conta hidden><span class="placa" id="r-rotulo"></span><b class="numero" id="r-abate"></b><span class="nota" id="r-abate-nota"></span></div>
+      <div data-conta id="r-fica-caixa" hidden><span class="placa">Fica em</span><b class="numero menor" id="r-fica"></b><span class="nota">à vista, sem entrada, ou parcelado</span></div>
+      <div data-conta hidden><span class="placa">Entrada</span><b class="numero menor" id="r-entrada"></b><span class="nota" id="r-entrada-nota"></span></div>
+      <div data-conta hidden><span class="placa">Restante</span><b class="numero menor" id="r-saldo"></b><span class="nota" id="r-saldo-nota"></span></div>
+      <div class="inteira fio" data-conta id="r-ab" hidden><span class="placa">Se a classificação for A ou B</span><span class="nota" id="r-ab-nota"></span></div>
+      <div class="inteira fio" data-conta id="r-peq" hidden><span class="placa">Inscrição de até R$&nbsp;97.260</span><span class="nota" id="r-peq-nota"></span></div>
+      <div class="inteira fio" data-conta hidden>
+        <button class="botao" type="button" id="copiar">Copiar resumo para o meu contador</button>
+        <span class="nota" id="copiar-aviso" role="status"></span>
+        <textarea id="copia" readonly hidden aria-label="Resumo da conta"></textarea>
+      </div>
+    </div>
+  </form>
+  <noscript><p class="nota">A conta precisa de JavaScript para funcionar. A tabela do edital está logo abaixo.</p></noscript>
+
+  {% include proximo-passo.html passo="conversa-divida" origem="divida-ativa" %}
+
+</div></div>
+
+<div class="prose">
+  <h2 id="tabela">O que o edital permite</h2>
+  <p>O desconto atinge a multa, os juros e o encargo legal. Nessas modalidades o principal não cai, e o corte ainda tem um limite sobre o valor de cada inscrição.</p>
+  <table class="tabela">
+    <thead><tr><th scope="col">Empresa</th><th scope="col">Entrada</th><th scope="col">Restante</th><th scope="col">Limite do desconto</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Regra geral</th><td>6% em até 6x</td><td>até 114x</td><td>65%</td></tr>
+      <tr><th scope="row">ME ou EPP</th><td>6% em até 12x</td><td>até 133x</td><td>70%</td></tr>
+      <tr><th scope="row">Em recuperação judicial</th><td>5% em até 12x</td><td>até 108x</td><td>70%</td></tr>
+      <tr><th scope="row">ME ou EPP em recuperação</th><td>5% em até 12x</td><td>até 133x</td><td>70%</td></tr>
+    </tbody>
+  </table>
+  <p>O prazo cai para 60 meses no total, contando a entrada, em dois casos: contribuição previdenciária e dívida negociada sem desconto. A entrada é calculada sobre a dívida cheia, e quem paga à vista não tem entrada. As parcelas são corrigidas pela Selic, e a menor é de R$&nbsp;100.</p>
+  <p>Esta conta aplica o limite ao total que você digitou. A PGFN aplica em cada inscrição, então o resultado pode mudar quando há várias.</p>
+
+  <h2 id="classificacao">Classificação A, B, C ou D</h2>
+  <p>A PGFN estima quanto a empresa consegue pagar em cinco anos e compara com o que ela deve. Quando a estimativa cobre a dívida, a classificação é A ou B, sem desconto. Quando não cobre, é C ou D, com desconto e prazo maior. O percentual de cada empresa aparece na simulação do Regularize e pode ficar abaixo do limite.</p>
+  <p>Quem discorda da classificação pode <a href="https://www.gov.br/pgfn/pt-br/servicos/orientacoes-contribuintes/pedir-revisao-de-capacidade-de-pagamento-para-fins-de-negociacao-perante-a-fazenda-nacional" target="_blank" rel="noopener">pedir a revisão da capacidade de pagamento</a>.</p>
+
+  <h2 id="quarenta">De onde vêm os 40%</h2>
+  <p>É uma aproximação para quem não tem o relatório em mãos. Imagine um imposto de R$&nbsp;100 declarado e não pago, com multa de 20%, juros de 19% e encargo legal de 20% sobre a soma. A dívida vai a R$&nbsp;166,80, e R$&nbsp;66,80 disso, ou 40%, são acréscimos. Dívida antiga ou de auto de infração costuma ter uma parte maior de multa e juros.</p>
+
+  <h2 id="fora">O que esta conta não alcança</h2>
+  <ul>
+    <li>Dívida com o Estado, como ICMS e IPVA, e com o Município, como ISS e IPTU. Cada um tem a sua regra.</li>
+    <li>FGTS, que tem o Edital PGDAU 12/2026. O MEI, além deste, tem o Edital PGDAU 9/2026.</li>
+    <li>Inscrição com mais de 15 anos sem garantia nem suspensão, empresa falida e alguns casos de CNPJ baixado ou inapto. O edital considera essas dívidas irrecuperáveis. A entrada é de 5% em até 12 vezes, e o desconto não depende da classificação (arts.&nbsp;6º a 9º).</li>
+    <li>Dívida garantida por seguro ou carta fiança com derrota definitiva na Justiça. Ela tem modalidade própria, sem desconto (art.&nbsp;11).</li>
+    <li>Débito que ainda está na Receita Federal, sem inscrição em dívida ativa.</li>
+    <li>Dívida acima de R$&nbsp;45 milhões. O caminho é a <a href="https://www.gov.br/pgfn/pt-br/servicos/orientacoes-contribuintes/acordo-de-transacao/transacao-individual/acordo-de-transacao-individual-proposto-pelo-devedor" target="_blank" rel="noopener">proposta de transação individual</a>.</li>
+  </ul>
+
+  <h2 id="antes">Antes de aderir</h2>
+  <ul>
+    <li>Confira se parte da dívida prescreveu ou foi cobrada a mais. A adesão exige renunciar a essa discussão (art.&nbsp;17).</li>
+    <li>Entram todas as inscrições elegíveis. Só ficam fora as garantidas, as que já estão em parcelamento ou em outra transação e as suspensas por decisão judicial (art.&nbsp;13).</li>
+    <li>Quem tem ação sobre a dívida precisa pedir a desistência e comprovar isso em até 60 dias (art.&nbsp;16).</li>
+    <li>A primeira parcela vence no último dia útil do mês da adesão (art.&nbsp;18).</li>
+    <li>Três parcelas em atraso derrubam o acordo. Se a entrada já foi paga, a empresa também fica dois anos sem poder negociar de novo (arts.&nbsp;19 a 21).</li>
+  </ul>
+
+  <p class="nota">Fontes: <a href="https://www.gov.br/pgfn/pt-br/servicos/orientacoes-contribuintes/acordo-de-transacao/edital-no-6-2026" target="_blank" rel="noopener">Edital PGDAU 6/2026</a>, com o prazo do <a href="https://www.gov.br/pgfn/pt-br/servicos/orientacoes-contribuintes/acordo-de-transacao/edital-no-6-2026/edital-de-transacao-por-adesao-pgdau-no-10-de-30-de-setembro-de-2026.pdf" target="_blank" rel="noopener">Edital PGDAU 10/2026</a>, e as <a href="https://www.gov.br/pgfn/pt-br/servicos/perguntas-frequentes/sobre-a-capacidade-de-pagamento" target="_blank" rel="noopener">perguntas da PGFN sobre capacidade de pagamento</a>, conferidos em 26/12/2026. A conta roda no seu aparelho e o que você digita não é enviado a ninguém. O resultado é uma estimativa informativa.</p>
+</div>
+
+<script>
+(function () {
+  /* entrada: parte da dívida cheia; en e sn: parcelas da entrada e do restante; limite: teto do desconto sobre a dívida */
+  var REGRAS = {
+    geral: { nome: 'regra geral', entrada: .06, en: 6, sn: 114, limite: .65 },
+    me: { nome: 'ME ou EPP', entrada: .06, en: 12, sn: 133, limite: .70 },
+    rj: { nome: 'em recuperação judicial', entrada: .05, en: 12, sn: 108, limite: .70 },
+    rjme: { nome: 'ME ou EPP em recuperação judicial', entrada: .05, en: 12, sn: 133, limite: .70 }
+  };
+  var TETO = 45e6, SUGESTAO = .4, PEQUENO = 97260, MINIMA = 100;
+
+  /* a conta: total da dívida, acréscimos, regra, se é previdenciária e se há desconto */
+  function negociar(total, acrescimos, regra, prev, comDesconto) {
+    var teto = regra.limite * total;
+    var abate = comDesconto ? Math.min(acrescimos, teto) : 0;
+    var entrada = regra.entrada * total, saldo = total - abate - entrada;
+    var vezes = function (valor, max) { return Math.max(1, Math.min(max, Math.floor(valor / MINIMA + 1e-9))); };
+    var en = vezes(entrada, regra.en), sn = vezes(saldo, prev || !comDesconto ? 60 - regra.en : regra.sn);
+    return { abate: abate, fica: total - abate, entrada: entrada, en: en, entradaParc: entrada / en, sn: sn, parcela: saldo / sn, limitado: comDesconto && acrescimos > teto };
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('conta'), total = $('total'), acr = $('acr'), resumo = '';
+  var reais = function (n) { return 'R$\u00a0' + Math.round(n).toLocaleString('pt-BR'); };
+  var porcento = function (n) { return (Math.round(n * 1000) / 10).toLocaleString('pt-BR') + '%'; };
+  var marcado = function (nome) { return form.querySelector('input[name=' + nome + ']:checked').value; };
+
+  /* aceita 123456, 123.456,78 e 123456.78; mantém os centavos digitados */
+  function partes(texto) {
+    texto = texto.trim().replace(/^(\D*\d{4,})\.(\d{2})$/, '$1,$2');
+    var p = texto.split(','), inteiro = p[0].replace(/\D/g, '').slice(0, 13);
+    return { inteiro: inteiro, centavos: p.length > 1 ? p[1].replace(/\D/g, '').slice(0, 2) : null };
+  }
+  function valor(campo) { var p = partes(campo.value); return p.inteiro ? +(p.inteiro + '.' + (p.centavos || 0)) : null; }
+  function formatar(campo) {
+    var p = partes(campo.value), novo = p.inteiro ? (+p.inteiro).toLocaleString('pt-BR') + (p.centavos === null ? '' : ',' + p.centavos) : '';
+    if (novo === campo.value) return;
+    var fim = campo.value.length - (campo.selectionStart || 0);
+    campo.value = novo;
+    if (document.activeElement === campo) { var c = Math.max(0, novo.length - fim); campo.setSelectionRange(c, c); }
+  }
+
+  function encerrado() { return Date.now() >= Date.parse($('prazo').getAttribute('data-ate')); }
+  function prazo() {
+    var fim = encerrado();
+    $('prazo').querySelector('[data-aberto]').hidden = fim;
+    $('prazo').querySelector('[data-encerrado]').hidden = !fim;
+  }
+
+  function mostrar(ha) { form.querySelectorAll('[data-conta]').forEach(function (e) { e.hidden = !ha; }); $('aviso').hidden = ha; }
+  function avisar(texto) { mostrar(false); $('aviso').innerHTML = texto; resumo = ''; }
+
+  function calcular() {
+    var t = valor(total), tipo = marcado('tipo'), regra = REGRAS[tipo], prev = marcado('prev') === 'sim', classe = marcado('classe');
+    var rj = tipo === 'rj' || tipo === 'rjme', me = tipo === 'me' || tipo === 'rjme';
+    $('classe').hidden = rj; $('classe-rj').hidden = !rj;
+    $('copiar-aviso').textContent = ''; $('copia').hidden = true;
+
+    var digitado = valor(acr) || null, a = digitado === null ? SUGESTAO * (t || 0) : digitado;
+    acr.placeholder = t ? Math.round(SUGESTAO * t).toLocaleString('pt-BR') + ' (40%)' : '0';
+
+    if (!t) return avisar('Preencha o total da dívida e a conta aparece aqui.');
+    if (t > TETO) return avisar('O edital não alcança dívida acima de R$&nbsp;45 milhões por devedor. Nesse caso a empresa apresenta à PGFN uma <a href="https://www.gov.br/pgfn/pt-br/servicos/orientacoes-contribuintes/acordo-de-transacao/transacao-individual/acordo-de-transacao-individual-proposto-pelo-devedor" target="_blank" rel="noopener">proposta de transação individual</a>, e a entrada, o prazo e o desconto são discutidos nela.');
+    if (a >= t) return avisar('A multa, os juros e o encargo precisam ser menores que o total da dívida. Confira os dois valores.');
+
+    var com = rj || classe === 'C' || classe === 'D', duvida = !rj && classe === '?';
+    var r = negociar(t, a, regra, prev, com || duvida), s = negociar(t, a, regra, prev, false);
+    mostrar(true);
+
+    if (com || duvida) {
+      $('r-rotulo').textContent = 'O máximo que pode cair' + (duvida ? ', com classificação C ou D' : '');
+      $('r-abate').textContent = reais(r.abate);
+      $('r-abate-nota').textContent = 'É ' + porcento(r.abate / t) + ' da dívida. ' + (r.limitado
+        ? 'A multa, os juros e o encargo somam ' + porcento(a / t) + ' do total, e o edital limita o corte a ' + porcento(regra.limite) + '.'
+        : 'Corresponde a toda a multa, os juros e o encargo' + (digitado === null ? ', estimados em 40% do total.' : '.'))
+        + ' O desconto da sua empresa sai na simulação do Regularize e pode ser menor.';
+    } else {
+      $('r-rotulo').textContent = 'Sem desconto, só prazo';
+      $('r-abate').textContent = reais(t);
+      $('r-abate-nota').textContent = 'Com classificação ' + classe + ' a dívida não cai, e o prazo total é de 60 meses.';
+    }
+    $('r-fica-caixa').hidden = !(com || duvida);
+    $('r-fica').textContent = reais(r.fica);
+    $('r-entrada').textContent = r.en + 'x de ' + reais(r.entradaParc);
+    $('r-entrada-nota').textContent = porcento(regra.entrada) + ' da dívida cheia: ' + reais(r.entrada);
+    $('r-saldo').textContent = r.sn + 'x de ' + reais(r.parcela);
+    $('r-saldo-nota').textContent = (prev ? '60 meses no total, por ser previdenciária' : 'no prazo mais longo') + ', mais a Selic';
+
+    $('r-ab').hidden = !duvida;
+    var semDesconto = 'entrada de ' + s.en + 'x de ' + reais(s.entradaParc) + ' e restante em ' + s.sn + 'x de ' + reais(s.parcela);
+    $('r-ab-nota').textContent = 'Não há desconto, e o prazo total é de 60 meses: ' + semDesconto + ', mais a Selic.';
+
+    $('r-peq').hidden = !me;
+    $('r-peq-nota').textContent = 'Para ME e EPP, a inscrição de até 60 salários mínimos feita até 01/10/2025 tem uma modalidade própria. O desconto vai de 30% a 50% do valor total, inclusive o principal, e não depende da classificação.'
+      + (t <= PEQUENO ? ' Com 50% à vista, esta dívida ficaria em ' + reais(t / 2) + '.' : '');
+
+    var linhas = [
+      'Dívida ativa da União: simulação pelo Edital PGDAU 6/2026',
+      '',
+      'Total da dívida: ' + reais(t),
+      'Multa, juros e encargo: ' + reais(a) + (digitado === null ? ' (estimativa de 40%, falta conferir)' : ''),
+      'Empresa: ' + regra.nome,
+      'Contribuição previdenciária: ' + (prev ? 'sim' : 'não'),
+      'Classificação na PGFN: ' + (rj ? 'não se aplica (recuperação judicial)' : duvida ? 'falta conferir' : classe),
+      ''
+    ];
+    if (com || duvida) linhas.push(
+      duvida ? 'Se for C ou D, com o desconto máximo:' : 'Com o desconto máximo do edital:',
+      'Desconto: ' + reais(r.abate) + ' (' + porcento(r.abate / t) + ' da dívida)',
+      'Fica em: ' + reais(r.fica),
+      'Entrada: ' + r.en + 'x de ' + reais(r.entradaParc),
+      'Restante: ' + r.sn + 'x de ' + reais(r.parcela), '');
+    if (!com) linhas.push(
+      duvida ? 'Se for A ou B, sem desconto:' : 'Sem desconto:',
+      'Entrada: ' + s.en + 'x de ' + reais(s.entradaParc),
+      'Restante: ' + s.sn + 'x de ' + reais(s.parcela), '');
+    if (me) linhas.push('Conferir também a modalidade de pequeno valor: inscrição de até R$ 97.260, feita até 01/10/2025, com desconto de 30% a 50% do total.', '');
+    linhas.push(
+      'As parcelas são corrigidas pela Selic. O desconto e as parcelas exatas saem na simulação do Regularize.',
+      encerrado() ? 'O prazo de adesão terminou em 29/01/2027. Conferir se há edital novo.' : 'Adesão até 29/01/2027, às 19h, para dívida inscrita até 03/07/2026.',
+      'Conta feita em ' + location.origin + location.pathname);
+    resumo = linhas.join('\n').replace(/\u00a0/g, ' ');
+  }
+
+  $('copiar').addEventListener('click', function () {
+    calcular();   /* o prazo pode ter vencido com a página aberta */
+    var pronto = function () { $('copiar-aviso').textContent = 'Resumo copiado. É só colar no e-mail ou no WhatsApp.'; };
+    var aMao = function () {   /* navegador que não deixa copiar: mostra o texto selecionado */
+      var c = $('copia'); c.hidden = false; c.value = resumo; c.focus(); c.select();
+      $('copiar-aviso').textContent = 'Copie o texto abaixo.';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(resumo).then(pronto, aMao);
+    else aMao();
+  });
+
+  form.addEventListener('input', function (e) { if (e.target === total || e.target === acr) formatar(e.target); calcular(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  window.addEventListener('pageshow', function () { prazo(); calcular(); });
+  setInterval(prazo, 30000);
+  prazo(); calcular();
+})();
+</script>

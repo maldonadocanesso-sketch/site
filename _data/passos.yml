@@ -1,0 +1,91 @@
+# O próximo passo, no fim de cada artigo e de cada conta (_includes/proximo-passo.html).
+# No front matter do post: `passo: chave`. Sem isso, vale a chave padrão da categoria.
+# Com `url`, o botão leva a uma página daqui. Com `assunto`, abre o contato já escrito:
+# o assunto completa a frase "Quero conversar sobre ...". `mensagem` troca essa frase inteira
+# e `campos` são as linhas que a pessoa preenche no e-mail, separadas por |.
+padrao:
+  pratica: empresa
+  doutorado: aula
+  ideias: aula
+
+textos:
+  estoque:
+    titulo: "A conta do seu estoque"
+    texto: "Com os números do inventário, dá para estimar o crédito de CBS sobre a mercadoria que a empresa já tinha em estoque."
+    botao: "Fazer a conta do estoque"
+    url: "/ferramentas/estoque/"
+  divida:
+    titulo: "A conta da dívida ativa"
+    texto: "Dá para ver a entrada, o número de parcelas e o limite de desconto do edital da PGFN antes de aderir."
+    botao: "Fazer a conta da dívida"
+    url: "/ferramentas/divida-ativa/"
+  precos:
+    titulo: "O preço da sua empresa com a CBS"
+    texto: "A CBS é somada por fora do preço, e a tabela montada com PIS e Cofins embutidos precisa ser revista antes da troca."
+    botao: "Escrever sobre preço"
+    assunto: "os preços da minha empresa com a CBS"
+    campos: "O que a empresa vende|Minha dúvida"
+  contratos:
+    titulo: "Os contratos que atravessam a mudança"
+    texto: "Em contrato de prazo longo, vale conferir o que está escrito sobre aumento ou redução de tributo durante a vigência."
+    botao: "Escrever sobre contratos"
+    assunto: "contratos da minha empresa e a reforma tributária"
+    campos: "Tipo de contrato|Minha dúvida"
+  dividendos:
+    titulo: "Os lucros que a sua empresa distribui"
+    texto: "O limite de R$ 50 mil é contado no mês, para cada sócio e em cada empresa que paga, e vale conferir isso antes da próxima distribuição."
+    botao: "Escrever sobre dividendos"
+    assunto: "a distribuição de lucros da minha empresa"
+    campos: "Regime da empresa|Minha dúvida"
+  regime:
+    titulo: "Presumido ou real, com a CBS na conta"
+    texto: "Na CBS, empresa do lucro presumido e empresa do lucro real seguem as mesmas regras de crédito, e a comparação entre os dois regimes precisa ser refeita."
+    botao: "Escrever sobre o regime"
+    assunto: "o regime de tributação da minha empresa"
+    campos: "Regime atual|O que a empresa faz|Minha dúvida"
+  creditos:
+    titulo: "Tributo pago a mais"
+    texto: "O prazo para pedir de volta é de cinco anos, em regra contados do pagamento, e quem guarda a apuração e os comprovantes separados confere mais depressa."
+    botao: "Escrever sobre créditos"
+    assunto: "tributos que a minha empresa pode ter pago a mais"
+    campos: "Tributo e período|Minha dúvida"
+  turismo:
+    titulo: "A nota da sua agência"
+    texto: "Na agência de turismo, a base de cálculo depende de quem paga: o viajante, com repasse ao fornecedor, ou o fornecedor, por comissão."
+    botao: "Escrever sobre turismo"
+    assunto: "a tributação da minha agência de turismo"
+    campos: "Como a agência recebe|Minha dúvida"
+  empresa:
+    titulo: "Se este assunto está na sua empresa"
+    texto: "Escreva contando o que a empresa faz e qual é a dúvida. Não precisa mandar documento no primeiro contato."
+    botao: "Escrever sobre a minha empresa"
+    assunto: "a minha empresa"
+    campos: "O que a empresa faz|Minha dúvida"
+  contador:
+    titulo: "Para quem é contador"
+    texto: "Pode repassar este texto ao seu cliente. Se o caso dele pedir uma conversa, ela pode ser com você junto."
+    botao: "Escrever como contador"
+    assunto: "um caso de cliente"
+    mensagem: "Olá, Rafael. Sou contador e quero conversar sobre um caso de cliente."
+    campos: "O assunto|Minha dúvida"
+  aula:
+    titulo: "Este tema em aula ou palestra"
+    texto: "Se o assunto interessa à sua turma ou à equipe da sua empresa, conte o tema, a data e quem vai assistir."
+    botao: "Combinar uma aula"
+    assunto: "aula ou palestra"
+    mensagem: "Olá, Rafael. Quero combinar uma aula ou palestra."
+    campos: "Tema|Data|Quem vai assistir"
+
+  # para o fim das páginas de conta: {% include proximo-passo.html passo="conversa-estoque" origem="conta-estoque" %}
+  conversa-estoque:
+    titulo: "Se a conta deixou dúvida"
+    texto: "O número é uma estimativa. O crédito depende do regime da empresa, do tipo de mercadoria e do inventário."
+    botao: "Escrever sobre o estoque"
+    assunto: "o crédito de CBS sobre o estoque da minha empresa"
+    campos: "Regime da empresa|O que há em estoque|Minha dúvida"
+  conversa-divida:
+    titulo: "Se a conta deixou dúvida"
+    texto: "O número é uma estimativa. As condições dependem da classificação da dívida e do tipo de débito, que aparecem no Regularize."
+    botao: "Escrever sobre a dívida"
+    assunto: "a dívida ativa da minha empresa"
+    campos: "Tipo de dívida|Minha dúvida"

@@ -9,6 +9,7 @@ description: "Agências de turismo no IBS e na CBS: base de cálculo, dedução 
 marca: "art. 289"
 image: "/assets/img/og/agencias-de-turismo-ibs-cbs-comissao-repasse.jpg"
 arte: hermes
+passo: turismo
 ---
 
 Uma dúvida tem se repetido entre agências de viagens, plataformas de venda de passagens e os fornecedores que elas intermedeiam. Com a chegada do IBS e da CBS, discute-se se a nota fiscal de comissão precisa segregar os valores repassados e se deve ser aberta por fornecedor. A resposta depende de identificar qual das duas receitas típicas do setor está em jogo, porque a lei deu a cada uma delas um tratamento próprio.

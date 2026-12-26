@@ -8,6 +8,7 @@ resumo: "Um ano de colunas no Migalhas, do trust à multa isolada, e as lições
 description: "Um ano de colunas no Migalhas, do trust à multa isolada, e as lições que ficaram: clareza sob prazo, textos que envelhecem depressa e a ignorância que só a escrita revela."
 image: "/assets/img/og/catorze-colunas-migalhas.jpg"
 arte: sisifo
+passo: aula
 ---
 
 Entre julho de 2022 e junho de 2023, publiquei catorze colunas no Migalhas. Quando aceitei o convite, imaginei que o difícil seria achar assunto, e esse foi um engano típico de estreante, porque em direito tributário o país produz controvérsia mais depressa do que qualquer colunista consegue digitar. A dificuldade verdadeira estava em outro lugar, e precisei de alguns textos para descobrir onde.

@@ -21,6 +21,7 @@ resumo: "Uma frase-isca de até 200 caracteres, sem aspas internas."
 description: "O mesmo texto do resumo (ou versão de até 155 caracteres com o termo que a pessoa digitaria no Google). É o que aparece no resultado da busca."
 marca: "90 dias"   # 1 a 3 palavras curtas (um artigo de lei, um número, um prazo); guardado no post, o design v8 não mostra
 arte: jano   # a escultura do post, uma das chaves de _data/arte.yml (sem ela vale a da categoria)
+passo: precos   # o próximo passo no fim do texto, uma das chaves de _data/passos.yml (sem ela vale o da categoria)
 image: "/assets/img/og/slug-do-post.jpg"   # cartão de compartilhamento 1200x630, gerado por: node design/museu/cartoes.mjs slug-do-post
 ---
 ```
@@ -49,6 +50,13 @@ Todo post tem uma escultura. Escolher em `_data/arte.yml` a que conversa com o t
 - `_includes/row.html` — a linha do índice, com o número da entrada (a primeira do diário é a 01 e o número não muda); `_includes/lista.html` — o índice de uma frente; `_includes/temario.html` — a barra Todas, Doutorado, Da prática, Ideias, com a contagem. `/diario/` agrupa as entradas por mês
 - `_includes/schema.html` — dados estruturados do autor (Person) e trilha do post; `_includes/author-box.html` — caixa "Quem escreve" no fim de cada post; `_includes/nav.html` — o menu (um lugar só)
 - `assets/img/og-padrao.jpg` — imagem padrão de compartilhamento (home e seções); `assets/img/og/` — cartões por post
+
+## Porta de entrada: passo, contato e ferramentas
+
+- **`/comece/`** é o link do perfil do YouTube e do Instagram, com as portas `#empresa`, `#contador` e `#aula`. Nos perfis, usar `/comece/?de=yt`, `?de=ig` ou `?de=li`: o `site.js` guarda o canal na sessão e o põe no fim do texto pronto do contato.
+- **Passo:** todo artigo termina em `_includes/proximo-passo.html`. O `passo` do front matter escolhe o texto em `_data/passos.yml` (`estoque`, `divida`, `precos`, `contratos`, `dividendos`, `regime`, `creditos`, `turismo`, `empresa`, `contador`, `aula`); sem ele, vale `empresa` na prática e `aula` no doutorado e nas ideias. Uma frase útil e um botão, sem promessa de resultado.
+- **Contato:** todo botão sai de `_includes/contato-botao.html` (`assunto` e `origem`). Com `contato.whatsapp_empresa` preenchido no `_config.yml`, abre o WhatsApp; vazio, abre o e-mail. Nunca pôr ali o telefone pessoal do Rafael.
+- **Ferramentas:** cada conta é um `ferramentas/<nome>/index.html`, listado em `_data/ferramentas.yml`, com as classes da seção Ferramentas do `main.css`. O cálculo roda no aparelho da pessoa e nada do que ela digita pode ser enviado, porque as páginas prometem isso. Conta com prazo vencido é atualizada ou sai da lista. Rever `estoque` quando o Plenário do STF decidir sobre o adiamento da CBS e `divida-ativa` depois de 29/01/2027.
 
 ## SEO (o que já está montado)
 

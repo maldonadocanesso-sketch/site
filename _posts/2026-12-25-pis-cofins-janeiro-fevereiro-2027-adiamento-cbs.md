@@ -9,6 +9,7 @@ description: "PIS e Cofins podem ser cobrados em janeiro e fevereiro de 2027? O 
 marca: "Art. 126"
 image: "/assets/img/og/pis-cofins-janeiro-fevereiro-2027-adiamento-cbs.jpg"
 arte: jano
+passo: creditos
 ---
 
 Em 18 de dezembro, uma sexta-feira, o Plenário do Supremo Tribunal Federal manteve a cobrança da CBS a partir de janeiro. Na segunda-feira seguinte, o ministro Dias Toffoli homologou um acordo que a transferiu para 1º de março de 2027 e conservou, nesse intervalo, o PIS, a Cofins, o IPI e o IOF-Seguros. A mudança deu às empresas um fôlego que elas pediam. Deixou também uma dúvida para quem apura as contribuições: com que fundamento elas serão exigidas em janeiro e fevereiro.
