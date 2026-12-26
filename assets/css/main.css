@@ -76,7 +76,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .vitrine .inner { width: 100%; padding-block: calc(var(--nav) + 48px) 28px; }
 .obra { position: absolute; inset: 0; z-index: -2; }
 .obra img { position: absolute; right: max(calc(var(--margem) - 2vw), calc(50vw - 660px)); top: 7%; width: min(58vw, 940px); height: 79%; object-fit: contain; object-position: 100% 50%; }
-.inicio .obra img { top: 6%; right: max(-2vw, calc(50vw - 760px)); width: min(70vw, 1180px); height: 88%; }
+.post-head .obra img { width: min(48vw, 860px); }
+.inicio .obra img { top: 6%; right: max(-2vw, calc(50vw - 860px)); width: min(70vw, 1180px); height: 88%; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - clamp(0px, 50vw - 740px, 200px)), transparent); mask-image: linear-gradient(to right, #000 calc(100% - clamp(0px, 50vw - 740px, 200px)), transparent); }
 .vitrine::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(to right, rgb(13 11 9 / .92) 0%, rgb(13 11 9 / .72) 34%, rgb(13 11 9 / 0) 62%), linear-gradient(to bottom, rgb(13 11 9 / .3) 0%, rgb(13 11 9 / 0) 24%, rgb(13 11 9 / 0) 66%, rgb(13 11 9) 100%); }
 /* a lanterna: uma luz quente que acompanha o cursor sobre o mármore */
@@ -87,7 +88,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .inicio { min-height: min(100svh, 980px); }
 .inicio .inner { padding-bottom: 36px; display: grid; gap: clamp(40px, 7vh, 76px); }
-.inicio h1 { font-size: clamp(3.4rem, 6.9vw, 7.4rem); line-height: .94; letter-spacing: -.024em; max-width: 9.4em; }
+.inicio h1 { font-size: clamp(3.4rem, 6.9vw, 6.7rem); line-height: .94; letter-spacing: -.024em; max-width: 9.4em; }
 .inicio h1 em { display: block; }
 .vitrine-pe { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px 48px; border-top: 1px solid var(--linha-fina); padding-top: 24px; }
 .contas { display: flex; flex-wrap: wrap; gap: 14px clamp(28px, 4vw, 60px); }
@@ -348,7 +349,9 @@ section { position: relative; }
   .home small { display: none; }
   .parede { grid-template-columns: 1fr 1fr; }
   .parede .destaque { grid-column: 1 / -1; }
-  .parede .destaque > img { width: min(86%, 560px); left: 50%; translate: -50% 0; }
+  .parede .destaque > img { width: min(62%, 440px); left: 50%; translate: -50% 0; }
+  .inicio { min-height: min(100svh, 860px); }
+  .inicio .lede { max-width: 21em; }
   .row { grid-template-columns: 92px minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
   .row-arte { width: 92px; grid-row: span 2; }
   .row-meta { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
@@ -372,9 +375,11 @@ section { position: relative; }
 
   /* a escultura sobe inteira e o texto começa onde ela se apaga */
   .vitrine .inner { padding-block: min(104vw, 62svh) 32px; }
-  .obra img, .inicio .obra img { inset: var(--nav) 0 auto; width: 100%; height: auto; aspect-ratio: 4 / 5; }
+  .obra img, .inicio .obra img, .post-head .obra img { inset: var(--nav) 0 auto; width: 100%; height: auto; aspect-ratio: 4 / 5; }
   .vitrine::after { inset: var(--nav) 0 auto; height: 125vw; background: linear-gradient(to bottom, rgb(13 11 9 / .1) 0%, rgb(13 11 9 / 0) 34%, rgb(13 11 9 / .82) 74%, rgb(13 11 9) 100%); }
   .inicio, .secao, .post-head { min-height: 0; }
+  .inicio .lede { max-width: none; }
+  .inicio .obra img { -webkit-mask-image: none; mask-image: none; }
   .vitrine-texto { gap: 18px; }
   .inicio h1 { font-size: clamp(3.1rem, 14.6vw, 4.4rem); }
   .contas { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 20px; }
@@ -383,6 +388,7 @@ section { position: relative; }
 
   .parede, .parede.iguais { grid-template-columns: 1fr; }
   .quadro { min-height: 0; aspect-ratio: 10 / 13.4; }
+  .parede .destaque > img { width: 110%; left: -5%; translate: none; }
   .quadro h3, .quadro.destaque h3 { font-size: 1.6rem; }
   .row { grid-template-columns: 76px minmax(0, 1fr); gap: 6px 18px; padding: 20px 0; }
   .row-arte { width: 76px; border-radius: 14px; }

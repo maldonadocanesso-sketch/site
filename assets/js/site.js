@@ -8,6 +8,10 @@
   window.addEventListener('scroll', aoRolar, { passive: true });
   aoRolar();
 
+  /* No celular o menu rola de lado: a seção aberta já aparece à vista */
+  var aba = nav.querySelector('.tab[aria-current]');
+  if (aba) { var faixa = aba.parentNode; faixa.scrollLeft = aba.offsetLeft - faixa.offsetLeft - (faixa.clientWidth - aba.offsetWidth) / 2; }
+
   /* A lanterna: luz quente que segue o cursor sobre a escultura */
   var vitrine = document.querySelector('.vitrine');
   if (vitrine && !reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
