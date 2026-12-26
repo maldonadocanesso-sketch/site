@@ -12,6 +12,10 @@ image: "/assets/img/og/pis-cofins-janeiro-fevereiro-2027-adiamento-cbs.png"
 
 Em 18 de dezembro, uma sexta-feira, o Plenário do Supremo Tribunal Federal manteve a cobrança da CBS a partir de janeiro. Na segunda-feira seguinte, o ministro Dias Toffoli homologou um acordo que a transferiu para 1º de março de 2027 e conservou, nesse intervalo, o PIS, a Cofins, o IPI e o IOF-Seguros. A mudança deu às empresas um fôlego que elas pediam. Deixou também uma dúvida para quem apura as contribuições: com que fundamento elas serão exigidas em janeiro e fevereiro.
 
+Resumi o assunto em um minuto de vídeo. O texto traz o caminho completo, com os argumentos contrários.
+
+<div class="video-embed video-embed--vertical"><iframe src="https://www.youtube-nocookie.com/embed/4On51MF0esU" title="PIS e Cofins iam acabar em 2027: o vídeo de um minuto" allowfullscreen loading="lazy"></iframe></div>
+
 ## O que a emenda determinou
 
 O art. 126 do ADCT, incluído pela Emenda Constitucional 132/2023, trata da troca em um mesmo artigo. O inciso I prevê que a CBS será cobrada "a partir de 2027". O inciso II dispõe que, também a partir de 2027, "serão extintas" as contribuições do art. 195, I, "b", e IV, e o PIS, "desde que instituída a contribuição referida na alínea 'a' do inciso I".
