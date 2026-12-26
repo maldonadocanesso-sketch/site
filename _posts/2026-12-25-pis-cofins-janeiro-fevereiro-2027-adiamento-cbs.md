@@ -7,7 +7,8 @@ categoria_label: "Da prática"
 resumo: "O STF homologou acordo que empurra a CBS para 1º de março e mantém PIS e Cofins por dois meses. O art. 126 do ADCT previa a extinção a partir de 2027. Examino os argumentos dos dois lados."
 description: "PIS e Cofins podem ser cobrados em janeiro e fevereiro de 2027? O que dizem o art. 126 do ADCT, a decisão nas ADIs 8.053 e 8.071 e as objeções."
 marca: "Art. 126"
-image: "/assets/img/og/pis-cofins-janeiro-fevereiro-2027-adiamento-cbs.png"
+image: "/assets/img/og/pis-cofins-janeiro-fevereiro-2027-adiamento-cbs.jpg"
+arte: jano
 ---
 
 Em 18 de dezembro, uma sexta-feira, o Plenário do Supremo Tribunal Federal manteve a cobrança da CBS a partir de janeiro. Na segunda-feira seguinte, o ministro Dias Toffoli homologou um acordo que a transferiu para 1º de março de 2027 e conservou, nesse intervalo, o PIS, a Cofins, o IPI e o IOF-Seguros. A mudança deu às empresas um fôlego que elas pediam. Deixou também uma dúvida para quem apura as contribuições: com que fundamento elas serão exigidas em janeiro e fevereiro.

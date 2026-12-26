@@ -4,11 +4,15 @@ title: "Todas as entradas do Diário Tributário"
 description: "Todas as entradas do Diário Tributário, de Rafael Maldonado Canesso: estudos do doutorado, aprendizados da prática tributária, leituras e indagações."
 nav: diario
 ---
-<header class="page-hero wrap">
+<header class="vitrine secao wrap">
+  {% include obra.html arte="escriba" %}
   <div class="inner">
-    <p class="eyebrow chap-label">O diário</p>
-    <h1>O diário</h1>
-    <p class="page-lede">Todas as entradas em ordem cronológica inversa: os estudos do doutorado, os aprendizados da prática, as leituras e as indagações, na forma bruta em que aparecem.</p>
+    <div class="vitrine-texto">
+      <p class="placa">Todas as entradas</p>
+      <h1>O <em>diário</em></h1>
+      <p class="lede">Todas as entradas em ordem cronológica inversa: os estudos do doutorado, os aprendizados da prática, as leituras e as indagações, na forma bruta em que aparecem.</p>
+    </div>
+    {% include ficha.html arte="escriba" %}
   </div>
 </header>
 
@@ -16,7 +20,7 @@ nav: diario
   <div class="inner">
     <ol class="rows">
       {% for post in site.posts %}
-        {% include row.html post=post n=forloop.index %}
+        {% include row.html post=post %}
       {% endfor %}
     </ol>
   </div>

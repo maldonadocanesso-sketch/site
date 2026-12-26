@@ -1,0 +1,96 @@
+# As obras do diário. Cada post usa `arte: chave`; sem isso, vale a obra padrão da categoria.
+# Arquivos em assets/img/arte/: chave.webp (deitada), chave-ret.webp (em pé) e chave-min.webp (quadrada).
+padrao:
+  doutorado: atena
+  pratica: temis
+  ideias: prometeu
+
+obras:
+  hefesto:
+    nome: "Hefesto"
+    nota: "O deus da forja, sentado à bigorna."
+    alt: "Escultura de mármore de Hefesto sentado, com o martelo apoiado na bigorna e brasas ao fundo"
+  mnemosine:
+    nome: "Mnemósine"
+    nota: "A memória, mãe das musas."
+    alt: "Busto de mármore de Mnemósine em perfil, com uma fita vermelha trançada no cabelo"
+  atena:
+    nome: "Atena"
+    nota: "Deusa da sabedoria, com o elmo erguido."
+    alt: "Busto de mármore de Atena com o elmo coríntio erguido sobre o cabelo"
+  temis:
+    nome: "Têmis"
+    nota: "A justiça, de olhos vendados e balança na mão."
+    alt: "Escultura de mármore de Têmis vendada, erguendo uma balança de bronze"
+  prometeu:
+    nome: "Prometeu"
+    nota: "O titã que levou o fogo aos homens."
+    alt: "Escultura de mármore de Prometeu erguendo uma chama acesa na ponta de uma haste"
+  mascara:
+    nome: "Máscara de teatro"
+    nota: "Usada pelos atores na cena grega."
+    alt: "Máscara de teatro grego em mármore, de boca aberta"
+  atlas:
+    nome: "Atlas"
+    nota: "Condenado a sustentar o céu. Aqui, um livro."
+    alt: "Escultura de mármore de Atlas ajoelhado, carregando nos ombros um livro enorme"
+  inacabado:
+    nome: "Busto inacabado"
+    nota: "Metade do rosto ainda está na pedra."
+    alt: "Busto de mármore inacabado, com metade do rosto ainda presa ao bloco de pedra"
+  nike:
+    nome: "Vitória sem cabeça"
+    nota: "Como a de Samotrácia, cuja cabeça nunca foi encontrada."
+    alt: "Escultura de mármore de uma Vitória alada sem cabeça"
+  colunas:
+    nome: "Colunata jônica"
+    nota: "Colunas caneladas, vistas em fila."
+    alt: "Fileira de colunas jônicas de mármore na penumbra"
+  jano:
+    nome: "Jano"
+    nota: "Deus romano dos começos, com um rosto para cada lado. Janeiro vem dele."
+    alt: "Cabeça de mármore de Jano, com dois rostos barbados voltados para lados opostos"
+  cratera:
+    nome: "Cratera e duas moedas"
+    nota: "As moedas ficaram do lado de fora."
+    alt: "Vaso grego de mármore com relevos e, ao lado dele, duas moedas de ouro"
+  cronos:
+    nome: "Cronos"
+    nota: "O tempo, com a ampulheta na mão."
+    alt: "Escultura de mármore de Cronos, velho e alado, olhando uma ampulheta"
+  hermes:
+    nome: "Hermes"
+    nota: "Deus dos viajantes e do comércio."
+    alt: "Busto de mármore de Hermes com o chapéu alado de viajante"
+  escriba:
+    nome: "Mão do escriba"
+    nota: "Estilete e tábua de cera, o caderno dos antigos."
+    alt: "Mão de mármore escrevendo com estilete de bronze em uma tábua de cera"
+  sisifo:
+    nome: "Sísifo"
+    nota: "Condenado a empurrar a mesma pedra morro acima."
+    alt: "Escultura de mármore de Sísifo empurrando uma pedra enorme ladeira acima"
+  midas:
+    nome: "Mão de Midas"
+    nota: "O rei que pediu para transformar em ouro o que tocasse."
+    alt: "Mão de mármore de Midas segurando uma maçã de ouro, com os dedos também virando ouro"
+  leitor:
+    nome: "Leitor com papiro"
+    nota: "Na Antiguidade, lia-se desenrolando."
+    alt: "Escultura de mármore de um jovem sentado, lendo um rolo de papiro"
+  estratos:
+    nome: "Coluna em camadas"
+    nota: "Um só mármore, cortado em cinco."
+    alt: "Tambor de coluna de mármore cortado em cinco camadas, com filetes de ouro entre elas"
+  condor:
+    nome: "Condor-dos-andes"
+    nota: "A ave do brasão do Chile."
+    alt: "Condor-dos-andes esculpido em mármore, de asas abertas sobre uma rocha"
+  cornucopia:
+    nome: "Cornucópia"
+    nota: "O chifre da abundância, de onde saem os frutos."
+    alt: "Cornucópia de mármore transbordando romãs, uvas, figos e trigo"
+  coruja:
+    nome: "Coruja de Atena"
+    nota: "Companheira da deusa da sabedoria."
+    alt: "Coruja de mármore pousada em uma pilha de livros antigos"

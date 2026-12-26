@@ -6,9 +6,8 @@ categoria: doutorado
 categoria_label: "Doutorado"
 resumo: "Por que fui buscar no Chile, com seus trinta anos de integração total, respostas para o problema brasileiro dos dividendos isentos, e o que o mestrado antecipou da Lei 15.270/2025."
 description: "Por que fui buscar no Chile, com seus trinta anos de integração total, respostas para o problema brasileiro dos dividendos isentos, e o que o mestrado antecipou da Lei 15.270/2025."
-imagem: https://images.unsplash.com/photo-1689850543263-01a52ccc6943
-image: "https://images.unsplash.com/photo-1689850543263-01a52ccc6943?q=80&w=1200&auto=format&fit=crop"
-imagem_alt: "Santiago do Chile com a cordilheira dos Andes nevada ao fundo"
+image: "/assets/img/og/o-que-o-chile-me-ensinou.jpg"
+arte: condor
 ---
 
 Quando conto que passei o mestrado no IBDT estudando o sistema tributário chileno, a reação mais comum é um sorriso educado, seguido da dúvida sobre por que não escolhi os Estados Unidos, a Alemanha ou o último relatório da OCDE. A escolha, que no início parecia exótica até para mim, acabou se revelando a decisão metodológica mais importante da dissertação, e nasceu de uma pergunta que me incomodava muito antes de eu saber formulá-la direito:

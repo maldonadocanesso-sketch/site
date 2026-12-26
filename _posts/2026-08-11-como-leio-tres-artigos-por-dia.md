@@ -6,9 +6,8 @@ categoria: ideias
 categoria_label: "Ideias"
 resumo: "Como concilio a advocacia em tempo integral com as leituras do doutorado: leitura em camadas, um critério honesto de descarte e fichamento imediato ao fim de cada texto."
 description: "Como concilio a advocacia em tempo integral com as leituras do doutorado: leitura em camadas, um critério honesto de descarte e fichamento imediato ao fim de cada texto."
-imagem: https://images.unsplash.com/photo-1775129667571-7fa3f51c05e3
-image: "https://images.unsplash.com/photo-1775129667571-7fa3f51c05e3?q=80&w=1200&auto=format&fit=crop"
-imagem_alt: "Escrivaninha de madeira com caderno aberto, caneta-tinteiro, vela e café"
+image: "/assets/img/og/como-leio-tres-artigos-por-dia.jpg"
+arte: leitor
 ---
 
 Quando conto que faço doutorado na PUC-SP sem largar a advocacia em tempo integral, a pergunta que mais escuto é alguma variação de "onde você acha tempo para ler?". A resposta honesta é menos impressionante do que a pergunta imagina. O tempo vem de frestas pequenas que aprendi a proteger ao longo do dia, e o volume de leitura integral que eu de fato realizo é bem menor do que o número de três artigos sugere, porque o que mudou minha vida acadêmica foi abandonar o hábito de ler artigo científico do jeito que se lê romance, da primeira à última página, na ordem em que o autor dispôs as coisas. Gravei um vídeo no canal explicando o método, e este post é a versão escrita, com algumas honestidades que a câmera às vezes engole.

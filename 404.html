@@ -4,13 +4,15 @@ title: "Página não encontrada"
 permalink: /404.html
 sitemap: false
 ---
-<div class="page-hero wrap" style="padding-bottom: 5rem;">
+<header class="vitrine secao wrap">
+  {% include obra.html arte="nike" %}
   <div class="inner">
-  <p class="eyebrow chap-label">Erro 404</p>
-  <h1>Artigo 404</h1>
-  <p class="page-lede">Esta página não foi localizada. Como um crédito tributário sem lançamento, ela simplesmente não existe no mundo jurídico.</p>
-  <div class="hero-actions">
-    <a class="ghost solid" href="{{ '/' | relative_url }}">Voltar ao início</a>
+    <div class="vitrine-texto">
+      <p class="placa">Erro 404</p>
+      <h1>Artigo <em>404</em></h1>
+      <p class="lede">Esta página não foi localizada. Como um crédito tributário sem lançamento, ela simplesmente não existe no mundo jurídico.</p>
+      <p class="acoes"><a class="botao ouro" href="{{ '/' | relative_url }}">Voltar ao início</a></p>
+    </div>
+    {% include ficha.html arte="nike" %}
   </div>
-</div>
-</div>
+</header>

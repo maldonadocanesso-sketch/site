@@ -8,42 +8,27 @@ body_class: is-home
 {% assign n_pratica = site.posts | where: "categoria", "pratica" | size %}
 {% assign n_ideias = site.posts | where: "categoria", "ideias" | size %}
 
-<section id="gate" class="wrap" aria-label="Abertura">
+<section class="vitrine inicio wrap" aria-label="Abertura">
+  {% include obra.html arte="hefesto" %}
   <div class="inner">
-    <div class="gate-head">
-      <p class="eyebrow chap-label">O diário de estudos de Rafael Maldonado Canesso</p>
+    <div class="vitrine-texto">
+      <p class="placa">O diário de estudos de Rafael Maldonado Canesso</p>
       <h1>Direito tributário, <em>estudado em público.</em></h1>
-      <p>Sou advogado tributarista e doutorando em Direito Tributário na PUC-SP. Registro aqui o que aprendo entre as aulas do doutorado e os casos da advocacia, com as dúvidas incluídas.</p>
+      <p class="lede">Sou advogado tributarista e doutorando em Direito Tributário na PUC-SP. Registro aqui o que aprendo entre as aulas do doutorado e os casos da advocacia, com as dúvidas incluídas.</p>
+      <p class="acoes">
+        <a class="botao ouro" href="{{ site.posts.first.url | relative_url }}">Ler a última entrada</a>
+        <a class="botao" href="{{ '/sobre/' | relative_url }}">Quem escreve</a>
+      </p>
     </div>
-    <div class="dict">
-      <span><b>{{ site.posts.size }}</b> entradas no diário</span>
-      <span><b>52</b> vídeos no canal</span>
-      <span><b>14</b> colunas no Migalhas</span>
-      <span><b>1</b> livro pelo IBDT</span>
+    <div class="vitrine-pe">
+      <dl class="contas">
+        <div><dt>entradas no diário</dt><dd>{{ site.posts.size }}</dd></div>
+        <div><dt>vídeos no canal</dt><dd>52</dd></div>
+        <div><dt>colunas no Migalhas</dt><dd>14</dd></div>
+        <div><dt>livro pelo IBDT</dt><dd>1</dd></div>
+      </dl>
+      {% include ficha.html arte="hefesto" %}
     </div>
-    <div class="choices">
-      {% for post in site.posts limit: 3 %}
-      <a class="choice" href="{{ post.url | relative_url }}">
-        {% include tile.html post=post %}
-        <span class="choice-meta">
-          <h2>{{ post.title }}</h2>
-          <span class="go">Ler →</span>
-        </span>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<section class="hoje wrap" aria-label="O que é este diário">
-  <div class="inner">
-    <div class="entry">
-      <span class="w">diário</span>
-      <span>s.m. · do latim <i>diarium</i></span>
-      <span class="sense"><b>1</b> registro do que se fez ou se pensou em cada dia</span>
-      <span class="sense hl"><b>2</b> o estudo do direito tributário feito à vista de todos</span>
-    </div>
-    <p class="reveal-text">Acredito que o jurista se forma <strong>no atrito entre a teoria e a prática</strong>: a aula ilumina o caso, o caso desmente a aula, e nesse vaivém alguma coisa de verdade se aprende.</p>
   </div>
 </section>
 
@@ -51,42 +36,69 @@ body_class: is-home
   <div class="inner">
     <div class="sec-head">
       <div>
-        <p class="eyebrow chap-label">O diário</p>
-        <h2 id="h-diario">Entradas recentes</h2>
+        <p class="placa">O diário</p>
+        <h2 id="h-diario">Entradas <em>recentes</em></h2>
       </div>
       <p>Análises de legislação e jurisprudência, anotações do doutorado e método de estudo, em ordem cronológica inversa. <a href="{{ '/diario/' | relative_url }}">Ver as {{ site.posts.size }} entradas →</a></p>
     </div>
+    <div class="parede">
+      {% for post in site.posts limit: 3 %}
+        {% include tile.html post=post destaque=forloop.first %}
+      {% endfor %}
+    </div>
     <ol class="rows">
-      {% for post in site.posts offset: 3 limit: 6 %}
-        {% assign n = forloop.index | plus: 3 %}
-        {% include row.html post=post n=n %}
+      {% for post in site.posts offset: 3 limit: 5 %}
+        {% include row.html post=post %}
       {% endfor %}
     </ol>
   </div>
 </section>
 
-<section class="ind wrap" aria-labelledby="h-frentes">
+<section class="verbete wrap" aria-label="O que é este diário">
   <div class="inner">
-    <p class="eyebrow chap-label">Por onde começar</p>
-    <h2 class="mf-big" id="h-frentes">Três frentes, um mesmo ofício.</h2>
-    <div class="mf-points">
-      <a class="mf-pt" href="{{ '/doutorado/' | relative_url }}">
-        <span class="ix">01 · Doutorado</span>
-        <h3>{{ n_doutorado }}</h3>
+    <figure class="verbete-arte">
+      <img src="{{ '/assets/img/arte/mnemosine.webp' | relative_url }}" alt="{{ site.data.arte.obras.mnemosine.alt }}" loading="lazy" width="1254" height="1254">
+      <figcaption>{% include ficha.html arte="mnemosine" %}</figcaption>
+    </figure>
+    <div class="verbete-texto">
+      <div class="entry">
+        <span class="w">diário</span>
+        <span class="gram">s.m. · do latim <i>diarium</i></span>
+        <span class="sense"><b>1</b> registro do que se fez ou se pensou em cada dia</span>
+        <span class="sense hl"><b>2</b> o estudo do direito tributário feito à vista de todos</span>
+      </div>
+      <p class="reveal-text">Acredito que o jurista se forma <em>no atrito entre a teoria e a prática</em>: a aula ilumina o caso, o caso desmente a aula, e nesse vaivém alguma coisa de verdade se aprende.</p>
+    </div>
+  </div>
+</section>
+
+<section class="salas wrap" aria-labelledby="h-frentes">
+  <div class="inner">
+    <div class="salas-topo">
+      <p class="placa">Por onde começar</p>
+      <h2 id="h-frentes">Três frentes, <em>um mesmo ofício.</em></h2>
+    </div>
+    <div class="nichos">
+      <a class="nicho" href="{{ '/doutorado/' | relative_url }}">
+        <span class="nicho-arco"><img src="{{ '/assets/img/arte/atena-ret.webp' | relative_url }}" alt="" loading="lazy" width="900" height="1125"></span>
+        <span class="placa">Sala 1</span>
+        <h3>Doutorado</h3>
         <span class="ref">Aulas, fichamentos e a construção da tese na PUC-SP sobre a tributação cedular da renda do capital.</span>
-        <span class="pill">Ver entradas →</span>
+        <span class="quantos">{{ n_doutorado }} entradas →</span>
       </a>
-      <a class="mf-pt" href="{{ '/pratica/' | relative_url }}">
-        <span class="ix">02 · Da prática</span>
-        <h3>{{ n_pratica }}</h3>
+      <a class="nicho" href="{{ '/pratica/' | relative_url }}">
+        <span class="nicho-arco"><img src="{{ '/assets/img/arte/temis-ret.webp' | relative_url }}" alt="" loading="lazy" width="900" height="1125"></span>
+        <span class="placa">Sala 2</span>
+        <h3>Da prática</h3>
         <span class="ref">Reforma tributária, IBS e CBS, tributação da renda e o que chega à mesa do tributarista.</span>
-        <span class="pill">Ver entradas →</span>
+        <span class="quantos">{{ n_pratica }} entradas →</span>
       </a>
-      <a class="mf-pt" href="{{ '/ideias/' | relative_url }}">
-        <span class="ix">03 · Ideias</span>
-        <h3>{{ n_ideias }}</h3>
+      <a class="nicho" href="{{ '/ideias/' | relative_url }}">
+        <span class="nicho-arco"><img src="{{ '/assets/img/arte/prometeu-ret.webp' | relative_url }}" alt="" loading="lazy" width="900" height="1125"></span>
+        <span class="placa">Sala 3</span>
+        <h3>Ideias</h3>
         <span class="ref">Hipóteses em formação, métodos de estudo e as perguntas que ainda estou tentando responder.</span>
-        <span class="pill">Ver entradas →</span>
+        <span class="quantos">{{ n_ideias }} entradas →</span>
       </a>
     </div>
   </div>
@@ -94,12 +106,13 @@ body_class: is-home
 
 <section class="vids wrap" aria-labelledby="h-videos">
   <div class="inner">
-    <div class="sec-head">
+    <div class="vids-lado">
+      <img src="{{ '/assets/img/arte/mascara-ret.webp' | relative_url }}" alt="" loading="lazy" width="900" height="1125">
       <div>
-        <p class="eyebrow chap-label">Do canal</p>
-        <h2 id="h-videos">Os vídeos mais assistidos</h2>
+        <p class="placa">Do canal</p>
+        <h2 id="h-videos">Os vídeos <em>mais assistidos</em></h2>
+        <p>São 52 vídeos gratuitos de estudo: CTN comentado, peças da 2ª Fase da OAB e a prática do contencioso. <a href="{{ '/videos/' | relative_url }}">Ver todos →</a></p>
       </div>
-      <p>São 52 vídeos gratuitos de estudo: CTN comentado, peças da 2ª Fase da OAB e a prática do contencioso. <a href="{{ '/videos/' | relative_url }}">Ver todos →</a></p>
     </div>
     <div class="video-grid">
       {% for v in site.data.videos.destaques %}
@@ -117,20 +130,16 @@ body_class: is-home
 </section>
 
 <section class="pubs wrap" aria-labelledby="h-pubs">
+  <img class="pubs-arte" src="{{ '/assets/img/arte/atlas.webp' | relative_url }}" alt="{{ site.data.arte.obras.atlas.alt }}" loading="lazy" width="1536" height="1024">
   <div class="inner">
-    <div class="sec-head">
-      <div>
-        <p class="eyebrow chap-label">Publicações</p>
-        <h2 id="h-pubs">O que já foi publicado</h2>
-      </div>
+    <div class="pubs-texto">
+      <p class="placa">Publicações</p>
+      <h2 id="h-pubs">O que já foi <em>publicado</em></h2>
       <p>Um livro pelo IBDT, um artigo na Revista de Direito Tributário da APET com Martha Toribio Leão, duas colunas no ConJur e catorze no Migalhas. <a href="{{ '/publicacoes/' | relative_url }}">Ver tudo →</a></p>
-    </div>
-    <div class="pub-book">
-      <div class="pub-book-cover"><span>Tributação sobre lucros e dividendos</span><small>IBDT · 2025</small></div>
-      <div>
-        <p class="eyebrow">Livro · {{ site.data.publicacoes.livro.meta }}</p>
+      <div class="livro">
+        <p class="placa">Livro · IBDT · 2025</p>
         <h3>{{ site.data.publicacoes.livro.titulo }}</h3>
-        <p class="pub-abstract">{{ site.data.publicacoes.livro.desc | truncate: 260 }}</p>
+        <p>{{ site.data.publicacoes.livro.desc | truncate: 260 }}</p>
       </div>
     </div>
   </div>

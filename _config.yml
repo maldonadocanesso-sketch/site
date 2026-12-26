@@ -41,7 +41,7 @@ defaults:
   - scope:
       path: ""
     values:
-      image: "/assets/img/og-padrao.png"   # imagem de compartilhamento padrão; posts usam a própria
+      image: "/assets/img/og-padrao.jpg"   # imagem de compartilhamento padrão; posts usam a própria
   - scope:
       path: ""
       type: "posts"

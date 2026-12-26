@@ -4,11 +4,15 @@ title: "Doutorado em Direito Tributário na PUC-SP"
 description: "O doutorado de Rafael Maldonado Canesso na PUC-SP em tempo real: aulas, fichamentos e a tese sobre a tributação cedular da renda do capital."
 nav: doutorado
 ---
-<header class="page-hero wrap">
+<header class="vitrine secao wrap">
+  {% include obra.html arte="atena" %}
   <div class="inner">
-    <p class="eyebrow chap-label">Doutorado · PUC-SP</p>
-    <h1>Doutorado · PUC-SP</h1>
-    <p class="page-lede">O caminho da tese em tempo real: aulas do Núcleo III, fichamentos, seminários e a construção da pesquisa sobre a tributação da renda do capital, sob orientação da Profa. Dra. Luiza Nagib.</p>
+    <div class="vitrine-texto">
+      <p class="placa">PUC-SP</p>
+      <h1><em>Doutorado</em></h1>
+      <p class="lede">O caminho da tese em tempo real: aulas do Núcleo III, fichamentos, seminários e a construção da pesquisa sobre a tributação da renda do capital, sob orientação da Profa. Dra. Luiza Nagib.</p>
+    </div>
+    {% include ficha.html arte="atena" %}
   </div>
 </header>
 
@@ -17,7 +21,7 @@ nav: doutorado
     <ol class="rows">
       {% assign posts = site.posts | where: "categoria", "doutorado" %}
       {% for post in posts %}
-        {% include row.html post=post n=forloop.index %}
+        {% include row.html post=post %}
       {% endfor %}
     </ol>
   </div>

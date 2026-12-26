@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   {% seo %}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="theme-color" content="#F5F1E8">
+  <meta name="theme-color" content="#0D0B09">
+  <meta name="color-scheme" content="dark">
   <meta name="twitter:card" content="summary_large_image">
   {% include schema.html %}
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23F5F1E8%22/><circle cx=%2230%22 cy=%2232%22 r=%227%22 fill=%22%23C1272D%22/><text x=%2250%22 y=%2276%22 text-anchor=%22middle%22 font-size=%2246%22 fill=%22%231A1A1A%22 font-family=%22Georgia,serif%22>DT</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230D0B09%22/><text x=%2250%22 y=%2269%22 text-anchor=%22middle%22 font-size=%2254%22 fill=%22%23E6CB8C%22 font-family=%22Georgia,serif%22>DT</text></svg>">
 </head>
 <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -22,7 +23,6 @@
   <header id="nav">
     <div class="bar">
       <a class="home" href="{{ '/' | relative_url }}" aria-label="Diário Tributário, página inicial">
-        <span class="home-dot" aria-hidden="true"></span>
         <span class="home-name">Diário Tributário</span>
         <small>Rafael Maldonado Canesso</small>
       </a>
@@ -36,29 +36,30 @@
   </main>
 
   <footer class="closing wrap">
+    <img class="closing-arte" src="{{ '/assets/img/arte/colunas.webp' | relative_url }}" alt="" loading="lazy" width="1536" height="1024">
     <div class="inner">
       <p class="closing-big">Estudos, ideias e indagações em direito tributário, <em>dia após dia, em público.</em></p>
       <div class="footer-grid">
         <div class="footer-about">
-          <p class="eyebrow">Diário Tributário</p>
+          <p class="placa">Diário Tributário</p>
           <p>O diário de estudos de Rafael Maldonado Canesso, advogado tributarista, mestre pelo IBDT e doutorando na PUC-SP.</p>
-          <a class="ghost" href="{{ '/sobre/' | relative_url }}">Quem escreve →</a>
+          <a class="botao" href="{{ '/sobre/' | relative_url }}">Quem escreve →</a>
         </div>
         <nav class="footer-col" aria-label="Seções (rodapé)">
-          <p class="eyebrow">Seções</p>
+          <p class="placa">Seções</p>
           <a href="{{ '/diario/' | relative_url }}">Todas as entradas</a>
           <a href="{{ '/doutorado/' | relative_url }}">Doutorado</a>
           <a href="{{ '/pratica/' | relative_url }}">Da prática</a>
           <a href="{{ '/ideias/' | relative_url }}">Ideias</a>
         </nav>
         <nav class="footer-col" aria-label="Acervo">
-          <p class="eyebrow">Acervo</p>
+          <p class="placa">Acervo</p>
           <a href="{{ '/videos/' | relative_url }}">Vídeos</a>
           <a href="{{ '/publicacoes/' | relative_url }}">Publicações</a>
           <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         </nav>
         <nav class="footer-col" aria-label="Fora daqui">
-          <p class="eyebrow">Fora daqui</p>
+          <p class="placa">Fora daqui</p>
           <a href="{{ site.youtube_channel }}" target="_blank" rel="noopener me">YouTube</a>
           <a href="{{ site.migalhas_author }}" target="_blank" rel="noopener me">Migalhas</a>
           <a href="https://www.linkedin.com/in/rafael-maldonado-canesso-8198a0201/" target="_blank" rel="noopener me">LinkedIn</a>
@@ -66,7 +67,7 @@
         </nav>
       </div>
       <div class="footer-foot">
-        <p>O conteúdo deste diário tem caráter acadêmico e informativo e não constitui aconselhamento jurídico. Opiniões pessoais do autor.</p>
+        <p>O conteúdo deste diário tem caráter acadêmico e informativo e não constitui aconselhamento jurídico. Opiniões pessoais do autor. As esculturas são imagens criadas com inteligência artificial.</p>
         <p>© {{ site.time | date: "%Y" }} Rafael Maldonado Canesso</p>
       </div>
     </div>

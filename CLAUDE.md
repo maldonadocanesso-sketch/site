@@ -20,11 +20,12 @@ categoria_label: "Doutorado"   # "Doutorado" | "Da prática" | "Ideias"
 resumo: "Uma frase-isca de até 200 caracteres, sem aspas internas."
 description: "O mesmo texto do resumo (ou versão de até 155 caracteres com o termo que a pessoa digitaria no Google). É o que aparece no resultado da busca."
 marca: "90 dias"   # 1 a 3 palavras que aparecem grandes no bloco do post (um artigo de lei, um número, um prazo)
-image: "/assets/img/og/slug-do-post.png"   # cartão de compartilhamento 1200x630 (opcional; sem ele vale o padrão)
+arte: jano   # a escultura do post, uma das chaves de _data/arte.yml (sem ela vale a da categoria)
+image: "/assets/img/og/slug-do-post.jpg"   # cartão de compartilhamento 1200x630, gerado por: node design/museu/cartoes.mjs slug-do-post
 ---
 ```
 
-Foto é opcional. Os posts novos usam o bloco tipográfico com `marca`; os de agosto mantêm `imagem` (URL base do Unsplash, sem query string) e `imagem_alt`.
+Todo post tem uma escultura. Escolher em `_data/arte.yml` a que conversa com o tema (Jano para a virada de ano, Cronos para prazo, Midas para renda) e, de preferência, uma que os posts recentes não usem. Para criar uma obra nova, seguir `design/museu/LEIA-ME.md`. Não usar mais foto de banco de imagens (`imagem` e `imagem_alt` saíram do layout).
 
 2. Corpo em Markdown, voz do Rafael em primeira pessoa (direta, honesta, elegante). **Regra anti-IA (pedido expresso do Rafael):** no máximo 1 travessão (—) por post; proibido contraste dicotômico ("não é X, é Y" e variantes), aforismo-parágrafo de uma linha, fecho com pergunta retórica ou "me conta", anáfora e tríades retóricas. Períodos encadeados, prosa que respira. Subtítulos com `##`. Para embutir vídeo do canal:
 
@@ -43,10 +44,11 @@ Foto é opcional. Os posts novos usam o bloco tipográfico com `marca`; os de ag
 - `_posts/` — as entradas do diário (o que cresce no dia a dia)
 - `_data/videos.yml` — catálogo dos 52 vídeos do canal em séries (a página /videos/ e a home leem daqui)
 - `_data/publicacoes.yml` — livro, artigos acadêmicos e colunas do Migalhas (página /publicacoes/)
-- `_layouts/`, `_includes/`, `assets/css/main.css` — o design (v6 "Biblioteca", escolhida pelo Rafael em 22/11/2026: papel creme `#F5F1E8`, tinta `#1A1A1A`, grafite `#4D4D4F`, vermelho Veiga `#C1272D` como único destaque, fotos em sépia `#754C24`, rodapé em tinta; títulos em Newsreader (serifa), corpo Instrument Sans, detalhes JetBrains Mono)
+- `_layouts/`, `_includes/`, `assets/css/main.css` — o design (v7 "Museu", pedido pelo Rafael em 25/12/2026: a mesma identidade do Museu dos Detalhes Malditos. Galeria à noite, sempre escura: fundo `#0D0B09`, superfícies `#1A1612` e `#221D18`, linhas `#3B3229`, tinta marfim `#EFE7D7`, ouro velho `#C9A55A` e `#E6CB8C`; títulos em Cormorant Garamond com um trecho em itálico dourado, leitura em Source Serif 4, sistema em Inter). Um só botão dourado e um só cartão de borda dourada por tela
+- `_data/arte.yml` — as esculturas (nome, legenda, texto alternativo); `assets/img/arte/` — os três recortes de cada uma; `_includes/obra.html` e `_includes/ficha.html` — a escultura do topo e a etiqueta de museu; `design/museu/` — como criar obra e cartão novos. As esculturas são imagens geradas por IA, e o rodapé diz isso
 - `_includes/row.html` — a linha de post usada em todas as listas; `_includes/tile.html` — o bloco do post na abertura da home
 - `_includes/schema.html` — dados estruturados do autor (Person) e trilha do post; `_includes/author-box.html` — caixa "Quem escreve" no fim de cada post; `_includes/nav.html` — o menu (um lugar só)
-- `assets/img/og-padrao.png` — imagem padrão de compartilhamento (home e seções); `assets/img/og/` — cartões por post
+- `assets/img/og-padrao.jpg` — imagem padrão de compartilhamento (home e seções); `assets/img/og/` — cartões por post
 
 ## SEO (o que já está montado)
 

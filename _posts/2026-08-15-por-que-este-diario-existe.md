@@ -6,9 +6,8 @@ categoria: ideias
 categoria_label: "Ideias"
 resumo: "Decidi estudar em público. No post de estreia, explico por que um advogado com rotina cheia mantém um diário aberto de doutorado, prática e ideias, e o que prometo a quem acompanhar."
 description: "Decidi estudar em público. No post de estreia, explico por que um advogado com rotina cheia mantém um diário aberto de doutorado, prática e ideias, e o que prometo a quem acompanhar."
-imagem: https://images.unsplash.com/photo-1535905557558-afc4877a26fc
-image: "https://images.unsplash.com/photo-1535905557558-afc4877a26fc?q=80&w=1200&auto=format&fit=crop"
-imagem_alt: "Escada apoiada numa estante alta de livros antigos"
+image: "/assets/img/og/por-que-este-diario-existe.jpg"
+arte: escriba
 ---
 
 Este é o primeiro post de um experimento. Sou advogado tributarista. Lidero a área de tributos de um escritório de advocacia, depois de anos dedicados ao contencioso, e faço doutorado em Direito Tributário na PUC-SP, sob orientação da Professora Luiza Nagib. Antes disso, passei pelo mestrado profissional do IBDT, onde escrevi, com a orientação da Professora Martha Toribio Leão, uma dissertação sobre a tributação de lucros e dividendos, comparando os métodos de integração do Chile e do Brasil. A dissertação foi publicada em 2025, poucos meses antes de a Lei 15.270/2025 transformar boa parte daquele debate em direito positivo vigente, o que ainda estou terminando de digerir.

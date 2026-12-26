@@ -6,9 +6,8 @@ categoria: doutorado
 categoria_label: "Doutorado"
 resumo: "Explico por que chamo de neo-estratificação fiscal o descompasso entre a tributação cedular da renda do capital e o perfil real dos 5,5 milhões de investidores que hoje passam pela B3."
 description: "Explico por que chamo de neo-estratificação fiscal o descompasso entre a tributação cedular da renda do capital e o perfil real dos 5,5 milhões de investidores que hoje passam pela B3."
-imagem: https://images.unsplash.com/photo-1780445333332-3abb7dde9ad1
-image: "https://images.unsplash.com/photo-1780445333332-3abb7dde9ad1?q=80&w=1200&auto=format&fit=crop"
-imagem_alt: "Colunas clássicas em preto e branco com sombras fortes"
+image: "/assets/img/og/neo-estratificacao-fiscal.jpg"
+arte: estratos
 ---
 
 Toda tese precisa de uma pergunta. A minha, antes de chegar à pergunta, precisou de um nome. Passei meses circulando o mesmo incômodo nas leituras do Núcleo III, nas orientações com a professora Luiza Nagib e nos corredores da PUC-SP, até que ele ganhou um rótulo: **neo-estratificação fiscal**. Este post é a primeira tentativa pública de explicar o que quero dizer com essa expressão, e confesso que o publico já esperando crítica, porque uma categoria nova só se prova quando alguém tenta derrubá-la.

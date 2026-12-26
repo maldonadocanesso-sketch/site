@@ -6,9 +6,8 @@ categoria: doutorado
 categoria_label: "Doutorado"
 resumo: "Os seis eixos bibliográficos que organizam a tese sobre tributação cedular da renda do capital e o que eu procuro em cada um deles."
 description: "Os seis eixos bibliográficos que organizam a tese sobre tributação cedular da renda do capital e o que eu procuro em cada um deles."
-imagem: https://images.unsplash.com/photo-1521587760476-6c12a4b040da
-image: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1200&auto=format&fit=crop"
-imagem_alt: "Estante de madeira repleta de livros antigos coloridos"
+image: "/assets/img/og/radar-de-leituras-da-tese.jpg"
+arte: coruja
 ---
 
 Existe um momento no doutorado em que a pilha de livros para de crescer de forma aleatória e começa a tomar a forma do argumento. Ainda não cheguei lá por completo, para ser honesto, mas já consigo olhar para a estante e enxergar nela um desenho da tese. A ideia deste post é servir de radar: registrar os seis eixos em torno dos quais a bibliografia do projeto está organizada e, sobretudo, o que estou procurando em cada um deles, porque uma lista de títulos diz pouco quando vem desacompanhada da pergunta que se leva a cada livro. Aviso desde já que o que segue é bastidor de pesquisa, com tudo o que isso tem de provisório; resenhas ficam para outra ocasião.

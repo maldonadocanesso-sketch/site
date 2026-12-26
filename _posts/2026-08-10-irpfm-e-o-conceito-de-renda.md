@@ -6,9 +6,8 @@ categoria: doutorado
 categoria_label: "Doutorado"
 resumo: "Anotações em aberto sobre a Lei 15.270/2025, o imposto mínimo e a exigência de renda realizada, a partir do artigo que publiquei com a Profa. Martha Leão na APET."
 description: "Anotações em aberto sobre a Lei 15.270/2025, o imposto mínimo e a exigência de renda realizada, a partir do artigo que publiquei com a Profa. Martha Leão na APET."
-imagem: https://images.unsplash.com/photo-1783091478517-e6fb341b516e
-image: "https://images.unsplash.com/photo-1783091478517-e6fb341b516e?q=80&w=1200&auto=format&fit=crop"
-imagem_alt: "Fachada clássica com colunas sob céu de tempestade"
+image: "/assets/img/og/irpfm-e-o-conceito-de-renda.jpg"
+arte: cornucopia
 ---
 
 Passei os últimos dias voltando às minhas anotações sobre a nova lei dos dividendos e percebi que o que tenho, por enquanto, são perguntas. Este post é uma tentativa de organizá-las por escrito, sem nenhuma pretensão de respondê-las agora, até porque suspeito que algumas delas vão me acompanhar pela tese inteira.
