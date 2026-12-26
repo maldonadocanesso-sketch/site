@@ -44,6 +44,7 @@ layout: default
         <a class="botao" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">LinkedIn</a>
         <a class="botao" href="https://wa.me/?text={{ page.title | url_encode }}%20{{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
         <button type="button" class="botao share-copy" data-url="{{ page.url | absolute_url }}">Copiar link</button>
+        <span class="so-leitor share-aviso" role="status"></span>
       </div>
       {% include author-box.html %}
       <nav class="post-nav" aria-label="Entradas vizinhas">

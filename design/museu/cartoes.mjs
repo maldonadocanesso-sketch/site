@@ -5,7 +5,7 @@
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
 const raiz = process.cwd(), so = process.argv.slice(2);
 const CHROME = process.env.CHROME || ['C:/Program Files/Google/Chrome/Application/chrome.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome'].find(p => fs.existsSync(p));
-const campo = (t, k) => (t.match(new RegExp(`^${k}:\\s*"?(.*?)"?\\s*$`, 'm')) || [])[1];
+const campo = (t, k) => { const m = t.match(new RegExp(`^${k}:[ \\t]*(?:"((?:[^"\\\\\\r\\n]|\\\\.)*)"|((?!#).*?))[ \\t]*(?:[ \\t]#.*)?$`, 'm')); return m ? (m[1]?.replace(/\\(["\\])/g, '$1') ?? m[2]) : undefined; };
 const padrao = { doutorado: 'atena', pratica: 'temis', ideias: 'prometeu' };
 const lista = [{ slug: 'padrao', sai: 'assets/img/og-padrao.jpg', arte: 'hefesto', placa: 'Diário Tributário', titulo: 'Direito tributário, <em>estudado em público.</em>', pe: 'Rafael Maldonado Canesso' }];
 for (const f of fs.readdirSync('_posts').filter(f => f.endsWith('.md'))) {

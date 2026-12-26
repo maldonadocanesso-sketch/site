@@ -10,7 +10,12 @@
 
   /* No celular o menu rola de lado: a seção aberta já aparece à vista */
   var aba = nav.querySelector('.tab[aria-current]');
-  if (aba) { var faixa = aba.parentNode; faixa.scrollLeft = aba.offsetLeft - faixa.offsetLeft - (faixa.clientWidth - aba.offsetWidth) / 2; }
+  if (aba) {
+    var faixa = aba.parentNode;
+    var centrar = function () { faixa.scrollLeft = aba.offsetLeft - faixa.offsetLeft - (faixa.clientWidth - aba.offsetWidth) / 2; };
+    centrar();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(centrar);
+  }
 
   /* A lanterna: luz quente que segue o cursor sobre a escultura */
   var vitrine = document.querySelector('.vitrine');
@@ -107,6 +112,8 @@
       navigator.clipboard.writeText(copy.getAttribute('data-url')).then(function () {
         var old = copy.textContent;
         copy.textContent = 'Link copiado';
+        var aviso = document.querySelector('.share-aviso');
+        if (aviso) { aviso.textContent = 'Link copiado'; setTimeout(function () { aviso.textContent = ''; }, 1800); }
         setTimeout(function () { copy.textContent = old; }, 1800);
       });
     });

@@ -19,7 +19,7 @@ categoria: doutorado   # doutorado | pratica | ideias
 categoria_label: "Doutorado"   # "Doutorado" | "Da prática" | "Ideias"
 resumo: "Uma frase-isca de até 200 caracteres, sem aspas internas."
 description: "O mesmo texto do resumo (ou versão de até 155 caracteres com o termo que a pessoa digitaria no Google). É o que aparece no resultado da busca."
-marca: "90 dias"   # 1 a 3 palavras que aparecem grandes no bloco do post (um artigo de lei, um número, um prazo)
+marca: "90 dias"   # 1 a 3 palavras curtas em itálico dourado no canto superior direito do quadro do post (um artigo de lei, um número, um prazo)
 arte: jano   # a escultura do post, uma das chaves de _data/arte.yml (sem ela vale a da categoria)
 image: "/assets/img/og/slug-do-post.jpg"   # cartão de compartilhamento 1200x630, gerado por: node design/museu/cartoes.mjs slug-do-post
 ---
@@ -46,7 +46,7 @@ Todo post tem uma escultura. Escolher em `_data/arte.yml` a que conversa com o t
 - `_data/publicacoes.yml` — livro, artigos acadêmicos e colunas do Migalhas (página /publicacoes/)
 - `_layouts/`, `_includes/`, `assets/css/main.css` — o design (v7 "Museu", pedido pelo Rafael em 25/12/2026: a mesma identidade do Museu dos Detalhes Malditos. Galeria à noite, sempre escura: fundo `#0D0B09`, superfícies `#1A1612` e `#221D18`, linhas `#3B3229`, tinta marfim `#EFE7D7`, ouro velho `#C9A55A` e `#E6CB8C`; títulos em Cormorant Garamond com um trecho em itálico dourado, leitura em Source Serif 4, sistema em Inter). Um só botão dourado e um só cartão de borda dourada por tela
 - `_data/arte.yml` — as esculturas (nome, legenda, texto alternativo); `assets/img/arte/` — os três recortes de cada uma; `_includes/obra.html` e `_includes/ficha.html` — a escultura do topo e a etiqueta de museu; `design/museu/` — como criar obra e cartão novos. As esculturas são imagens geradas por IA, e o rodapé diz isso
-- `_includes/row.html` — a linha de post usada em todas as listas; `_includes/tile.html` — o bloco do post na abertura da home
+- `_includes/row.html` — a linha de post usada em todas as listas; `_includes/tile.html` — o quadro do post, em "Entradas recentes" na home e em "Continue por aqui" no fim de cada post
 - `_includes/schema.html` — dados estruturados do autor (Person) e trilha do post; `_includes/author-box.html` — caixa "Quem escreve" no fim de cada post; `_includes/nav.html` — o menu (um lugar só)
 - `assets/img/og-padrao.jpg` — imagem padrão de compartilhamento (home e seções); `assets/img/og/` — cartões por post
 

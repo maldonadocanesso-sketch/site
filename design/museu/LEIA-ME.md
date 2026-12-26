@@ -5,7 +5,7 @@ Cada obra tem três recortes em `assets/img/arte/`: `nome.webp` (deitada, topo n
 ## Para criar uma obra nova
 
 1. Gerar uma imagem 3:2 deitada com o pedido abaixo, usando `referencia-luz.jpg` só como referência de luz. Uma escultura por imagem, sem texto, sem marca e sem pessoa viva. Nada de copiar foto ou logotipo de terceiros.
-2. Salvar como `nome.png` numa pasta e rodar, na raiz do repositório: `python design/museu/recortes.py <pasta-dos-png> assets/img/arte nome` (precisa de Pillow e NumPy). Acrescentar o nome em `FOCO`, no começo do arquivo: centro x, centro y e lado da miniatura.
+2. Salvar como `nome.png` numa pasta e acrescentar o nome em `FOCO`, no começo de `design/museu/recortes.py`: centro x, centro y e lado da miniatura (sem isso o script para antes de gerar a miniatura). Depois rodar, na raiz do repositório: `python design/museu/recortes.py <pasta-dos-png> assets/img/arte nome` (precisa de Pillow e NumPy).
 3. Incluir a obra em `_data/arte.yml` e usar `arte: nome` no post.
 4. Gerar o cartão de compartilhamento: `node design/museu/cartoes.mjs slug-do-post`.
 

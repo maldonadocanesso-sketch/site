@@ -38,6 +38,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .inner { max-width: 1240px; margin-inline: auto; }
 .skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--ouro-2); color: var(--tinta-no-ouro); padding: 10px 16px; }
 .skip:focus { left: 0; }
+.so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .placa { font: 600 .72rem/1.5 var(--sistema); letter-spacing: .145em; text-transform: uppercase; color: var(--ouro); font-variant-numeric: tabular-nums; }
 .lede { font: 400 clamp(1.08rem, 1.35vw, 1.28rem)/1.6 var(--leitura); color: var(--tinta-2); max-width: 54ch; text-wrap: pretty; }
@@ -68,6 +69,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tab:hover { color: var(--tinta); }
 .tab:hover::after, .tab[aria-current]::after { transform: none; }
 .tab[aria-current] { color: var(--ouro-2); }
+.tab:focus-visible { outline-offset: -3px; }
+html:not(.js) #nav { background: rgb(13 11 9 / .94); }
 #progress { position: absolute; inset: auto 0 -1px; height: 2px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(to right, var(--ouro), var(--ouro-2)); }
 
 /* ---------- Vitrine: a escultura que se dissolve na página ---------- */
@@ -153,7 +156,7 @@ section { position: relative; }
 .verbete .inner { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; padding-block: clamp(40px, 8vh, 96px); }
 .verbete-arte { position: relative; margin-left: calc(var(--margem) * -1); }
 .verbete-arte img { width: 100%; mix-blend-mode: lighten; -webkit-mask-image: radial-gradient(ellipse 62% 66% at 50% 46%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 62% 66% at 50% 46%, #000 55%, transparent 100%); }
-.verbete-arte figcaption { position: absolute; left: var(--margem); bottom: 6%; }
+.verbete-arte figcaption { position: absolute; left: var(--margem); bottom: 6%; color: var(--tinta-2); }
 .verbete-texto { display: grid; gap: clamp(32px, 5vh, 52px); }
 .reveal-text { font: 500 clamp(1.8rem, 3.2vw, 2.9rem)/1.18 var(--titulo); letter-spacing: -.008em; color: var(--tinta); text-wrap: balance; }
 .reveal-text em { color: var(--ouro-2); }
@@ -247,7 +250,7 @@ section { position: relative; }
 .prose p a, .prose li a, .post-content a { color: var(--ouro-2); text-decoration: underline; text-decoration-color: rgb(201 165 90 / .55); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .prose p a:hover, .prose li a:hover, .post-content a:hover { text-decoration-color: var(--ouro-2); }
 .prose strong, .post-content strong { font-weight: 600; color: var(--tinta); }
-.post-content > p:first-child, .prose > p:first-child { margin-top: 0; }
+.post-content > :first-child, .prose > p:first-child { margin-top: 0; }
 .post-content > p:first-child::first-letter { float: left; font: 500 4.9em/.74 var(--titulo); color: var(--ouro-2); padding: .07em .1em 0 0; }
 @supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
   .post-content > p:first-child::first-letter { float: none; font-size: inherit; line-height: inherit; padding: 0; margin-right: .5em; -webkit-initial-letter: 3; initial-letter: 3; }
@@ -358,9 +361,23 @@ section { position: relative; }
   .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer-about { grid-column: 1 / -1; }
 }
+/* tablet: o texto passa por cima da escultura, então o véu é mais largo */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .vitrine::after { background: linear-gradient(to right, rgb(13 11 9 / .92) 0%, rgb(13 11 9 / .84) 52%, rgb(13 11 9 / .6) 70%, rgb(13 11 9 / 0) 92%), linear-gradient(to bottom, rgb(13 11 9 / .3) 0%, rgb(13 11 9 / 0) 24%, rgb(13 11 9 / 0) 66%, rgb(13 11 9) 100%); }
+}
+@media (min-width: 761px) and (max-width: 1080px) {
+  .secao::after, .post-head::after { background: linear-gradient(to right, rgb(13 11 9 / .92) 0%, rgb(13 11 9 / .72) 40%, rgb(13 11 9 / .3) 72%, rgb(13 11 9 / 0) 100%), linear-gradient(to bottom, rgb(13 11 9 / .3) 0%, rgb(13 11 9 / 0) 24%, rgb(13 11 9 / 0) 36%, rgb(13 11 9 / .74) 62%, rgb(13 11 9) 100%); }
+  .parede.iguais .quadro > img { top: 48px; }
+}
+@media (min-width: 761px) and (max-width: 840px) {
+  #nav .bar { gap: 16px; }
+  .tabs { gap: 0; }
+  .tab { padding: 0 9px; }
+  .tab::after { left: 9px; right: 9px; }
+}
 @media (max-width: 900px) {
   .sec-head, .vids > .inner, .verbete .inner { grid-template-columns: 1fr; }
-  .verbete-arte { max-width: 560px; margin-inline: auto; }
+  .verbete-arte { width: 100%; max-width: 560px; margin-inline: auto; }
   .secao .ficha, .post-head .ficha { width: auto; }
   .secao .inner, .post-head .inner, .vitrine-pe { flex-direction: column; align-items: flex-start; }
   .pubs-arte { opacity: .5; }
@@ -370,16 +387,18 @@ section { position: relative; }
   #nav { padding: 0; }
   #nav .bar { flex-direction: column; align-items: stretch; gap: 0; }
   #nav::before { inset-block-end: -20px; background: linear-gradient(to bottom, rgb(13 11 9 / .94) 55%, rgb(13 11 9 / 0)); }
-  .home { padding: 14px var(--margem) 4px; }
+  .home { padding: 16px var(--margem) 6px; }
+  .home:focus-visible { outline-offset: -3px; }
   .tabs { padding: 0 calc(var(--margem) - 12px) 6px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+  .tabs::after { content: ""; flex: 0 0 32px; }
 
   /* a escultura sobe inteira e o texto começa onde ela se apaga */
-  .vitrine .inner { padding-block: min(104vw, 62svh) 32px; }
+  .vitrine .inner { padding-block: 104vw 32px; }
   .obra img, .inicio .obra img, .post-head .obra img { inset: var(--nav) 0 auto; width: 100%; height: auto; aspect-ratio: 4 / 5; }
-  .vitrine::after { inset: var(--nav) 0 auto; height: 125vw; background: linear-gradient(to bottom, rgb(13 11 9 / .1) 0%, rgb(13 11 9 / 0) 34%, rgb(13 11 9 / .82) 74%, rgb(13 11 9) 100%); }
+  .vitrine::after { inset: var(--nav) 0 auto; height: 125vw; background: linear-gradient(to bottom, rgb(13 11 9 / .1) 0%, rgb(13 11 9 / 0) 34%, rgb(13 11 9 / .84) 66%, rgb(13 11 9) 100%); }
   .inicio, .secao, .post-head { min-height: 0; }
   .inicio .lede { max-width: none; }
-  .inicio .obra img { -webkit-mask-image: none; mask-image: none; }
+  .inicio .obra img { -webkit-mask-image: radial-gradient(ellipse 58% 64% at 0% 0%, transparent 34%, #000 100%); mask-image: radial-gradient(ellipse 58% 64% at 0% 0%, transparent 34%, #000 100%); }
   .vitrine-texto { gap: 18px; }
   .inicio h1 { font-size: clamp(3.1rem, 14.6vw, 4.4rem); }
   .contas { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 20px; }
@@ -393,14 +412,18 @@ section { position: relative; }
   .row { grid-template-columns: 76px minmax(0, 1fr); gap: 6px 18px; padding: 20px 0; }
   .row-arte { width: 76px; border-radius: 14px; }
   .row h3 { font-size: 1.42rem; }
-  .row-sum { display: none; }
+  .row-sum { font-size: .95rem; }
   .nichos { grid-template-columns: 1fr; gap: 48px; }
   .nicho-arco { width: min(100%, 320px); }
   .vids-lado { min-height: 118vw; }
   .vids-lado img { inset-inline: calc(var(--margem) * -1); width: 100vw; max-width: none; }
   .video-grid { grid-template-columns: 1fr; }
-  .pubs-arte { top: 0; right: 50%; transform: translateX(50%); height: auto; width: 130vw; opacity: 1; -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent); mask-image: linear-gradient(to bottom, #000 60%, transparent); }
-  .pubs > .inner { padding-top: 78vw; }
+  .pubs-arte { top: 0; right: 50%; transform: translateX(50%); height: auto; width: 130vw; opacity: 1; -webkit-mask-image: linear-gradient(to bottom, #000 48%, transparent 82%); mask-image: linear-gradient(to bottom, #000 48%, transparent 82%); }
+  .pubs > .inner { padding-top: 90vw; }
+  .verbete-arte figcaption { bottom: -4%; }
+  .crumbs a { padding: 14px 0; margin: -14px 0; }
+  .footer-col a { display: flex; align-items: center; min-height: 44px; }
+  .pub-list a { position: relative; padding: 10px 0; margin: -10px 0; }
   .pub-book { grid-template-columns: 1fr; }
   .pub-book-cover { width: 140px; }
   .pub-list li { flex-direction: column; gap: 4px; }
@@ -412,6 +435,13 @@ section { position: relative; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
 }
 
+/* celular deitado e zoom alto: a escultura vai para o lado e o texto fica no véu */
+@media (max-width: 760px) and (min-aspect-ratio: 7/10) {
+  .vitrine .inner { padding-block: calc(var(--nav) + 32px) 28px; }
+  .obra img, .inicio .obra img, .post-head .obra img { inset: var(--nav) 0 auto auto; width: min(56vw, 420px); }
+  .vitrine::after { inset: 0; height: auto; background: linear-gradient(to right, rgb(13 11 9 / .94) 0%, rgb(13 11 9 / .86) 55%, rgb(13 11 9 / .66) 78%, rgb(13 11 9 / .2) 100%), linear-gradient(to bottom, rgb(13 11 9 / 0) 60%, rgb(13 11 9) 100%); }
+}
+
 /* ---------- Impressão: volta ao papel ---------- */
 
 @media print {
@@ -421,4 +451,11 @@ section { position: relative; }
   .vitrine { min-height: 0; overflow: visible; }
   .vitrine .inner, .closing > .inner { padding-block: 0 16px; }
   .prose, .post-content { color: #111; font-size: 11.5pt; }
+  .quadro > img, .quadro::before, .quadro::after, .verbete-arte, .nicho-arco, .vids-lado > img, .pubs-arte { display: none !important; }
+  .quadro { display: block; min-height: 0; aspect-ratio: auto; padding: 14px 0; border-top: 1px solid var(--linha); border-radius: 0; }
+  .vids-lado { min-height: 0; }
+  .pubs > .inner { padding-block: 24px; }
+  .livro { padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .verbete { background: none; }
+  .botao, .botao.ouro { background: none; color: #111; border-color: #999; box-shadow: none; }
 }
