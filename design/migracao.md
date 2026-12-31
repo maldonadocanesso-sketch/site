@@ -1,4 +1,4 @@
-# Mudança para rafaelcanesso.com.br
+# Mudança para rafaelcanesso.com
 
 Escrito em 31/12/2026. Nada daqui foi executado: nenhum domínio comprado, nenhuma conta alterada.
 
@@ -13,7 +13,7 @@ No caminho "sair já", valem as mesmas seções de DNS, Search Console e IndexNo
 
 ## O caminho de ficar 12 meses
 
-Pôr `rafaelcanesso.com.br` no repositório atual, `VEIGALAW/diario-tributario`, e **deixar o repositório nessa conta por pelo menos 12 meses**. O público passa a ver só o domínio próprio desde o primeiro dia. A transferência para uma conta pessoal do GitHub fica para depois de janeiro de 2028.
+Pôr `rafaelcanesso.com` no repositório atual, `VEIGALAW/diario-tributario`, e **deixar o repositório nessa conta por pelo menos 12 meses**. O público passa a ver só o domínio próprio desde o primeiro dia. A transferência para uma conta pessoal do GitHub fica para depois de janeiro de 2028.
 
 O motivo é um só: enquanto o repositório continua onde está, o GitHub redireciona sozinho cada link antigo para a página equivalente no domínio novo. A transferência desliga isso.
 
@@ -28,7 +28,7 @@ O motivo é um só: enquanto o repositório continua onde está, o GitHub redire
 
 ## Custo
 
-Hospedagem: zero, no GitHub Pages com repositório público. Os domínios são pagos: o `.com.br` custa R$ 40 por ano no Registro.br (preço na página deles em 31/12/2026); o `.com` varia conforme a empresa de registro.
+Hospedagem: zero, no GitHub Pages com repositório público. O `.com` sai perto de US$ 11 a 12 por ano (a Porkbun mostrava US$ 11,81 em 31/12/2026; a Cloudflare cobra o preço de custo e mostra o valor na compra). O `.com.br`, opcional, custa cerca de R$ 40 por ano.
 
 Os [limites do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) proíbem usar o serviço para tocar loja ou negócio on-line. Um diário com calculadoras gratuitas cabe. Venda de curso dentro do site pediria outra hospedagem.
 
@@ -36,11 +36,11 @@ Os [limites do GitHub Pages](https://docs.github.com/en/pages/getting-started-wi
 
 Fazer numa manhã de pouco movimento, com as calculadoras novas já publicadas. Quem faz: **R** é o Rafael, **C** é o Claude com autorização dele.
 
-1. **R** Comprar `rafaelcanesso.com.br` no Registro.br e `rafaelcanesso.com`, os dois no nome e no e-mail pessoal, com renovação automática e verificação em duas etapas.
+1. **R** Comprar `rafaelcanesso.com` na Cloudflare, no nome e no e-mail pessoal, com renovação automática e verificação em duas etapas. O `.com.br` é opcional.
 2. **R** No GitHub, com a conta `VEIGALAW`: Settings (da conta) › Pages › Add a domain. Copiar o código TXT que aparece. Essa verificação impede que outra pessoa use o domínio no GitHub.
 3. **R** Lançar no DNS os registros da tabela abaixo. Esperar a verificação do passo 2 ficar verde (até 24 horas).
 4. **C** Anotar o último commit da `main` e conferir que o patch ainda se aplica: `git apply --check design/dominio.patch`.
-5. **R** No repositório: Settings › Pages › Custom domain › `rafaelcanesso.com.br` › Save. O GitHub cria um arquivo `CNAME` na `main`, e o 301 começa.
+5. **R** No repositório: Settings › Pages › Custom domain › `rafaelcanesso.com` › Save. O GitHub cria um arquivo `CNAME` na `main`, e o 301 começa.
 6. **C** Em seguida, sem intervalo: `git pull`, `git apply design/dominio.patch`, commit e push. Entre os passos 5 e 6 o site aparece sem estilo por um ou dois minutos, porque as páginas ainda apontam para `/diario-tributario/`.
 7. **R** Marcar Enforce HTTPS assim que a opção aparecer (até 24 horas). Antes disso, o endereço antigo leva para a versão `http`.
 8. **C** Conferir, com os comandos da seção Conferência.
@@ -50,7 +50,7 @@ Fazer numa manhã de pouco movimento, com as calculadoras novas já publicadas. 
 
 ## DNS
 
-Zona de `rafaelcanesso.com.br`, no próprio DNS do Registro.br:
+Zona de `rafaelcanesso.com`, no painel da Cloudflare, onde o domínio é comprado (ela exige o DNS dela). Deixar os registros do GitHub em **DNS only** (nuvem cinza), para o GitHub conseguir emitir o HTTPS:
 
 | Nome | Tipo | Valor |
 |---|---|---|
@@ -66,15 +66,15 @@ Zona de `rafaelcanesso.com.br`, no próprio DNS do Registro.br:
 | `_github-pages-challenge-VEIGALAW` | TXT | o código do passo 2 |
 | `@` | TXT | o código do Search Console |
 
-Com o `www` apontado assim, o GitHub leva `www.rafaelcanesso.com.br` para o endereço sem `www`. Não criar registro curinga (`*`): o GitHub avisa que ele abre a porta para terceiros. Fonte: [Managing a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+Com o `www` apontado assim, o GitHub leva `www.rafaelcanesso.com` para o endereço sem `www`. Não criar registro curinga (`*`): o GitHub avisa que ele abre a porta para terceiros. Fonte: [Managing a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
-**`rafaelcanesso.com`:** o GitHub Pages aceita um domínio por repositório. O `.com` fica no plano gratuito da Cloudflare, com uma regra de redirecionamento (o plano dá 10): qualquer endereço de `rafaelcanesso.com` ou `www.rafaelcanesso.com` para `https://rafaelcanesso.com.br/` com o mesmo caminho, código 301, preservando o que vem depois do `?`. O DNS desses dois nomes precisa estar com o proxy da Cloudflare ligado. Fonte: [Cloudflare, Redirects](https://developers.cloudflare.com/rules/url-forwarding/).
+**`rafaelcanesso.com.br` (opcional, para proteger o nome):** comprado no Registro.br, com o DNS apontado para o plano gratuito da Cloudflare e uma regra de redirecionamento 301 para `https://rafaelcanesso.com/`, com o mesmo caminho e preservando o que vem depois do `?`. Fonte: [Cloudflare, Redirects](https://developers.cloudflare.com/rules/url-forwarding/).
 
 ## Mapa de endereços
 
-Regra única: sai `https://veigalaw.github.io/diario-tributario`, entra `https://rafaelcanesso.com.br`, e o resto do caminho não muda.
+Regra única: sai `https://veigalaw.github.io/diario-tributario`, entra `https://rafaelcanesso.com`, e o resto do caminho não muda.
 
-| Antigo, depois de `/diario-tributario` | Novo, depois de `rafaelcanesso.com.br` |
+| Antigo, depois de `/diario-tributario` | Novo, depois de `rafaelcanesso.com` |
 |---|---|
 | `/` | `/` |
 | `/comece/?de=yt` | `/comece/?de=yt` |
@@ -102,20 +102,20 @@ Fora do repositório (**R**): link do perfil no YouTube e no Instagram (`/comece
 
 ## Search Console
 
-1. Criar a propriedade do tipo **Domínio** `rafaelcanesso.com.br`, com a mesma conta Google da atual, e confirmar pelo TXT.
-2. Enviar `https://rafaelcanesso.com.br/sitemap.xml`.
+1. Criar a propriedade do tipo **Domínio** `rafaelcanesso.com`, com a mesma conta Google da atual, e confirmar pelo TXT.
+2. Enviar `https://rafaelcanesso.com/sitemap.xml`.
 3. Inspecionar e pedir indexação da home, de `/comece/`, de `/ferramentas/selic/` e dos três textos com mais impressões.
 4. Manter a propriedade antiga aberta. Os avisos de redirecionamento nela são esperados. As impressões passam de uma para a outra ao longo de semanas.
 
 ## IndexNow
 
-A chave atual serve, porque o arquivo passa a ficar na raiz. Depois do HTTPS, enviar uma vez os endereços do sitemap com `host` igual a `rafaelcanesso.com.br`. Cada domínio precisa da própria chave publicada, então não enviar os endereços antigos por aqui. Fonte: [IndexNow](https://www.indexnow.org/faq).
+A chave atual serve, porque o arquivo passa a ficar na raiz. Depois do HTTPS, enviar uma vez os endereços do sitemap com `host` igual a `rafaelcanesso.com`. Cada domínio precisa da própria chave publicada, então não enviar os endereços antigos por aqui. Fonte: [IndexNow](https://www.indexnow.org/faq).
 
 ## Conferência
 
 ```bash
 # cada página do sitemap responde 200 e aponta para si mesma
-python ~/.claude/skills/diretor-seo/scripts/seo.py no-ar https://rafaelcanesso.com.br
+python ~/.claude/skills/diretor-seo/scripts/seo.py no-ar https://rafaelcanesso.com
 
 # links antigos: 301 e o caminho certo no Location
 for c in "" "comece/?de=yt" "ferramentas/estoque/" "diario/pix-taxado-2027-split-payment/"; do
@@ -123,8 +123,8 @@ for c in "" "comece/?de=yt" "ferramentas/estoque/" "diario/pix-taxado-2027-split
 done
 
 # www e .com
-curl -sI https://www.rafaelcanesso.com.br/ | grep -i "^HTTP\|^location"
-curl -sI "https://rafaelcanesso.com/comece/?de=ig" | grep -i "^HTTP\|^location"
+curl -sI https://www.rafaelcanesso.com/ | grep -i "^HTTP\|^location"
+curl -sI "https://rafaelcanesso.com.br/comece/?de=ig" | grep -i "^HTTP\|^location"
 ```
 
 Repetir os links antigos uma vez por mês.

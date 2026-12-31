@@ -10,7 +10,7 @@ author:
 # whatsapp_empresa: só números, com 55 e DDD. Preenchido, os botões abrem o WhatsApp; vazio, abrem o e-mail.
 # email: vazio, vale o author.email de cima.
 contato:
-  whatsapp_empresa: ""
+  whatsapp_empresa: "5511910536705"
   email: ""
 
 # Cartão grande ao compartilhar: twitter:card vai direto no _layouts/default.html
