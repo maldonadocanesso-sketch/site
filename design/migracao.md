@@ -1,8 +1,8 @@
 # Mudança para rafaelcanesso.com
 
-Escrito em 31/12/2026. Nada daqui foi executado: nenhum domínio comprado, nenhuma conta alterada.
+**Feito em 31/12/2026, pelo caminho "sair já".** Repositório `maldonadocanesso-sketch/site`; `www` aponta para `maldonadocanesso-sketch.github.io`. Os registros AAAA foram retirados do DNS, porque o IPv6 do GitHub falhava em cerca de dois terços das conexões na rede testada. O resto deste arquivo é o plano original, guardado como histórico.
 
-## Decisão pendente: ficar 12 meses ou sair já
+## A decisão: ficar 12 meses ou sair já
 
 O Rafael pediu para tirar o site do GitHub da Veiga. Há dois caminhos:
 

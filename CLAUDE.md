@@ -3,7 +3,7 @@
 Blog pessoal do Rafael Maldonado Canesso (Jekyll + GitHub Pages).
 
 - **URL pública:** https://rafaelcanesso.com/ (o endereço antigo, `veigalaw.github.io/diario-tributario/`, só redireciona; gerado por `design/ferramentas/redireciona.py`)
-- **Repo:** https://github.com/VEIGALAW/diario-tributario (branch `main`)
+- **Repo:** https://github.com/maldonadocanesso-sketch/site (branch `main`)
 - **Deploy:** automático — todo push na `main` reconstrói o site em ~1–2 min (GitHub Pages/Jekyll). Não há build local; verificar o resultado na URL pública.
 
 ## Como adicionar um post (o fluxo do dia a dia)
