@@ -1,0 +1,166 @@
+diff --git a/README.md b/README.md
+index f4ab793..9c8889f 100644
+--- a/README.md
++++ b/README.md
+@@ -1,7 +1,7 @@
+-# Diário Tributário
+-
+-Blog pessoal de **Rafael Maldonado Canesso** — a jornada no direito tributário: doutorado (PUC-SP), prática, leituras, vídeos e ideias.
+-
+-**No ar em:** https://veigalaw.github.io/diario-tributario/
+-
+-Feito com Jekyll + GitHub Pages. Para adicionar conteúdo, ver `CLAUDE.md`.
++# Diário Tributário
++
++Blog pessoal de **Rafael Maldonado Canesso** — a jornada no direito tributário: doutorado (PUC-SP), prática, leituras, vídeos e ideias.
++
++**No ar em:** https://rafaelcanesso.com.br/
++
++Feito com Jekyll + GitHub Pages. Para adicionar conteúdo, ver `CLAUDE.md`.
+diff --git a/_config.yml b/_config.yml
+index 389274a..fdff934 100644
+--- a/_config.yml
++++ b/_config.yml
+@@ -1,71 +1,71 @@
+-title: "Diário Tributário"
+-tagline: "Estudos, ideias e indagações de Rafael Maldonado Canesso"
+-description: "O diário de Rafael Maldonado Canesso na jornada do direito tributário: doutorado na PUC-SP, prática tributária, leituras, vídeos e indagações."
+-author:
+-  name: "Rafael Maldonado Canesso"
+-  email: "maldonadocanesso@gmail.com"
+-  url: "https://veigalaw.github.io/diario-tributario/sobre/"
+-
+-# Para onde vão os botões de contato (_includes/contato-botao.html).
+-# whatsapp_empresa: só números, com 55 e DDD. Preenchido, os botões abrem o WhatsApp; vazio, abrem o e-mail.
+-# email: vazio, vale o author.email de cima.
+-contato:
+-  whatsapp_empresa: ""
+-  email: ""
+-
+-# Cartão grande ao compartilhar: twitter:card vai direto no _layouts/default.html
+-# (sem conta no X, o bloco twitter: do jekyll-seo-tag gerava "@" vazio).
+-
+-# Dados estruturados (jekyll-seo-tag): perfis oficiais do autor
+-social:
+-  name: "Rafael Maldonado Canesso"
+-  links:
+-    - "https://www.youtube.com/@rafaelmaldonadocanesso"
+-    - "https://www.migalhas.com.br/autor/rafael-maldonado-canesso"
+-url: "https://veigalaw.github.io"
+-baseurl: "/diario-tributario"
+-lang: "pt-BR"
+-timezone: "America/Sao_Paulo"
+-
+-youtube_channel: "https://www.youtube.com/@rafaelmaldonadocanesso"
+-migalhas_author: "https://www.migalhas.com.br/autor/rafael-maldonado-canesso"
+-
+-permalink: /diario/:title/
+-
+-markdown: kramdown
+-kramdown:
+-  input: GFM
+-
+-plugins:
+-  - jekyll-feed
+-  - jekyll-seo-tag
+-  - jekyll-sitemap
+-
+-feed:
+-  path: feed.xml
+-
+-defaults:
+-  - scope:
+-      path: ""
+-    values:
+-      image: "/assets/img/og-padrao.jpg"   # imagem de compartilhamento padrão; posts usam a própria
+-  - scope:
+-      path: ""
+-      type: "posts"
+-    values:
+-      layout: "post"
+-  - scope:
+-      path: "google2573b1e52d4b4e53.html"   # arquivo de verificação: fora do sitemap
+-    values:
+-      sitemap: false
+-  - scope:
+-      path: "googled03c1e71b6cf69a9.html"   # verificação do Search Console (conta pessoal do Rafael)
+-    values:
+-      sitemap: false
+-
+-exclude:
+-  - README.md
+-  - CLAUDE.md
+-  - Gemfile
+-  - Gemfile.lock
+-  - design
++title: "Diário Tributário"
++tagline: "Estudos, ideias e indagações de Rafael Maldonado Canesso"
++description: "O diário de Rafael Maldonado Canesso na jornada do direito tributário: doutorado na PUC-SP, prática tributária, leituras, vídeos e indagações."
++author:
++  name: "Rafael Maldonado Canesso"
++  email: "maldonadocanesso@gmail.com"
++  url: "https://rafaelcanesso.com.br/sobre/"
++
++# Para onde vão os botões de contato (_includes/contato-botao.html).
++# whatsapp_empresa: só números, com 55 e DDD. Preenchido, os botões abrem o WhatsApp; vazio, abrem o e-mail.
++# email: vazio, vale o author.email de cima.
++contato:
++  whatsapp_empresa: ""
++  email: ""
++
++# Cartão grande ao compartilhar: twitter:card vai direto no _layouts/default.html
++# (sem conta no X, o bloco twitter: do jekyll-seo-tag gerava "@" vazio).
++
++# Dados estruturados (jekyll-seo-tag): perfis oficiais do autor
++social:
++  name: "Rafael Maldonado Canesso"
++  links:
++    - "https://www.youtube.com/@rafaelmaldonadocanesso"
++    - "https://www.migalhas.com.br/autor/rafael-maldonado-canesso"
++url: "https://rafaelcanesso.com.br"
++baseurl: ""
++lang: "pt-BR"
++timezone: "America/Sao_Paulo"
++
++youtube_channel: "https://www.youtube.com/@rafaelmaldonadocanesso"
++migalhas_author: "https://www.migalhas.com.br/autor/rafael-maldonado-canesso"
++
++permalink: /diario/:title/
++
++markdown: kramdown
++kramdown:
++  input: GFM
++
++plugins:
++  - jekyll-feed
++  - jekyll-seo-tag
++  - jekyll-sitemap
++
++feed:
++  path: feed.xml
++
++defaults:
++  - scope:
++      path: ""
++    values:
++      image: "/assets/img/og-padrao.jpg"   # imagem de compartilhamento padrão; posts usam a própria
++  - scope:
++      path: ""
++      type: "posts"
++    values:
++      layout: "post"
++  - scope:
++      path: "google2573b1e52d4b4e53.html"   # arquivo de verificação: fora do sitemap
++    values:
++      sitemap: false
++  - scope:
++      path: "googled03c1e71b6cf69a9.html"   # verificação do Search Console (conta pessoal do Rafael)
++    values:
++      sitemap: false
++
++exclude:
++  - README.md
++  - CLAUDE.md
++  - Gemfile
++  - Gemfile.lock
++  - design
