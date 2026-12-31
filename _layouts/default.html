@@ -2,7 +2,8 @@
 O esqueleto de todas as páginas. O <head> é montado aqui, sem a etiqueta do jekyll-seo-tag: título com sufixo, descrição, canonical,
 Open Graph e um twitter:card só. Front matter que o layout lê:
   title, seo_title (troca o <title>), description, image, nav (aba aberta), body_class, sitemap: false (tira da busca),
-  css: home (carrega assets/css/home.css), js: home (carrega o movimento da página inicial).
+  css: home (carrega assets/css/home.css), js: home (carrega o movimento da página inicial),
+  estilos: [nome, ...] (carrega assets/css/<nome>.css de cada um, depois do main.css).
 {%- endcomment -%}
 {%- assign eh_home = false -%}
 {%- if page.body_class contains 'is-home' -%}{%- assign eh_home = true -%}{%- endif -%}
@@ -63,6 +64,9 @@ Open Graph e um twitter:card só. Front matter que o layout lê:
   {%- if page.css == 'home' %}
   <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ v }}">
   {%- endif %}
+  {%- for e in page.estilos %}
+  <link rel="stylesheet" href="{{ '/assets/css/' | append: e | append: '.css' | relative_url }}?v={{ v }}">
+  {%- endfor %}
   <link rel="alternate" type="application/rss+xml" title="Diário Tributário, de Rafael Maldonado Canesso" href="{{ '/feed.xml' | relative_url }}">
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/img/favicon.png' | relative_url }}">
