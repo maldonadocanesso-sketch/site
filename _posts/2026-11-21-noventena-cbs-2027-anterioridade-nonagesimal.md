@@ -5,7 +5,7 @@ date: 2026-11-21 19:00:00 -0300
 categoria: pratica
 categoria_label: "Da prática"
 resumo: "O Senado tem até 15 de dezembro para fixar a alíquota da CBS que se pretende cobrar em 1º de janeiro. O art. 130, § 1º, do ADCT dispensou uma noventena, e a Constituição tem duas."
-description: "A CBS de 2027 precisa respeitar a anterioridade nonagesimal? O art. 130, § 1º, do ADCT afasta o art. 150, III, c, mas silencia sobre o art. 195, § 6º. Entenda a tese e as objeções."
+description: "A CBS de 2027 respeita a anterioridade nonagesimal? O art. 130, § 1º, do ADCT afasta uma regra e silencia sobre a do art. 195, § 6º. A tese e as objeções."
 marca: "90 dias"
 image: "/assets/img/og/noventena-cbs-2027-anterioridade-nonagesimal.jpg"
 arte: cronos

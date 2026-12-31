@@ -5,7 +5,7 @@ date: 2026-11-21 18:00:00 -0300
 categoria: pratica
 categoria_label: "Da prática"
 resumo: "A nota de comissão precisa segregar repasses ou ser aberta por fornecedor? O regime dos arts. 288 a 291 da LC 214/2025 trata de modo diferente a agência que deduz e a que apenas recebe comissão."
-description: "Agências de turismo no IBS e na CBS: base de cálculo, dedução de repasses, comissão paga por terceiros, créditos e o cronograma da NFS-e nos arts. 288 a 291 da LC 214/2025."
+description: "Agências de turismo no IBS e na CBS: base de cálculo, repasses, comissão, créditos e o cronograma da NFS-e nos arts. 288 a 291 da LC 214/2025."
 marca: "art. 289"
 image: "/assets/img/og/agencias-de-turismo-ibs-cbs-comissao-repasse.jpg"
 arte: hermes

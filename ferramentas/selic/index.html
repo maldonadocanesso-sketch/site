@@ -1,0 +1,269 @@
+---
+layout: default
+title: "Calculadora Selic para tributo federal, mês a mês"
+description: "Atualize tributo federal pela Selic: débito em atraso, restituição ou compensação, com a memória de cálculo mês a mês e os dados do Banco Central."
+nav: ferramentas
+ferramenta: "Calculadora Selic"
+image: "/assets/img/og-padrao.jpg"
+---
+{%- comment -%}
+Regra conferida em 31/12/2026: Lei 9.430/1996, art. 61, § 3º (débito); Lei 9.250/1995, art. 39, § 4º, com a Lei 9.532/1997, art. 73, e a
+IN RFB 2.055/2021, arts. 148 a 151 (crédito); LC 214/2025, art. 29, § 2º, II (IBS e CBS). A conta está em conta.js, testada contra a tabela
+da Receita por design/ferramentas/selic.test.mjs. Taxas novas: node design/ferramentas/atualizar-selic.mjs, uma vez por mês.
+{%- endcomment -%}
+<style>
+  .conta [hidden] { display: none; }
+  .mesano { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; }
+  .memoria { max-height: 440px; overflow: auto; border-block: 1px solid var(--linha); }
+  .memoria table { width: 100%; border-collapse: collapse; font: 400 .92rem/1.4 var(--sistema); font-variant-numeric: tabular-nums lining-nums; }
+  .memoria caption { text-align: left; }
+  .memoria th, .memoria td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--linha); text-align: right; }
+  .memoria :is(th, td):first-child { text-align: left; }
+  .memoria tbody th { font-weight: 500; color: var(--tinta); }
+  .memoria thead th { position: sticky; top: 0; background: var(--papel-2); font-weight: 600; color: var(--tinta); }
+  .resultado > .botoes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .botoes[hidden] { display: none !important; }
+  .botoes .botao { background: var(--papel-3); }
+  .conta .resultado .nota { max-width: 68ch; }
+  #copia { width: 100%; min-height: 200px; padding: 12px 14px; border: 1px solid #8d816e; border-radius: 4px; background: #fff; color: var(--tinta); font: 400 .86rem/1.5 var(--sistema); }
+  .do-video { max-width: 820px; margin-top: 40px; display: grid; gap: 14px; }
+  .do-video h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
+  .so-papel { display: none; }
+  @media (max-width: 480px) { .botoes .botao { flex: 1 1 100%; min-height: 50px; } }
+  @media print {
+    .com-conta .lede, .com-conta .conta > :not(.resultado), .com-conta .botoes, .com-conta .passo, .com-conta .do-video, .com-conta .prose, .com-conta #r-aviso { display: none !important; }
+    .conta, .conta .resultado { display: block; border: 0; padding: 0; margin: 0; max-width: none; background: none; }
+    .conta .resultado > div { margin-bottom: 12px; }
+    .so-papel { display: block; color: #111; }
+    .memoria { max-height: none; overflow: visible; }
+    .memoria th, .memoria td { padding-block: 3px; }
+    .memoria thead th { position: static; background: none; }
+    .memoria tr { break-inside: avoid; }
+  }
+</style>
+
+<header class="cabeca wrap">
+  <div class="inner">
+    <div class="cabeca-texto">
+      <nav class="crumbs placa" aria-label="Você está em"><a href="{{ '/' | relative_url }}">Início</a> <span aria-hidden="true">/</span> <a href="{{ '/ferramentas/' | relative_url }}">Ferramentas</a></nav>
+      <h1>A calculadora <em>da Selic</em></h1>
+      <p class="lede">Atualize um tributo federal em atraso, ou um valor pago a mais, com a taxa de cada mês à vista.</p>
+    </div>
+    {% include prancha.html arte="cronos" %}
+  </div>
+</header>
+
+<div class="list-wrap wrap"><div class="inner">
+
+  <form class="conta" id="conta" novalidate>
+    <h2>Seus números</h2>
+
+    <fieldset class="campo">
+      <legend>O que você quer atualizar</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="tipo" value="debito" checked> Tributo em atraso</label>
+        <label><input type="radio" name="tipo" value="credito"> Restituição ou compensação</label>
+      </div>
+    </fieldset>
+
+    <div class="campo">
+      <label for="valor">Valor original</label>
+      <span class="em-reais"><input id="valor" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="valor-nota"></span>
+      <p class="nota" id="valor-nota">Só o principal, sem multa nem juros já calculados.</p>
+    </div>
+
+    <div class="campos">
+      <fieldset class="campo">
+        <legend id="r-inicio">Mês do vencimento</legend>
+        <div class="mesano"><select id="mes-i" aria-label="Mês"></select><select id="ano-i" aria-label="Ano"></select></div>
+        <p class="nota" id="n-inicio"></p>
+      </fieldset>
+      <fieldset class="campo">
+        <legend id="r-fim">Mês em que vai pagar</legend>
+        <div class="mesano"><select id="mes-f" aria-label="Mês"></select><select id="ano-f" aria-label="Ano"></select></div>
+        <p class="nota" id="n-fim"></p>
+      </fieldset>
+    </div>
+
+    <div class="resultado" aria-live="polite">
+      <p class="so-papel inteira" id="p-dados"></p>
+      <p class="nota inteira" id="r-aviso">Preencha o valor e a conta aparece aqui.</p>
+      <div class="inteira" data-conta hidden><span class="placa">Valor atualizado</span><b class="numero" id="r-total"></b><span class="nota" id="r-nota"></span></div>
+      <div data-conta hidden><span class="placa">Juros</span><b class="numero menor" id="r-juros"></b></div>
+      <div data-conta hidden><span class="placa">Selic acumulada</span><b class="numero menor" id="r-taxa"></b><span class="nota" id="r-taxa-nota"></span></div>
+      <div class="inteira" data-conta hidden>
+        <div class="memoria" tabindex="0" role="region" aria-label="Memória de cálculo, mês a mês">
+          <table>
+            <caption class="so-leitor">Memória de cálculo</caption>
+            <thead><tr><th scope="col">Mês</th><th scope="col">Taxa</th><th scope="col">Soma</th><th scope="col">Juros</th></tr></thead>
+            <tbody id="linhas"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="inteira botoes" data-conta hidden>
+        <button class="botao" type="button" id="imprimir">Imprimir ou salvar em PDF</button>
+        <button class="botao" type="button" id="copiar">Copiar a memória</button>
+        <span class="nota" id="copiar-aviso" role="status"></span>
+        <textarea id="copia" readonly hidden aria-label="Memória de cálculo"></textarea>
+      </div>
+      <p class="nota inteira" id="fonte"></p>
+    </div>
+  </form>
+  <noscript><p class="nota">A conta precisa de JavaScript para funcionar. A regra e um exemplo feito à mão estão logo abaixo.</p></noscript>
+
+  <section class="do-video" aria-labelledby="h-video">
+    <h2 id="h-video">A mesma conta, em vídeo</h2>
+    <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/lZEQBtGzAV8" title="Atualizar valores pela SELIC, fácil e rápido" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    <p class="nota">Gravei este vídeo em dezembro de 2022. Para as taxas de hoje, use a conta desta página.</p>
+  </section>
+
+  {% include proximo-passo.html passo="conversa-selic" origem="selic" %}
+
+</div></div>
+
+<div class="prose">
+  <h2 id="regra">Como a Selic corrige tributo federal</h2>
+  <p>Para tributo federal, a Selic é somada mês a mês, sem juros sobre juros. O mês do vencimento, ou o do pagamento a maior, fica de fora. Somam-se as taxas do mês seguinte até o mês anterior ao do pagamento, e o mês do pagamento entra com 1% fixo, qualquer que seja o dia.</p>
+  <p>Quem paga no mesmo mês do vencimento não deve juros. Quem paga no mês seguinte deve só o 1%.</p>
+
+  <h2 id="exemplo">Um exemplo conferido na tabela da Receita</h2>
+  <p>Um tributo de R$&nbsp;10.000 venceu em março de 2021 e é pago em dezembro de 2026. As taxas de abril de 2021 a novembro de 2026 somam 63,84%. Com o 1% de dezembro, são 64,84%, o mesmo número da tabela da Receita Federal. Os juros ficam em R$&nbsp;6.484 e o valor atualizado, em R$&nbsp;16.484.</p>
+
+  <h2 id="atraso">Tributo em atraso</h2>
+  <p>A regra está no art. 61, § 3º, da Lei 9.430/1996. O resultado desta página traz o principal e os juros. Falta a multa de mora, de 0,33% por dia de atraso, limitada a 20% do tributo (art. 61, §§ 1º e 2º). O valor final do Darf, com a multa, sai no <a href="https://sicalc.receita.fazenda.gov.br/sicalc/principal" target="_blank" rel="noopener">Sicalc, da Receita Federal</a>.</p>
+  <p>A lei do IBS e da CBS repete o mesmo desenho de juros para o recolhimento em atraso (LC 214/2025, art. 29, § 2º).</p>
+
+  <h2 id="credito">Restituição e compensação</h2>
+  <p>Para o valor pago a mais, a base é o art. 39, § 4º, da Lei 9.250/1995, com o começo da contagem fixado pelo art. 73 da Lei 9.532/1997: o mês seguinte ao do pagamento. O 1% entra no mês em que o dinheiro é devolvido ou, na compensação, no mês em que a declaração é entregue (IN RFB 2.055/2021, art. 148).</p>
+  <p>O mês de partida muda conforme o crédito (art. 149 da mesma instrução). Em dois casos comuns, escolha no campo do pagamento:</p>
+  <ul>
+    <li>Saldo negativo de IRPJ e de CSLL: o mês em que terminou o período de apuração.</li>
+    <li>Imposto de renda a restituir na declaração da pessoa física: o último mês do prazo de entrega, mesmo que a declaração tenha sido enviada antes.</li>
+  </ul>
+  <p>Pagamentos feitos em meses diferentes pedem uma conta para cada mês.</p>
+
+  <h2 id="fora">O que esta conta não cobre</h2>
+  <ul>
+    <li>Multa de mora, multa de ofício e encargo legal da dívida ativa.</li>
+    <li>Tributo estadual e municipal, que segue a lei de cada lugar.</li>
+    <li>Atualização de valores em processo cível, trabalhista ou previdenciário.</li>
+    <li>Precatório e requisição de pequeno valor, que têm regra constitucional própria.</li>
+    <li>Crédito com outra contagem, como o ressarcimento de IPI, PIS e Cofins e a retenção previdenciária na cessão de mão de obra.</li>
+    <li>Vencimento ou pagamento anterior a janeiro de 1998.</li>
+  </ul>
+
+  <h2 id="taxas">De onde vêm as taxas</h2>
+  <p>São as da série 4390 do Banco Central, a Selic acumulada no mês. De janeiro de 1998 a novembro de 2026, ela coincide com a tabela da Receita em todos os meses. O Banco Central mostra também o mês corrente, com o valor parcial dos dias que já passaram. Esta página espera o mês fechar antes de usar a taxa. O arredondamento de um sistema oficial pode variar em centavos.</p>
+
+  <p class="nota">Fontes: <a href="https://www.planalto.gov.br/ccivil_03/leis/l9430.htm" target="_blank" rel="noopener">Lei 9.430/1996</a>, <a href="https://www.planalto.gov.br/ccivil_03/leis/l9250.htm" target="_blank" rel="noopener">Lei 9.250/1995</a>, <a href="https://www.planalto.gov.br/ccivil_03/leis/l9532.htm" target="_blank" rel="noopener">Lei 9.532/1997</a>, IN RFB 2.055/2021, <a href="https://sicalc.receita.fazenda.gov.br/sicalc/selic/consulta" target="_blank" rel="noopener">tabela da Selic na Receita</a> e <a href="https://dadosabertos.bcb.gov.br/dataset/4390-taxa-de-juros---selic-acumulada-no-mes" target="_blank" rel="noopener">série 4390 do Banco Central</a>, conferidas em 31/12/2026. A página busca as taxas no Banco Central, e o que você digita fica no seu aparelho. O resultado é uma estimativa informativa.</p>
+</div>
+
+<script src="{{ '/ferramentas/selic/taxas.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/ferramentas/selic/conta.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script>
+(function () {
+  var S = window.Selic, taxas = S.abrir(window.SELIC_TAXAS), falhou = false, texto = '';
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('conta'), valor = $('valor');
+  var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  var nome = function (m) { return MESES[+m.slice(5) - 1] + ' de ' + m.slice(0, 4); };
+  var curto = function (m) { return m.slice(5) + '/' + m.slice(0, 4); };
+  var numero = function (n) { return (n / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var reais = function (c) { return 'R$\u00a0' + numero(c); };
+  var agora = new Date(), mesDe = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); };
+
+  /* aceita 123456, 123.456,78 e 123456.78; mantém os centavos digitados */
+  function partes(t) {
+    t = t.trim().replace(/^(\D*\d+)\.(\d{2})$/, '$1,$2');
+    var p = t.split(','), inteiro = p[0].replace(/\D/g, '').slice(0, 10);
+    return { inteiro: inteiro, centavos: p.length > 1 ? p[1].replace(/\D/g, '').slice(0, 2) : null };
+  }
+  function centavos() { var p = partes(valor.value); return p.inteiro ? +p.inteiro * 100 + +((p.centavos || '') + '00').slice(0, 2) : 0; }
+  function formatar() {
+    var p = partes(valor.value), novo = p.inteiro ? (+p.inteiro).toLocaleString('pt-BR') + (p.centavos === null ? '' : ',' + p.centavos) : '';
+    if (novo === valor.value) return;
+    var fim = valor.value.length - (valor.selectionStart || 0);
+    valor.value = novo;
+    if (document.activeElement === valor) { var c = Math.max(0, novo.length - fim); valor.setSelectionRange(c, c); }
+  }
+
+  function opcoes(sel, lista, escolhida) {
+    lista.forEach(function (o) { var e = document.createElement('option'); e.value = o[0]; e.textContent = o[1]; sel.appendChild(e); });
+    sel.value = escolhida;
+  }
+  var meses = MESES.map(function (m, i) { return [('0' + (i + 1)).slice(-2), m]; }), anos = [];
+  for (var a = Math.max(agora.getFullYear(), +S.ultimo(taxas).slice(0, 4)); a >= +S.PRIMEIRO.slice(0, 4); a--) anos.push([a, a]);
+  var hoje = mesDe(agora), antes = S.soma(hoje, -12);
+  opcoes($('mes-i'), meses, antes.slice(5)); opcoes($('ano-i'), anos, antes.slice(0, 4));
+  opcoes($('mes-f'), meses, hoje.slice(5)); opcoes($('ano-f'), anos, hoje.slice(0, 4));
+
+  function rotulos(cred) {
+    $('r-inicio').textContent = cred ? 'Mês do pagamento a maior' : 'Mês do vencimento';
+    $('n-inicio').textContent = cred ? 'Saldo negativo e imposto de renda na declaração contam de outro mês. Veja abaixo.' : 'O mês em que acabou o prazo para pagar.';
+    $('r-fim').textContent = cred ? 'Mês da restituição ou compensação' : 'Mês em que vai pagar';
+    $('n-fim').textContent = cred ? 'Na compensação, o mês em que a declaração é entregue.' : 'Este mês entra com 1%, em qualquer dia.';
+  }
+  function fonte() {
+    $('fonte').textContent = 'Taxas do Banco Central até ' + nome(S.ultimo(taxas)) + '.' + (falhou ? ' A consulta de agora ao Banco Central não funcionou, e a conta usa as taxas gravadas na página.' : '');
+  }
+  function avisar(t) {
+    form.querySelectorAll('[data-conta]').forEach(function (e) { e.hidden = !!t; });
+    $('r-aviso').hidden = !t; $('r-aviso').textContent = t || '';
+    document.body.classList.toggle('com-conta', !t);
+    if (t) { texto = ''; $('p-dados').textContent = ''; }
+  }
+
+  function mostrar() {
+    var cred = form.querySelector('[name=tipo]:checked').value === 'credito', c = centavos();
+    var i = $('ano-i').value + '-' + $('mes-i').value, f = $('ano-f').value + '-' + $('mes-f').value;
+    rotulos(cred); fonte(); $('copiar-aviso').textContent = ''; $('copia').hidden = true;
+    if (!c) return avisar('Preencha o valor e a conta aparece aqui.');
+    var r = S.calcular(c, i, f, taxas);
+    if (r.erro === 'ordem') return avisar('O mês final precisa ser igual ou posterior ao primeiro. Confira as duas datas.');
+    if (r.erro) return avisar('A Selic de ' + nome(r.mes) + ' ainda não está disponível aqui. Por enquanto, a conta vai até pagamento em ' + nome(S.soma(S.ultimo(taxas), 1)) + '.');
+    avisar('');
+    $('r-total').textContent = reais(r.total);
+    $('r-nota').textContent = cred ? 'Principal e juros, para restituição ou compensação em ' + nome(f) + '.' : 'Principal e juros, para pagamento em ' + nome(f) + '. A multa de mora não está aqui.';
+    $('r-juros').textContent = reais(r.juros);
+    $('r-taxa').textContent = numero(r.taxa) + '%';
+    $('r-taxa-nota').textContent = !r.linhas.length ? 'No mesmo mês não há juros.' : r.linhas.length === 1 ? 'Só o 1% do mês final.' : 'De ' + curto(r.linhas[0].mes) + ' a ' + curto(r.linhas[r.linhas.length - 2].mes) + ', mais 1% em ' + curto(f) + '.';
+    var corpo = $('linhas'); corpo.textContent = '';
+    r.linhas.forEach(function (l) {
+      var tr = document.createElement('tr');
+      [curto(l.mes) + (l.final ? ' (1% fixo)' : ''), numero(l.taxa) + '%', numero(l.acumulada) + '%', reais(Math.round(c * l.acumulada / 10000))].forEach(function (t, n) {
+        var cel = document.createElement(n ? 'td' : 'th'); if (!n) cel.scope = 'row'; cel.textContent = t; tr.appendChild(cel);
+      });
+      corpo.appendChild(tr);
+    });
+    corpo.closest('[data-conta]').hidden = !r.linhas.length;
+    var dados = (cred ? 'Restituição ou compensação de tributo federal' : 'Tributo federal em atraso, sem a multa de mora') + '. Valor original de ' + reais(c) + '. ' +
+      (cred ? 'Mês do pagamento a maior: ' : 'Mês do vencimento: ') + curto(i) + '. ' + (cred ? 'Mês da restituição ou compensação: ' : 'Mês do pagamento: ') + curto(f) + '. ' +
+      'Selic simples do Banco Central (série 4390) e 1% no mês final. Conta feita em ' + new Date().toLocaleDateString('pt-BR') + ' em ' + location.origin + location.pathname + '.';
+    $('p-dados').textContent = dados;
+    texto = [dados, '', 'Juros: ' + reais(r.juros) + ' (' + numero(r.taxa) + '%)', 'Valor atualizado: ' + reais(r.total), '', 'Mês\tTaxa (%)\tSoma (%)']
+      .concat(r.linhas.map(function (l) { return curto(l.mes) + '\t' + numero(l.taxa) + '\t' + numero(l.acumulada); })).join('\n').replace(/\u00a0/g, ' ');
+  }
+
+  $('imprimir').addEventListener('click', function () { window.print(); });
+  $('copiar').addEventListener('click', function () {
+    var pronto = function () { $('copiar-aviso').textContent = 'Memória copiada. As colunas abrem direto na planilha.'; };
+    var aMao = function () { var t = $('copia'); t.hidden = false; t.value = texto; t.focus(); t.select(); $('copiar-aviso').textContent = 'Copie o texto abaixo.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(pronto, aMao); else aMao();
+  });
+  form.addEventListener('input', function (e) { if (e.target === valor) formatar(); mostrar(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  window.addEventListener('pageshow', mostrar);
+  mostrar();
+
+  /* busca os meses que faltam; o pedido leva só o número da série e as datas dela, nada do formulário */
+  if (S.soma(S.ultimo(taxas), 1) < hoje) {
+    var br = function (m) { return '01/' + m.slice(5) + '/' + m.slice(0, 4); };
+    var corta = window.AbortController ? new AbortController() : null;
+    if (corta) setTimeout(function () { corta.abort(); }, 10000);
+    fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.' + S.SERIE + '/dados?formato=json&dataInicial=' + br(S.soma(S.ultimo(taxas), -2)) + '&dataFinal=' + br(S.soma(hoje, 1)), corta ? { signal: corta.signal } : {})
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (s) { taxas = S.juntar(taxas, s); mostrar(); })
+      .catch(function () { falhou = true; mostrar(); });
+  }
+})();
+</script>

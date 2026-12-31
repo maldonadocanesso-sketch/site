@@ -1,0 +1,36 @@
+diff --git a/README.md b/README.md
+index f4ab793..5783452 100644
+--- a/README.md
++++ b/README.md
+@@ -2,6 +2,6 @@
+ 
+ Blog pessoal de **Rafael Maldonado Canesso** — a jornada no direito tributário: doutorado (PUC-SP), prática, leituras, vídeos e ideias.
+ 
+-**No ar em:** https://veigalaw.github.io/diario-tributario/
++**No ar em:** https://rafaelcanesso.com/
+ 
+ Feito com Jekyll + GitHub Pages. Para adicionar conteúdo, ver `CLAUDE.md`.
+diff --git a/_config.yml b/_config.yml
+index 02a256b..8586348 100644
+--- a/_config.yml
++++ b/_config.yml
+@@ -4,7 +4,7 @@ description: "O diário de Rafael Maldonado Canesso na jornada do direito tribut
+ author:
+   name: "Rafael Maldonado Canesso"
+   email: "maldonadocanesso@gmail.com"
+-  url: "https://veigalaw.github.io/diario-tributario/sobre/"
++  url: "https://rafaelcanesso.com/sobre/"
+ 
+ # Para onde vão os botões de contato (_includes/contato-botao.html).
+ # whatsapp_empresa: só números, com 55 e DDD. Preenchido, os botões abrem o WhatsApp; vazio, abrem o e-mail.
+@@ -22,8 +22,8 @@ social:
+   links:
+     - "https://www.youtube.com/@rafaelmaldonadocanesso"
+     - "https://www.migalhas.com.br/autor/rafael-maldonado-canesso"
+-url: "https://veigalaw.github.io"
+-baseurl: "/diario-tributario"
++url: "https://rafaelcanesso.com"
++baseurl: ""
+ lang: "pt-BR"
+ timezone: "America/Sao_Paulo"
+ 
