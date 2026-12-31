@@ -1,8 +1,16 @@
-<a class="tab" href="{{ '/diario/' | relative_url }}" {% if page.nav == 'diario' %}aria-current="page"{% endif %}>Diário</a>
-<a class="tab" href="{{ '/doutorado/' | relative_url }}" {% if page.nav == 'doutorado' %}aria-current="page"{% endif %}>Doutorado</a>
-<a class="tab" href="{{ '/pratica/' | relative_url }}" {% if page.nav == 'pratica' %}aria-current="page"{% endif %}>Prática</a>
-<a class="tab" href="{{ '/ideias/' | relative_url }}" {% if page.nav == 'ideias' %}aria-current="page"{% endif %}>Ideias</a>
-<a class="tab" href="{{ '/videos/' | relative_url }}" {% if page.nav == 'videos' %}aria-current="page"{% endif %}>Vídeos</a>
-<a class="tab" href="{{ '/ferramentas/' | relative_url }}" {% if page.nav == 'ferramentas' %}aria-current="page"{% endif %}>Ferramentas</a>
-<a class="tab" href="{{ '/publicacoes/' | relative_url }}" {% if page.nav == 'publicacoes' %}aria-current="page"{% endif %}>Publicações</a>
-<a class="tab" href="{{ '/sobre/' | relative_url }}" {% if page.nav == 'sobre' %}aria-current="page"{% endif %}>Sobre</a>
+{%- comment -%}
+O menu, em um lugar só. Sem parâmetro sai a barra do cabeçalho; com modo="gaveta" sai a lista do celular,
+numerada e com o Contato no fim. A aba aberta vem de page.nav; Doutorado, Prática e Ideias contam como Diário.
+{%- endcomment -%}
+{%- assign nv_aqui = page.nav -%}
+{%- if page.layout == 'post' or nv_aqui == 'doutorado' or nv_aqui == 'pratica' or nv_aqui == 'ideias' -%}{%- assign nv_aqui = 'diario' -%}{%- endif -%}
+{%- assign nv_g = false -%}
+{%- if include.modo == 'gaveta' -%}{%- assign nv_g = true -%}{%- endif -%}
+<a href="{{ '/atuacao/' | relative_url }}"{% if nv_aqui == 'atuacao' %} aria-current="page"{% endif %}>{% if nv_g %}<i>I</i>{% endif %}Atuação</a>
+<a href="{{ '/ferramentas/' | relative_url }}"{% if nv_aqui == 'ferramentas' %} aria-current="page"{% endif %}>{% if nv_g %}<i>II</i>{% endif %}Ferramentas</a>
+<a href="{{ '/diario/' | relative_url }}"{% if nv_aqui == 'diario' %} aria-current="page"{% endif %}>{% if nv_g %}<i>III</i>{% endif %}Diário</a>
+<a href="{{ '/videos/' | relative_url }}"{% if nv_aqui == 'videos' %} aria-current="page"{% endif %}>{% if nv_g %}<i>IV</i>{% endif %}Vídeos</a>
+<a href="{{ '/sobre/' | relative_url }}"{% if nv_aqui == 'sobre' %} aria-current="page"{% endif %}>{% if nv_g %}<i>V</i>{% endif %}Sobre</a>
+{%- if nv_g %}
+<a href="{{ '/comece/' | relative_url }}#empresa"{% if nv_aqui == 'comece' %} aria-current="page"{% endif %}><i>VI</i>Contato</a>
+{%- endif %}

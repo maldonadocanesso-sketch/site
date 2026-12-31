@@ -1,0 +1,78 @@
+{%- comment -%}
+  Painel de vídeos, lido de _data/ultimos.yml (gravado pelo robô, ver design/ferramentas/ultimos.mjs).
+  Funciona na home e em /videos/. Carrega o próprio CSS e o próprio script, uma vez por página.
+
+  Uso: include painel-videos.html (com os parâmetros abaixo, todos opcionais)
+    tipo      vazio: o cartaz (o vídeo longo mais recente em tela larga e os shorts ao lado)
+              "short" ou "longo": só os daquele tipo, em grade
+    limite    quantos cartões (padrão 4 no cartaz, 6 na grade)
+    pula      quantos deixar de fora no começo da grade (padrão 0)
+    cabeca    "nao" tira o cabeçalho (capítulo, título e frase) e o link do catálogo
+    capitulo  o algarismo do capítulo na página, por exemplo "V" (opcional)
+    id        o id da seção (padrão "videos")
+{%- endcomment -%}
+{%- if painel_css != true -%}
+<link rel="stylesheet" href="{{ '/assets/css/painel.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{%- assign painel_css = true -%}
+{%- endif -%}
+{%- assign pn_tipo = include.tipo | default: "" -%}
+{%- assign pn_pula = include.pula | default: 0 | plus: 0 -%}
+{%- assign pn_id = include.id | default: "videos" -%}
+{%- assign pn_longos = site.data.ultimos.videos | where: "tipo", "longo" -%}
+{%- assign pn_shorts = site.data.ultimos.videos | where: "tipo", "short" -%}
+{%- if pn_tipo == "" -%}
+{%- assign pn_limite = include.limite | default: 4 | plus: 0 -%}
+{%- assign pn_ao_lado = pn_limite | minus: 1 -%}
+{%- if pn_shorts.size > 0 -%}{%- assign pn_lista = pn_shorts -%}{%- assign pn_salto = 0 -%}{%- else -%}{%- assign pn_lista = pn_longos -%}{%- assign pn_salto = 1 -%}{%- endif -%}
+{%- assign pn_cabem = pn_lista.size | minus: pn_salto -%}
+{%- if pn_cabem < pn_ao_lado -%}{%- assign pn_ao_lado = pn_cabem -%}{%- endif -%}
+<section class="pn pn-cartaz" id="{{ pn_id }}" aria-labelledby="{{ pn_id }}-t">
+  {%- if include.cabeca != "nao" %}
+  <header class="pn-cabeca">
+    <p class="pn-capitulo">{% if include.capitulo %}<b>{{ include.capitulo }}</b>{% endif %}<span>Em cartaz</span></p>
+    <h2 id="{{ pn_id }}-t">Os últimos vídeos <em>do canal</em></h2>
+    <p class="pn-texto">O título é de vídeo, feito para você parar e ouvir. A explicação com o artigo da lei eu deixo no texto e na calculadora ligados a cada um.</p>
+  </header>
+  {%- else %}
+  <h2 class="pn-so-leitor" id="{{ pn_id }}-t">Os últimos vídeos do canal</h2>
+  {%- endif %}
+  <ul class="pn-sessoes{% if pn_shorts.size == 0 %} pn-sessoes--iguais{% endif %}" style="--pn-n: {{ pn_ao_lado | at_least: 1 }}">
+    {%- assign pn_v = pn_longos.first -%}
+    {%- if pn_v %}
+    <li class="pn-sessao pn-sessao--larga">
+      {% include yt-fachada.html v=pn_v porte="grande" %}
+    </li>
+    {%- endif -%}
+    {%- for pn_v in pn_lista -%}
+    {%- if forloop.index > pn_salto and forloop.index0 < pn_limite -%}
+    {%- assign pn_ordem = forloop.index | minus: pn_salto -%}
+    {%- if pn_ordem <= pn_ao_lado %}
+    <li class="pn-sessao">
+      {% include yt-fachada.html v=pn_v %}
+    </li>
+    {%- endif -%}
+    {%- endif -%}
+    {%- endfor %}
+  </ul>
+  {%- if include.cabeca != "nao" %}
+  <p class="pn-rodape"><a class="pn-seta" href="{{ '/videos/' | relative_url }}">Ver o catálogo do canal</a></p>
+  {%- endif %}
+</section>
+{%- else -%}
+{%- assign pn_limite = include.limite | default: 6 | plus: 0 -%}
+{%- assign pn_ate = pn_limite | plus: pn_pula -%}
+{%- if pn_tipo == "short" -%}{%- assign pn_lista = pn_shorts -%}{%- else -%}{%- assign pn_lista = pn_longos -%}{%- endif -%}
+<ul class="pn pn-grade pn-grade--{{ pn_tipo }}">
+  {%- for pn_v in pn_lista -%}
+  {%- if forloop.index > pn_pula and forloop.index <= pn_ate %}
+  <li class="pn-sessao">
+    {% include yt-fachada.html v=pn_v %}
+  </li>
+  {%- endif -%}
+  {%- endfor %}
+</ul>
+{%- endif -%}
+{%- if painel_js != true %}
+<script src="{{ '/assets/js/yt.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- assign painel_js = true -%}
+{%- endif -%}

@@ -1,0 +1,18 @@
+{%- comment -%}
+  Uma figura do Ático, como máscara de uma cor só. Dados em _data/figuras.yml; estilo em assets/css/anfora.css.
+    {% include figura.html chave="atena" tinta="verniz" %}
+  chave        obrigatória, uma das chaves de _data/figuras.yml
+  tinta        verniz (preto) ou argila (terracota); sem ela a figura toma a cor do texto em volta
+  legenda      true põe a figura em <figure>, com a legenda curta embaixo
+  decorativa   true tira a figura do leitor de tela (quando o texto ao lado já diz a mesma coisa)
+  classe       classes a mais para quem monta a página
+{%- endcomment -%}
+{%- assign fig_d = site.data.figuras[include.chave] -%}
+{%- if fig_d -%}
+{%- assign fig_base = '/assets/img/atico/' | append: fig_d.arquivo | append: '-' -%}
+{%- assign fig_g = fig_base | append: fig_d.largura | append: '.webp' | relative_url -%}
+{%- assign fig_p = fig_base | append: fig_d.pequena | append: '.webp' | relative_url -%}
+{%- if include.legenda %}<figure class="figura-moldura{% if include.classe %} {{ include.classe }}{% endif %}">{% endif -%}
+<span class="figura{% if include.tinta %} figura--{{ include.tinta }}{% endif %}{% if include.classe %}{% if include.legenda %}{% else %} {{ include.classe }}{% endif %}{% endif %}"{% if include.decorativa %} aria-hidden="true"{% else %} role="img" aria-label="{{ fig_d.alt | escape }}"{% endif %} style="--fig-p:url('{{ fig_p }}');--fig-g:url('{{ fig_g }}');aspect-ratio:{{ fig_d.largura }}/{{ fig_d.altura }}"></span>
+{%- if include.legenda %}<figcaption>{{ fig_d.legenda }}</figcaption></figure>{% endif -%}
+{%- endif -%}

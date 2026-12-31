@@ -1,5 +1,6 @@
 /* Selic acumulada no mês, série 4390 do SGS do Banco Central, em centésimos de ponto percentual (107 = 1,07%), de janeiro a dezembro.
    Gravado em 31/12/2026 por design/ferramentas/atualizar-selic.mjs. Só meses fechados. Não editar à mão. */
+var SELIC_GRAVADO = '2026-12-31';   /* dia da extração, gravado na planilha da memória (exportar.js) */
 var SELIC_TAXAS = {
   1998: [267, 213, 220, 171, 163, 160, 170, 148, 249, 294, 263, 240],
   1999: [218, 238, 333, 235, 202, 167, 166, 157, 149, 138, 139, 160],

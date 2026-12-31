@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Calculadora Selic para tributo federal, mês a mês"
-description: "Atualize tributo federal pela Selic: débito em atraso, restituição ou compensação, com a memória de cálculo mês a mês e os dados do Banco Central."
+title: "Calculadora Selic para tributo federal, com memória em Excel"
+description: "Atualize pela Selic acumulada o tributo federal em atraso, a restituição ou a compensação na Receita Federal, e baixe a memória de cálculo mês a mês em Excel."
 nav: ferramentas
 ferramenta: "Calculadora Selic"
 image: "/assets/img/og-padrao.jpg"
@@ -10,6 +10,9 @@ image: "/assets/img/og-padrao.jpg"
 Regra conferida em 31/12/2026: Lei 9.430/1996, art. 61, § 3º (débito); Lei 9.250/1995, art. 39, § 4º, com a Lei 9.532/1997, art. 73, e a
 IN RFB 2.055/2021, arts. 148 a 151 (crédito); LC 214/2025, art. 29, § 2º, II (IBS e CBS). A conta está em conta.js, testada contra a tabela
 da Receita por design/ferramentas/selic.test.mjs. Taxas novas: node design/ferramentas/atualizar-selic.mjs, uma vez por mês.
+A planilha sai de exportar.js com a write-excel-file 4.1.24 (assets/js/vendor/write-excel-file/), carregadas só no clique do botão, e é testada
+por design/ferramentas/selic-excel.test.mjs (no node) e design/ferramentas/selic-excel-abrir.mjs (no Excel). O link da conta leva só tipo, valor
+e os dois meses, depois do #. A identificação do caso (classes .sx-) nunca entra no link. Os estilos .sx- são desta página.
 {%- endcomment -%}
 <style>
   .conta [hidden] { display: none; }
@@ -29,9 +32,25 @@ da Receita por design/ferramentas/selic.test.mjs. Taxas novas: node design/ferra
   .do-video { max-width: 820px; margin-top: 40px; display: grid; gap: 14px; }
   .do-video h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
   .so-papel { display: none; }
+  .botoes .botao.cheio { background: var(--tinta); }
+  .sx-caso > .nota { margin: 0; }
+  .sx-caso .campos { gap: 14px 20px; margin-top: 8px; }
+  .sx-caso .campo input:not([type=radio], [type=checkbox]) { min-height: 44px; font-size: 1rem; }
+  .sx-caso .sx-larga { grid-column: 1 / -1; }
+  .sx-citar { padding: 14px 18px; border-left: 3px solid var(--bronze); background: var(--papel-2); font: 400 .95rem/1.6 var(--sistema); overflow-wrap: anywhere; }
+  .sx-linha { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .prose code { font-family: var(--arquivo); font-size: .9em; }
   @media (max-width: 480px) { .botoes .botao { flex: 1 1 100%; min-height: 50px; } }
   @media print {
-    .com-conta .lede, .com-conta .conta > :not(.resultado), .com-conta .botoes, .com-conta .passo, .com-conta .do-video, .com-conta .prose, .com-conta #r-aviso { display: none !important; }
+    @page { size: A4; margin: 14mm 12mm 16mm; }
+    .com-conta .lede, .com-conta .crumbs, .com-conta .conta > :not(.resultado), .com-conta .botoes, .com-conta .sx-caso, .com-conta .passo, .com-conta .do-video, .com-conta .prose, .com-conta #r-aviso { display: none !important; }
+    /* a memória impressa vai para processo: sem menu, sem atalho de teclado e sem rodapé do site, em qualquer versão do layout */
+    body.com-conta > :is(header, footer, .skip, .pular, .topo, .rodape), .com-conta #nav { display: none !important; }
+    .com-conta .cabeca h1 { font-size: 20pt; }
+    .so-papel + .so-papel { margin-top: 6px; }
+    #p-dados { margin-bottom: 14px; }
+    .sx-pe { font-size: 9pt; line-height: 1.45; }
+    .memoria thead { display: table-header-group; }
     .conta, .conta .resultado { display: block; border: 0; padding: 0; margin: 0; max-width: none; background: none; }
     .conta .resultado > div { margin-bottom: 12px; }
     .so-papel { display: block; color: #111; }
@@ -46,8 +65,8 @@ da Receita por design/ferramentas/selic.test.mjs. Taxas novas: node design/ferra
   <div class="inner">
     <div class="cabeca-texto">
       <nav class="crumbs placa" aria-label="Você está em"><a href="{{ '/' | relative_url }}">Início</a> <span aria-hidden="true">/</span> <a href="{{ '/ferramentas/' | relative_url }}">Ferramentas</a></nav>
-      <h1>A calculadora <em>da Selic</em></h1>
-      <p class="lede">Atualize um tributo federal em atraso, ou um valor pago a mais, com a taxa de cada mês à vista.</p>
+      <h1>Calculadora Selic <em>para tributo federal</em></h1>
+      <p class="lede">Você informa o valor e os dois meses, e a página soma a Selic acumulada como a Receita Federal faz com tributo em atraso, restituição e compensação. No fim, você baixa a memória de cálculo em Excel, com as fórmulas abertas. A conta é minha, sem vínculo com a Receita, e funciona sem cadastro.</p>
     </div>
     {% include prancha.html arte="cronos" %}
   </div>
@@ -100,13 +119,27 @@ da Receita por design/ferramentas/selic.test.mjs. Taxas novas: node design/ferra
           </table>
         </div>
       </div>
+      <fieldset class="inteira campo sx-caso" data-conta hidden>
+        <legend>Identificação do caso, se você quiser</legend>
+        <p class="nota" id="caso-nota">Estes quatro campos vão só para a planilha e para a impressão. Eles ficam fora do link e não saem do seu aparelho.</p>
+        <div class="campos">
+          <div class="campo"><label for="c-processo">Processo</label><input id="c-processo" type="text" maxlength="80" autocomplete="off" aria-describedby="caso-nota"></div>
+          <div class="campo"><label for="c-contribuinte">Contribuinte</label><input id="c-contribuinte" type="text" maxlength="100" autocomplete="off" aria-describedby="caso-nota"></div>
+          <div class="campo"><label for="c-tributo">Tributo</label><input id="c-tributo" type="text" maxlength="80" autocomplete="off" placeholder="IRPJ, 3º trimestre de 2021" aria-describedby="caso-nota"></div>
+          <div class="campo sx-larga"><label for="c-observacao">Observação</label><input id="c-observacao" type="text" maxlength="240" autocomplete="off" aria-describedby="caso-nota"></div>
+        </div>
+      </fieldset>
       <div class="inteira botoes" data-conta hidden>
+        <button class="botao cheio" type="button" id="excel" data-biblioteca="{{ '/assets/js/vendor/write-excel-file/write-excel-file.min.js' | relative_url }}?v=4.1.24" data-exportar="{{ '/ferramentas/selic/exportar.js' | relative_url }}?v={{ site.time | date: '%s' }}">Baixar memória em Excel</button>
         <button class="botao" type="button" id="imprimir">Imprimir ou salvar em PDF</button>
         <button class="botao" type="button" id="copiar">Copiar a memória</button>
+        <button class="botao" type="button" id="link">Copiar o link desta conta</button>
         <span class="nota" id="copiar-aviso" role="status"></span>
         <textarea id="copia" readonly hidden aria-label="Memória de cálculo"></textarea>
       </div>
       <p class="nota inteira" id="fonte"></p>
+      <p class="so-papel inteira sx-pe" id="p-regra"></p>
+      <p class="so-papel inteira sx-pe">Estimativa informativa, feita com os dados digitados. Não é parecer nem substitui a conferência do caso por profissional habilitado. Regra conferida em 31/12/2026. O valor oficial do Darf, com a multa de mora, sai do Sicalc, da Receita Federal.</p>
     </div>
   </form>
   <noscript><p class="nota">A conta precisa de JavaScript para funcionar. A regra e um exemplo feito à mão estão logo abaixo.</p></noscript>
@@ -122,47 +155,65 @@ da Receita por design/ferramentas/selic.test.mjs. Taxas novas: node design/ferra
 </div></div>
 
 <div class="prose">
-  <h2 id="regra">Como a Selic corrige tributo federal</h2>
-  <p>Para tributo federal, a Selic é somada mês a mês, sem juros sobre juros. O mês do vencimento, ou o do pagamento a maior, fica de fora. Somam-se as taxas do mês seguinte até o mês anterior ao do pagamento, e o mês do pagamento entra com 1% fixo, qualquer que seja o dia.</p>
-  <p>Quem paga no mesmo mês do vencimento não deve juros. Quem paga no mês seguinte deve só o 1%.</p>
+  <h2 id="regra">Como a Receita Federal aplica a Selic acumulada</h2>
+  <p>Em tributo federal, a Selic é somada mês a mês, sem juros sobre juros. O mês do vencimento fica de fora, e o do pagamento a maior também. Você soma as taxas do mês seguinte até o mês anterior ao do pagamento, e o mês do pagamento entra com 1% fixo, qualquer que seja o dia.</p>
+  <p>Então quem paga no mesmo mês do vencimento não deve juros, e quem paga no mês seguinte deve só o 1%.</p>
 
   <h2 id="exemplo">Um exemplo conferido na tabela da Receita</h2>
-  <p>Um tributo de R$&nbsp;10.000 venceu em março de 2021 e é pago em dezembro de 2026. As taxas de abril de 2021 a novembro de 2026 somam 63,84%. Com o 1% de dezembro, são 64,84%, o mesmo número da tabela da Receita Federal. Os juros ficam em R$&nbsp;6.484 e o valor atualizado, em R$&nbsp;16.484.</p>
+  <p>Um tributo de R$&nbsp;10.000 venceu em março de 2021 e é pago em dezembro de 2026. As taxas de abril de 2021 a novembro de 2026 somam 63,84%. Com o 1% de dezembro, são 64,84%, o mesmo número da tabela da Receita Federal. Os juros ficam em R$&nbsp;6.484 e o valor atualizado, em R$&nbsp;16.484. Se quiser ver essa conta montada, <a href="#t=debito&amp;v=1000000&amp;i=2021-03&amp;f=2026-12">abra o exemplo na calculadora</a>.</p>
 
-  <h2 id="atraso">Tributo em atraso</h2>
+  <h2 id="planilha">O que vem na memória de cálculo da Selic em Excel</h2>
+  <p>O botão "Baixar memória em Excel" monta um arquivo .xlsx com três abas. A primeira é a memória: o valor original, os dois meses, a regra aplicada e uma linha por mês, com a taxa do mês, a taxa acumulada, os juros e o valor atualizado. A segunda traz a Selic de cada mês desde janeiro de 1998, com a fonte e a data em que foi extraída. A terceira explica a regra, a base legal e o que a conta deixa de fora.</p>
+  <p>As células de conta são fórmulas ligadas à aba das taxas. Se você trocar o valor original de R$&nbsp;10.000 para R$&nbsp;25.000, a planilha refaz tudo sozinha, e quem recebe o arquivo confere cada linha sem precisar abrir o site. Ao lado fica o valor que a página calculou, fixo, para comparar. O arquivo já sai ajustado para imprimir em A4 deitado, com o número da página no rodapé.</p>
+  <p>Processo, contribuinte, tributo e observação são opcionais e vão só para o arquivo. A planilha é montada no seu aparelho.</p>
+
+  <h2 id="excel">Como atualizar um valor pela Selic no Excel, na mão</h2>
+  <p>Se você prefere montar a sua planilha, o caminho é curto. Ponha em uma coluna as taxas do mês seguinte ao vencimento até o mês anterior ao pagamento, some com <code>=SOMA()</code> e acrescente 1 ponto percentual pelo mês do pagamento. Depois multiplique o valor original pelo total, com <code>=ARRED(valor*taxa;2)</code>, para fechar no centavo.</p>
+  <p>No exemplo de cima, a soma dá 63,84%, com o 1% vai a 64,84%, e R$&nbsp;10.000 vezes 64,84% são R$&nbsp;6.484 de juros. Só tome cuidado para não multiplicar uma taxa pela outra, como se fosse juro composto, porque em tributo federal a soma é simples.</p>
+
+  <h2 id="taxas">Onde fica a tabela da Selic acumulada</h2>
+  <p>As taxas desta página são as da série 4390 do Banco Central, a Selic acumulada no mês. De janeiro de 1998 a novembro de 2026, ela coincide com a <a href="https://sicalc.receita.fazenda.gov.br/sicalc/selic/consulta" target="_blank" rel="noopener">tabela da Receita Federal</a> em todos os meses. A série inteira vai na segunda aba da planilha, um ano por linha, para você conferir sem sair do arquivo.</p>
+  <p>O Banco Central mostra também o mês corrente, com o valor parcial dos dias que já passaram, e esta página espera o mês fechar antes de usar a taxa. Aqui a série começa em janeiro de 1998, e por isso a conta não aceita mês anterior. O arredondamento de um sistema oficial pode variar em centavos.</p>
+
+  <h2 id="atraso">Quanto fica um tributo federal pago em atraso</h2>
   <p>A regra está no art. 61, § 3º, da Lei 9.430/1996. O resultado desta página traz o principal e os juros. Falta a multa de mora, de 0,33% por dia de atraso, limitada a 20% do tributo (art. 61, §§ 1º e 2º). O valor final do Darf, com a multa, sai no <a href="https://sicalc.receita.fazenda.gov.br/sicalc/principal" target="_blank" rel="noopener">Sicalc, da Receita Federal</a>.</p>
   <p>A lei do IBS e da CBS repete o mesmo desenho de juros para o recolhimento em atraso (LC 214/2025, art. 29, § 2º).</p>
 
-  <h2 id="credito">Restituição e compensação</h2>
+  <h2 id="credito">Como corrigir restituição e compensação pela Selic</h2>
   <p>Para o valor pago a mais, a base é o art. 39, § 4º, da Lei 9.250/1995, com o começo da contagem fixado pelo art. 73 da Lei 9.532/1997: o mês seguinte ao do pagamento. O 1% entra no mês em que o dinheiro é devolvido ou, na compensação, no mês em que a declaração é entregue (IN RFB 2.055/2021, art. 148).</p>
   <p>O mês de partida muda conforme o crédito (art. 149 da mesma instrução). Em dois casos comuns, escolha no campo do pagamento:</p>
   <ul>
     <li>Saldo negativo de IRPJ e de CSLL: o mês em que terminou o período de apuração.</li>
     <li>Imposto de renda a restituir na declaração da pessoa física: o último mês do prazo de entrega, mesmo que a declaração tenha sido enviada antes.</li>
   </ul>
-  <p>Pagamentos feitos em meses diferentes pedem uma conta para cada mês.</p>
+  <p>Pagamentos feitos em meses diferentes pedem uma conta para cada mês, e cada uma gera a sua planilha.</p>
 
   <h2 id="fora">O que esta conta não cobre</h2>
   <ul>
-    <li>Multa de mora, multa de ofício e encargo legal da dívida ativa.</li>
+    <li>Multa de mora, multa de ofício e encargo legal da dívida ativa. Para débito já inscrito, a conta da negociação está na página da <a href="{{ '/ferramentas/divida-ativa/' | relative_url }}">dívida ativa da União</a>.</li>
     <li>Tributo estadual e municipal, que segue a lei de cada lugar.</li>
     <li>Atualização de valores em processo cível, trabalhista ou previdenciário.</li>
     <li>Precatório e requisição de pequeno valor, que têm regra constitucional própria.</li>
     <li>Crédito com outra contagem, como o ressarcimento de IPI, PIS e Cofins e a retenção previdenciária na cessão de mão de obra.</li>
     <li>Vencimento ou pagamento anterior a janeiro de 1998.</li>
   </ul>
+  <p>As outras contas do site estão em <a href="{{ '/ferramentas/' | relative_url }}">Ferramentas</a>.</p>
 
-  <h2 id="taxas">De onde vêm as taxas</h2>
-  <p>São as da série 4390 do Banco Central, a Selic acumulada no mês. De janeiro de 1998 a novembro de 2026, ela coincide com a tabela da Receita em todos os meses. O Banco Central mostra também o mês corrente, com o valor parcial dos dias que já passaram. Esta página espera o mês fechar antes de usar a taxa. O arredondamento de um sistema oficial pode variar em centavos.</p>
+  <h2 id="citar">Como citar esta conta</h2>
+  <p>Se a memória for para uma petição, um parecer ou o dossiê de um pedido de restituição, a referência pronta é esta:</p>
+  <p class="sx-citar" id="citacao">CANESSO, Rafael Maldonado. <strong>Calculadora Selic para tributo federal, com memória em Excel</strong>. 2026. Disponível em: https://rafaelcanesso.com/ferramentas/selic/. Acesso em: <span id="acesso">dia, mês e ano da consulta</span>.</p>
+  <p class="sx-linha"><button class="botao" type="button" id="citar-copiar">Copiar a referência</button> <span class="nota" id="citar-aviso" role="status"></span></p>
+  <p>Na peça, eu indicaria a fonte das taxas, que é a série 4390 do Banco Central, e o artigo aplicado, e juntaria a planilha. Com as fórmulas abertas, a outra parte e o juízo refazem a conta sem depender desta página.</p>
 
-  <p class="nota">Fontes: <a href="https://www.planalto.gov.br/ccivil_03/leis/l9430.htm" target="_blank" rel="noopener">Lei 9.430/1996</a>, <a href="https://www.planalto.gov.br/ccivil_03/leis/l9250.htm" target="_blank" rel="noopener">Lei 9.250/1995</a>, <a href="https://www.planalto.gov.br/ccivil_03/leis/l9532.htm" target="_blank" rel="noopener">Lei 9.532/1997</a>, IN RFB 2.055/2021, <a href="https://sicalc.receita.fazenda.gov.br/sicalc/selic/consulta" target="_blank" rel="noopener">tabela da Selic na Receita</a> e <a href="https://dadosabertos.bcb.gov.br/dataset/4390-taxa-de-juros---selic-acumulada-no-mes" target="_blank" rel="noopener">série 4390 do Banco Central</a>, conferidas em 31/12/2026. A página busca as taxas no Banco Central, e o que você digita fica no seu aparelho. O resultado é uma estimativa informativa.</p>
+  <p class="nota">Regra conferida em 31/12/2026 por Rafael Maldonado Canesso, advogado, OAB/SP 462.853. Fontes: <a href="https://www.planalto.gov.br/ccivil_03/leis/l9430.htm" target="_blank" rel="noopener">Lei 9.430/1996</a>, <a href="https://www.planalto.gov.br/ccivil_03/leis/l9250.htm" target="_blank" rel="noopener">Lei 9.250/1995</a>, <a href="https://www.planalto.gov.br/ccivil_03/leis/l9532.htm" target="_blank" rel="noopener">Lei 9.532/1997</a>, IN RFB 2.055/2021, <a href="https://sicalc.receita.fazenda.gov.br/sicalc/selic/consulta" target="_blank" rel="noopener">tabela da Selic na Receita</a> e <a href="https://dadosabertos.bcb.gov.br/dataset/4390-taxa-de-juros---selic-acumulada-no-mes" target="_blank" rel="noopener">série 4390 do Banco Central</a>. A página busca as taxas no Banco Central, e o que você digita fica no seu aparelho: a planilha é montada no seu navegador, com uma biblioteca guardada neste site. O resultado é uma estimativa informativa, e a página não é um serviço da Receita Federal.</p>
 </div>
 
 <script src="{{ '/ferramentas/selic/taxas.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/ferramentas/selic/conta.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>
 (function () {
-  var S = window.Selic, taxas = S.abrir(window.SELIC_TAXAS), falhou = false, texto = '';
+  var S = window.Selic, taxas = S.abrir(window.SELIC_TAXAS), falhou = false, texto = '', atual = null, consulta = null;
+  var gravadoAte = S.ultimo(taxas);
   var $ = function (id) { return document.getElementById(id); };
   var form = $('conta'), valor = $('valor');
   var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -206,11 +257,25 @@ da Receita por design/ferramentas/selic.test.mjs. Taxas novas: node design/ferra
   function fonte() {
     $('fonte').textContent = 'Taxas do Banco Central até ' + nome(S.ultimo(taxas)) + '.' + (falhou ? ' A consulta de agora ao Banco Central não funcionou, e a conta usa as taxas gravadas na página.' : '');
   }
+  /* O link da conta: tipo, valor em centavos e os dois meses, depois do #. O que vem depois do # não é enviado ao servidor.
+     A identificação do caso nunca entra aqui. */
+  function lerLink() {
+    var q = {}; location.hash.slice(1).split('&').forEach(function (p) { var x = p.split('='); if (x[1]) q[x[0]] = decodeURIComponent(x[1]); });
+    var mes = /^(\d{4})-(0[1-9]|1[0-2])$/, i = mes.exec(q.i || ''), f = mes.exec(q.f || ''), tem = function (sel, v) { return !!sel.querySelector('option[value="' + v + '"]'); };
+    if (!/^\d{1,12}$/.test(q.v || '') || !i || !f || !tem($('ano-i'), i[1]) || !tem($('ano-f'), f[1])) return false;
+    form.querySelector('[name=tipo][value=' + (q.t === 'credito' ? 'credito' : 'debito') + ']').checked = true;
+    valor.value = numero(+q.v);
+    $('ano-i').value = i[1]; $('mes-i').value = i[2]; $('ano-f').value = f[1]; $('mes-f').value = f[2];
+    return true;
+  }
+  function fazerLink() { return location.origin + location.pathname + '#t=' + atual.tipo + '&v=' + atual.c + '&i=' + atual.i + '&f=' + atual.f; }
+  function caso() { return { processo: $('c-processo').value, contribuinte: $('c-contribuinte').value, tributo: $('c-tributo').value, observacao: $('c-observacao').value }; }
+
   function avisar(t) {
     form.querySelectorAll('[data-conta]').forEach(function (e) { e.hidden = !!t; });
     $('r-aviso').hidden = !t; $('r-aviso').textContent = t || '';
     document.body.classList.toggle('com-conta', !t);
-    if (t) { texto = ''; $('p-dados').textContent = ''; }
+    if (t) { texto = ''; atual = null; $('p-dados').textContent = ''; $('p-regra').textContent = ''; }
   }
 
   function mostrar() {
@@ -222,6 +287,7 @@ da Receita por design/ferramentas/selic.test.mjs. Taxas novas: node design/ferra
     if (r.erro === 'ordem') return avisar('O mês final precisa ser igual ou posterior ao primeiro. Confira as duas datas.');
     if (r.erro) return avisar('A Selic de ' + nome(r.mes) + ' ainda não está disponível aqui. Por enquanto, a conta vai até pagamento em ' + nome(S.soma(S.ultimo(taxas), 1)) + '.');
     avisar('');
+    atual = { tipo: cred ? 'credito' : 'debito', c: c, i: i, f: f, r: r };
     $('r-total').textContent = reais(r.total);
     $('r-nota').textContent = cred ? 'Principal e juros, para restituição ou compensação em ' + nome(f) + '.' : 'Principal e juros, para pagamento em ' + nome(f) + '. A multa de mora não está aqui.';
     $('r-juros').textContent = reais(r.juros);
@@ -239,7 +305,10 @@ da Receita por design/ferramentas/selic.test.mjs. Taxas novas: node design/ferra
     var dados = (cred ? 'Restituição ou compensação de tributo federal' : 'Tributo federal em atraso, sem a multa de mora') + '. Valor original de ' + reais(c) + '. ' +
       (cred ? 'Mês do pagamento a maior: ' : 'Mês do vencimento: ') + curto(i) + '. ' + (cred ? 'Mês da restituição ou compensação: ' : 'Mês do pagamento: ') + curto(f) + '. ' +
       'Selic simples do Banco Central (série 4390) e 1% no mês final. Conta feita em ' + new Date().toLocaleDateString('pt-BR') + ' em ' + location.origin + location.pathname + '.';
-    $('p-dados').textContent = dados;
+    var k = caso(), ident = [['Processo', k.processo], ['Contribuinte', k.contribuinte], ['Tributo', k.tributo], ['Observação', k.observacao]]
+      .filter(function (x) { return x[1].trim(); }).map(function (x) { return x[0] + ': ' + x[1].trim() + '. '; }).join('');
+    $('p-dados').textContent = ident + dados;
+    $('p-regra').textContent = cred ? 'Base legal: Lei 9.250/1995, art. 39, § 4º; Lei 9.532/1997, art. 73; IN RFB 2.055/2021, arts. 148 a 151.' : 'Base legal: Lei 9.430/1996, art. 61, § 3º. A multa de mora (art. 61, §§ 1º e 2º) não está nesta conta.';
     texto = [dados, '', 'Juros: ' + reais(r.juros) + ' (' + numero(r.taxa) + '%)', 'Valor atualizado: ' + reais(r.total), '', 'Mês\tTaxa (%)\tSoma (%)']
       .concat(r.linhas.map(function (l) { return curto(l.mes) + '\t' + numero(l.taxa) + '\t' + numero(l.acumulada); })).join('\n').replace(/\u00a0/g, ' ');
   }
@@ -250,9 +319,53 @@ da Receita por design/ferramentas/selic.test.mjs. Taxas novas: node design/ferra
     var aMao = function () { var t = $('copia'); t.hidden = false; t.value = texto; t.focus(); t.select(); $('copiar-aviso').textContent = 'Copie o texto abaixo.'; };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(pronto, aMao); else aMao();
   });
+  var dizer = function (t) { $('copiar-aviso').textContent = t; };
+  $('link').addEventListener('click', function () {
+    if (!atual) return;
+    var url = fazerLink(), pronto = function () { dizer('Link copiado. Ele leva o tipo, o valor e os dois meses. A identificação do caso fica de fora.'); };
+    var aMao = function () { var t = $('copia'); t.hidden = false; t.value = url; t.focus(); t.select(); dizer('Copie o link abaixo.'); };
+    try { history.replaceState(null, '', url); } catch (e) {}
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(pronto, aMao); else aMao();
+  });
+
+  /* A planilha. A biblioteca e o exportar.js só são pedidos aqui, no clique, e vêm deste site. O arquivo é montado na memória do navegador. */
+  var pedidos = {};
+  function carregar(src) {
+    return pedidos[src] || (pedidos[src] = new Promise(function (ok, erro) {
+      var s = document.createElement('script'); s.src = src; s.onload = ok;
+      s.onerror = function () { delete pedidos[src]; erro(new Error('não carregou: ' + src)); };
+      document.head.appendChild(s);
+    }));
+  }
+  $('excel').addEventListener('click', function () {
+    if (!atual) return;
+    var b = this, a = atual; b.disabled = true; dizer('Montando a planilha.');
+    Promise.all([carregar(b.dataset.biblioteca), carregar(b.dataset.exportar)]).then(function () {
+      var saida = window.SelicExcel.gerar(window.writeXlsxFile, { tipo: a.tipo, centavos: a.c, inicio: a.i, fim: a.f, resultado: a.r, taxas: taxas, caso: caso(),
+        gravado: window.SELIC_GRAVADO, ultimoGravado: gravadoAte, consulta: consulta, geradaEm: new Date(), versaoConta: S.VERSAO, conferida: S.CONFERIDA });
+      return saida.toBlob().then(function (blob) {
+        var url = URL.createObjectURL(blob), l = document.createElement('a');
+        l.href = url; l.download = saida.nome; l.hidden = true; document.body.appendChild(l); l.click();
+        setTimeout(function () { URL.revokeObjectURL(url); l.remove(); }, 1000);
+        dizer('Planilha pronta: ' + saida.nome + '. Ela foi montada aqui, no seu aparelho.');
+      });
+    }).catch(function () { dizer('A planilha não saiu neste navegador. Use "Copiar a memória" e cole no Excel.'); })
+      .then(function () { b.disabled = false; });
+  });
+
+  var acesso = $('acesso'), ABREV = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+  acesso.textContent = agora.getDate() + ' ' + ABREV[agora.getMonth()] + ' ' + agora.getFullYear();
+  $('citar-copiar').addEventListener('click', function () {
+    var t = $('citacao').textContent.replace(/\s+/g, ' ').trim(), ok = function () { $('citar-aviso').textContent = 'Referência copiada.'; };
+    var aMao = function () { var r = document.createRange(); r.selectNodeContents($('citacao')); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $('citar-aviso').textContent = 'Selecionei a referência. Copie com Ctrl+C.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, aMao); else aMao();
+  });
+
   form.addEventListener('input', function (e) { if (e.target === valor) formatar(); mostrar(); });
+  window.addEventListener('hashchange', function () { if (lerLink()) { mostrar(); form.scrollIntoView(); } });
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   window.addEventListener('pageshow', mostrar);
+  lerLink();
   mostrar();
 
   /* busca os meses que faltam; o pedido leva só o número da série e as datas dela, nada do formulário */
@@ -262,7 +375,7 @@ da Receita por design/ferramentas/selic.test.mjs. Taxas novas: node design/ferra
     if (corta) setTimeout(function () { corta.abort(); }, 10000);
     fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.' + S.SERIE + '/dados?formato=json&dataInicial=' + br(S.soma(S.ultimo(taxas), -2)) + '&dataFinal=' + br(S.soma(hoje, 1)), corta ? { signal: corta.signal } : {})
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (s) { taxas = S.juntar(taxas, s); mostrar(); })
+      .then(function (s) { taxas = S.juntar(taxas, s); consulta = new Date(); mostrar(); })
       .catch(function () { falhou = true; mostrar(); });
   }
 })();

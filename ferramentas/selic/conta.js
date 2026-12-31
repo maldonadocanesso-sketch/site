@@ -3,6 +3,8 @@
 (function (raiz) {
   var SERIE = 4390;   /* SGS do Banco Central: Selic acumulada no mês, em % */
   var PRIMEIRO = '1998-01';   /* antes disso o começo da contagem do crédito era outro (IN RFB 2.055/2021, art. 149, § 1º) */
+  var VERSAO = '1.0.0';       /* sobe quando a função calcular mudar; vai gravada na planilha (exportar.js) */
+  var CONFERIDA = '2026-12-31';   /* dia em que a regra foi relida na lei e na tabela da Receita */
 
   function soma(mes, n) {
     var p = mes.split('-'), t = +p[0] * 12 + +p[1] - 1 + n;
@@ -50,6 +52,6 @@
     return novas;
   }
 
-  var api = { SERIE: SERIE, PRIMEIRO: PRIMEIRO, soma: soma, abrir: abrir, ultimo: ultimo, calcular: calcular, juntar: juntar };
+  var api = { SERIE: SERIE, PRIMEIRO: PRIMEIRO, VERSAO: VERSAO, CONFERIDA: CONFERIDA, soma: soma, abrir: abrir, ultimo: ultimo, calcular: calcular, juntar: juntar };
   if (typeof module === 'object' && module.exports) module.exports = api; else raiz.Selic = api;
 })(this);

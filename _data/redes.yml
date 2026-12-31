@@ -1,0 +1,28 @@
+# As contas do Rafael fora do site. Feito à mão: muda só quando ele abre ou fecha uma conta.
+# Quem lê: _includes/painel-redes.html (home e /videos/). O desenho de cada rede sai da "chave".
+# "linha" é uma frase na voz dele, informativa, sem chamada (Provimento 205/2021 da OAB).
+- chave: youtube
+  nome: "YouTube"
+  arroba: "@rafaelmaldonadocanesso"
+  url: "https://www.youtube.com/@rafaelmaldonadocanesso"
+  linha: "Aula longa quando o assunto pede, vídeo curto quando dá para dizer em um minuto."
+- chave: linkedin
+  nome: "LinkedIn"
+  arroba: "Rafael Maldonado Canesso"
+  url: "https://www.linkedin.com/in/rafael-maldonado-canesso-8198a0201/"
+  linha: "Meus textos e notas sobre tributação."
+- chave: instagram
+  nome: "Instagram"
+  arroba: "@canesso.tributario"
+  url: "https://www.instagram.com/canesso.tributario/"
+  linha: "Os vídeos curtos, um assunto por vez."
+- chave: tiktok
+  nome: "TikTok"
+  arroba: "@canesso.tributario"
+  url: "https://www.tiktok.com/@canesso.tributario"
+  linha: "Os mesmos vídeos curtos, na rede em que você já está."
+- chave: migalhas
+  nome: "Migalhas"
+  arroba: "Rafael Maldonado Canesso"
+  url: "https://www.migalhas.com.br/autor/rafael-maldonado-canesso"
+  linha: "As 14 colunas que eu publiquei lá, de 2022 a 2023."

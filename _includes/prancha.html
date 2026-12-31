@@ -1,6 +1,26 @@
-{%- comment -%} A única escultura da página, em prancha de catálogo; recebe arte="chave", de _data/arte.yml {%- endcomment -%}
-{%- assign o = site.data.arte.obras[include.arte] -%}
+{%- comment -%}
+A imagem do cabeçalho da página. Recebe arte="chave" (de _data/arte.yml), como as páginas já passam.
+Quando a seção tem figura do Ático em _data/figuras.yml (campo secao igual ao nav da página, ou figura="chave"
+passada por quem chama), sai a figura de cerâmica em painel de argila. Sem figura, sai a escultura em nicho de verniz.
+{%- endcomment -%}
+{%- assign pr_secao = include.secao | default: page.nav -%}
+{%- if pr_secao == 'comece' -%}{%- assign pr_secao = 'contato' -%}{%- endif -%}
+{%- assign pr_chave = include.figura -%}
+{%- if pr_chave == nil and pr_secao -%}
+{%- for pr_f in site.data.figuras -%}{%- if pr_f[1].secao == pr_secao -%}{%- assign pr_chave = pr_f[0] -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
+{%- assign pr_fig = site.data.figuras[pr_chave] -%}
+{%- if pr_fig -%}
 <figure class="prancha">
-  <img src="{{ '/assets/img/arte/' | append: include.arte | append: '-ret.webp' | relative_url }}" alt="{{ o.alt }}" width="900" height="1125">
-  <figcaption><b>{{ o.nome }}</b> {{ o.nota }}</figcaption>
+  <div class="prancha__painel{% if pr_fig.largura > pr_fig.altura %} prancha__painel--larga{% endif %}">{% include figura.html chave=pr_chave %}</div>
+  <span class="meandro" aria-hidden="true"></span>
+  <figcaption>{{ pr_fig.legenda }}</figcaption>
 </figure>
+{%- elsif include.arte -%}
+{%- assign pr_o = site.data.arte.obras[include.arte] -%}
+<figure class="prancha">
+  <div class="prancha__nicho"><img src="{{ '/assets/img/arte/' | append: include.arte | append: '-min.webp' | relative_url }}" alt="{{ pr_o.alt }}" width="360" height="360" decoding="async"></div>
+  <span class="meandro" aria-hidden="true"></span>
+  <figcaption>{{ pr_o.nome }}. {{ pr_o.nota }}</figcaption>
+</figure>
+{%- endif -%}

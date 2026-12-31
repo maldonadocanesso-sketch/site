@@ -1,0 +1,9 @@
+{%- comment -%}
+Um botão que leva a uma página (para contato, use contato-botao.html). Recebe:
+  href      o endereço, já com relative_url se for daqui (obrigatório)
+  texto     o texto do botão (obrigatório)
+  tipo      "cheio" (padrão), "brasa", "tinta" ou "linha"
+  fora      true abre em outra aba
+{%- endcomment -%}
+{%- assign bt_tipo = include.tipo | default: "cheio" -%}
+<a class="botao{% if bt_tipo == 'cheio' %} cheio{% elsif bt_tipo == 'brasa' %} botao--brasa{% elsif bt_tipo == 'tinta' %} botao--tinta{% endif %}" href="{{ include.href }}" data-magnetico{% if include.fora %} target="_blank" rel="noopener"{% endif %}>{{ include.texto }}</a>

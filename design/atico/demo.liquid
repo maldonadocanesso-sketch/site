@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Figuras do Ático: demonstração</title>
+<link rel="stylesheet" href="{{ '/assets/css/anfora.css' | relative_url }}">
+<style>
+/* Página de conferência, fora da publicação. As fontes são as do protótipo Forja, para ver as figuras na voz da casa. */
+@font-face { font-family: "Instrument Serif"; src: url("../prototipos/forja/fontes/instrument-serif.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Spectral"; src: url("../prototipos/forja/fontes/spectral.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sofia Estreita"; src: url("../prototipos/forja/fontes/sofia-extra-condensed.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+:root { --serifa: "Instrument Serif", Georgia, serif; --rotulo: "Sofia Estreita", "Arial Narrow", sans-serif; --margem: clamp(20px, 5.6vw, 92px); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #0B0A09; color: #EDE8DF; font: 400 18px/1.55 "Spectral", Georgia, serif; overflow-x: clip; }
+h1, h2, p { margin: 0; }
+.bloco { padding: clamp(48px, 7vw, 100px) var(--margem); }
+.bloco h1 { font: 400 clamp(44px, 7vw, 104px)/.95 var(--serifa); letter-spacing: -.02em; }
+.bloco h2 { font: 400 clamp(32px, 4vw, 56px)/1 var(--serifa); margin-bottom: 28px; }
+.bloco > p { max-width: 38em; margin-top: 18px; color: rgb(237 232 223 / .8); }
+.rot { font: 600 15px/1.3 var(--rotulo); letter-spacing: .14em; text-transform: uppercase; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 26px 18px; }
+.par { display: grid; grid-template-columns: 1fr 1fr; }
+.par > div { aspect-ratio: 1; padding: 9% 9% 6%; }
+.par > div > .figura { height: 100%; aspect-ratio: auto !important; -webkit-mask-position: center bottom; mask-position: center bottom; }
+.negra { background: var(--atico-argila); }
+.vermelha { background: var(--atico-verniz); outline: 1px solid rgb(237 232 223 / .16); outline-offset: -1px; }
+.ficha { margin-top: 10px; display: flex; justify-content: space-between; gap: 12px; color: rgb(237 232 223 / .7); }
+.ficha b { color: #EDE8DF; font-weight: 600; }
+.claro { background: #EDE8DF; color: #14110E; }
+.claro > p { color: #55504A; }
+.capa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: 40px; align-items: end; }
+.frisos { display: grid; gap: 22px; }
+.frisos .rot { margin-bottom: -12px; color: rgb(237 232 223 / .7); }
+@media (max-width: 719px) { .capa { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="bloco">
+  <p class="rot">Demonstração · fora da publicação</p>
+  <h1>Figuras do Ático</h1>
+  <p>Cada figura é uma máscara de uma cor só. À esquerda, figuras negras: verniz preto sobre terracota. À direita, figuras vermelhas: terracota sobre preto. A troca é uma classe de CSS.</p>
+</header>
+
+<section class="bloco" id="secoes">
+  <h2>Uma figura por seção</h2>
+  <div class="grade">
+    {%- for k in site.data.demo.secoes %}
+    {%- assign d = site.data.figuras[k] %}
+    <div>
+      <div class="par"><div class="negra">{% include figura.html chave=k tinta="verniz" %}</div><div class="vermelha">{% include figura.html chave=k tinta="argila" decorativa=true %}</div></div>
+      <p class="ficha rot"><b>{{ k }}</b><span>{{ d.secao }} · {{ d.legenda }}</span></p>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="bloco" id="cenas">
+  <h2>As seis cenas da ânfora</h2>
+  <div class="grade">
+    {%- for k in site.data.demo.cenas %}
+    {%- assign d = site.data.figuras[k] %}
+    <div>
+      <div class="par"><div class="negra">{% include figura.html chave=k tinta="verniz" %}</div><div class="vermelha">{% include figura.html chave=k tinta="argila" decorativa=true %}</div></div>
+      <p class="ficha rot"><b>{{ k }}</b><span>{{ d.area }}</span></p>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="bloco claro capa" id="uso">
+  <div>
+    <p class="rot">Como entra em uma página clara</p>
+    <h2 style="margin-top:14px">A figura toma a cor do texto</h2>
+    <p>Sem a classe de tinta, a figura herda a cor de quem está em volta. Com a legenda ligada, ela vem em uma moldura com a linha curta embaixo.</p>
+  </div>
+  {% include figura.html chave="temis" tinta="verniz" legenda=true %}
+</section>
+
+<section class="bloco" id="frisos">
+  <h2>Frisos em SVG, que repetem na horizontal</h2>
+  <div class="frisos">
+    <p class="rot">Meandro</p>
+    <span class="faixa faixa--negra"><span class="friso"></span></span>
+    <span class="faixa faixa--vermelha"><span class="friso"></span></span>
+    <p class="rot">Línguas, raios e ondas</p>
+    <span class="faixa faixa--negra"><span class="friso friso--linguas" style="--friso-h:1.6rem"></span></span>
+    <span class="faixa faixa--vermelha"><span class="friso friso--raios" style="--friso-h:2.4rem"></span></span>
+    <span class="faixa faixa--negra"><span class="friso friso--ondas" style="--friso-h:1.5rem"></span></span>
+    <span class="faixa faixa--vermelha"><span class="friso friso--ondas" style="--friso-h:1.5rem"></span></span>
+    <p class="rot">Procissão (anda de lado com a rolagem)</p>
+    <span class="faixa faixa--negra"><span class="friso"></span><span class="friso friso--procissao friso--corre" style="margin:1rem 0"></span><span class="friso"></span></span>
+    <span class="faixa faixa--vermelha"><span class="friso friso--procissao friso--corre"></span></span>
+  </div>
+</section>
+
+{% include anfora.html cenas=site.data.demo.atuacao id="atuacao" rotulo="Atuação" titulo="Áreas de atuação" texto="São seis frentes, para empresas, sócios e famílias. Cada uma tem a sua página, com os prazos da lei e o que eu preciso saber para começar." %}
+
+<footer class="bloco">
+  <span class="faixa faixa--vermelha"><span class="friso"></span></span>
+  <p class="rot" style="margin-top:22px">Fim da demonstração. As ilustrações foram criadas por IA.</p>
+</footer>
+</body>
+</html>

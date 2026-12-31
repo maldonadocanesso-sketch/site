@@ -1,0 +1,15 @@
+# Bibliotecas de terceiros hospedadas no site
+
+| Arquivo | Biblioteca | Versão | Onde carrega |
+|---|---|---|---|
+| `gsap.min.js` | GSAP (núcleo) | 3.15.1 | só na página inicial |
+| `ScrollTrigger.min.js` | GSAP ScrollTrigger | 3.15.1 | só na página inicial |
+| `SplitText.min.js` | GSAP SplitText | 3.15.1 | só na página inicial |
+
+Direito autoral: Copyright 2026, GreenSock. All rights reserved. Os três arquivos trazem esse aviso no cabeçalho
+e estão sujeitos à licença padrão do GSAP ("Standard License"), publicada em https://gsap.com/standard-license.
+A licença é gratuita e proprietária, e o titular pode mudá-la. Por isso o site fica de pé sem estes arquivos:
+todo o conteúdo e o movimento básico são HTML e CSS, e o `assets/js/home.js` só liga o GSAP se ele existir.
+
+Os arquivos são cópias sem alteração, com versão fixa. Para atualizar, troque os três de uma vez e rode a
+conferência da página inicial descrita em `design/sistema.md`.

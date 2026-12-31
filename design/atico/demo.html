@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Figuras do Ático: demonstração</title>
+<link rel="stylesheet" href="../../assets/css/anfora.css">
+<style>
+/* Página de conferência, fora da publicação. As fontes são as do protótipo Forja, para ver as figuras na voz da casa. */
+@font-face { font-family: "Instrument Serif"; src: url("../prototipos/forja/fontes/instrument-serif.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Spectral"; src: url("../prototipos/forja/fontes/spectral.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sofia Estreita"; src: url("../prototipos/forja/fontes/sofia-extra-condensed.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+:root { --serifa: "Instrument Serif", Georgia, serif; --rotulo: "Sofia Estreita", "Arial Narrow", sans-serif; --margem: clamp(20px, 5.6vw, 92px); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #0B0A09; color: #EDE8DF; font: 400 18px/1.55 "Spectral", Georgia, serif; overflow-x: clip; }
+h1, h2, p { margin: 0; }
+.bloco { padding: clamp(48px, 7vw, 100px) var(--margem); }
+.bloco h1 { font: 400 clamp(44px, 7vw, 104px)/.95 var(--serifa); letter-spacing: -.02em; }
+.bloco h2 { font: 400 clamp(32px, 4vw, 56px)/1 var(--serifa); margin-bottom: 28px; }
+.bloco > p { max-width: 38em; margin-top: 18px; color: rgb(237 232 223 / .8); }
+.rot { font: 600 15px/1.3 var(--rotulo); letter-spacing: .14em; text-transform: uppercase; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 26px 18px; }
+.par { display: grid; grid-template-columns: 1fr 1fr; }
+.par > div { aspect-ratio: 1; padding: 9% 9% 6%; }
+.par > div > .figura { height: 100%; aspect-ratio: auto !important; -webkit-mask-position: center bottom; mask-position: center bottom; }
+.negra { background: var(--atico-argila); }
+.vermelha { background: var(--atico-verniz); outline: 1px solid rgb(237 232 223 / .16); outline-offset: -1px; }
+.ficha { margin-top: 10px; display: flex; justify-content: space-between; gap: 12px; color: rgb(237 232 223 / .7); }
+.ficha b { color: #EDE8DF; font-weight: 600; }
+.claro { background: #EDE8DF; color: #14110E; }
+.claro > p { color: #55504A; }
+.capa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: 40px; align-items: end; }
+.frisos { display: grid; gap: 22px; }
+.frisos .rot { margin-bottom: -12px; color: rgb(237 232 223 / .7); }
+@media (max-width: 719px) { .capa { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="bloco">
+  <p class="rot">Demonstração · fora da publicação</p>
+  <h1>Figuras do Ático</h1>
+  <p>Cada figura é uma máscara de uma cor só. À esquerda, figuras negras: verniz preto sobre terracota. À direita, figuras vermelhas: terracota sobre preto. A troca é uma classe de CSS.</p>
+</header>
+
+<section class="bloco" id="secoes">
+  <h2>Uma figura por seção</h2>
+  <div class="grade">
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Hefesto sentado à bigorna, de martelo erguido, diante da fornalha acesa, com um elmo e um escudo prontos no chão." style="--fig-p:url('../../assets/img/atico/hefesto-600.webp');--fig-g:url('../../assets/img/atico/hefesto-1200.webp');aspect-ratio:1200/1176"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/hefesto-600.webp');--fig-g:url('../../assets/img/atico/hefesto-1200.webp');aspect-ratio:1200/1176"></span></div></div>
+      <p class="ficha rot"><b>hefesto</b><span>ferramentas · Hefesto na forja</span></p>
+    </div>
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Escriba sentado em um banco dobrável, escrevendo com o estilete em uma tabuinha de cera apoiada nos joelhos." style="--fig-p:url('../../assets/img/atico/escriba-315.webp');--fig-g:url('../../assets/img/atico/escriba-631.webp');aspect-ratio:631/937"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/escriba-315.webp');--fig-g:url('../../assets/img/atico/escriba-631.webp');aspect-ratio:631/937"></span></div></div>
+      <p class="ficha rot"><b>escriba</b><span>diario · O escriba e a tabuinha de cera</span></p>
+    </div>
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Ator de pé, de túnica longa, segura à sua frente a máscara da tragédia; a máscara da comédia espera sobre um banco." style="--fig-p:url('../../assets/img/atico/ator-319.webp');--fig-g:url('../../assets/img/atico/ator-638.webp');aspect-ratio:638/1066"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/ator-319.webp');--fig-g:url('../../assets/img/atico/ator-638.webp');aspect-ratio:638/1066"></span></div></div>
+      <p class="ficha rot"><b>ator</b><span>videos · O ator e as duas máscaras</span></p>
+    </div>
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Atena de pé, com elmo de crista alta, lança e escudo com um ramo de oliveira; a coruja pousada no chão, ao lado." style="--fig-p:url('../../assets/img/atico/atena-380.webp');--fig-g:url('../../assets/img/atico/atena-760.webp');aspect-ratio:760/1443"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/atena-380.webp');--fig-g:url('../../assets/img/atico/atena-760.webp');aspect-ratio:760/1443"></span></div></div>
+      <p class="ficha rot"><b>atena</b><span>sobre · Atena e a coruja</span></p>
+    </div>
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Hermes corre de chapéu de aba larga, capa ao vento e sandálias aladas, com o caduceu em uma mão e um rolo estendido na outra." style="--fig-p:url('../../assets/img/atico/hermes-480.webp');--fig-g:url('../../assets/img/atico/hermes-960.webp');aspect-ratio:960/797"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/hermes-480.webp');--fig-g:url('../../assets/img/atico/hermes-960.webp');aspect-ratio:960/797"></span></div></div>
+      <p class="ficha rot"><b>hermes</b><span>contato · Hermes, o mensageiro</span></p>
+    </div>
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Assembleia: um orador fala de cima de um degrau de pedra a cinco cidadãos, dois sentados e três de pé; um deles ergue a mão." style="--fig-p:url('../../assets/img/atico/assembleia-600.webp');--fig-g:url('../../assets/img/atico/assembleia-1200.webp');aspect-ratio:1200/495"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/assembleia-600.webp');--fig-g:url('../../assets/img/atico/assembleia-1200.webp');aspect-ratio:1200/495"></span></div></div>
+      <p class="ficha rot"><b>assembleia</b><span>atuacao · A assembleia</span></p>
+    </div>
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Homem de barba, sentado em uma cadeira de encosto alto, lê um rolo aberto nas duas mãos; ao lado, um cesto com outros três rolos." style="--fig-p:url('../../assets/img/atico/leitor-400.webp');--fig-g:url('../../assets/img/atico/leitor-800.webp');aspect-ratio:800/874"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/leitor-400.webp');--fig-g:url('../../assets/img/atico/leitor-800.webp');aspect-ratio:800/874"></span></div></div>
+      <p class="ficha rot"><b>leitor</b><span>publicacoes · O leitor e o cesto de rolos</span></p>
+    </div>
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Um velho filósofo traça no chão, com a ponta do cajado, um círculo e um triângulo; um aluno observa, com a tabuinha debaixo do braço." style="--fig-p:url('../../assets/img/atico/filosofo-480.webp');--fig-g:url('../../assets/img/atico/filosofo-960.webp');aspect-ratio:960/785"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/filosofo-480.webp');--fig-g:url('../../assets/img/atico/filosofo-960.webp');aspect-ratio:960/785"></span></div></div>
+      <p class="ficha rot"><b>filosofo</b><span>doutorado · O filósofo e o aluno</span></p>
+    </div>
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Têmis de pé, de vestido longo pregueado, segura a balança de dois pratos vazios em uma mão e o cetro na outra, de olhos abertos." style="--fig-p:url('../../assets/img/atico/temis-360.webp');--fig-g:url('../../assets/img/atico/temis-720.webp');aspect-ratio:720/1069"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/temis-360.webp');--fig-g:url('../../assets/img/atico/temis-720.webp');aspect-ratio:720/1069"></span></div></div>
+      <p class="ficha rot"><b>temis</b><span>pratica · Têmis e a balança</span></p>
+    </div>
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Prometeu avança a passos largos e olha para trás, levando o fogo aceso na ponta de um talo de funcho." style="--fig-p:url('../../assets/img/atico/prometeu-389.webp');--fig-g:url('../../assets/img/atico/prometeu-779.webp');aspect-ratio:779/1066"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/prometeu-389.webp');--fig-g:url('../../assets/img/atico/prometeu-779.webp');aspect-ratio:779/1066"></span></div></div>
+      <p class="ficha rot"><b>prometeu</b><span>ideias · Prometeu leva o fogo</span></p>
+    </div>
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Sísifo, curvado, empurra com as duas mãos uma pedra bruta, maior do que ele, encosta acima." style="--fig-p:url('../../assets/img/atico/sisifo-480.webp');--fig-g:url('../../assets/img/atico/sisifo-960.webp');aspect-ratio:960/664"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/sisifo-480.webp');--fig-g:url('../../assets/img/atico/sisifo-960.webp');aspect-ratio:960/664"></span></div></div>
+      <p class="ficha rot"><b>sisifo</b><span>404 · Sísifo e a pedra</span></p>
+    </div>
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Coruja de frente, de olhos redondos, com um ramo de oliveira ao lado." style="--fig-p:url('../../assets/img/atico/coruja-210.webp');--fig-g:url('../../assets/img/atico/coruja-420.webp');aspect-ratio:420/492"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/coruja-210.webp');--fig-g:url('../../assets/img/atico/coruja-420.webp');aspect-ratio:420/492"></span></div></div>
+      <p class="ficha rot"><b>coruja</b><span>avulsa · A coruja de Atena</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="bloco" id="cenas">
+  <h2>As seis cenas da ânfora</h2>
+  <div class="grade">
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Dois homens a caminho do tesouro: um leva uma pilha de tigelas, o outro carrega um saco nas costas." style="--fig-p:url('../../assets/img/atico/cena-execucao-226.webp');--fig-g:url('../../assets/img/atico/cena-execucao-452.webp');aspect-ratio:452/419"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/cena-execucao-226.webp');--fig-g:url('../../assets/img/atico/cena-execucao-452.webp');aspect-ratio:452/419"></span></div></div>
+      <p class="ficha rot"><b>cena-execucao</b><span>Execução fiscal e dívida ativa</span></p>
+    </div>
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Dois homens sentados frente a frente em bancos dobráveis; um fala de mão aberta, o outro ouve apoiado no cajado." style="--fig-p:url('../../assets/img/atico/cena-acordo-280.webp');--fig-g:url('../../assets/img/atico/cena-acordo-561.webp');aspect-ratio:561/420"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/cena-acordo-280.webp');--fig-g:url('../../assets/img/atico/cena-acordo-561.webp');aspect-ratio:561/420"></span></div></div>
+      <p class="ficha rot"><b>cena-acordo</b><span>Acordo com a PGFN e com o Estado</span></p>
+    </div>
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Homem de barba sentado em um banco dobrável, de cajado na mão, na postura de quem examina e julga." style="--fig-p:url('../../assets/img/atico/cena-autuacao-159.webp');--fig-g:url('../../assets/img/atico/cena-autuacao-319.webp');aspect-ratio:319/415"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/cena-autuacao-159.webp');--fig-g:url('../../assets/img/atico/cena-autuacao-319.webp');aspect-ratio:319/415"></span></div></div>
+      <p class="ficha rot"><b>cena-autuacao</b><span>Autuação e processo administrativo</span></p>
+    </div>
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Navio mercante de vela aberta e remos, com o timoneiro na popa e dois golfinhos saltando à frente." style="--fig-p:url('../../assets/img/atico/cena-lucros-290.webp');--fig-g:url('../../assets/img/atico/cena-lucros-580.webp');aspect-ratio:580/418"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/cena-lucros-290.webp');--fig-g:url('../../assets/img/atico/cena-lucros-580.webp');aspect-ratio:580/418"></span></div></div>
+      <p class="ficha rot"><b>cena-lucros</b><span>Lucros, dividendos e reorganização societária</span></p>
+    </div>
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Um velho curvado, apoiado no cajado, e um jovem que conduz um boi pela corda." style="--fig-p:url('../../assets/img/atico/cena-sucessao-458.webp');--fig-g:url('../../assets/img/atico/cena-sucessao-916.webp');aspect-ratio:916/401"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/cena-sucessao-458.webp');--fig-g:url('../../assets/img/atico/cena-sucessao-916.webp');aspect-ratio:916/401"></span></div></div>
+      <p class="ficha rot"><b>cena-sucessao</b><span>Holding, sucessão e ITCMD</span></p>
+    </div>
+    <div>
+      <div class="par"><div class="negra"><span class="figura figura--verniz" role="img" aria-label="Oficina de cerâmica: o oleiro, sentado, dá nova forma a uma ânfora no torno, que o ajudante agachado faz girar." style="--fig-p:url('../../assets/img/atico/cena-reforma-320.webp');--fig-g:url('../../assets/img/atico/cena-reforma-640.webp');aspect-ratio:640/371"></span></div><div class="vermelha"><span class="figura figura--argila" aria-hidden="true" style="--fig-p:url('../../assets/img/atico/cena-reforma-320.webp');--fig-g:url('../../assets/img/atico/cena-reforma-640.webp');aspect-ratio:640/371"></span></div></div>
+      <p class="ficha rot"><b>cena-reforma</b><span>Reforma tributária na empresa</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="bloco claro capa" id="uso">
+  <div>
+    <p class="rot">Como entra em uma página clara</p>
+    <h2 style="margin-top:14px">A figura toma a cor do texto</h2>
+    <p>Sem a classe de tinta, a figura herda a cor de quem está em volta. Com a legenda ligada, ela vem em uma moldura com a linha curta embaixo.</p>
+  </div>
+  <figure class="figura-moldura"><span class="figura figura--verniz" role="img" aria-label="Têmis de pé, de vestido longo pregueado, segura a balança de dois pratos vazios em uma mão e o cetro na outra, de olhos abertos." style="--fig-p:url('../../assets/img/atico/temis-360.webp');--fig-g:url('../../assets/img/atico/temis-720.webp');aspect-ratio:720/1069"></span><figcaption>Têmis e a balança</figcaption></figure>
+</section>
+
+<section class="bloco" id="frisos">
+  <h2>Frisos em SVG, que repetem na horizontal</h2>
+  <div class="frisos">
+    <p class="rot">Meandro</p>
+    <span class="faixa faixa--negra"><span class="friso"></span></span>
+    <span class="faixa faixa--vermelha"><span class="friso"></span></span>
+    <p class="rot">Línguas, raios e ondas</p>
+    <span class="faixa faixa--negra"><span class="friso friso--linguas" style="--friso-h:1.6rem"></span></span>
+    <span class="faixa faixa--vermelha"><span class="friso friso--raios" style="--friso-h:2.4rem"></span></span>
+    <span class="faixa faixa--negra"><span class="friso friso--ondas" style="--friso-h:1.5rem"></span></span>
+    <span class="faixa faixa--vermelha"><span class="friso friso--ondas" style="--friso-h:1.5rem"></span></span>
+    <p class="rot">Procissão (anda de lado com a rolagem)</p>
+    <span class="faixa faixa--negra"><span class="friso"></span><span class="friso friso--procissao friso--corre" style="margin:1rem 0"></span><span class="friso"></span></span>
+    <span class="faixa faixa--vermelha"><span class="friso friso--procissao friso--corre"></span></span>
+  </div>
+</section>
+
+<section class="anfora" id="atuacao" data-anfora style="--anfora-n:6" aria-labelledby="atuacao-titulo">
+  <div class="anfora-trilho">
+    <div class="anfora-quadro">
+      <header class="anfora-cab"><p class="anfora-rotulo">Atuação</p>
+        <h2 class="anfora-titulo" id="atuacao-titulo">Áreas de atuação</h2><p class="anfora-texto">São seis frentes, para empresas, sócios e famílias. Cada uma tem a sua página, com os prazos da lei e o que eu preciso saber para começar.</p>
+      </header>
+      <div class="anfora-palco">
+        <div class="anfora-vaso" aria-hidden="true">
+          <canvas width="800" height="900"></canvas>
+          <p class="anfora-legenda"><span data-anfora-n></span><b data-anfora-lado></b></p>
+        </div>
+        <ol class="anfora-lista">
+          <li class="anfora-cena" data-fig="../../assets/img/atico/cena-execucao-452.webp">
+            <h3 class="anfora-nome"><a href="../../atuacao/execucao-fiscal-e-divida-ativa/">Execução fiscal e dívida ativa</a></h3>
+            <span class="anfora-janela"><span class="figura" role="img" aria-label="Dois homens a caminho do tesouro: um leva uma pilha de tigelas, o outro carrega um saco nas costas." style="--fig-p:url('../../assets/img/atico/cena-execucao-226.webp');--fig-g:url('../../assets/img/atico/cena-execucao-452.webp');aspect-ratio:452/419"></span></span>
+            <div class="anfora-miolo"><div><p>A citação chegou, ou o nome da empresa apareceu na dívida ativa. Eu leio o processo inteiro, confiro o prazo e a prescrição e digo quais caminhos a lei prevê para aquele caso.</p><a class="anfora-seta" href="../../atuacao/execucao-fiscal-e-divida-ativa/">Ler sobre esta área<span class="anfora-so-leitor">: Execução fiscal e dívida ativa</span></a></div></div>
+          </li>
+          <li class="anfora-cena" data-fig="../../assets/img/atico/cena-acordo-561.webp">
+            <h3 class="anfora-nome"><a href="../../atuacao/acordo-com-a-pgfn-e-com-o-estado/">Acordo com a PGFN e com o Estado</a></h3>
+            <span class="anfora-janela"><span class="figura" role="img" aria-label="Dois homens sentados frente a frente em bancos dobráveis; um fala de mão aberta, o outro ouve apoiado no cajado." style="--fig-p:url('../../assets/img/atico/cena-acordo-280.webp');--fig-g:url('../../assets/img/atico/cena-acordo-561.webp');aspect-ratio:561/420"></span></span>
+            <div class="anfora-miolo"><div><p>Cada edital de transação tem entrada, número de parcelas e limite de desconto próprios, e tudo muda conforme a dívida. Eu faço essa conta com você antes da adesão e acompanho o pedido até a resposta.</p><a class="anfora-seta" href="../../atuacao/acordo-com-a-pgfn-e-com-o-estado/">Ler sobre esta área<span class="anfora-so-leitor">: Acordo com a PGFN e com o Estado</span></a></div></div>
+          </li>
+          <li class="anfora-cena" data-fig="../../assets/img/atico/cena-autuacao-319.webp">
+            <h3 class="anfora-nome"><a href="../../atuacao/autuacao-e-processo-administrativo/">Autuação e processo administrativo</a></h3>
+            <span class="anfora-janela"><span class="figura" role="img" aria-label="Homem de barba sentado em um banco dobrável, de cajado na mão, na postura de quem examina e julga." style="--fig-p:url('../../assets/img/atico/cena-autuacao-159.webp');--fig-g:url('../../assets/img/atico/cena-autuacao-319.webp');aspect-ratio:319/415"></span></span>
+            <div class="anfora-miolo"><div><p>O prazo para responder a um auto de infração é curto e começa no dia da ciência. Eu cuido da impugnação e dos recursos, na esfera federal e na estadual.</p><a class="anfora-seta" href="../../atuacao/autuacao-e-processo-administrativo/">Ler sobre esta área<span class="anfora-so-leitor">: Autuação e processo administrativo</span></a></div></div>
+          </li>
+          <li class="anfora-cena anfora-cena--b" data-fig="../../assets/img/atico/cena-lucros-580.webp">
+            <h3 class="anfora-nome"><a href="../../atuacao/lucros-dividendos-e-reorganizacao-societaria/">Lucros, dividendos e reorganização societária</a></h3>
+            <span class="anfora-janela"><span class="figura" role="img" aria-label="Navio mercante de vela aberta e remos, com o timoneiro na popa e dois golfinhos saltando à frente." style="--fig-p:url('../../assets/img/atico/cena-lucros-290.webp');--fig-g:url('../../assets/img/atico/cena-lucros-580.webp');aspect-ratio:580/418"></span></span>
+            <div class="anfora-miolo"><div><p>Desde a Lei 15.270/2025, o lucro distribuído acima de R$ 50 mil no mês, por sócio, sofre retenção. Foi o tema do meu mestrado, e eu reviso com você a distribuição e o desenho das empresas.</p><a class="anfora-seta" href="../../atuacao/lucros-dividendos-e-reorganizacao-societaria/">Ler sobre esta área<span class="anfora-so-leitor">: Lucros, dividendos e reorganização societária</span></a></div></div>
+          </li>
+          <li class="anfora-cena anfora-cena--b" data-fig="../../assets/img/atico/cena-sucessao-916.webp">
+            <h3 class="anfora-nome"><a href="../../atuacao/holding-sucessao-e-itcmd/">Holding, sucessão e ITCMD</a></h3>
+            <span class="anfora-janela"><span class="figura" role="img" aria-label="Um velho curvado, apoiado no cajado, e um jovem que conduz um boi pela corda." style="--fig-p:url('../../assets/img/atico/cena-sucessao-458.webp');--fig-g:url('../../assets/img/atico/cena-sucessao-916.webp');aspect-ratio:916/401"></span></span>
+            <div class="anfora-miolo"><div><p>Holding familiar resolve alguns problemas e cria outros. Antes de qualquer escritura, eu ponho lado a lado o ITCMD e o imposto de renda com a holding e sem ela, para a família decidir com os números na mão.</p><a class="anfora-seta" href="../../atuacao/holding-sucessao-e-itcmd/">Ler sobre esta área<span class="anfora-so-leitor">: Holding, sucessão e ITCMD</span></a></div></div>
+          </li>
+          <li class="anfora-cena anfora-cena--b" data-fig="../../assets/img/atico/cena-reforma-640.webp">
+            <h3 class="anfora-nome"><a href="../../atuacao/reforma-tributaria-na-empresa/">Reforma tributária na empresa</a></h3>
+            <span class="anfora-janela"><span class="figura" role="img" aria-label="Oficina de cerâmica: o oleiro, sentado, dá nova forma a uma ânfora no torno, que o ajudante agachado faz girar." style="--fig-p:url('../../assets/img/atico/cena-reforma-320.webp');--fig-g:url('../../assets/img/atico/cena-reforma-640.webp');aspect-ratio:640/371"></span></span>
+            <div class="anfora-miolo"><div><p>O IBS e a CBS mexem no preço e no caixa da empresa. Eu reviso com a sua equipe a tabela de preços, os contratos de prazo longo e o crédito sobre o estoque.</p><a class="anfora-seta" href="../../atuacao/reforma-tributaria-na-empresa/">Ler sobre esta área<span class="anfora-so-leitor">: Reforma tributária na empresa</span></a></div></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+<script>(function(){var s=document.currentScript,a=s.previousElementSibling,m=window.matchMedia,c=navigator.connection||{};if(!a||!m||!('noModule' in s)||!window.WebGLRenderingContext||c.saveData||(navigator.hardwareConcurrency||4)<4||!m('(min-width:900px) and (min-height:600px) and (prefers-reduced-motion:no-preference)').matches)return;a.classList.add('em-cena');var p=a.querySelector('.anfora-cena');if(p)p.classList.add('ativa');var j=document.createElement('script');j.type='module';j.src='../../assets/js/anfora.js';j.onerror=function(){a.classList.remove('em-cena')};document.head.appendChild(j)})()</script>
+
+
+<footer class="bloco">
+  <span class="faixa faixa--vermelha"><span class="friso"></span></span>
+  <p class="rot" style="margin-top:22px">Fim da demonstração. As ilustrações foram criadas por IA.</p>
+</footer>
+</body>
+</html>

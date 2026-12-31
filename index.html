@@ -1,121 +1,306 @@
 ---
 layout: default
-title: "Rafael Maldonado Canesso"
-description: "Rafael Maldonado Canesso, advogado tributarista, mestre pelo IBDT e doutorando na PUC-SP. Análises, estudos, calculadoras e vídeos de direito tributário."
+title: "Rafael Maldonado Canesso, advogado tributarista"
+description: "Rafael Maldonado Canesso, advogado tributarista (OAB/SP 462.853). Calculadoras sem cadastro, artigos e vídeos de direito tributário para empresa e contador."
+image: "/assets/img/forja/og-forja.jpg"
 body_class: is-home
+css: home
+js: home
 ---
-{% assign n_doutorado = site.posts | where: "categoria", "doutorado" | size %}
-{% assign n_pratica = site.posts | where: "categoria", "pratica" | size %}
-{% assign n_ideias = site.posts | where: "categoria", "ideias" | size %}
+{%- comment -%}
+A página inicial: a Forja inteira, com a ânfora e os frisos do Ático na seção de atuação.
+Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e publicações vêm de _data e de _posts.
+{%- endcomment -%}
+{%- assign romanos = "i,ii,iii,iv,v,vi,vii,viii,ix,x" | split: "," -%}
+{%- assign n_colunas = site.data.publicacoes.migalhas.size -%}
 
-<section class="abertura wrap" aria-label="Abertura">
-  {% include obra.html arte="hefesto" %}
-  <div class="inner">
-    <p class="placa">O diário de estudos de Rafael Maldonado Canesso</p>
-    <h1>Direito tributário, <em>estudado em público.</em></h1>
-    <p class="lede">Sou advogado tributarista e doutorando em Direito Tributário na PUC-SP. Registro aqui o que aprendo entre as aulas do doutorado e os casos da advocacia, com as dúvidas incluídas.</p>
-    <p class="contas"><span><b>{{ site.posts.size }}</b> entradas no diário</span> <span><b>52</b> vídeos no canal</span> <span><b>14</b> colunas no Migalhas</span> <span><b>1</b> livro pelo IBDT</span></p>
+<nav class="trilho" aria-label="Capítulos">
+  <a href="#abertura"><b>I</b><span>Abertura</span></a>
+  <a href="#portas"><b>II</b><span>Três portas</span></a>
+  <a href="#oficina"><b>III</b><span>A oficina</span></a>
+  <a href="#atuacao"><b>IV</b><span>Atuação</span></a>
+  <a href="#videos"><b>V</b><span>Em cartaz</span></a>
+  <a href="#diario"><b>VI</b><span>Diário</span></a>
+  <a href="#sobre"><b>VII</b><span>Quem escreve</span></a>
+</nav>
+
+<!-- I. ABERTURA: o Hefesto fica parado e o texto sobe por cima dele, como crédito de filme -->
+<section class="abertura" id="abertura" data-tom="escuro" aria-labelledby="h-nome">
+  <div class="palco">
+    <picture>
+      <source media="(max-width: 700px)" type="image/avif" srcset="{{ '/assets/img/forja/hefesto-v-800.avif' | relative_url }}">
+      <source media="(max-width: 700px)" type="image/webp" srcset="{{ '/assets/img/forja/hefesto-v-800.webp' | relative_url }}">
+      <source type="image/avif" srcset="{{ '/assets/img/forja/hefesto-1100.avif' | relative_url }} 1100w, {{ '/assets/img/forja/hefesto-1672.avif' | relative_url }} 1672w" sizes="100vw">
+      <source type="image/webp" srcset="{{ '/assets/img/forja/hefesto-1100.webp' | relative_url }} 1100w, {{ '/assets/img/forja/hefesto-1672.webp' | relative_url }} 1672w" sizes="100vw">
+      <img class="palco__img" src="{{ '/assets/img/forja/hefesto-1672.webp' | relative_url }}" width="1672" height="941" alt="{{ site.data.arte.obras.hefesto.alt }}" fetchpriority="high" decoding="async" data-mapa="{{ '/assets/img/forja/hefesto-prof.webp' | relative_url }}">
+    </picture>
+    <div class="palco__luz" aria-hidden="true"></div>
+    <div class="palco__veu" aria-hidden="true"></div>
+  </div>
+
+  <div class="rolo">
+    <div class="quadro quadro--titulo">
+      <div class="quadro__topo">
+        <p class="rotulo rotulo--brasa">Direito tributário e empresarial</p>
+        <h1 id="h-nome" class="nome">
+          <span class="l"><span>Rafael</span></span>
+          <span class="l"><span>Maldonado</span></span>
+          <span class="l"><span>Canesso,</span></span>
+          <span class="l l--oficio"><span><em>advogado tributarista</em></span></span>
+        </h1>
+      </div>
+      <div class="quadro__base">
+        <p class="lede">Eu leio a lei que muita gente só comenta e faço a conta na sua frente. Atendo empresas e contadores no ABC paulista e no resto do país.</p>
+        <p class="acoes">
+          <a class="botao botao--brasa" href="#oficina" data-magnetico>Fazer uma conta</a>
+          {% include contato-botao.html origem="inicio-abertura" classe="botao" %}
+        </p>
+      </div>
+      <ul class="ficha" aria-label="Credenciais">
+        <li>OAB/SP 462.853</li>
+        <li>Mestre pelo IBDT</li>
+        <li>Doutorando na PUC-SP</li>
+        <li>Head of Tax, Veiga Partners</li>
+      </ul>
+      <p class="role" aria-hidden="true">Role e a luz anda</p>
+    </div>
+
+    <div class="quadro quadro--creditos">
+      <p class="rotulo" data-credito>Quem assina</p>
+      <dl class="creditos">
+        <div data-credito><dt>Advocacia</dt><dd>Tributária e empresarial, OAB/SP 462.853</dd></div>
+        <div data-credito><dt>Mestrado</dt><dd>IBDT, com a dissertação publicada em livro em 2025</dd></div>
+        <div data-credito><dt>Doutorado</dt><dd>Direito Tributário na PUC-SP, em curso</dd></div>
+        <div data-credito><dt>Trabalho</dt><dd>Head of Tax na Veiga Partners</dd></div>
+        <div data-credito><dt>Onde</dt><dd>ABC paulista, com atendimento no país inteiro</dd></div>
+        <div data-credito><dt>Canal</dt><dd>No YouTube desde 2019 e em {{ n_colunas }} colunas no Migalhas</dd></div>
+      </dl>
+    </div>
+
+    <div class="quadro quadro--fala">
+      <h2 class="fala__titulo" data-credito>Você já ouviu que 2027 <em>muda tudo.</em></h2>
+      <p class="fala__texto" data-credito>Calma, não é bem assim. Uma parte muda e outra fica como está, e o Pix que você manda para a sua mãe continua chegando inteiro. O que muda de verdade cabe numa conta, então eu prefiro mostrar a conta com o artigo da lei do lado.</p>
+      <p class="fala__texto" data-credito>Vamos supor um tributo federal de <b>R$&nbsp;10.000</b> que venceu em março de 2021. Pago em dezembro de 2026, ele sai por <b>R$&nbsp;16.484</b>, e mais abaixo você refaz essa soma com o seu número.</p>
+    </div>
+    <div class="quadro quadro--respiro" aria-hidden="true"></div>
   </div>
 </section>
 
-{% assign ultima = site.posts.first %}
-{% assign arte = ultima.arte | default: site.data.arte.padrao[ultima.categoria] | default: "hefesto" %}
-<section class="index wrap" aria-labelledby="h-diario">
-  <div class="inner">
-    <a class="ultima" href="{{ ultima.url | relative_url }}">
-      <img src="{{ '/assets/img/arte/' | append: arte | append: '-ret.webp' | relative_url }}" alt="" width="900" height="1125">
-      <span class="ultima-texto">
-        <span class="placa">Última entrada · {{ ultima.categoria_label }}</span>
-        <h2>{{ ultima.title }}</h2>
-        <span class="lede">{{ ultima.resumo }}</span>
-        <span class="ultima-pe"><span class="ler">Ler a entrada →</span> <span class="arq">nº {{ site.posts.size }} · <time datetime="{{ ultima.date | date: '%Y-%m-%d' }}">{{ ultima.date | date: "%d.%m.%Y" }}</time> · {{ ultima.content | number_of_words | divided_by: 190 | at_least: 1 }} min</span></span>
-      </span>
-    </a>
-    <div class="sec-head">
-      <h2 id="h-diario">Entradas recentes</h2>
-      <p><a href="{{ '/diario/' | relative_url }}">Ver as {{ site.posts.size }} entradas →</a></p>
-    </div>
-    <ol class="rows">
-      {% for post in site.posts offset: 1 limit: 6 %}
-        {% assign n = site.posts.size | minus: forloop.index %}
-        {% include row.html post=post n=n %}
-      {% endfor %}
-    </ol>
+<!-- II. TRÊS PORTAS -->
+<section class="h-portas" id="portas" data-tom="escuro" aria-labelledby="h-portas">
+  <header class="h-portas__cabeca">
+    <p class="capitulo"><b>II</b><span>Três portas</span></p>
+    <h2 id="h-portas" data-linhas>Por onde você entra</h2>
+  </header>
+  <div class="h-portas__cena">
+    <picture class="h-portas__fundo">
+      <source type="image/avif" srcset="{{ '/assets/img/forja/portas-900.avif' | relative_url }} 900w, {{ '/assets/img/forja/portas-1672.avif' | relative_url }} 1672w" sizes="100vw">
+      <source type="image/webp" srcset="{{ '/assets/img/forja/portas-900.webp' | relative_url }} 900w, {{ '/assets/img/forja/portas-1672.webp' | relative_url }} 1672w" sizes="100vw">
+      <img src="{{ '/assets/img/forja/portas-1672.webp' | relative_url }}" width="1672" height="941" alt="Três portas de mármore lado a lado, acesas por dentro pela luz de uma forja" loading="lazy" decoding="async">
+    </picture>
+    <ul class="h-portas__grade">
+      <li>
+        <a class="h-porta h-porta--1" href="{{ '/comece/' | relative_url }}#empresa">
+          <span class="h-porta__n" aria-hidden="true">i</span>
+          <h3>Sou empresa</h3>
+          <p>Me conte em duas linhas o que a empresa faz e qual é a dúvida. Não precisa mandar documento agora.</p>
+          <span class="seta">Entrar como empresa</span>
+        </a>
+      </li>
+      <li>
+        <a class="h-porta h-porta--2" href="{{ '/comece/' | relative_url }}#contador">
+          <span class="h-porta__n" aria-hidden="true">ii</span>
+          <h3>Sou contador</h3>
+          <p>Pode usar as contas e os textos com os seus clientes, à vontade. Quando um caso pedir advogado, a gente conversa com você na sala.</p>
+          <span class="seta">Entrar como contador</span>
+        </a>
+      </li>
+      <li>
+        <a class="h-porta h-porta--3" href="{{ '/comece/' | relative_url }}#aula">
+          <span class="h-porta__n" aria-hidden="true">iii</span>
+          <h3>Quero estudar</h3>
+          <p>Os vídeos e os textos ficam abertos. Se você quer uma aula ou palestra, diga o tema, a data e quem vai assistir.</p>
+          <span class="seta">Entrar para estudar</span>
+        </a>
+      </li>
+    </ul>
   </div>
 </section>
 
-<section class="frentes faixa wrap" aria-labelledby="h-frentes">
-  <div class="inner">
-    <div class="sec-head"><h2 id="h-frentes">Temário</h2><p>Três frentes, um mesmo ofício.</p></div>
-    <div class="frentes-grade">
-      <a class="frente" href="{{ '/doutorado/' | relative_url }}">
-        <img src="{{ '/assets/img/arte/atena-min.webp' | relative_url }}" alt="" loading="lazy" width="360" height="360">
-        <h3>Doutorado</h3>
-        <span class="ref">Aulas, fichamentos e a construção da tese na PUC-SP sobre a tributação cedular da renda do capital.</span>
-        <span class="arq">{{ n_doutorado }} entradas →</span>
-      </a>
-      <a class="frente" href="{{ '/pratica/' | relative_url }}">
-        <img src="{{ '/assets/img/arte/temis-min.webp' | relative_url }}" alt="" loading="lazy" width="360" height="360">
-        <h3>Da prática</h3>
-        <span class="ref">Reforma tributária, IBS e CBS, tributação da renda e o que chega à mesa do tributarista.</span>
-        <span class="arq">{{ n_pratica }} entradas →</span>
-      </a>
-      <a class="frente" href="{{ '/ideias/' | relative_url }}">
-        <img src="{{ '/assets/img/arte/prometeu-min.webp' | relative_url }}" alt="" loading="lazy" width="360" height="360">
-        <h3>Ideias</h3>
-        <span class="ref">Hipóteses em formação, métodos de estudo e as perguntas que ainda estou tentando responder.</span>
-        <span class="arq">{{ n_ideias }} entradas →</span>
-      </a>
+<!-- III. A OFICINA -->
+<section class="oficina" id="oficina" aria-labelledby="h-oficina">
+  <div class="h-faixa" data-tom="escuro">
+    <picture>
+      <source type="image/avif" srcset="{{ '/assets/img/forja/oficina-900.avif' | relative_url }} 900w, {{ '/assets/img/forja/oficina-1672.avif' | relative_url }} 1672w" sizes="100vw">
+      <source type="image/webp" srcset="{{ '/assets/img/forja/oficina-900.webp' | relative_url }} 900w, {{ '/assets/img/forja/oficina-1672.webp' | relative_url }} 1672w" sizes="100vw">
+      <img class="h-faixa__img" src="{{ '/assets/img/forja/oficina-1672.webp' | relative_url }}" width="1672" height="941" alt="Mão de mármore segurando um martelo de bronze sobre a bigorna, ao lado de um lingote em brasa" loading="lazy" decoding="async">
+    </picture>
+    <div class="h-faixa__texto">
+      <p class="capitulo"><b>III</b><span>A oficina</span></p>
+      <h2 id="h-oficina" data-linhas>Calculadoras tributárias, <em>sem cadastro</em></h2>
     </div>
+    <p class="legenda">Hefesto fazia as ferramentas dos outros deuses.</p>
   </div>
-</section>
 
-<section class="vids wrap" aria-labelledby="h-videos">
-  <div class="inner">
-    <div class="sec-head">
-      <h2 id="h-videos">Os vídeos mais assistidos</h2>
-      <p>São 52 vídeos gratuitos de estudo: CTN comentado, peças da 2ª Fase da OAB e a prática do contencioso. <a href="{{ '/videos/' | relative_url }}">Ver todos →</a></p>
+  <div class="oficina__claro" data-tom="claro">
+    <div class="oficina__intro">
+      <p class="texto" data-surge>Em 2022 eu gravei um vídeo ensinando a atualizar um valor pela Selic na mão, e ele virou o mais assistido do canal, com mais de 30 mil visualizações. Entendi o recado: muita gente precisa dessa conta e ninguém quer montar planilha para isso.</p>
+      <p class="texto" data-surge>Então aqui ela sai pronta. A conta roda no seu aparelho e nada do que você digita é enviado para mim.</p>
     </div>
-    <div class="video-grid">
-      {% for v in site.data.videos.destaques %}
-      <a class="video-card" href="https://www.youtube.com/watch?v={{ v.id }}" target="_blank" rel="noopener">
-        <div class="video-thumb">
-          <img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
-          <span class="video-dur">{{ v.dur }}</span>
-        </div>
-        <h3>{{ v.titulo }}</h3>
-        <p class="video-views">{{ v.views }}</p>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
 
-<section class="pubs wrap" aria-labelledby="h-pubs">
-  <div class="inner">
-    <div class="sec-head">
-      <h2 id="h-pubs">O que já foi publicado</h2>
-      <p>Um livro pelo IBDT, um artigo na Revista de Direito Tributário da APET com Martha Toribio Leão, duas colunas no ConJur e catorze no Migalhas. <a href="{{ '/publicacoes/' | relative_url }}">Ver tudo →</a></p>
-    </div>
-    <div class="pub-book">
-      <div class="pub-book-cover"><span>Tributação sobre lucros e dividendos</span><small>IBDT · 2025</small></div>
-      <div>
-        <p class="placa">Livro · Instituto Brasileiro de Direito Tributário (IBDT) · 2025</p>
-        <h3>{{ site.data.publicacoes.livro.titulo }}</h3>
-        <p class="pub-abstract">{{ site.data.publicacoes.livro.desc | truncatewords: 39 }}</p>
+    <div class="selic" id="selic">
+      <p class="rotulo" data-surge><span class="pulso" aria-hidden="true"></span>Selic para tributo federal, ao vivo</p>
+      <div class="selic__topo">
+        <p class="selic__numero" aria-live="polite"><output id="selic-pct" for="selic-mes">64,84</output><span class="selic__sinal">%</span></p>
+        <p class="selic__frase" id="selic-frase"><b>R$&nbsp;10.000,00</b> que venceram em <b id="selic-venc">março de 2021</b> e são pagos em <b id="selic-pag">dezembro de 2026</b> viram <b class="selic__total" id="selic-total">R$&nbsp;16.484,00</b>.</p>
+      </div>
+      <svg class="selic__barras" id="selic-barras" viewBox="0 0 1790 220" preserveAspectRatio="none" role="img" aria-label="Selic de cada mês desde janeiro de 2012. Os meses somados na conta aparecem em destaque."></svg>
+      <div class="selic__regua">
+        <input type="range" id="selic-mes" min="0" max="178" value="110" step="1" aria-describedby="selic-frase">
+        <p class="selic__escala" aria-hidden="true"><span id="selic-de">2012</span><label for="selic-mes" class="rotulo">Arraste o mês do vencimento</label><span id="selic-ate">2026</span></p>
+      </div>
+      <div class="selic__pe">
+        <p class="nota">A Selic do tributo federal é somada mês a mês, sem juro sobre juro. O mês do vencimento fica de fora e o mês do pagamento entra com 1% fixo. A multa de mora não está aqui, e o valor final do Darf você tira no Sicalc.</p>
+        <a class="botao botao--tinta" href="{{ '/ferramentas/selic/' | relative_url }}" data-magnetico>Abrir a calculadora com o meu valor</a>
       </div>
     </div>
+
+    <ol class="h-contas" aria-label="Outras calculadoras">
+      {%- for f in site.data.ferramentas %}
+      {%- if f.url != "/ferramentas/selic/" %}
+      <li data-surge>
+        <a href="{{ f.url | relative_url }}">
+          <span class="h-contas__n" aria-hidden="true">{{ romanos[forloop.index0] }}</span>
+          <h3>{{ f.nome }}</h3>
+          <p>{{ f.texto }}</p>
+          <span class="seta">Fazer a conta</span>
+        </a>
+      </li>
+      {%- endif %}
+      {%- endfor %}
+    </ol>
+    <p class="adiante"><a class="seta" href="{{ '/ferramentas/' | relative_url }}">Ver todas as calculadoras</a></p>
   </div>
 </section>
 
-<section class="verbete faixa wrap" aria-label="O que é este diário">
-  <div class="inner">
-    <div class="entry">
-      <span class="w">diário</span>
-      <span class="gram">s.m. · do latim <i>diarium</i></span>
-      <span class="sense"><b>1</b> registro do que se fez ou se pensou em cada dia</span>
-      <span class="sense hl"><b>2</b> o estudo do direito tributário feito à vista de todos</span>
-    </div>
-    <p class="reveal-text">Acredito que o jurista se forma <em>no atrito entre a teoria e a prática</em>: a aula ilumina o caso, o caso desmente a aula, e nesse vaivém alguma coisa de verdade se aprende.</p>
+<!-- IV. ATUAÇÃO: a segunda voz. Friso, a ânfora que gira com a rolagem (uma cena por área) e friso -->
+{% include friso.html tom="negra" %}
+<div data-tom="engobe">
+{% include anfora.html cenas=site.data.atuacao id="atuacao" rotulo="IV · Atuação" titulo="Advogado tributarista <em>para empresas</em>" texto="São seis frentes, e em todas o primeiro passo é igual: você me conta o problema em duas linhas, eu leio e respondo dizendo se o assunto pede uma conversa." %}
+<p class="nota h-ressalva">Nada aqui é promessa de resultado. Cada caso pede a leitura do processo e dos documentos antes de qualquer opinião.</p>
+</div>
+{% include friso.html figuras="nao" %}
+
+<!-- V. EM CARTAZ: os últimos vídeos e as redes -->
+<div data-tom="escuro" class="h-cartaz">
+{%- if site.data.ultimos.videos %}
+{% include painel-videos.html capitulo="V" id="videos" %}
+{%- else %}
+<section class="cartaz" id="videos" aria-labelledby="h-videos">
+  <header class="h-cab">
+    <p class="capitulo"><b>V</b><span>Em cartaz</span></p>
+    <h2 id="h-videos" data-linhas>Os vídeos mais assistidos <em>do canal</em></h2>
+    <p class="texto" data-surge>Os títulos são de vídeo. A explicação com o artigo da lei fica no texto de cada um, aqui no diário.</p>
+  </header>
+  <ul class="sessoes sessoes--deitadas">
+    {%- for v in site.data.videos.destaques limit: 4 %}
+    {%- assign capa = "/assets/img/forja/video-" | append: v.id | append: ".webp" -%}
+    {%- assign tem_capa = site.static_files | where: "path", capa | size -%}
+    <li class="sessao{% if forloop.first %} sessao--larga{% endif %}">
+      <a href="https://www.youtube.com/watch?v={{ v.id }}" target="_blank" rel="noopener">
+        <span class="sessao__capa">
+          {%- if tem_capa > 0 %}
+          <img src="{{ capa | relative_url }}" width="640" height="360" alt="" loading="lazy" decoding="async">
+          {%- else %}
+          <span class="sessao__letra" aria-hidden="true">{{ v.dur }}</span>
+          {%- endif %}
+        </span>
+        <span class="sessao__ver" aria-hidden="true">Assistir</span>
+        <span class="sessao__meta"><span>Vídeo</span><i> · </i><span>{{ v.dur }}</span></span>
+        <h3>{{ v.titulo }}</h3>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="adiante"><a class="seta" href="{{ '/videos/' | relative_url }}">Ver o catálogo do canal</a></p>
+</section>
+{%- endif %}
+{% include painel-redes.html %}
+</div>
+
+<!-- VI. DIÁRIO -->
+<section class="h-diario" id="diario" data-tom="claro" aria-labelledby="h-diario">
+  <header class="h-cab">
+    <p class="capitulo"><b>VI</b><span>Diário</span></p>
+    <h2 id="h-diario" data-linhas>Os últimos artigos</h2>
+  </header>
+  <div class="h-diario__grade">
+    <ol class="entradas">
+      {%- for post in site.posts limit: 4 %}
+      <li data-surge>
+        <a href="{{ post.url | relative_url }}">
+          <span class="rotulo"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time> · {{ post.categoria_label | default: "Diário" }}</span>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.resumo }}</p>
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+
+    <aside class="estante" aria-labelledby="h-estante">
+      <h3 class="rotulo" id="h-estante">Livro e colunas</h3>
+      <picture>
+        <source type="image/avif" srcset="{{ '/assets/img/forja/livro-900.avif' | relative_url }}">
+        <img src="{{ '/assets/img/forja/livro-900.webp' | relative_url }}" width="900" height="456" alt="Livro aberto e rolo de papiro esculpidos em mármore" loading="lazy" decoding="async">
+      </picture>
+      <div class="estante__item" data-surge>
+        <span class="rotulo">Livro · IBDT, 2025</span>
+        <a href="{{ '/publicacoes/' | relative_url }}"><b>{{ site.data.publicacoes.livro.titulo }}</b></a>
+      </div>
+      {%- for a in site.data.publicacoes.academicos limit: 1 %}
+      <div class="estante__item" data-surge>
+        <span class="rotulo">Artigo · {{ a.veiculo }}, {{ a.ano }}</span>
+        <a href="{{ a.url }}" target="_blank" rel="noopener"><b>{{ a.titulo }}</b></a>
+        <span class="estante__com">{{ a.autores }}</span>
+      </div>
+      {%- endfor %}
+      <div class="estante__item" data-surge>
+        <span class="rotulo">{{ n_colunas }} colunas no Migalhas · {{ site.data.publicacoes.conjur.size }} no ConJur</span>
+        <ul>
+          {%- for c in site.data.publicacoes.migalhas limit: 2 %}
+          <li><a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.titulo }}</a></li>
+          {%- endfor %}
+          {%- for c in site.data.publicacoes.conjur limit: 1 %}
+          <li><a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.titulo }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <a class="seta" href="{{ '/publicacoes/' | relative_url }}">Ver todas as publicações</a>
+    </aside>
+  </div>
+  <p class="adiante"><a class="seta" href="{{ '/diario/' | relative_url }}">Abrir o diário inteiro, com {{ site.posts.size }} entradas</a></p>
+</section>
+
+<!-- VII. QUEM ESCREVE E CONTATO -->
+<section class="fecho" id="sobre" data-tom="escuro" aria-labelledby="h-sobre">
+  <picture class="fecho__fundo">
+    <source type="image/avif" srcset="{{ '/assets/img/forja/brasa-900.avif' | relative_url }} 900w, {{ '/assets/img/forja/brasa-1672.avif' | relative_url }} 1672w" sizes="100vw">
+    <source type="image/webp" srcset="{{ '/assets/img/forja/brasa-900.webp' | relative_url }} 900w, {{ '/assets/img/forja/brasa-1672.webp' | relative_url }} 1672w" sizes="100vw">
+    <img src="{{ '/assets/img/forja/brasa-1672.webp' | relative_url }}" width="1672" height="941" alt="Braseiro de bronze com carvões acesos no escuro" loading="lazy" decoding="async">
+  </picture>
+  <div class="fecho__sobre">
+    <p class="capitulo"><b>VII</b><span>Quem escreve</span></p>
+    <h2 id="h-sobre" class="so-leitor">Sobre Rafael Maldonado Canesso</h2>
+    <p class="sobre__texto" data-linhas>Sou advogado tributarista e empresarial, e cuido da área tributária da Veiga Partners. Fiz o mestrado no IBDT, que virou livro em 2025, e hoje faço o doutorado em Direito Tributário na PUC-SP. Desde 2019 eu também gravo e escrevo sobre o que vou aprendendo, primeiro no YouTube, depois no Migalhas e agora aqui.</p>
+    <a class="seta" href="{{ '/sobre/' | relative_url }}">Ler a página Sobre</a>
+  </div>
+  <div class="fecho__contato" id="contato">
+    <p class="texto" data-surge>Se o assunto for útil para você, me conte em duas linhas o que a empresa faz e qual é a dúvida. Eu leio e respondo dizendo se pede uma conversa.</p>
+    {% include contato-botao.html origem="inicio" classe="chamada" botao="<span>Escrever</span> <span><em>para mim</em></span>" %}
+    <p class="nota">Abre o WhatsApp com a mensagem começada. Não precisa mandar documento agora.</p>
   </div>
 </section>
+
+{%- comment -%} Peso da primeira carga: as figuras de cerâmica e a procissão são máscaras de CSS, que o navegador baixa
+mesmo longe da tela. A classe .longe (posta no <head> pelo layout) segura as máscaras; aqui cada bloco a solta quando chega perto. {%- endcomment %}
+<script>(function(d){var r=d.documentElement,b=d.querySelectorAll('.is-home main .divisor, .is-home main .anfora');if(!('IntersectionObserver' in window)||!b.length){r.classList.remove('longe');return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('perto');o.unobserve(e.target)}})},{rootMargin:'1400px 0px'});b.forEach(function(x){o.observe(x)})})(document)</script>

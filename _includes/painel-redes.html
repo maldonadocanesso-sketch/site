@@ -1,0 +1,50 @@
+{%- comment -%}
+  Painel de redes: um cartão do próprio site para cada conta de _data/redes.yml.
+  Nenhum script de terceiro, nenhuma imagem de fora: o desenho de cada rede é um SVG de traço embutido aqui.
+  Funciona na home e em /videos/. Carrega o próprio CSS uma vez por página.
+
+  Uso: include painel-redes.html (com os parâmetros abaixo, todos opcionais)
+    limite   quantas contas mostrar, na ordem do arquivo (padrão: todas)
+    tipo     a chave de uma rede só, por exemplo "youtube" (padrão: todas)
+    titulo   o rótulo acima dos cartões (padrão "Onde eu publico"); "nao" esconde o rótulo
+    id       o id do rótulo (padrão "redes")
+{%- endcomment -%}
+{%- if painel_css != true -%}
+<link rel="stylesheet" href="{{ '/assets/css/painel.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{%- assign painel_css = true -%}
+{%- endif -%}
+{%- assign rd_limite = include.limite | default: 99 | plus: 0 -%}
+{%- assign rd_tipo = include.tipo | default: "" -%}
+{%- assign rd_titulo = include.titulo | default: "Onde eu publico" -%}
+{%- assign rd_id = include.id | default: "redes" -%}
+{%- if rd_tipo == "" -%}{%- assign rd_lista = site.data.redes -%}{%- else -%}{%- assign rd_lista = site.data.redes | where: "chave", rd_tipo -%}{%- endif -%}
+{%- assign rd_n = rd_lista.size -%}
+{%- if rd_n > rd_limite -%}{%- assign rd_n = rd_limite -%}{%- endif -%}
+<div class="pn pn-redes-bloco">
+  <h3 class="pn-rotulo pn-redes-titulo{% if rd_titulo == 'nao' %} pn-so-leitor{% endif %}" id="{{ rd_id }}">{% if rd_titulo == 'nao' %}Onde eu publico{% else %}{{ rd_titulo }}{% endif %}</h3>
+  <ul class="pn-redes" aria-labelledby="{{ rd_id }}" style="--pn-n: {{ rd_n }}">
+    {%- for r in rd_lista -%}
+    {%- if forloop.index <= rd_limite %}
+    <li><a class="pn-rede pn-rede--{{ r.chave }}" href="{{ r.url }}" target="_blank" rel="noopener me">
+      {%- if r.chave == "youtube" %}
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg>
+      {%- elsif r.chave == "linkedin" %}
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7.5 10.5v6M7.5 7.4v.1M11.5 16.5v-6m0 2.6c.4-1.6 1.5-2.6 2.9-2.6 1.6 0 2.4 1 2.4 2.9v3.1"/></svg>
+      {%- elsif r.chave == "instagram" %}
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.7v.1"/></svg>
+      {%- elsif r.chave == "tiktok" %}
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3M13.5 3.5c.3 2.6 1.9 4.2 4.5 4.5"/></svg>
+      {%- elsif r.chave == "migalhas" %}
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3.5h10.5L19 7v13.5H5zM15.5 3.5V7H19M8.5 11h7M8.5 14h7M8.5 17h4.5"/></svg>
+      {%- else %}
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.600 0 17M12 3.5c-2.6 2.4-2.6 14.600 0 17"/></svg>
+      {%- endif %}
+      <span class="pn-rotulo">{{ r.nome }}</span>
+      <b>{{ r.arroba }}</b>
+      <span class="pn-rede__o">{{ r.linha }}</span>
+      <span class="pn-so-leitor"> (abre em outra aba)</span>
+    </a></li>
+    {%- endif -%}
+    {%- endfor %}
+  </ul>
+</div>

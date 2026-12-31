@@ -19,7 +19,7 @@ categoria: doutorado   # doutorado | pratica | ideias
 categoria_label: "Doutorado"   # "Doutorado" | "Da prática" | "Ideias"
 resumo: "Uma frase-isca de até 200 caracteres, sem aspas internas."
 description: "O mesmo texto do resumo (ou versão de até 155 caracteres com o termo que a pessoa digitaria no Google). É o que aparece no resultado da busca."
-marca: "90 dias"   # 1 a 3 palavras curtas (um artigo de lei, um número, um prazo); guardado no post, o design v8 não mostra
+marca: "90 dias"   # 1 a 3 palavras curtas (um artigo de lei, um número, um prazo); vira o número grande no cabeçalho do artigo
 arte: jano   # a escultura do post, uma das chaves de _data/arte.yml (sem ela vale a da categoria)
 passo: precos   # o próximo passo no fim do texto, uma das chaves de _data/passos.yml (sem ela vale o da categoria)
 image: "/assets/img/og/slug-do-post.jpg"   # cartão de compartilhamento 1200x630, gerado por: node design/museu/cartoes.mjs slug-do-post
@@ -45,10 +45,10 @@ Todo post tem uma escultura. Escolher em `_data/arte.yml` a que conversa com o t
 - `_posts/` — as entradas do diário (o que cresce no dia a dia)
 - `_data/videos.yml` — catálogo dos 52 vídeos do canal em séries (a página /videos/ e a home leem daqui)
 - `_data/publicacoes.yml` — livro, artigos acadêmicos e colunas do Migalhas (página /publicacoes/)
-- `_layouts/`, `_includes/`, `assets/css/main.css` — o design (v8 "Catálogo", pedido pelo Rafael em 26/12/2026: a v7, toda escura e com escultura em todo bloco, ficou carregada; a v8 junta o índice sóbrio da v6 com a galeria da v7). Papel `#F6F2E9` e `#EDE6D7` para ler e procurar; noite `#0D0B09` só na abertura da home e no rodapé; bronze `#7A5819` em links e rótulos, ouro `#C9A55A` em fios. Títulos em Cormorant Garamond, leitura em Source Serif 4, sistema em Inter e JetBrains Mono para número, data e contagem. **Uma escultura por página**, em prancha no cabeçalho; a home tem o Hefesto, a da última entrada e as três miniaturas do temário. Não acrescentar escultura em lista nem em outra seção
-- `_data/arte.yml` — as esculturas (nome, legenda, texto alternativo); `assets/img/arte/` — os três recortes de cada uma; `_includes/prancha.html` — a escultura com legenda no cabeçalho; `_includes/obra.html` — o Hefesto da home; `design/museu/` — como criar obra e cartão novos. As esculturas são imagens geradas por IA, e o rodapé diz isso
+- `_layouts/`, `_includes/`, `assets/css/main.css` — o desenho (v9, repaginação de 31/12/2026). Está descrito na seção "Desenho", no fim deste arquivo, e em `design/sistema.md`
+- `_data/arte.yml` — as esculturas (nome, legenda, texto alternativo); `assets/img/arte/` — os três recortes de cada uma; `_includes/prancha.html` — a imagem do cabeçalho de cada página (a figura de cerâmica da seção e, sem ela, a escultura); `_includes/obra.html` — uma escultura em tela cheia; `design/museu/` — como criar obra e cartão novos. As esculturas são imagens geradas por IA, e o rodapé diz isso
 - `_includes/row.html` — a linha do índice, com o número da entrada (a primeira do diário é a 01 e o número não muda); `_includes/lista.html` — o índice de uma frente; `_includes/temario.html` — a barra Todas, Doutorado, Da prática, Ideias, com a contagem. `/diario/` agrupa as entradas por mês
-- `_includes/schema.html` — dados estruturados do autor (Person) e trilha do post; `_includes/author-box.html` — caixa "Quem escreve" no fim de cada post; `_includes/nav.html` — o menu (um lugar só)
+- `_includes/schema.html` — dados estruturados (WebSite, Person, BlogPosting e trilhas); `_includes/author-box.html` — caixa "Quem escreve" no fim de cada post; `_includes/nav.html` — o menu (um lugar só)
 - `assets/img/og-padrao.jpg` — imagem padrão de compartilhamento (home e seções); `assets/img/og/` — cartões por post
 
 ## Porta de entrada: passo, contato e ferramentas
@@ -65,7 +65,7 @@ Todo post tem uma escultura. Escolher em `_data/arte.yml` a que conversa com o t
 
 - Auditoria e fila de páginas em `design/seo.md`; mudança para domínio próprio em `design/migracao.md`; o método mensal está na skill `diretor-seo`.
 - Página de ferramenta leva `ferramenta: "Nome"` no front matter, que gera a trilha estruturada.
-- Título da home vem de `title` + `tagline` do `_config.yml`; cada seção tem `title` e `description` próprios no front matter.
+- O `<head>` é montado pelo `_layouts/default.html`, sem o `jekyll-seo-tag`: cada página tem `title` e `description` no front matter, o layout põe " | Rafael Canesso" no fim quando cabe em 60 letras e `seo_title` troca só o `<title>`. O nome do site nos dados estruturados é "Rafael Maldonado Canesso"; "Diário Tributário" é o nome da seção `/diario/`.
 - O `robots.txt` da raiz vale para o domínio inteiro. `CNAME` guarda o domínio: não apagar.
 - O sitemap fica em `/sitemap.xml`; propriedade antiga no Search Console desde 22/11/2026, na conta pessoal do Rafael (verificação: `googled03c1e71b6cf69a9.html`, não apagar). O `google2573b1e52d4b4e53.html` é de outra conta; também fica.
 - Páginas de seção: `diario/`, `doutorado/`, `pratica/`, `ideias/`, `videos/`, `publicacoes/`, `sobre/` — filtram posts por `categoria`
@@ -76,3 +76,17 @@ Todo post tem uma escultura. Escolher em `_data/arte.yml` a que conversa com o t
 - Mestre IBDT (orientadora Profa. Dra. Martha Toribio Leão); dissertação publicada IBDT 2025: "Tributação sobre lucros e dividendos: uma análise comparada entre os métodos de integração no Chile e no Brasil"
 - Artigo: Leão & Canesso, Revista de Direito Tributário da APET n. 53, 2026
 - Head of Tax, Veiga Partners; canal @rafaelmaldonadocanesso (52 vídeos); 14 colunas no Migalhas
+
+## Desenho (v9, pedido pelo Rafael em 31/12/2026)
+
+Ele viu três protótipos (`design/prototipos/`) e escolheu dois. A **Forja** é a base e a página inicial, mais séria: noite `#0B0A09`, osso `#EDE8DF` e uma cor de brasa, `#E2581E`, com escultura de mármore no escuro. O **Ático** é a segunda voz: cerâmica de figuras negras, terracota `#CF5F38`, verniz `#14110F`, engobe `#ECE2CE` e friso de meandro. O manual completo é `design/sistema.md`.
+
+- **Onde entra cada um.** Forja: página inicial, menu, rodapé, página de vídeos e o fecho de cada artigo (a escultura do post com o próximo passo). Ático: cabeçalho das páginas internas, seção de atuação com a ânfora, divisores, friso de progresso sob o menu, página 404 e estado vazio. Texto longo sempre em fundo de osso, com coluna de 68 caracteres.
+- **Letra.** Três famílias, hospedadas em `assets/fonts/` (licença na mesma pasta): Instrument Serif nos títulos, Spectral na leitura e Sofia Sans Extra Condensed nos rótulos em caixa alta. Nada de Google Fonts nem de outro recurso de terceiro na carga da página.
+- **Arquivos.** `assets/css/main.css` (todas as páginas, em `@layer`), `assets/css/home.css` (só a inicial, pedido por `css: home` no front matter), `assets/css/anfora.css` (figuras, frisos e ânfora, importado pelo `main.css`), `assets/css/painel.css` (vídeos e redes). `assets/js/site.js` em todas as páginas; `assets/js/home.js`, `cena.js` e o GSAP de `assets/js/vendor/` só na inicial.
+- **Página inicial.** `index.html` não tem lista escrita à mão: lê `_data/ferramentas.yml`, `_data/atuacao.yml` (as seis áreas, com o endereço `/atuacao/<slug>/`), `_data/ultimos.yml` (vídeos, com queda para `_data/videos.yml`), `_data/redes.yml`, `_data/publicacoes.yml` e os posts. A Selic gigante usa `ferramentas/selic/taxas.js` e `conta.js`, os mesmos da calculadora.
+- **Menu.** Atuação, Ferramentas, Diário, Vídeos, Sobre e Contato, em `_includes/nav.html`. Doutorado, Prática, Ideias e Publicações continuam com endereço e ficam no rodapé (`_includes/rodape.html`).
+- **Imagem.** Escultura de mármore só em parede escura; figura de cerâmica (`_data/figuras.yml`, `_includes/figura.html`) só sobre argila, engobe ou verniz. O cabeçalho de cada seção mostra a figura cuja `secao` é o `nav` da página. No artigo, o `marca` do front matter vira número grande no cabeçalho e o `arte` aparece no fecho. As esculturas e as figuras são imagens feitas por IA, e o rodapé diz isso.
+- **Páginas novas.** Use `layout: pagina` (texto) ou `layout: ferramenta` (conta), ou escreva `header.cabeca` à mão como as páginas antigas. As classes das contas (`conta`, `campos`, `campo`, `em-reais`, `opcoes`, `resultado`, `inteira`, `numero`, `menor`, `nota`) e os nomes antigos de variável (`--papel`, `--linha`, `--tinta`, `--bronze`, `--titulo`, `--leitura`, `--sistema`, `--arquivo`) continuam valendo.
+- **Movimento.** CSS para todos (transição entre páginas, friso de progresso, revelação por rolagem), GSAP só na inicial, WebGL só em tela larga e depois do `load`. Tudo respeita `prefers-reduced-motion`, e a página fica inteira sem JavaScript.
+- **Conferir.** `python design/ferramentas/previa.py design/_previa-base`, servir a pasta na porta 8763 e rodar, de `design/capturas-base/`: `auditoria.mjs` (todas as páginas em dois tamanhos: largura, console, contraste, JSON-LD, links), `comportamento.mjs` (as quatro contas, `?de=`, foco, sem JavaScript), `peso.mjs` (peso contra o orçamento), `confere_html.py` e `refaz.sh` (refaz as capturas de referência, que ficam na mesma pasta). Os comandos completos estão na seção 7 do `design/sistema.md`.

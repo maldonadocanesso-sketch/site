@@ -105,8 +105,22 @@ class Site:
         if n == 'default': return r[0] if v in (None, False, '') else v
         if n == 'append': return t + str(r[0])
         if n == 'remove': return t.replace(r[0], '')
+        if n == 'remove_first': return t.replace(r[0], '', 1)
+        if n == 'strip': return t.strip()
+        if n == 'downcase': return t.lower()
+        if n == 'upcase': return t.upper()
+        if n == 'capitalize': return t[:1].upper() + t[1:].lower()
+        if n == 'first': return (v[0] if v else None) if isinstance(v, list) else None
+        if n == 'join': return str(r[0] if r else ' ').join(str(x) for x in (v or []))
+        if n == 'at_most': return min(v, r[0])
+        if n == 'times': return int(v or 0) * r[0]
+        if n == 'strip_newlines': return t.replace('\n', '')
+        if n == 'date_to_xmlschema' and isinstance(v, str): return v
         if n == 'replace': return t.replace(r[0], r[1])
-        if n == 'split': return t.split(r[0]) if t else []
+        if n == 'split':  # como no Ruby: os vazios do fim caem
+            ps = t.split(r[0]) if t else []
+            while ps and ps[-1] == '': ps.pop()
+            return ps
         if n == 'last': return v[-1] if v else None
         if n == 'size': return len(v or [])
         if n == 'plus': return int(v or 0) + r[0]
@@ -120,12 +134,15 @@ class Site:
         if n == 'escape': return html.escape(t)
         if n == 'strip_html': return re.sub(r'<[^>]+>', '', t)
         if n == 'truncatewords': p = t.split(); return ' '.join(p[:r[0]]) + ('...' if len(p) > r[0] else '')
-        if n == 'where': return [x for x in v if x.get(r[0]) == r[1]]
+        if n == 'where': return [x for x in (v or []) if x.get(r[0]) == r[1]]
         if n == 'group_by_exp':
             g = {}
             for x in v: g.setdefault(str(s.valor(r[1], {**a, r[0]: x})), []).append(x)
             return [{'name': k, 'items': i} for k, i in g.items()]
-        if n == 'date': return str(int(v.timestamp())) if r[0] == '%s' else v.strftime(r[0])
+        if n == 'date':
+            if isinstance(v, str): v = datetime.datetime.fromisoformat(v.replace('Z', '+00:00'))
+            if isinstance(v, datetime.date) and not isinstance(v, datetime.datetime): v = datetime.datetime(v.year, v.month, v.day)
+            return str(int(v.timestamp())) if r[0] == '%s' else v.strftime(r[0])
         if n == 'date_to_xmlschema': return v.isoformat()
         raise SystemExit('filtro sem suporte: ' + n)
 
@@ -150,9 +167,12 @@ class Site:
                     if c is None or s.cond(c, a): o.append(s.render(corpo, a)); break
             elif n[0] == 'for':
                 m = re.match(r'(\w+) in ([\w.\[\]"-]+)(.*)', n[1]); l = s.atomo(m[2], a) or []
+                if isinstance(l, dict): l = [[k, v] for k, v in l.items()]
+                fora = a.get('forloop')
                 op = dict(re.findall(r'(offset|limit):\s*(\d+)', m[3])); i0 = int(op.get('offset', 0)); l = l[i0:i0 + int(op.get('limit', len(l)))]
                 for i, x in enumerate(l):
-                    a[m[1]] = x; a['forloop'] = dict(index=i + 1, index0=i, first=i == 0, last=i == len(l) - 1); o.append(s.render(n[2], a))
+                    a[m[1]] = x; a['forloop'] = dict(index=i + 1, index0=i, first=i == 0, last=i == len(l) - 1, length=len(l)); o.append(s.render(n[2], a))
+                a['forloop'] = fora
             elif n[0] == 'include':
                 arq, _, r = n[1].partition(' ')
                 par = {k: s.atomo(v, a) for k, v in re.findall(r'(\w+)=("[^"]*"|\'[^\']*\'|[\w.]+)', r)}
@@ -214,9 +234,11 @@ def main():
     arg = sys.argv[1:]; op = {arg[i]: arg[i + 1] for i in range(1, len(arg) - 1, 2)}
     s = Site(op.get('--base'), op.get('--url')); saida = pathlib.Path(arg[0]) / s.cfg['baseurl'].strip('/'); n = 0
     saida.mkdir(parents=True, exist_ok=True)
-    for p in RAIZ.rglob('*'):
+    arquivos = [p for p in RAIZ.rglob('*') if p.is_file() and p.relative_to(RAIZ).parts[0] not in FORA and not p.relative_to(RAIZ).parts[0].startswith('.')]
+    # site.static_files, para o layout poder perguntar se um arquivo existe (só o campo path)
+    s.cfg['static_files'] = [{'path': '/' + p.relative_to(RAIZ).as_posix()} for p in arquivos if p.suffix not in ('.html', '.md', '.xml')]
+    for p in arquivos:
         r = p.relative_to(RAIZ)
-        if r.parts[0] in FORA or not p.is_file(): continue
         d = saida / r; d.parent.mkdir(parents=True, exist_ok=True)
         fm, corpo = frente(ler(p)) if p.suffix in ('.html', '.xml', '.txt', '.json') else (None, '')
         if fm is None: shutil.copyfile(p, d); continue

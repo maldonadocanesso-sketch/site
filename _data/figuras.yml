@@ -1,0 +1,153 @@
+# Figuras do Ático: ilustrações no traço da cerâmica de figuras negras, criadas por IA (o rodapé do site avisa).
+# Cada figura é uma máscara de uma cor só, em assets/img/atico/<arquivo>-<largura>.webp e <arquivo>-<pequena>.webp.
+# Uso: {% include figura.html chave="atena" tinta="verniz" %}. Tinta: verniz (preto, sobre terracota ou papel)
+# ou argila (terracota, sobre preto). Como criar ou refazer uma figura: design/atico/LEIA-ME.md.
+# largura e altura são as do arquivo grande; quem imprime os números é o design/atico/recorta.py.
+
+# ---- uma figura por seção do site ----
+hefesto:
+  arquivo: hefesto
+  largura: 1200
+  altura: 1176
+  pequena: 600
+  secao: ferramentas
+  alt: "Hefesto sentado à bigorna, de martelo erguido, diante da fornalha acesa, com um elmo e um escudo prontos no chão."
+  legenda: "Hefesto na forja"
+escriba:
+  arquivo: escriba
+  largura: 631
+  altura: 937
+  pequena: 315
+  secao: diario
+  alt: "Escriba sentado em um banco dobrável, escrevendo com o estilete em uma tabuinha de cera apoiada nos joelhos."
+  legenda: "O escriba e a tabuinha de cera"
+ator:
+  arquivo: ator
+  largura: 638
+  altura: 1066
+  pequena: 319
+  secao: videos
+  alt: "Ator de pé, de túnica longa, segura à sua frente a máscara da tragédia; a máscara da comédia espera sobre um banco."
+  legenda: "O ator e as duas máscaras"
+atena:
+  arquivo: atena
+  largura: 760
+  altura: 1443
+  pequena: 380
+  secao: sobre
+  alt: "Atena de pé, com elmo de crista alta, lança e escudo com um ramo de oliveira; a coruja pousada no chão, ao lado."
+  legenda: "Atena e a coruja"
+hermes:
+  arquivo: hermes
+  largura: 960
+  altura: 797
+  pequena: 480
+  secao: contato
+  alt: "Hermes corre de chapéu de aba larga, capa ao vento e sandálias aladas, com o caduceu em uma mão e um rolo estendido na outra."
+  legenda: "Hermes, o mensageiro"
+assembleia:
+  arquivo: assembleia
+  largura: 1200
+  altura: 495
+  pequena: 600
+  secao: atuacao
+  alt: "Assembleia: um orador fala de cima de um degrau de pedra a cinco cidadãos, dois sentados e três de pé; um deles ergue a mão."
+  legenda: "A assembleia"
+leitor:
+  arquivo: leitor
+  largura: 800
+  altura: 874
+  pequena: 400
+  secao: publicacoes
+  alt: "Homem de barba, sentado em uma cadeira de encosto alto, lê um rolo aberto nas duas mãos; ao lado, um cesto com outros três rolos."
+  legenda: "O leitor e o cesto de rolos"
+filosofo:
+  arquivo: filosofo
+  largura: 960
+  altura: 785
+  pequena: 480
+  secao: doutorado
+  alt: "Um velho filósofo traça no chão, com a ponta do cajado, um círculo e um triângulo; um aluno observa, com a tabuinha debaixo do braço."
+  legenda: "O filósofo e o aluno"
+temis:
+  arquivo: temis
+  largura: 720
+  altura: 1069
+  pequena: 360
+  secao: pratica
+  alt: "Têmis de pé, de vestido longo pregueado, segura a balança de dois pratos vazios em uma mão e o cetro na outra, de olhos abertos."
+  legenda: "Têmis e a balança"
+prometeu:
+  arquivo: prometeu
+  largura: 779
+  altura: 1066
+  pequena: 389
+  secao: ideias
+  alt: "Prometeu avança a passos largos e olha para trás, levando o fogo aceso na ponta de um talo de funcho."
+  legenda: "Prometeu leva o fogo"
+sisifo:
+  arquivo: sisifo
+  largura: 960
+  altura: 664
+  pequena: 480
+  secao: "404"
+  alt: "Sísifo, curvado, empurra com as duas mãos uma pedra bruta, maior do que ele, encosta acima."
+  legenda: "Sísifo e a pedra"
+coruja:
+  arquivo: coruja
+  largura: 420
+  altura: 492
+  pequena: 210
+  secao: avulsa
+  alt: "Coruja de frente, de olhos redondos, com um ramo de oliveira ao lado."
+  legenda: "A coruja de Atena"
+
+# ---- as seis cenas da ânfora, uma por área de atuação (lado A: as três primeiras; lado B: as três últimas) ----
+cena-execucao:
+  arquivo: cena-execucao
+  largura: 452
+  altura: 419
+  pequena: 226
+  area: "Execução fiscal e dívida ativa"
+  alt: "Dois homens a caminho do tesouro: um leva uma pilha de tigelas, o outro carrega um saco nas costas."
+  legenda: "A caminho do tesouro"
+cena-acordo:
+  arquivo: cena-acordo
+  largura: 561
+  altura: 420
+  pequena: 280
+  area: "Acordo com a PGFN e com o Estado"
+  alt: "Dois homens sentados frente a frente em bancos dobráveis; um fala de mão aberta, o outro ouve apoiado no cajado."
+  legenda: "A conversa"
+cena-autuacao:
+  arquivo: cena-autuacao
+  largura: 319
+  altura: 415
+  pequena: 159
+  area: "Autuação e processo administrativo"
+  alt: "Homem de barba sentado em um banco dobrável, de cajado na mão, na postura de quem examina e julga."
+  legenda: "O juiz sentado"
+cena-lucros:
+  arquivo: cena-lucros
+  largura: 580
+  altura: 418
+  pequena: 290
+  area: "Lucros, dividendos e reorganização societária"
+  alt: "Navio mercante de vela aberta e remos, com o timoneiro na popa e dois golfinhos saltando à frente."
+  legenda: "O navio mercante"
+cena-sucessao:
+  arquivo: cena-sucessao
+  largura: 916
+  altura: 401
+  pequena: 458
+  area: "Holding, sucessão e ITCMD"
+  alt: "Um velho curvado, apoiado no cajado, e um jovem que conduz um boi pela corda."
+  legenda: "O velho, o jovem e o boi"
+cena-reforma:
+  arquivo: cena-reforma
+  largura: 640
+  altura: 371
+  pequena: 320
+  area: "Reforma tributária na empresa"
+  alt: "Oficina de cerâmica: o oleiro, sentado, dá nova forma a uma ânfora no torno, que o ajudante agachado faz girar."
+  legenda: "O oleiro refaz a ânfora"

@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{%- comment -%}
+Página interna de texto. Front matter: title, h1 (o título com <em>, se for diferente do title), rotulo, lede,
+trilha, arte, figura, revisado_em, passo (chave de _data/passos.yml; sem ela a página termina no texto).
+{%- endcomment -%}
+{% include cabecalho-pagina.html rotulo=page.rotulo trilha=page.trilha titulo=page.h1 lede=page.lede arte=page.arte figura=page.figura %}
+<div class="prose">
+{{ content }}
+</div>
+{%- if page.passo %}
+<div class="list-wrap wrap"><div class="inner">
+  {% include proximo-passo.html %}
+</div></div>
+{%- endif %}

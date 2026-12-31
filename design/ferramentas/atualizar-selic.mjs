@@ -10,6 +10,7 @@ for (const { data, valor } of serie) (anos[data.slice(6)] ??= []).push(Math.roun
 Object.entries(anos).forEach(([a, v], i, t) => { if (v.length !== 12 && i < t.length - 1) throw new Error('ano incompleto: ' + a); });
 writeFileSync('ferramentas/selic/taxas.js', `/* Selic acumulada no mês, série 4390 do SGS do Banco Central, em centésimos de ponto percentual (107 = 1,07%), de janeiro a dezembro.
    Gravado em ${br(hoje)} por design/ferramentas/atualizar-selic.mjs. Só meses fechados. Não editar à mão. */
+var SELIC_GRAVADO = '${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}';   /* dia da extração, gravado na planilha da memória (exportar.js) */
 var SELIC_TAXAS = {
 ${Object.entries(anos).map(([a, v]) => `  ${a}: [${v.join(', ')}]`).join(',\n')}
 };

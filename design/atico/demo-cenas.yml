@@ -1,0 +1,26 @@
+# Só para a página de demonstração. Os textos vieram do protótipo Ático e são provisórios:
+# a lista de verdade é de quem monta a página de atuação.
+- titulo: "Execução fiscal e dívida ativa"
+  url: "/atuacao/execucao-fiscal-e-divida-ativa/"
+  figura: cena-execucao
+  texto: "A citação chegou, ou o nome da empresa apareceu na dívida ativa. Eu leio o processo inteiro, confiro o prazo e a prescrição e digo quais caminhos a lei prevê para aquele caso."
+- titulo: "Acordo com a PGFN e com o Estado"
+  url: "/atuacao/acordo-com-a-pgfn-e-com-o-estado/"
+  figura: cena-acordo
+  texto: "Cada edital de transação tem entrada, número de parcelas e limite de desconto próprios, e tudo muda conforme a dívida. Eu faço essa conta com você antes da adesão e acompanho o pedido até a resposta."
+- titulo: "Autuação e processo administrativo"
+  url: "/atuacao/autuacao-e-processo-administrativo/"
+  figura: cena-autuacao
+  texto: "O prazo para responder a um auto de infração é curto e começa no dia da ciência. Eu cuido da impugnação e dos recursos, na esfera federal e na estadual."
+- titulo: "Lucros, dividendos e reorganização societária"
+  url: "/atuacao/lucros-dividendos-e-reorganizacao-societaria/"
+  figura: cena-lucros
+  texto: "Desde a Lei 15.270/2025, o lucro distribuído acima de R$ 50 mil no mês, por sócio, sofre retenção. Foi o tema do meu mestrado, e eu reviso com você a distribuição e o desenho das empresas."
+- titulo: "Holding, sucessão e ITCMD"
+  url: "/atuacao/holding-sucessao-e-itcmd/"
+  figura: cena-sucessao
+  texto: "Holding familiar resolve alguns problemas e cria outros. Antes de qualquer escritura, eu ponho lado a lado o ITCMD e o imposto de renda com a holding e sem ela, para a família decidir com os números na mão."
+- titulo: "Reforma tributária na empresa"
+  url: "/atuacao/reforma-tributaria-na-empresa/"
+  figura: cena-reforma
+  texto: "O IBS e a CBS mexem no preço e no caixa da empresa. Eu reviso com a sua equipe a tabela de preços, os contratos de prazo longo e o crédito sobre o estoque."

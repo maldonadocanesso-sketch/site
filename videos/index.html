@@ -1,43 +1,138 @@
 ---
 layout: default
 title: "Vídeos de direito tributário"
-description: "Os 52 vídeos do canal de Rafael Maldonado Canesso: CTN comentado, peças da 2ª Fase da OAB, cálculo pela SELIC, honorários e prática do contencioso tributário."
+description: "Os vídeos do canal de Rafael Maldonado Canesso: os mais recentes sobre a reforma tributária, o CTN comentado, as peças da 2ª Fase da OAB e o cálculo pela Selic."
 nav: videos
 ---
-<header class="cabeca wrap">
-  <div class="inner">
-    <div class="cabeca-texto">
-      <p class="placa">O canal</p>
-      <h1>Vídeos de <em>direito tributário</em></h1>
-      <p class="lede">São 52 vídeos de estudos em direito tributário, todos gratuitos: cursos completos, peças da 2ª Fase da OAB, o CTN comentado artigo por artigo e a prática do contencioso.</p>
-      <p class="acoes"><a class="botao cheio" href="{{ site.youtube_channel }}" target="_blank" rel="noopener">Inscrever-se no canal</a></p>
-    </div>
-    {% include prancha.html arte="mascara" %}
+{%- assign vd_longos = site.data.ultimos.videos | where: "tipo", "longo" -%}
+{%- assign vd_shorts = site.data.ultimos.videos | where: "tipo", "short" -%}
+{%- assign vd_destaque = vd_longos.first -%}
+{%- assign vd_total = 0 -%}
+{%- for serie in site.data.videos.series -%}{%- assign vd_total = vd_total | plus: serie.videos.size -%}{%- endfor -%}
+<link rel="stylesheet" href="{{ '/assets/css/painel.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{%- assign painel_css = true %}
+<div class="pn-pagina">
+
+<header class="pn pn-abre">
+  <p class="pn-capitulo"><span>O canal</span></p>
+  <h1>Vídeos de <em>direito tributário</em></h1>
+  <div class="pn-abre__texto">
+    <p class="pn-texto">Eu gravo de dois jeitos. O vídeo de um minuto responde uma pergunta só, como a do Pix em 2027. A aula longa abre a lei e faz a conta com você, e a do aluguel tem 14 minutos e meio.</p>
+    <p class="pn-texto">Você assiste sem cadastro. A capa de cada vídeo fica guardada neste site, então o YouTube só é chamado quando você clica em assistir.</p>
+    <p class="pn-acoes"><a class="pn-botao" href="{{ site.youtube_channel }}" target="_blank" rel="noopener me">Abrir o canal no YouTube</a></p>
   </div>
 </header>
 
-<div class="list-wrap wrap"><div class="inner">
-  <div class="video-embed">
-    <iframe src="https://www.youtube-nocookie.com/embed/lZEQBtGzAV8" title="Atualizar valores pela SELIC, fácil e rápido" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-  </div>
-  <p class="nota">A conta deste vídeo, com as taxas de hoje, está na <a href="{{ '/ferramentas/selic/' | relative_url }}">calculadora da Selic</a>.</p>
-
-  {% for serie in site.data.videos.series %}
-  <div class="video-series-block">
-    <h2 class="video-series-title">{{ serie.nome }}</h2>
-    <p class="video-series-desc">{{ serie.desc }}</p>
-    <div class="video-grid">
-      {% for v in serie.videos %}
-      <a class="video-card" href="https://www.youtube.com/watch?v={{ v.id }}" target="_blank" rel="noopener">
-        <div class="video-thumb">
-          <img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
-          <span class="video-dur">{{ v.dur }}</span>
-        </div>
-        <h3>{{ v.titulo }}</h3>
-      </a>
-      {% endfor %}
+{%- if vd_destaque %}
+<section class="pn pn-faixa" id="em-cartaz" aria-labelledby="em-cartaz-t">
+  <p class="pn-capitulo"><b>I</b><span id="em-cartaz-t">Em cartaz</span></p>
+  <div class="pn-destaque">
+    <div class="pn-sessao pn-sessao--larga">
+      {% include yt-fachada.html v=vd_destaque porte="grande" nivel="h2" %}
+    </div>
+    <div class="pn-destaque__lado">
+      {%- if vd_destaque.resumo != "" %}
+      <p class="pn-texto">{{ vd_destaque.resumo | escape }}</p>
+      {%- endif %}
+      <p class="pn-nota">Este é o vídeo longo mais recente do canal. A lista se atualiza sozinha uma vez por dia.</p>
     </div>
   </div>
-  {% endfor %}
+</section>
+{%- endif %}
+
+{%- if vd_shorts.size > 0 %}
+<section class="pn pn-faixa" id="curtos" aria-labelledby="curtos-t">
+  <div class="pn-dupla">
+    <div class="pn-dupla__texto">
+      <p class="pn-capitulo"><b>II</b><span>Vídeos curtos</span></p>
+      <h2 id="curtos-t">Uma pergunta <em>por minuto</em></h2>
+      <p class="pn-texto">Cada vídeo curto responde uma pergunta que você já ouviu por aí. Quando o assunto pede o texto da lei, o artigo completo fica ligado logo abaixo do cartão.</p>
+    </div>
+    {% include painel-videos.html tipo="short" limite=6 %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if vd_longos.size > 1 %}
+<section class="pn pn-faixa" id="longos" aria-labelledby="longos-t">
+  <div class="pn-tripla">
+    <div class="pn-tripla__cabeca">
+      <div>
+        <p class="pn-capitulo"><b>III</b><span>Vídeos longos</span></p>
+        <h2 id="longos-t" style="margin-top: clamp(18px, 2.4vw, 34px)">Com a lei <em>aberta na mesa</em></h2>
+      </div>
+      <p class="pn-texto">Aqui ficam as aulas mais recentes. As mais antigas estão no catálogo, logo abaixo, separadas por série.</p>
+    </div>
+    {% include painel-videos.html tipo="longo" limite=3 pula=1 %}
+  </div>
+</section>
+{%- endif %}
+
+<section class="pn pn-catalogo" id="catalogo" aria-labelledby="catalogo-t">
+  <span class="pn-friso" aria-hidden="true"></span>
+  <div class="pn-catalogo__miolo">
+    <div class="pn-tripla__cabeca">
+      <div>
+        <p class="pn-capitulo"><b>IV</b><span>Catálogo</span></p>
+        <h2 id="catalogo-t" style="margin-top: clamp(18px, 2.4vw, 34px)">As séries <em>do canal</em></h2>
+      </div>
+      <p class="pn-texto">São {{ vd_total }} vídeos em {{ site.data.videos.series.size }} séries. Clique em um título e o vídeo abre aqui mesmo, sem sair da página.</p>
+    </div>
+    <div class="pn-series">
+      {%- for serie in site.data.videos.series %}
+      <section class="pn-serie" aria-labelledby="serie-{{ forloop.index }}">
+        <p class="pn-serie__num">Série {{ forloop.index }} · {{ serie.videos.size }} vídeos</p>
+        <h3 id="serie-{{ forloop.index }}">{{ serie.nome | replace: " — ", ", " }}</h3>
+        <p class="pn-serie__desc">{{ serie.desc | replace: " — ", ", " }}</p>
+        <ol class="pn-programa">
+          {%- for v in serie.videos %}
+          {%- assign vd_t = v.titulo | replace: " — ", ", " %}
+          <li><a href="https://www.youtube.com/watch?v={{ v.id }}" target="_blank" rel="noopener" data-yt="{{ v.id }}" data-yt-titulo="{{ vd_t | escape }}"><span class="pn-programa__t">{{ vd_t }}</span><span class="pn-programa__d"><span class="pn-so-leitor">duração </span>{{ v.dur }}</span></a></li>
+          {%- endfor %}
+        </ol>
+      </section>
+      {%- endfor %}
+    </div>
+    <p class="pn-catalogo__pe"><a class="pn-seta" href="{{ '/ferramentas/selic/' | relative_url }}">A conta do vídeo da Selic, com as taxas de hoje</a></p>
+  </div>
+</section>
+
+{% include painel-redes.html %}
+
 </div>
-</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": "{{ '/videos/' | absolute_url }}#ultimos",
+  "name": "Últimos vídeos do canal de Rafael Maldonado Canesso",
+  "itemListElement": [
+    {%- assign vd_n = 0 -%}
+    {%- for v in site.data.ultimos.videos -%}
+    {%- if v.resumo != "" and v.miniatura and v.data and v.embed -%}
+    {%- if vd_n > 0 %},{% endif -%}
+    {%- assign vd_n = vd_n | plus: 1 %}
+    {
+      "@type": "ListItem",
+      "position": {{ vd_n }},
+      "item": {
+        "@type": "VideoObject",
+        "name": {{ v.titulo | jsonify | replace: "</", "<\/" }},
+        "description": {{ v.resumo | jsonify | replace: "</", "<\/" }},
+        "thumbnailUrl": [{{ v.miniatura | absolute_url | jsonify }}],
+        "uploadDate": {{ v.data | jsonify }},
+        {%- if v.iso %}
+        "duration": {{ v.iso | jsonify }},
+        {%- endif %}
+        "embedUrl": {{ v.embed | jsonify }},
+        "url": {{ v.link | jsonify }},
+        "inLanguage": "pt-BR",
+        "author": { "@id": "{{ '/sobre/' | absolute_url }}#rafael" }
+      }
+    }
+    {%- endif -%}
+    {%- endfor %}
+  ]
+}
+</script>

@@ -1,62 +1,127 @@
-{%- comment -%} Dados estruturados: autor (Person) em todas as páginas e trilha (BreadcrumbList) nos posts e nas ferramentas {%- endcomment -%}
+{%- comment -%}
+Dados estruturados, em um bloco só por página (relatório 15 da pesquisa):
+  WebSite e Person em todas as páginas, com os mesmos @id; a versão longa do Person e o ProfilePage em /sobre/;
+  WebPage na página inicial; BlogPosting e trilha nos posts; trilha nas ferramentas (front matter ferramenta: "Nome")
+  e nas outras páginas internas. Sem LegalService e sem FAQPage, de propósito.
+{%- endcomment -%}
+{%- assign sc_raiz = '/' | absolute_url -%}
+{%- assign sc_sobre = '/sobre/' | absolute_url -%}
+{%- assign sc_url = page.url | replace: "index.html", "" | absolute_url -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "{{ '/sobre/' | absolute_url }}#rafael",
-  "name": "Rafael Maldonado Canesso",
-  "alternateName": "Rafael Canesso",
-  "url": "{{ '/sobre/' | absolute_url }}",
-  "jobTitle": "Advogado tributarista",
-  "description": "Advogado tributarista, Head of Tax da Veiga Partners, mestre pelo IBDT e doutorando em Direito Tributário na PUC-SP.",
-  "worksFor": { "@type": "Organization", "name": "Veiga Partners" },
-  "alumniOf": [
-    { "@type": "CollegeOrUniversity", "name": "Pontifícia Universidade Católica de São Paulo (PUC-SP)" },
-    { "@type": "EducationalOrganization", "name": "Instituto Brasileiro de Direito Tributário (IBDT)" }
-  ],
-  "knowsAbout": ["Direito tributário", "Tributação da renda", "Tributação de lucros e dividendos", "Imposto de renda", "Contencioso tributário"],
-  "sameAs": [
-    "{{ site.youtube_channel }}",
-    "{{ site.migalhas_author }}",
-    "https://www.linkedin.com/in/rafael-maldonado-canesso-8198a0201/",
-    "https://revistas.apet.org.br/index.php/rdta/article/view/825"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ sc_raiz }}#site",
+      "url": "{{ sc_raiz }}",
+      "name": "Rafael Maldonado Canesso",
+      "alternateName": ["Rafael Canesso", "Diário Tributário"],
+      "description": "Análises, calculadoras e vídeos de direito tributário, por Rafael Maldonado Canesso, advogado tributarista.",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "{{ sc_sobre }}#rafael" }
+    },
+    {
+      "@type": "Person",
+      "@id": "{{ sc_sobre }}#rafael",
+      "name": "Rafael Maldonado Canesso",
+      "alternateName": "Rafael Canesso",
+      "url": "{{ sc_sobre }}",
+      "jobTitle": "Advogado tributarista",
+      "description": "Advogado tributarista e empresarial, mestre pelo IBDT e doutorando em Direito Tributário na PUC-SP. Head of Tax da Veiga Partners.",
+      "identifier": { "@type": "PropertyValue", "propertyID": "OAB/SP", "value": "462.853" },
+      "worksFor": { "@type": "Organization", "name": "Veiga Partners" },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "Pontifícia Universidade Católica de São Paulo (PUC-SP)" },
+        { "@type": "EducationalOrganization", "name": "Instituto Brasileiro de Direito Tributário (IBDT)" }
+      ],
+      {%- if page.nav == 'sobre' %}
+      "hasCredential": [
+        { "@type": "EducationalOccupationalCredential", "name": "Mestrado em Direito Tributário Internacional e Comparado", "credentialCategory": "degree", "educationalLevel": "Mestrado", "recognizedBy": { "@type": "EducationalOrganization", "name": "Instituto Brasileiro de Direito Tributário (IBDT)" } },
+        { "@type": "EducationalOccupationalCredential", "name": "Inscrição na Ordem dos Advogados do Brasil, Seção de São Paulo, nº 462.853", "credentialCategory": "license", "recognizedBy": { "@type": "Organization", "name": "Ordem dos Advogados do Brasil, Seção de São Paulo" } }
+      ],
+      "knowsLanguage": "pt-BR",
+      {%- endif %}
+      "knowsAbout": ["Direito tributário", "Reforma tributária do consumo", "Tributação da renda e dos dividendos", "Contencioso tributário", "Direito empresarial"],
+      "sameAs": [
+        "{{ site.youtube_channel }}",
+        "{{ site.migalhas_author }}",
+        "https://www.linkedin.com/in/rafael-maldonado-canesso-8198a0201/",
+        "https://www.instagram.com/canesso.tributario/",
+        "https://www.tiktok.com/@canesso.tributario",
+        "https://revistas.apet.org.br/index.php/rdta/article/view/825"
+      ]
+    }
+    {%- if page.url == '/' %},
+    {
+      "@type": "WebPage",
+      "@id": "{{ sc_raiz }}#pagina",
+      "url": "{{ sc_raiz }}",
+      "name": {{ page.title | jsonify }},
+      "inLanguage": "pt-BR",
+      "isPartOf": { "@id": "{{ sc_raiz }}#site" },
+      "about": { "@id": "{{ sc_sobre }}#rafael" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "{{ page.image | default: '/assets/img/og-padrao.jpg' | absolute_url }}", "width": 1200, "height": 630 }
+    }
+    {%- elsif page.nav == 'sobre' %},
+    {
+      "@type": "ProfilePage",
+      "@id": "{{ sc_sobre }}#perfil",
+      "url": "{{ sc_sobre }}",
+      "name": "Rafael Maldonado Canesso, advogado tributarista",
+      "inLanguage": "pt-BR",
+      "isPartOf": { "@id": "{{ sc_raiz }}#site" },
+      "mainEntity": { "@id": "{{ sc_sobre }}#rafael" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "{{ sc_raiz }}" },
+        { "@type": "ListItem", "position": 2, "name": "Sobre" }
+      ]
+    }
+    {%- elsif page.layout == 'post' %},
+    {
+      "@type": "BlogPosting",
+      "@id": "{{ sc_url }}#artigo",
+      "mainEntityOfPage": "{{ sc_url }}",
+      "headline": {{ page.title | jsonify }},
+      "description": {{ page.description | default: page.resumo | jsonify }},
+      "inLanguage": "pt-BR",
+      "image": "{{ page.image | default: '/assets/img/og-padrao.jpg' | absolute_url }}",
+      "datePublished": "{{ page.date | date_to_xmlschema }}",
+      "dateModified": "{{ page.revisado_em | default: page.date | date_to_xmlschema }}",
+      "author": { "@type": "Person", "@id": "{{ sc_sobre }}#rafael", "name": "Rafael Maldonado Canesso", "url": "{{ sc_sobre }}" },
+      "publisher": { "@id": "{{ sc_sobre }}#rafael" },
+      "isPartOf": { "@id": "{{ sc_raiz }}#site" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "{{ sc_raiz }}" },
+        { "@type": "ListItem", "position": 2, "name": "Diário", "item": "{{ '/diario/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": "{{ page.categoria_label | default: 'Diário' }}", "item": "{{ '/' | append: page.categoria | append: '/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 4, "name": {{ page.title | jsonify }} }
+      ]
+    }
+    {%- elsif page.ferramenta %},
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "{{ sc_raiz }}" },
+        { "@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "{{ '/ferramentas/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": {{ page.ferramenta | jsonify }} }
+      ]
+    }
+    {%- elsif page.nav and page.title %},
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "{{ sc_raiz }}" },
+        { "@type": "ListItem", "position": 2, "name": {{ page.trilha_nome | default: page.title | jsonify }} }
+      ]
+    }
+    {%- endif %}
   ]
 }
 </script>
-{%- if page.nav == 'sobre' %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "url": "{{ '/sobre/' | absolute_url }}",
-  "name": "Rafael Maldonado Canesso, advogado tributarista",
-  "mainEntity": { "@id": "{{ '/sobre/' | absolute_url }}#rafael" }
-}
-</script>
-{%- endif %}
-{%- if page.layout == 'post' %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Diário Tributário", "item": "{{ '/' | absolute_url }}" },
-    { "@type": "ListItem", "position": 2, "name": "{{ page.categoria_label | default: 'Diário' }}", "item": "{{ '/' | append: page.categoria | append: '/' | absolute_url }}" },
-    { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }} }
-  ]
-}
-</script>
-{%- endif %}
-{%- if page.ferramenta %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Diário Tributário", "item": "{{ '/' | absolute_url }}" },
-    { "@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "{{ '/ferramentas/' | absolute_url }}" },
-    { "@type": "ListItem", "position": 3, "name": {{ page.ferramenta | jsonify }} }
-  ]
-}
-</script>
-{%- endif %}

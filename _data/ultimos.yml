@@ -1,0 +1,187 @@
+# Gerado por design/ferramentas/ultimos.mjs (robô em .github/workflows/painel.yml). Não editar à mão.
+# Os vídeos mais recentes do canal, do mais novo para o mais antigo. tipo: "longo" ou "short".
+videos:
+  - id: "5fNk-VlUfh8"
+    tipo: "short"
+    titulo: "Recebe R$ 400 mil de aluguel e não paga?"
+    titulo_youtube: "RECEBE R$ 400 MIL DE ALUGUEL E NÃO PAGA?!"
+    data: "2026-12-31T15:00:39+00:00"
+    dia: "2026-12-31"
+    data_curta: "31 dez 2026"
+    resumo: "Calma: ele escapa do imposto novo (CBS e IBS). O Imposto de Renda continua igual."
+    link: "https://www.youtube.com/shorts/5fNk-VlUfh8"
+    embed: "https://www.youtube-nocookie.com/embed/5fNk-VlUfh8"
+    miniatura: "/assets/img/videos/v-5fNk-VlUfh8-720.webp"
+    largura: 720
+    altura: 1280
+    miniatura_menor: "/assets/img/videos/v-5fNk-VlUfh8-360.webp"
+    largura_menor: 360
+    altura_menor: 640
+    segundos: 45
+    duracao: "0:45"
+    iso: "PT0M45S"
+  - id: "mumMeTfwNuE"
+    tipo: "longo"
+    titulo: "Vão taxar seu aluguel em 2027"
+    titulo_youtube: "VÃO TAXAR SEU ALUGUEL EM 2027!!!"
+    data: "2026-12-30T23:51:06+00:00"
+    dia: "2026-12-30"
+    data_curta: "30 dez 2026"
+    resumo: "Calma: quem aluga um ou dois apartamentos, em regra, está fora. O imposto novo mira quem tem mais de três imóveis alugados e recebe acima do limite da lei (R$ 240 mil por ano, corrigidos pelo IPCA)."
+    link: "https://www.youtube.com/watch?v=mumMeTfwNuE"
+    embed: "https://www.youtube-nocookie.com/embed/mumMeTfwNuE"
+    miniatura: "/assets/img/videos/v-mumMeTfwNuE-960.webp"
+    largura: 960
+    altura: 540
+    miniatura_menor: "/assets/img/videos/v-mumMeTfwNuE-480.webp"
+    largura_menor: 480
+    altura_menor: 270
+    segundos: 872
+    duracao: "14:32"
+    iso: "PT14M32S"
+    ferramenta: "/ferramentas/aluguel/"
+    ferramenta_titulo: "Aluguel na reforma tributária"
+  - id: "_k0DMa7YL44"
+    tipo: "short"
+    titulo: "Vão taxar o Pix em 2027"
+    titulo_youtube: "VÃO TAXAR O PIX EM 2027!!!"
+    data: "2026-12-26T22:28:41+00:00"
+    dia: "2026-12-26"
+    data_curta: "26 dez 2026"
+    resumo: "Calma: o Pix em si não paga imposto. O que muda é o split payment, que separa o IBS e a CBS na hora em que a empresa recebe."
+    link: "https://www.youtube.com/shorts/_k0DMa7YL44"
+    embed: "https://www.youtube-nocookie.com/embed/_k0DMa7YL44"
+    miniatura: "/assets/img/videos/v-_k0DMa7YL44-720.webp"
+    largura: 720
+    altura: 1280
+    miniatura_menor: "/assets/img/videos/v-_k0DMa7YL44-360.webp"
+    largura_menor: 360
+    altura_menor: 640
+    segundos: 75
+    duracao: "1:15"
+    iso: "PT1M15S"
+    pagina: "/diario/pix-taxado-2027-split-payment/"
+    pagina_titulo: "Pix vai ser taxado em 2027? O que é o split payment e quando começa"
+  - id: "4On51MF0esU"
+    tipo: "short"
+    titulo: "PIS e Cofins iam acabar em 2027. O STF deixou o governo cobrar em janeiro"
+    titulo_youtube: "PIS e Cofins iam ACABAR em 2027. O STF deixou o governo cobrar em janeiro"
+    data: "2026-12-26T01:59:56+00:00"
+    dia: "2026-12-25"
+    data_curta: "25 dez 2026"
+    resumo: ""
+    link: "https://www.youtube.com/shorts/4On51MF0esU"
+    embed: "https://www.youtube-nocookie.com/embed/4On51MF0esU"
+    miniatura: "/assets/img/videos/v-4On51MF0esU-720.webp"
+    largura: 720
+    altura: 1280
+    miniatura_menor: "/assets/img/videos/v-4On51MF0esU-360.webp"
+    largura_menor: 360
+    altura_menor: 640
+    segundos: 65
+    duracao: "1:05"
+    iso: "PT1M5S"
+    pagina: "/diario/pis-cofins-janeiro-fevereiro-2027-adiamento-cbs/"
+    pagina_titulo: "PIS e Cofins em janeiro e fevereiro de 2027: o adiamento da CBS e o art. 126 do ADCT"
+  - id: "jBUtJihzYzM"
+    tipo: "longo"
+    titulo: "PERSE - Projeto de Lei 1026/24"
+    titulo_youtube: "PERSE - Projeto de Lei 1026/24"
+    data: "2024-04-24T22:23:47+00:00"
+    dia: "2024-04-24"
+    data_curta: "24 abr 2024"
+    resumo: ""
+    link: "https://www.youtube.com/watch?v=jBUtJihzYzM"
+    embed: "https://www.youtube-nocookie.com/embed/jBUtJihzYzM"
+    miniatura: "/assets/img/videos/v-jBUtJihzYzM-960.webp"
+    largura: 960
+    altura: 540
+    miniatura_menor: "/assets/img/videos/v-jBUtJihzYzM-480.webp"
+    largura_menor: 480
+    altura_menor: 270
+    segundos: 393
+    duracao: "6:33"
+    iso: "PT6M33S"
+    serie: "Estudos & Atualidades"
+  - id: "wEbBp3yyddg"
+    tipo: "longo"
+    titulo: "Cumprimento de sentença conta Fazenda Pública - Atualização? Juros? Proveito econômico? Respostas:"
+    titulo_youtube: "Cumprimento de sentença conta Fazenda Pública - Atualização? Juros? Proveito econômico?  Respostas:"
+    data: "2023-10-13T19:25:16+00:00"
+    dia: "2023-10-13"
+    data_curta: "13 out 2023"
+    resumo: ""
+    link: "https://www.youtube.com/watch?v=wEbBp3yyddg"
+    embed: "https://www.youtube-nocookie.com/embed/wEbBp3yyddg"
+    miniatura: "/assets/img/videos/v-wEbBp3yyddg-960.webp"
+    largura: 960
+    altura: 540
+    miniatura_menor: "/assets/img/videos/v-wEbBp3yyddg-480.webp"
+    largura_menor: 480
+    altura_menor: 270
+    segundos: 941
+    duracao: "15:41"
+    iso: "PT15M41S"
+    serie: "Prática & Cálculos"
+  - id: "8OBhCjokVeA"
+    tipo: "longo"
+    titulo: "Como ler 3 ou mais artigos científicos por dia"
+    titulo_youtube: "Como ler 3 ou mais artigos científicos por dia"
+    data: "2023-10-01T18:49:06+00:00"
+    dia: "2023-10-01"
+    data_curta: "1 out 2023"
+    resumo: ""
+    link: "https://www.youtube.com/watch?v=8OBhCjokVeA"
+    embed: "https://www.youtube-nocookie.com/embed/8OBhCjokVeA"
+    miniatura: "/assets/img/videos/v-8OBhCjokVeA-960.webp"
+    largura: 960
+    altura: 540
+    miniatura_menor: "/assets/img/videos/v-8OBhCjokVeA-480.webp"
+    largura_menor: 480
+    altura_menor: 270
+    segundos: 790
+    duracao: "13:10"
+    iso: "PT13M10S"
+    serie: "Estudos & Atualidades"
+    pagina: "/diario/como-leio-tres-artigos-por-dia/"
+    pagina_titulo: "Como leio três ou mais artigos científicos por dia"
+  - id: "XMRnnkGIK94"
+    tipo: "longo"
+    titulo: "Teto das multas em direito tributário"
+    titulo_youtube: "Teto das multas em direito tributário."
+    data: "2023-07-27T21:45:30+00:00"
+    dia: "2023-07-27"
+    data_curta: "27 jul 2023"
+    resumo: "Limite das multas em matéria tributária."
+    link: "https://www.youtube.com/watch?v=XMRnnkGIK94"
+    embed: "https://www.youtube-nocookie.com/embed/XMRnnkGIK94"
+    miniatura: "/assets/img/videos/v-XMRnnkGIK94-960.webp"
+    largura: 960
+    altura: 540
+    miniatura_menor: "/assets/img/videos/v-XMRnnkGIK94-480.webp"
+    largura_menor: 480
+    altura_menor: 270
+    segundos: 573
+    duracao: "9:33"
+    iso: "PT9M33S"
+    serie: "Estudos & Atualidades"
+  - id: "CSnWETXNnwM"
+    tipo: "longo"
+    titulo: "Aula 06- Curso Contabilidade para advogados - Contabilidade Tributária"
+    titulo_youtube: "Aula 06- Curso Contabilidade para advogados - Contabilidade Tributária"
+    data: "2022-12-18T21:31:27+00:00"
+    dia: "2022-12-18"
+    data_curta: "18 dez 2022"
+    resumo: ""
+    link: "https://www.youtube.com/watch?v=CSnWETXNnwM"
+    embed: "https://www.youtube-nocookie.com/embed/CSnWETXNnwM"
+    miniatura: "/assets/img/videos/v-CSnWETXNnwM-960.webp"
+    largura: 960
+    altura: 540
+    miniatura_menor: "/assets/img/videos/v-CSnWETXNnwM-480.webp"
+    largura_menor: 480
+    altura_menor: 270
+    segundos: 1245
+    duracao: "20:45"
+    iso: "PT20M45S"
+    serie: "Contabilidade para Advogados"

@@ -1,0 +1,24 @@
+{%- comment -%}
+Cabeçalho de página interna, no registro do Ático. Usado pelos layouts pagina e ferramenta; as páginas antigas
+escrevem a mesma marcação à mão (header.cabeca > .inner > .cabeca-texto + prancha). Recebe:
+  rotulo    a linha pequena acima do título (opcional)
+  trilha    "ferramentas" põe Início / Ferramentas; "sim" põe só Início (opcional)
+  titulo    o H1, com <em> na parte em itálico (obrigatório)
+  lede      a frase de abertura (opcional)
+  arte      escultura de _data/arte.yml, para quando a seção não tem figura (opcional)
+  figura    chave de _data/figuras.yml, para escolher a figura à mão (opcional)
+{%- endcomment -%}
+<header class="cabeca wrap">
+  <div class="inner">
+    <div class="cabeca-texto">
+      {%- if include.trilha %}
+      <nav class="crumbs placa" aria-label="Você está em"><a href="{{ '/' | relative_url }}">Início</a>{% if include.trilha == 'ferramentas' %} <span aria-hidden="true">/</span> <a href="{{ '/ferramentas/' | relative_url }}">Ferramentas</a>{% endif %}</nav>
+      {%- endif %}
+      {%- if include.rotulo %}<p class="placa">{{ include.rotulo }}</p>{% endif %}
+      <h1>{{ include.titulo | default: page.title }}</h1>
+      {%- if include.lede %}<p class="lede">{{ include.lede }}</p>{% endif %}
+      {%- if page.revisado_em %}<p class="byline"><span>Por <a href="{{ '/sobre/' | relative_url }}" rel="author">Rafael Maldonado Canesso</a>, OAB/SP 462.853</span><span>Conferido em <time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time></span></p>{% endif %}
+    </div>
+    {% include prancha.html arte=include.arte figura=include.figura %}
+  </div>
+</header>

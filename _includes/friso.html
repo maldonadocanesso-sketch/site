@@ -1,0 +1,14 @@
+{%- comment -%}
+Divisor do Ático: meandro, a procissão de figuras e meandro. As peças (.friso, .faixa) são de assets/css/anfora.css.
+  tom       "vermelha" (padrão: argila sobre verniz), "negra" (verniz sobre argila) ou "engobe" (verniz sobre creme)
+  figuras   "nao" deixa só uma linha de meandro
+  classe    classes a mais
+{%- endcomment -%}
+{%- assign fr_tom = include.tom | default: "vermelha" -%}
+<div class="divisor{% if fr_tom != 'vermelha' %} divisor--{{ fr_tom }}{% endif %}{% if include.classe %} {{ include.classe }}{% endif %}" aria-hidden="true">
+  <span class="friso"></span>
+  {%- if include.figuras != "nao" %}
+  <div class="faixa"><span class="friso friso--procissao friso--corre"></span></div>
+  <span class="friso"></span>
+  {%- endif %}
+</div>

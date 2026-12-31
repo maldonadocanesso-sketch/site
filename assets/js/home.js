@@ -1,0 +1,210 @@
+/* Página inicial · camada 1 (GSAP) e portão da camada 2 (o Hefesto reiluminado em WebGL).
+   A página já está completa e legível antes deste arquivo: aqui só entra o movimento.
+   A ânfora da seção de atuação tem script próprio (assets/js/anfora.js), carregado pelo include dela.
+   Para conferência: ?y=1234 rola a página ao carregar, ?inteira=1 salta as animações de tempo, ?cena=0 desliga o WebGL. */
+(function () {
+  'use strict';
+  var d = document, raiz = d.documentElement, w = window;
+  var busca = new URLSearchParams(location.search);
+  var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var foto_ = busca.has('y') || busca.has('inteira');
+  var palco = d.querySelector('.palco');
+  var abertura = d.querySelector('.abertura');
+  var topo = d.getElementById('topo');
+  if (!abertura || !topo) return;
+
+  var yIni = parseInt(busca.get('y'), 10);
+  if (yIni > 0) {
+    raiz.style.scrollBehavior = 'auto';
+    var rola = function () { w.scrollTo(0, yIni); };
+    rola(); w.addEventListener('load', function () { rola(); setTimeout(rola, 60); setTimeout(rola, 400); });
+  }
+
+  /* ── Cabeçalho: muda de tom conforme a seção e some ao descer. Trilho: marca o capítulo em que a pessoa está ── */
+  var tons = [].slice.call(d.querySelectorAll('main [data-tom]'));
+  var gaveta = topo.querySelector('.gaveta');
+  var yAnt = w.scrollY, marcado = false;
+  var trilho = [].slice.call(d.querySelectorAll('.trilho a')).map(function (a) { return { a: a, alvo: d.querySelector(a.getAttribute('href')) }; }).filter(function (t) { return t.alvo; });
+  function cabecalho() {
+    marcado = false;
+    var y = w.scrollY, tom = 'escuro';
+    for (var i = 0; i < tons.length; i++) {
+      var r = tons[i].getBoundingClientRect();
+      if (r.top <= 40 && r.bottom > 40) tom = tons[i].getAttribute('data-tom');
+    }
+    topo.setAttribute('data-tom', tom);
+    var meio = w.innerHeight * 0.5, atual = null;
+    for (var j = 0; j < trilho.length; j++) { if (trilho[j].alvo.getBoundingClientRect().top <= meio) atual = trilho[j]; }
+    for (j = 0; j < trilho.length; j++) {
+      var aqui = trilho[j] === atual;
+      trilho[j].a.classList.toggle('aqui', aqui);
+      if (aqui) trilho[j].a.setAttribute('aria-current', 'true'); else trilho[j].a.removeAttribute('aria-current');
+    }
+    topo.classList.toggle('rolou', y > w.innerHeight * 0.6);
+    /* o cabeçalho só some com o ponteiro: quem navega pelo teclado precisa dele à vista */
+    if (!(gaveta && gaveta.open) && !topo.contains(d.activeElement)) topo.classList.toggle('some', y > yAnt && y > 300);
+    yAnt = y;
+  }
+  w.addEventListener('scroll', function () { if (!marcado) { marcado = true; requestAnimationFrame(cabecalho); } }, { passive: true });
+  topo.addEventListener('focusin', function () { topo.classList.remove('some'); });
+  cabecalho();
+
+  /* ── Selic ao vivo: a mesma série e a mesma conta de /ferramentas/selic/ (taxas.js e conta.js) ── */
+  var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  var PRINCIPAL = 1000000; /* R$ 10.000,00, em centavos */
+  var selic = (function () {
+    var regua = d.getElementById('selic-mes'), svg = d.getElementById('selic-barras'), bloco = d.getElementById('selic');
+    if (!regua || !svg) return null;
+    if (!w.Selic || !w.SELIC_TAXAS) { if (bloco) bloco.classList.add('selic--parada'); return null; } /* sem a série, fica a conta de exemplo que já está no HTML */
+    var S = w.Selic, taxas = S.abrir(w.SELIC_TAXAS), ultimo = S.ultimo(taxas), pagamento = S.soma(ultimo, 1);
+    var meses = [], m;
+    for (m = '2012-01'; m <= ultimo; m = S.soma(m, 1)) meses.push(m);
+    var n = meses.length;
+    var pct = d.getElementById('selic-pct'), venc = d.getElementById('selic-venc'), total = d.getElementById('selic-total'), pag = d.getElementById('selic-pag');
+    var max = 0, barras = [], ns = 'http://www.w3.org/2000/svg', i;
+    for (i = 0; i < n; i++) max = Math.max(max, taxas[meses[i]]);
+    svg.setAttribute('viewBox', '0 0 ' + (n * 10) + ' 220');
+    for (i = 0; i < n; i++) {
+      var h = Math.round(taxas[meses[i]] / max * 212), r = d.createElementNS(ns, 'rect');
+      r.setAttribute('x', i * 10 + 2); r.setAttribute('y', 220 - h); r.setAttribute('width', 6); r.setAttribute('height', h);
+      svg.appendChild(r); barras.push(r);
+    }
+    var nome = function (mes) { var p = mes.split('-'); return MESES[+p[1] - 1] + ' de ' + p[0]; };
+    var fmt = function (c) { return (c / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    var inicial = meses.indexOf('2021-03');
+    regua.max = n - 1; regua.value = inicial > -1 ? inicial : n - 13;
+    pag.textContent = nome(pagamento);
+    var ate = d.getElementById('selic-ate'); if (ate) ate.textContent = ultimo.slice(0, 4);
+    var mostrado = { v: 0 };
+    function pinta(i, animar) {
+      var conta = S.calcular(PRINCIPAL, meses[i], pagamento, taxas);
+      if (conta.erro) return;
+      for (var k = 0; k < n; k++) barras[k].setAttribute('class', k === i ? 'v' : (k > i ? 's' : ''));
+      venc.textContent = nome(meses[i]);
+      regua.setAttribute('aria-valuetext', nome(meses[i]));
+      total.textContent = 'R$\u00a0' + fmt(conta.total);
+      var escreve = function () { pct.textContent = fmt(Math.round(mostrado.v)); };
+      if (animar && w.gsap && !calmo) w.gsap.to(mostrado, { v: conta.taxa, duration: 0.6, ease: 'power3.out', onUpdate: escreve, overwrite: true });
+      else { mostrado.v = conta.taxa; escreve(); }
+    }
+    regua.addEventListener('input', function () { pinta(+regua.value, true); });
+    pinta(+regua.value, false);
+    return { mostrado: mostrado, barras: barras, pct: pct, fmt: fmt };
+  })();
+
+  /* ── As faíscas da forja: sobem do martelo enquanto a abertura está na tela, e rolar a página é a martelada ── */
+  function naFoto(img, u, v) {
+    var r = img.getBoundingClientRect(), iw = img.naturalWidth || 1672, ih = img.naturalHeight || 941;
+    var e = Math.max(r.width / iw, r.height / ih), op = getComputedStyle(img).objectPosition.split(' ');
+    var px = parseFloat(op[0]) / 100, py = parseFloat(op[1]) / 100;
+    return { x: r.left + (r.width - iw * e) * px + u * iw * e, y: r.top + (r.height - ih * e) * py + v * ih * e, e: e };
+  }
+  var foto = d.querySelector('.palco__img');
+  var cena = null, progresso = 0;
+  if (w.Faiscas && foto && palco && !foto_) {
+    var naTela = true, sopro = 0, topoAnt = palco.getBoundingClientRect().top, yF = w.scrollY;
+    if ('IntersectionObserver' in w) new IntersectionObserver(function (es) { naTela = es[0].isIntersecting; if (naTela) w.Faiscas.acorda(); }).observe(palco);
+    w.Faiscas.fonte(function (dt, nova) {
+      /* as faíscas pertencem ao palco: sobem com ele quando a página segue */
+      var topoP = palco.getBoundingClientRect().top, anda = topoP - topoAnt; topoAnt = topoP;
+      passoAnda = anda;
+      if (!naTela) return false;
+      sopro *= 0.93;
+      var taxa = (fino ? 1.6 : 0.8) + sopro * (fino ? 46 : 16);
+      if (Math.random() < taxa * dt) {
+        var vertical = (foto.currentSrc || '').indexOf('hefesto-v') > -1;
+        /* no celular o texto cobre a estátua da metade em diante: as faíscas param ali */
+        if (vertical) { var ra = abertura.getBoundingClientRect(); if (-ra.top > (ra.height - w.innerHeight) * 0.3) return true; }
+        var o = vertical ? naFoto(foto, 0.70, 0.683) : naFoto(foto, 0.809, 0.604), l = 46 * o.e;
+        if (o.y >= 0 && o.y <= w.innerHeight && o.x >= 0 && o.x <= w.innerWidth) {
+          nova({ x: o.x + (Math.random() - 0.5) * l, y: o.y + (Math.random() - 0.5) * l * 0.3, vx: (Math.random() - 0.5) * (50 + sopro * 260), vy: -(30 + Math.random() * 80 + sopro * 240), vida: 1.6 + Math.random() * 2.6, tam: 0.6 + Math.random() * 1.1, anda: function () { return passoAnda; }, pressa: function () { return naTela ? 1 : 5; } });
+        }
+      }
+      return true;
+    });
+    w.addEventListener('scroll', function () { var y = w.scrollY; if (progresso < 0.97 || !cena) sopro = Math.min(1, sopro + Math.abs(y - yF) / 1100); yF = y; }, { passive: true });
+  }
+  var passoAnda = 0;
+
+  /* ── GSAP ── */
+  var gsap = w.gsap, ST = w.ScrollTrigger, Split = w.SplitText;
+  function leProgresso() {
+    var r = abertura.getBoundingClientRect(), curso = r.height - w.innerHeight;
+    progresso = curso > 0 ? Math.min(1, Math.max(0, -r.top / curso)) : 0;
+    if (cena) cena.progresso(progresso);
+  }
+
+  if (gsap && ST && Split && !calmo && !foto_) {
+    gsap.registerPlugin(ST, Split);
+    raiz.classList.add('gs');
+    var mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', function () {
+      /* Título linha a linha, por trás de uma máscara. O SplitText guarda o texto inteiro em aria-label. */
+      var prontos = d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve();
+      prontos.then(function () {
+        d.querySelectorAll('[data-linhas]').forEach(function (el) {
+          Split.create(el, { type: 'lines', mask: 'lines', linesClass: 'linha', autoSplit: true, onSplit: function (self) {
+            return gsap.from(self.lines, { yPercent: 112, duration: 1.25, ease: 'expo.out', stagger: 0.085, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+          } });
+        });
+        ST.refresh();
+      });
+
+      /* Blocos que surgem */
+      ST.batch('[data-surge]', { start: 'top 90%', once: true, onEnter: function (els) { gsap.from(els, { autoAlpha: 0, y: 36, duration: 1.1, ease: 'expo.out', stagger: 0.09, overwrite: true }); } });
+
+      /* A Selic conta de zero quando chega à tela e as barras se erguem */
+      if (selic) {
+        ST.create({ trigger: '.selic__numero', start: 'top 82%', once: true, onEnter: function () {
+          var alvo = selic.mostrado.v; selic.mostrado.v = 0;
+          var escreve = function () { selic.pct.textContent = selic.fmt(Math.round(selic.mostrado.v)); };
+          gsap.to(selic.mostrado, { v: alvo, duration: 1.7, ease: 'power3.out', onUpdate: escreve, onComplete: function () { selic.mostrado.v = alvo; escreve(); } });
+          gsap.from(selic.barras, { scaleY: 0, transformOrigin: '50% 100%', duration: 1.1, ease: 'expo.out', stagger: { each: 0.004, from: 'start' } });
+        } });
+      }
+
+      var entra = function (alvo, gatilho, de) { if (d.querySelector(alvo) && d.querySelector(gatilho)) gsap.from(alvo, Object.assign({ autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: gatilho, start: 'top 82%', once: true } }, de)); };
+      entra('.h-porta > *', '.h-portas__grade', { y: 44, stagger: 0.05, scrollTrigger: { trigger: '.h-portas__grade', start: 'top 55%', once: true } });
+      entra('.sessao', '.sessoes', { y: 70, stagger: 0.1 });
+      entra('.pn-sessao', '.pn-sessoes', { y: 70, stagger: 0.1 });
+      entra('.pn-redes > li', '.pn-redes', { y: 40, stagger: 0.08 });
+      entra('.chamada span', '.chamada', { yPercent: 60, stagger: 0.12, duration: 1.4, scrollTrigger: { trigger: '.chamada', start: 'top 92%', once: true } });
+
+      /* Sem animation-timeline no navegador, a luz da abertura é conduzida daqui */
+      if (!(w.CSS && CSS.supports && CSS.supports('animation-timeline: view()'))) {
+        var luz = d.querySelector('.palco__luz');
+        var tl = gsap.timeline({ scrollTrigger: { trigger: abertura, start: 'top top', end: 'bottom bottom', scrub: true }, defaults: { ease: 'none' } });
+        tl.to(luz, { '--esc': 0.9, '--lx': '71%', '--ly': '26%', '--lr': '34vmax', duration: 22 })
+          .to(luz, { '--esc': 0.92, '--lx': '74%', '--ly': '46%', '--lr': '30vmax', duration: 24 })
+          .to(luz, { '--esc': 0.94, '--lx': '80%', '--ly': '62%', '--lr': '24vmax', duration: 22 })
+          .to(luz, { '--esc': 0.95, '--lx': '74%', '--ly': '30%', '--lr': '26vmax', duration: 32 });
+      }
+    });
+  }
+
+  /* ── Camada 2: a cena. Só tela larga, ponteiro fino, máquina e conexão capazes, depois do load ── */
+  var c = navigator.connection || {};
+  var pode = !calmo && palco && foto &&
+    matchMedia('(min-width: 1024px) and (min-aspect-ratio: 5/4)').matches && (fino || busca.has('cena')) &&
+    !c.saveData && (!c.effectiveType || c.effectiveType === '4g') &&
+    (navigator.deviceMemory || 8) >= 4 && (navigator.hardwareConcurrency || 4) >= 4;
+  if (busca.get('cena') === '0') pode = false;
+  if (pode) {
+    var base = (d.currentScript && d.currentScript.src) || '';
+    var liga = function () {
+      import(new URL('cena.js', base || location.href).href).then(function (m) {
+        return m.default({ palco: palco, foto: foto, mapa: foto.getAttribute('data-mapa'), posicao: [0.74, 0.5], parado: foto_ });
+      }).then(function (api) {
+        if (!api) return;
+        cena = api; palco.classList.add('tem-cena'); leProgresso();
+        w.addEventListener('scroll', leProgresso, { passive: true });
+        w.addEventListener('resize', leProgresso);
+        w.addEventListener('pointermove', function (e) { cena.cursor(e.clientX, e.clientY); }, { passive: true });
+      }).catch(function () { /* fica a foto, que já estava lá */ });
+    };
+    var depois = function () { (w.requestIdleCallback || setTimeout)(liga, { timeout: 1200 }); };
+    if (d.readyState === 'complete') depois(); else w.addEventListener('load', depois);
+  }
+})();

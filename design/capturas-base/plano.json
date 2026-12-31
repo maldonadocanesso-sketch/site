@@ -1,0 +1,375 @@
+[
+ {
+  "nome": "home-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "?cena=0",
+  "intro": 3300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "home-390",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "",
+  "intro": 3300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "home-1440-inteira",
+  "l": 1440,
+  "a": 900,
+  "url": "?inteira=1",
+  "intro": 1300,
+  "espera": 800,
+  "inteira": true
+ },
+ {
+  "nome": "post-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "diario/pix-taxado-2027-split-payment/",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "post-390",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "diario/pix-taxado-2027-split-payment/",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "post-1440-inteira",
+  "l": 1440,
+  "a": 900,
+  "url": "diario/pix-taxado-2027-split-payment/",
+  "intro": 1300,
+  "espera": 500,
+  "inteira": true
+ },
+ {
+  "nome": "diario-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "diario/",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "diario-390",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "diario/",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "diario-1440-inteira",
+  "l": 1440,
+  "a": 900,
+  "url": "diario/",
+  "intro": 1300,
+  "espera": 500,
+  "inteira": true
+ },
+ {
+  "nome": "ferramentas-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "ferramentas/",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "ferramentas-390",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "ferramentas/",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "ferramentas-1440-inteira",
+  "l": 1440,
+  "a": 900,
+  "url": "ferramentas/",
+  "intro": 1300,
+  "espera": 500,
+  "inteira": true
+ },
+ {
+  "nome": "selic-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "ferramentas/selic/",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "selic-390",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "ferramentas/selic/",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "selic-1440-inteira",
+  "l": 1440,
+  "a": 900,
+  "url": "ferramentas/selic/",
+  "intro": 1300,
+  "espera": 500,
+  "inteira": true
+ },
+ {
+  "nome": "aluguel-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "ferramentas/aluguel/",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "aluguel-390",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "ferramentas/aluguel/",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "aluguel-1440-inteira",
+  "l": 1440,
+  "a": 900,
+  "url": "ferramentas/aluguel/",
+  "intro": 1300,
+  "espera": 500,
+  "inteira": true
+ },
+ {
+  "nome": "sobre-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "sobre/",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "sobre-390",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "sobre/",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "sobre-1440-inteira",
+  "l": 1440,
+  "a": 900,
+  "url": "sobre/",
+  "intro": 1300,
+  "espera": 500,
+  "inteira": true
+ },
+ {
+  "nome": "comece-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "comece/",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "comece-390",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "comece/",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "comece-1440-inteira",
+  "l": 1440,
+  "a": 900,
+  "url": "comece/",
+  "intro": 1300,
+  "espera": 500,
+  "inteira": true
+ },
+ {
+  "nome": "videos-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "videos/",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "videos-390",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "videos/",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "videos-1440-inteira",
+  "l": 1440,
+  "a": 900,
+  "url": "videos/",
+  "intro": 1300,
+  "espera": 500,
+  "inteira": true
+ },
+ {
+  "nome": "404-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "404.html",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "404-390",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "404.html",
+  "intro": 1300,
+  "espera": 500,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "404-1440-inteira",
+  "l": 1440,
+  "a": 900,
+  "url": "404.html",
+  "intro": 1300,
+  "espera": 500,
+  "inteira": true
+ },
+ {
+  "nome": "selic-conta-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "ferramentas/selic/",
+  "intro": 1300,
+  "js": "(function(){var s=function(id,v){var e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));};s('valor','10.000,00');s('mes-i','03');s('ano-i','2021');s('mes-f','12');s('ano-f','2026');document.documentElement.style.scrollBehavior='auto';document.querySelector('.resultado').scrollIntoView();window.scrollBy(0,-110);})()",
+  "espera": 900,
+  "diz": "[document.getElementById('r-total').textContent, document.getElementById('r-taxa').textContent]"
+ },
+ {
+  "nome": "selic-conta-390",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "ferramentas/selic/",
+  "intro": 1300,
+  "js": "(function(){var s=function(id,v){var e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));};s('valor','10.000,00');s('mes-i','03');s('ano-i','2021');s('mes-f','12');s('ano-f','2026');document.documentElement.style.scrollBehavior='auto';document.querySelector('.resultado').scrollIntoView();window.scrollBy(0,-110);})()",
+  "espera": 900
+ },
+ {
+  "nome": "aluguel-conta-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "ferramentas/aluguel/",
+  "intro": 1300,
+  "js": "(function(){var s=function(id,v){var e=document.getElementById(id);if(!e)return;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));};s('n-residencial','4');s('v-residencial','25.000,00');document.documentElement.style.scrollBehavior='auto';document.querySelector('.resultado').scrollIntoView();window.scrollBy(0,-300);})()",
+  "espera": 900
+ },
+ {
+  "nome": "home-sem-js-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "",
+  "semjs": true,
+  "espera": 500
+ },
+ {
+  "nome": "home-390-inteira",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "?inteira=1",
+  "intro": 1500,
+  "espera": 800,
+  "inteira": true
+ },
+ {
+  "nome": "home-anfora-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "?cena=0",
+  "intro": 3300,
+  "js": "document.documentElement.style.scrollBehavior='auto';scrollTo(0,8400)",
+  "espera": 2200
+ },
+ {
+  "nome": "home-selic-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "?cena=0",
+  "intro": 3300,
+  "js": "document.documentElement.style.scrollBehavior='auto';scrollTo(0,4900)",
+  "espera": 2600
+ },
+ {
+  "nome": "home-cena-webgl-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "?cena=1",
+  "intro": 4200,
+  "js": "document.documentElement.style.scrollBehavior='auto';scrollTo(0,1500)",
+  "espera": 1500
+ },
+ {
+  "nome": "transicao-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "diario/",
+  "intro": 1300,
+  "js": "setTimeout(function(){document.querySelector('.rows a').click()},100)",
+  "espera": 520
+ },
+ {
+  "nome": "menu-390",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "diario/",
+  "intro": 1300,
+  "js": "document.querySelector('.gaveta').open=true",
+  "espera": 700
+ }
+]

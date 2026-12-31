@@ -3,3 +3,10 @@ _site/
 .jekyll-metadata
 Gemfile.lock
 design/diario-tributario-colagem.html
+# trabalho local da repaginação: fica fora do repositório público
+design/_previa-*/
+design/prototipos/
+design/pesquisa-2027/
+design/capturas-base/*.png
+design/**/capturas/
+design/atico/mestres/

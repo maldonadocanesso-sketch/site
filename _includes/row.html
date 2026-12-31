@@ -2,10 +2,10 @@
 <li>
   <a class="row" href="{{ include.post.url | relative_url }}">
     <span class="row-no"><span class="so-leitor">Entrada </span>{% if include.n < 10 %}0{% endif %}{{ include.n }}</span>
-    <span class="row-main">
+    <div class="row-main">
       <h3>{{ include.post.title }}</h3>
       <span class="row-sum">{{ include.post.resumo }}</span>
-    </span>
+    </div>
     <span class="row-meta">
       <span class="tema">{{ include.post.categoria_label | default: "Diário" }}</span>
       <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: "%d.%m.%Y" }}</time>

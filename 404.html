@@ -1,17 +1,17 @@
 ---
 layout: default
 title: "Página não encontrada"
+description: "Esta página não foi localizada. Volte ao início, às calculadoras ou ao diário de Rafael Maldonado Canesso, advogado tributarista."
 permalink: /404.html
 sitemap: false
 ---
-<header class="cabeca wrap">
-  <div class="inner">
-    <div class="cabeca-texto">
-      <p class="placa">Erro 404</p>
-      <h1>Artigo <em>404</em></h1>
-      <p class="lede">Esta página não foi localizada. Como um crédito tributário sem lançamento, ela simplesmente não existe no mundo jurídico.</p>
-      <p class="acoes"><a class="botao cheio" href="{{ '/' | relative_url }}">Voltar ao início</a></p>
-    </div>
-    {% include prancha.html arte="nike" %}
+<section class="erro" aria-labelledby="h-erro">
+  <div class="erro__texto">
+    <p class="placa">Erro 404 · página não encontrada</p>
+    <h1 id="h-erro">404 <em>Sísifo empurrou a pedra até aqui e não achou a página.</em></h1>
+    <p class="lede">Esta página não foi localizada. Como um crédito tributário sem lançamento, ela simplesmente não existe no mundo jurídico.</p>
+    <p class="acoes"><a class="botao cheio" href="{{ '/' | relative_url }}" data-magnetico>Voltar ao início</a></p>
+    <p class="erro__saidas placa"><a href="{{ '/ferramentas/' | relative_url }}">Calculadoras</a> <a href="{{ '/diario/' | relative_url }}">Diário</a> <a href="{{ '/videos/' | relative_url }}">Vídeos</a> <a href="{{ '/comece/' | relative_url }}">Comece por aqui</a></p>
   </div>
-</header>
+  <div class="erro__cena">{% include figura.html chave="sisifo" %}</div>
+</section>

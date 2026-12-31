@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{%- comment -%}
+Página de calculadora. Front matter: title, h1, lede, ferramenta (o nome curto, que vai na trilha), arte, revisado_em.
+O corpo da página traz a conta (div.list-wrap.wrap > .inner > form.conta) e o texto da regra (div.prose), como as
+quatro contas que já existem. As classes da conta estão em design/sistema.md.
+{%- endcomment -%}
+{% include cabecalho-pagina.html trilha="ferramentas" titulo=page.h1 lede=page.lede arte=page.arte figura=page.figura %}
+{{ content }}

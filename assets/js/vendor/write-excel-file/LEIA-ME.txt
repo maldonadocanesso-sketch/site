@@ -1,0 +1,10 @@
+write-excel-file 4.1.24 (MIT), de gitlab.com/catamphetamine/write-excel-file.
+Arquivo: bundle/write-excel-file.min.js do pacote do npm, sem alteração. Baixado em 31/12/2026 de
+https://registry.npmjs.org/write-excel-file/-/write-excel-file-4.1.24.tgz (shasum do pacote 8fd0e1dbf78b41f7fe4612b9b90fd165c49813b0).
+sha256 do arquivo: f581796967a3be4ae7edf4a91656ef225e0239db5e6545aedac5ba6197b016e0
+Licença: LICENSE, nesta pasta (cópia do pacote).
+
+Quem usa: ferramentas/selic/exportar.js, pela função global writeXlsxFile. A página só pede este arquivo quando a pessoa clica em
+"Baixar memória em Excel". Fica aqui, e não em CDN, porque a calculadora promete que nada sai do aparelho de quem usa.
+Para trocar de versão: copiar o novo bundle, atualizar o sha256 em design/ferramentas/selic-excel.test.mjs e rodar
+node --test design/ferramentas/selic-excel.test.mjs && node design/ferramentas/selic-excel-abrir.mjs

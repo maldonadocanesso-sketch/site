@@ -1,0 +1,47 @@
+# As seis áreas de atuação (seção 3.3 da síntese, design/pesquisa-2027/10-sintese.md).
+# Quem lê: a página inicial (_includes/anfora.html) e as páginas /atuacao/<slug>/, que são de outra etapa.
+# Cada área tem nome, slug e uma frase, sem regra jurídica. Os campos titulo, url, texto e figura repetem
+# os três primeiros no formato que a ânfora pede (figura é a chave da cena em _data/figuras.yml).
+# Ao mudar nome, slug ou frase, mude também o campo gêmeo.
+- nome: "Execução fiscal e dívida ativa"
+  slug: execucao-fiscal
+  frase: "A citação chegou ou a dívida foi inscrita, e eu leio o processo com você antes de qualquer resposta."
+  titulo: "Execução fiscal e dívida ativa"
+  url: "/atuacao/execucao-fiscal/"
+  texto: "A citação chegou ou a dívida foi inscrita, e eu leio o processo com você antes de qualquer resposta."
+  figura: cena-execucao
+- nome: "Acordo com a PGFN e com o Estado"
+  slug: acordo-pgfn
+  frase: "Antes de aderir a um edital, a gente faz a conta com o seu número e vê se a parcela cabe no caixa da empresa."
+  titulo: "Acordo com a PGFN e com o Estado"
+  url: "/atuacao/acordo-pgfn/"
+  texto: "Antes de aderir a um edital, a gente faz a conta com o seu número e vê se a parcela cabe no caixa da empresa."
+  figura: cena-acordo
+- nome: "Autuação e processo administrativo"
+  slug: autuacao-processo-administrativo
+  frase: "O auto de infração chegou, e eu cuido da defesa e dos recursos na esfera administrativa."
+  titulo: "Autuação e processo administrativo"
+  url: "/atuacao/autuacao-processo-administrativo/"
+  texto: "O auto de infração chegou, e eu cuido da defesa e dos recursos na esfera administrativa."
+  figura: cena-autuacao
+- nome: "Lucros, dividendos e reorganização societária"
+  slug: lucros-dividendos
+  frase: "Foi o tema do meu mestrado, e a conversa começa pela conta de quanto cada sócio recebe da empresa."
+  titulo: "Lucros, dividendos e reorganização societária"
+  url: "/atuacao/lucros-dividendos/"
+  texto: "Foi o tema do meu mestrado, e a conversa começa pela conta de quanto cada sócio recebe da empresa."
+  figura: cena-lucros
+- nome: "Holding, sucessão e ITCMD"
+  slug: holding-e-sucessao
+  frase: "Eu ponho lado a lado o imposto de cada caminho, para a família decidir com os números na mão."
+  titulo: "Holding, sucessão e ITCMD"
+  url: "/atuacao/holding-e-sucessao/"
+  texto: "Eu ponho lado a lado o imposto de cada caminho, para a família decidir com os números na mão."
+  figura: cena-sucessao
+- nome: "Reforma tributária na empresa"
+  slug: reforma-tributaria
+  frase: "O IBS e a CBS mexem no preço e no caixa, e a gente revê contrato por contrato, a começar pelo que vence primeiro."
+  titulo: "Reforma tributária na empresa"
+  url: "/atuacao/reforma-tributaria/"
+  texto: "O IBS e a CBS mexem no preço e no caixa, e a gente revê contrato por contrato, a começar pelo que vence primeiro."
+  figura: cena-reforma

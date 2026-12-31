@@ -1,0 +1,31 @@
+{%- comment -%}
+  Fachada de um vídeo do YouTube: capa guardada no site, selo, data e título dentro de um link de verdade.
+  Nada do YouTube é carregado com a página. Com o assets/js/yt.js, o clique abre o reprodutor do
+  youtube-nocookie numa sala (dialog) e devolve o foco ao cartão quando a sala fecha. Sem script, o link
+  abre o vídeo no YouTube. Depois do cartão vêm os links para o artigo e para a ferramenta ligados ao vídeo,
+  quando o robô achou algum (campos pagina e ferramenta de _data/ultimos.yml).
+
+  Uso: include yt-fachada.html v=video
+    v       um item de site.data.ultimos.videos (obrigatório)
+    porte   "grande" usa a capa maior e não adia a imagem (para o destaque); padrão: cartão comum
+    nivel   "h2", "h3" (padrão) ou "h4", o nível do título dentro da página
+{%- endcomment -%}
+{%- assign yt_v = include.v -%}
+{%- assign yt_nivel = include.nivel | default: "h3" -%}
+{%- if yt_v.tipo == "short" -%}{%- assign yt_selo = "Short" -%}{%- else -%}{%- assign yt_selo = "Vídeo longo" -%}{%- endif -%}
+<a class="pn-fachada pn-fachada--{{ yt_v.tipo }}" href="{{ yt_v.link }}" target="_blank" rel="noopener" data-yt="{{ yt_v.id }}" data-yt-forma="{{ yt_v.tipo }}" data-yt-titulo="{{ yt_v.titulo | escape }}">
+  <span class="pn-tela">
+    {%- if yt_v.miniatura %}
+    <img src="{{ yt_v.miniatura_menor | relative_url }}" srcset="{{ yt_v.miniatura_menor | relative_url }} {{ yt_v.largura_menor }}w, {{ yt_v.miniatura | relative_url }} {{ yt_v.largura }}w" sizes="{% if include.porte == 'grande' %}(max-width: 900px) 100vw, 60vw{% elsif yt_v.tipo == 'short' %}(max-width: 900px) 46vw, 20vw{% else %}(max-width: 900px) 100vw, 30vw{% endif %}" width="{{ yt_v.largura }}" height="{{ yt_v.altura }}" alt="" decoding="async"{% if include.porte == 'grande' %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+    {%- endif %}
+    <span class="pn-ver" aria-hidden="true">Assistir</span>
+  </span>
+  <span class="pn-meta"><time datetime="{{ yt_v.dia }}">{{ yt_v.data_curta }}</time><i aria-hidden="true"> · </i><span class="pn-selo pn-selo--{{ yt_v.tipo }}">{{ yt_selo }}</span>{% if yt_v.duracao %}<i aria-hidden="true"> · </i><span class="pn-dur"><span class="pn-so-leitor">duração </span>{{ yt_v.duracao }}</span>{% endif %}</span>
+  <{{ yt_nivel }} class="pn-titulo">{{ yt_v.titulo | escape }}</{{ yt_nivel }}>
+</a>
+{%- if yt_v.ferramenta or yt_v.pagina %}
+<p class="pn-ligacoes">
+  {%- if yt_v.ferramenta %}<a class="pn-seta" href="{{ yt_v.ferramenta | relative_url }}" title="{{ yt_v.ferramenta_titulo | escape }}">Fazer a conta</a>{% endif -%}
+  {%- if yt_v.pagina %}<a class="pn-seta" href="{{ yt_v.pagina | relative_url }}" title="{{ yt_v.pagina_titulo | escape }}">Ler o artigo</a>{% endif -%}
+</p>
+{%- endif -%}

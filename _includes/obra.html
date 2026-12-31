@@ -1,6 +1,8 @@
-{%- comment -%} A escultura que abre a página; recebe arte="chave", de _data/arte.yml {%- endcomment -%}
+{%- comment -%}
+A escultura em tela cheia (Forja). Recebe arte="chave", de _data/arte.yml. A da página inicial tem recortes próprios
+em assets/img/forja/ e fica no index.html; este include serve as outras, com o recorte em pé de assets/img/arte/.
+{%- endcomment -%}
 {%- assign o = site.data.arte.obras[include.arte] -%}
 <picture class="obra">
-  <source media="(max-width: 760px)" srcset="{{ '/assets/img/arte/' | append: include.arte | append: '-ret.webp' | relative_url }}" width="900" height="1125">
-  <img src="{{ '/assets/img/arte/' | append: include.arte | append: '.webp' | relative_url }}" alt="{{ o.alt }}" width="1536" height="1024" fetchpriority="high">
+  <img src="{{ '/assets/img/arte/' | append: include.arte | append: '-ret.webp' | relative_url }}" alt="{{ o.alt }}" width="900" height="1125" loading="lazy" decoding="async">
 </picture>

@@ -1,8 +1,25 @@
 ---
 layout: default
 ---
-{% assign arte = page.arte | default: site.data.arte.padrao[page.categoria] | default: "hefesto" %}
-{% assign minutos = content | number_of_words | divided_by: 190 | at_least: 1 %}
+{%- comment -%}
+O artigo. Cabeçalho no registro do Ático (o número do texto, `marca`, vira imagem; sem ele entra a figura da frente),
+leitura em osso com coluna de 68 caracteres e, no fim, a escultura do texto (`arte`) com o próximo passo, em parede de forja.
+{%- endcomment -%}
+{%- assign arte = page.arte | default: site.data.arte.padrao[page.categoria] | default: "hefesto" -%}
+{%- assign obra = site.data.arte.obras[arte] -%}
+{%- assign minutos = content | number_of_words | divided_by: 190 | at_least: 1 -%}
+{%- assign t_b = false -%}
+{%- assign t_partes = page.title | split: "? " -%}
+{%- if t_partes.size > 1 -%}
+  {%- assign t_a = t_partes.first | append: "?" -%}
+  {%- assign t_b = page.title | remove_first: t_a | strip -%}
+{%- else -%}
+  {%- assign t_partes = page.title | split: ": " -%}
+  {%- if t_partes.size > 1 -%}
+    {%- assign t_a = t_partes.first | append: ":" -%}
+    {%- assign t_b = page.title | remove_first: t_a | strip -%}
+  {%- endif -%}
+{%- endif -%}
 <article class="post">
   <header class="cabeca post-head wrap">
     <div class="inner">
@@ -10,24 +27,30 @@ layout: default
         <nav class="crumbs placa" aria-label="Você está em">
           <a href="{{ '/' | relative_url }}">Início</a>
           <span aria-hidden="true">/</span>
+          <a href="{{ '/diario/' | relative_url }}">Diário</a>
+          <span aria-hidden="true">/</span>
           <a href="{{ '/' | append: page.categoria | append: '/' | relative_url }}">{{ page.categoria_label | default: "Diário" }}</a>
         </nav>
-        <h1>{{ page.title }}</h1>
-        {% if page.resumo %}<p class="lede">{{ page.resumo }}</p>{% endif %}
+        <h1>{% if t_b %}{{ t_a }} <em>{{ t_b }}</em>{% else %}{{ page.title }}{% endif %}</h1>
+        {%- if page.resumo %}<p class="lede">{{ page.resumo }}</p>{% endif %}
         <p class="byline">
-          <span>Por <a href="{{ '/sobre/' | relative_url }}" rel="author">Rafael Maldonado Canesso</a></span>
+          <span>Por <a href="{{ '/sobre/' | relative_url }}" rel="author">Rafael Maldonado Canesso</a>, OAB/SP 462.853</span>
           <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time>
           <span>{{ minutos }} min de leitura</span>
         </p>
       </div>
-      {% include prancha.html arte=arte %}
+      {%- if page.marca %}
+      <p class="marca-texto" aria-hidden="true"><b>{{ page.marca }}</b><span class="meandro"></span></p>
+      {%- else %}
+      {% include prancha.html secao=page.categoria %}
+      {%- endif %}
     </div>
   </header>
 
   <div class="post-body wrap">
     <div class="inner">
-      <nav class="post-toc" aria-label="Nesta entrada" hidden>
-        <p class="placa">Nesta entrada</p>
+      <nav class="post-toc" aria-label="Neste texto" hidden>
+        <p class="placa">Neste texto</p>
         <ol></ol>
       </nav>
       <div class="post-content">
@@ -36,9 +59,16 @@ layout: default
     </div>
   </div>
 
+  <section class="post-fecho" data-tom="escuro" aria-label="Próximo passo">
+    <picture class="post-fecho__obra">
+      <img src="{{ '/assets/img/arte/' | append: arte | append: '-ret.webp' | relative_url }}" alt="{{ obra.alt }}" width="900" height="1125" loading="lazy" decoding="async">
+    </picture>
+    {% include proximo-passo.html %}
+    <p class="legenda"><b>{{ obra.nome }}.</b> {{ obra.nota }}</p>
+  </section>
+
   <footer class="post-footer wrap">
     <div class="inner">
-      {% include proximo-passo.html %}
       <div class="share">
         <span class="placa">Compartilhar</span>
         <a class="botao" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">LinkedIn</a>
@@ -48,12 +78,12 @@ layout: default
       </div>
       {% include author-box.html %}
       <nav class="post-nav" aria-label="Entradas vizinhas">
-        {% if page.previous %}
-        <a href="{{ page.previous.url | relative_url }}"><span class="placa">← Anterior</span>{{ page.previous.title }}</a>
-        {% endif %}
-        {% if page.next %}
-        <a class="next" href="{{ page.next.url | relative_url }}"><span class="placa">Próxima →</span>{{ page.next.title }}</a>
-        {% endif %}
+        {%- if page.previous %}
+        <a href="{{ page.previous.url | relative_url }}"><span class="placa">Anterior</span>{{ page.previous.title }}</a>
+        {%- endif %}
+        {%- if page.next %}
+        <a class="next" href="{{ page.next.url | relative_url }}"><span class="placa">Próxima</span>{{ page.next.title }}</a>
+        {%- endif %}
       </nav>
     </div>
   </footer>
@@ -64,7 +94,7 @@ layout: default
   <div class="inner">
     <div class="sec-head">
       <h2 id="h-rel">Continue por aqui</h2>
-      <p><a href="{{ '/diario/' | relative_url }}">Todas as entradas →</a></p>
+      <p><a href="{{ '/diario/' | relative_url }}">Todas as entradas</a></p>
     </div>
     <ol class="rows">
       {% for post in site.posts %}
