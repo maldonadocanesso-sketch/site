@@ -39,8 +39,6 @@ videos:
     segundos: 872
     duracao: "14:32"
     iso: "PT14M32S"
-    ferramenta: "/ferramentas/aluguel/"
-    ferramenta_titulo: "Aluguel na reforma tributária"
   - id: "_k0DMa7YL44"
     tipo: "short"
     titulo: "Vão taxar o Pix em 2027"
