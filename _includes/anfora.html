@@ -10,8 +10,8 @@
   seta      texto do link de cada cena (padrão: Ler sobre esta área)
 
   Sem JavaScript, no celular e com movimento reduzido: a lista das cenas, cada uma com a sua figura
-  (carrossel de arrastar na tela estreita). Em tela larga, com WebGL: o quadro fica preso, o vaso gira
-  com a rolagem e a cena da frente abre o texto dela. O script do fim liga a classe .em-cena na hora, antes
+  (carrossel de arrastar na tela estreita). Em tela larga, com WebGL: o quadro fica preso, o vaso dá uma volta
+  a cada área, a fita ao lado dele mostra a cena grande e a área da vez abre o texto dela. O script do fim liga a classe .em-cena na hora, antes
   da primeira pintura, para a página não mudar de altura depois; se o vaso não montar, o módulo a tira.
   Peso: o módulo (e com ele as texturas das cenas) só é pedido quando a seção chega a 1600 px da tela.
 {%- endcomment -%}
@@ -33,6 +33,23 @@
       <div class="anfora-palco">
         <div class="anfora-vaso" aria-hidden="true">
           <canvas width="800" height="900"></canvas>
+          {%- comment -%} A fita: a pintura do vaso desenrolada. Cada quadro é a cena de uma área, e a rolagem puxa a fita enquanto o vaso gira. {%- endcomment %}
+          {%- assign anf_rom = "I,II,III,IV,V,VI,VII,VIII,IX,X,XI,XII" | split: "," %}
+          <div class="anfora-fita">
+            <div class="anfora-fita__trilho">
+              {%- for anf_q in include.cenas %}
+              {%- assign anf_qf = site.data.figuras[anf_q.figura] %}
+              <div class="anfora-quadrinho{% if forloop.index > anf_meio %} anfora-quadrinho--b{% endif %}">
+                <span class="friso"></span>
+                <span class="anfora-quadrinho__cena">{% include figura.html chave=anf_q.figura decorativa=true %}</span>
+                <p class="anfora-quadrinho__leg"><b>{{ anf_rom[forloop.index0] }}</b>{{ anf_qf.legenda }}</p>
+                <span class="friso"></span>
+              </div>
+              {%- endfor %}
+            </div>
+            <p class="anfora-dica">Role e o vaso gira</p>
+          </div>
+          <span class="anfora-meada"><span class="friso"></span><span class="friso" data-anfora-meada></span></span>
           <p class="anfora-legenda"><span data-anfora-n></span><b data-anfora-lado></b></p>
         </div>
         <ol class="anfora-lista">
@@ -53,4 +70,4 @@
     </div>
   </div>
 </section>
-<script>(function(){var s=document.currentScript,a=s.previousElementSibling,m=window.matchMedia,c=navigator.connection||{};if(!a||!m||!('noModule' in s)||!window.WebGLRenderingContext||c.saveData||(navigator.hardwareConcurrency||4)<4||!m('(min-width:900px) and (min-height:600px) and (prefers-reduced-motion:no-preference)').matches)return;a.classList.add('em-cena');var p=a.querySelector('.anfora-cena');if(p)p.classList.add('ativa');var f=function(){if(window.__anforaPede)return;window.__anforaPede=1;var j=document.createElement('script');j.type='module';j.src='{{ "/assets/js/anfora.js" | relative_url }}';j.onerror=function(){[].forEach.call(document.querySelectorAll('[data-anfora]'),function(x){x.classList.remove('em-cena')})};document.head.appendChild(j)};if(!('IntersectionObserver' in window))return f();var o=new IntersectionObserver(function(e){for(var i=0;i<e.length;i++)if(e[i].isIntersecting){o.disconnect();f();break}},{rootMargin:'1600px 0px'});o.observe(a)})()</script>
+<script>(function(){var s=document.currentScript,a=s.previousElementSibling,m=window.matchMedia,c=navigator.connection||{};if(!a||!m||!('noModule' in s)||!window.WebGLRenderingContext||c.saveData||(navigator.hardwareConcurrency||4)<4||!m('(min-width:900px) and (min-height:600px) and (prefers-reduced-motion:no-preference)').matches)return;a.classList.add('em-cena');var p=a.querySelector('.anfora-cena');if(p)p.classList.add('ativa');var f=function(){if(window.__anforaPede)return;window.__anforaPede=1;var j=document.createElement('script');j.type='module';j.src='{{ "/assets/js/anfora.js" | relative_url }}?v={{ site.time | date: "%s" }}';j.onerror=function(){[].forEach.call(document.querySelectorAll('[data-anfora]'),function(x){x.classList.remove('em-cena')})};document.head.appendChild(j)};if(!('IntersectionObserver' in window))return f();var o=new IntersectionObserver(function(e){for(var i=0;i<e.length;i++)if(e[i].isIntersecting){o.disconnect();f();break}},{rootMargin:'1600px 0px'});o.observe(a)})()</script>

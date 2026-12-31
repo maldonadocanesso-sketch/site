@@ -91,17 +91,38 @@
 /* tela larga, com script e WebGL: o quadro fica preso e o vaso gira com a rolagem */
 @media (min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
   .anfora.em-cena { padding-top: 0; padding-bottom: 0; }
-  .em-cena .anfora-trilho { height: calc(100vh + var(--anfora-n, 6) * 58vh); height: calc(100svh + var(--anfora-n, 6) * 58svh); }
+  .em-cena .anfora-trilho { height: calc(100vh + var(--anfora-n, 6) * 46vh); height: calc(100svh + var(--anfora-n, 6) * 46svh); }
   .em-cena .anfora-quadro { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: calc(var(--anfora-topo, 0px) + clamp(1.2rem, 3.4vh, 2.6rem)) 0 1.2rem; }
   .em-cena .anfora-cab { margin-bottom: 0; }
   @media (max-height: 780px) { .em-cena .anfora-capitulo { margin-bottom: 0; } .em-cena .anfora-capitulo b { font-size: 30px; } }
   .em-cena .anfora-titulo { font-size: clamp(2.2rem, 4.6vw, 4.6rem); }
-  .em-cena .anfora-palco { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1rem, 3vw, 4rem); min-height: 0; }
+  .em-cena .anfora-texto { max-width: 44em; }
+  .em-cena .anfora-palco { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(1rem, 3vw, 4rem); min-height: 0; }
   .em-cena .anfora-vaso { display: block; position: relative; min-height: 0; }
-  .em-cena .anfora-vaso canvas { position: absolute; inset: 2% -8% -2% -8%; width: 116%; height: 100%; max-width: none; display: block; opacity: 0; translate: 0 6%; transition: opacity .9s var(--atico-suave), translate 1.1s var(--atico-suave); }
+  .em-cena .anfora-vaso canvas { position: absolute; z-index: 2; inset: 0 auto -2% -15%; width: 74%; height: 100%; max-width: none; display: block; opacity: 0; translate: 0 6%; transition: opacity .9s var(--atico-suave), translate 1.1s var(--atico-suave); }
   .em-cena.chegou .anfora-vaso canvas { opacity: 1; translate: 0 0; }
-  .em-cena .anfora-vaso::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: 1.5%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgb(20 17 15 / .42), rgb(20 17 15 / 0)); }
-  .em-cena .anfora-legenda { position: absolute; left: 0; bottom: 0; margin: 0; display: flex; gap: 1.2rem; font: 400 var(--atico-corpo-rotulo, .84rem)/1.4 var(--atico-fonte-rotulo); letter-spacing: .14em; text-transform: uppercase; color: var(--atico-terra); }
+  .em-cena .anfora-vaso::before { content: ""; position: absolute; z-index: 2; left: 3%; right: 59%; bottom: 1.5%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgb(20 17 15 / .42), rgb(20 17 15 / 0)); }
+  /* a fita: a pintura do vaso desenrolada, uma cena grande por área; o script a puxa junto com o giro */
+  .em-cena .anfora-fita { position: absolute; z-index: 1; left: 37%; right: 12px; top: 2%; bottom: 13%; overflow: hidden; background: var(--atico-argila); border: 2px solid var(--atico-verniz); box-shadow: 10px 10px 0 var(--atico-argila-funda); opacity: 0; translate: 5% 0; transition: opacity .9s .15s var(--atico-suave), translate 1.1s .15s var(--atico-suave); }
+  .em-cena.chegou .anfora-fita { opacity: 1; translate: 0 0; }
+  .em-cena .anfora-fita__trilho { display: flex; height: 100%; width: calc(var(--anfora-n, 6) * 100%); will-change: transform; }
+  .em-cena .anfora-quadrinho { flex: 0 0 calc(100% / var(--anfora-n, 6)); min-width: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; background: var(--atico-argila); color: var(--atico-verniz); }
+  .em-cena .anfora-quadrinho--b { background: var(--atico-verniz); color: var(--atico-argila); }
+  .em-cena .anfora-quadrinho .friso { --friso-h: clamp(.6rem, 1.5vh, .95rem); margin: 9px 0; }
+  .em-cena .anfora-quadrinho__cena { display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; justify-items: center; min-height: 0; padding: 2% 6% 0 17%; }
+  .em-cena .anfora-quadrinho .figura { width: auto; height: 100%; max-width: 100%; -webkit-mask-position: center bottom; mask-position: center bottom; }
+  .em-cena .anfora-quadrinho__leg { margin: .55rem 1rem 0 17%; display: flex; gap: .9em; font: 400 var(--atico-corpo-rotulo, .84rem)/1.3 var(--atico-fonte-rotulo); letter-spacing: .16em; text-transform: uppercase; }
+  .em-cena .anfora-quadrinho__leg b { font-weight: 400; opacity: .62; }
+  .em-cena .anfora-dica { position: absolute; z-index: 3; right: 12px; bottom: 34px; margin: 0; display: flex; align-items: center; gap: .7em; padding: .5rem .75rem; background: var(--atico-verniz); color: var(--atico-engobe); font: 400 .74rem/1 var(--atico-fonte-rotulo); letter-spacing: .16em; text-transform: uppercase; transition: opacity .6s, translate .6s; }
+  .em-cena .anfora-dica::after { content: "\2193"; color: var(--atico-argila); animation: anfora-desce 1.5s ease-in-out infinite; }
+  .em-cena.rolou .anfora-dica { opacity: 0; translate: 0 -8px; }
+  @keyframes anfora-desce { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 3px; } }
+  /* o meandro de progresso: enche da esquerda para a direita conforme as áreas passam */
+  .em-cena .anfora-meada { position: absolute; left: 37%; right: 2px; bottom: 3.5%; display: grid; color: var(--atico-argila-funda); }
+  .em-cena .anfora-meada .friso { grid-area: 1 / 1; --friso-h: .7rem; }
+  .em-cena .anfora-meada .friso:first-child { opacity: .22; color: var(--atico-verniz); }
+  .em-cena .anfora-meada .friso + .friso { clip-path: inset(0 calc(100% - var(--anfora-p, 0) * 100%) 0 0); }
+  .em-cena .anfora-legenda { position: absolute; z-index: 3; left: 0; bottom: 0; margin: 0; display: grid; gap: .15rem; max-width: 35%; font: 400 var(--atico-corpo-rotulo, .84rem)/1.4 var(--atico-fonte-rotulo); letter-spacing: .14em; text-transform: uppercase; color: var(--atico-terra); }
   .em-cena .anfora-legenda b { font-weight: 400; color: var(--atico-argila-funda); }
   /* a lista abre e fecha textos: com contain, esse layout não sai dela nem mexe no resto da página */
   .em-cena .anfora-lista { display: flex; flex-direction: column; justify-content: center; gap: 0; min-height: 0; contain: layout size style; }
@@ -116,4 +137,12 @@
   .em-cena .anfora-cena.ativa { border-top: 2px solid var(--atico-verniz); }
   .em-cena .anfora-cena.ativa .anfora-nome { opacity: 1; font-size: clamp(1.7rem, 3.1vw, 2.9rem); }
   .em-cena .anfora-cena.ativa .anfora-miolo { grid-template-rows: 1fr; margin-top: .6rem; opacity: 1; }
+  /* tela baixa (notebook): a lista encolhe para caber inteira ao lado do vaso */
+  @media (max-height: 800px) {
+    .em-cena .anfora-cena { padding: .42rem 0 .46rem; }
+    .em-cena .anfora-nome { font-size: clamp(1.1rem, 1.5vw, 1.45rem); }
+    .em-cena .anfora-cena.ativa .anfora-nome { font-size: clamp(1.5rem, 2.3vw, 2.15rem); }
+    .em-cena .anfora-cena.ativa .anfora-miolo { margin-top: .4rem; }
+    .em-cena .anfora-miolo p { font-size: .95rem; line-height: 1.42; margin-bottom: .4rem; }
+  }
 }

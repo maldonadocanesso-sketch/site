@@ -308,27 +308,42 @@ async function monta(sec) {
     if (elN) elN.textContent = ROMANOS[i] + ' / ' + ROMANOS[n - 1];
     if (elLado) elLado.textContent = i < rep.a ? 'Lado A · figuras negras' : 'Lado B · figuras vermelhas';
   }
-  /* de 0 a 1 ao longo do trilho; entre uma cena e a seguinte o giro acelera e freia */
-  const uDe = p => { if (n < 2) return rep.centros[0]; const f = Math.min(n - 1.0001, Math.max(0, p * (n - 1))), i = Math.floor(f); return rep.centros[i] + (rep.centros[i + 1] - rep.centros[i]) * suave(f - i); };
+  /* de 0 a 1 ao longo do trilho. Entre uma área e a seguinte o vaso dá uma volta inteira a mais (acelera e freia),
+     para o giro ser visto, e a fita anda um quadro. Os dois saem da mesma conta e chegam juntos. */
+  const fita = sec.querySelector('.anfora-fita__trilho'), meada = sec.querySelector('[data-anfora-meada]');
+  const parte = p => { const f = Math.min(n - 1, Math.max(0, p * (n - 1))), i = Math.min(Math.max(0, n - 2), Math.floor(f)); return [i, n < 2 ? 0 : suave(f - i)]; };
+  const uDe = p => { const [i, s] = parte(p); return n < 2 ? rep.centros[0] : rep.centros[i] + (rep.centros[i + 1] - rep.centros[i]) * s + i + s; };
   /* as medidas ficam guardadas: a rolagem só lê scrollY, que não força layout */
-  let topo = 0, curso = 0, perto = false;
+  let topo = 0, curso = 0, perto = false, naTela = false;
   const mede = () => { topo = trilho.getBoundingClientRect().top + scrollY; curso = trilho.offsetHeight - innerHeight; };
   const progresso = () => curso > 0 ? Math.min(1, Math.max(0, (scrollY - topo) / curso)) : 0;
   mede();
   let alvo = progresso(), p = alvo, quadro = 0, antes = 0;
+  function pinta(agora) {
+    const [i, s] = parte(p);
+    if (fita) fita.style.transform = 'translate3d(' + (-(i + s) / n * 100).toFixed(3) + '%,0,0)';
+    if (meada) meada.style.setProperty('--anfora-p', p.toFixed(4));
+    vaso.gira(uDe(p) + Math.sin(agora / 1500) * 0.011);   // parado, o vaso balança de leve: a cena está viva
+  }
+  /* enquanto o quadro está na tela o desenho não para (o balanço); fora dela, nada roda */
   function passo(agora) {
     quadro = 0; if (!vivo) return;
     const dt = antes ? Math.min(64, agora - antes) : 16.7; antes = agora;
-    p += (alvo - p) * (1 - Math.exp(-dt / 110));  // a inércia do giro, igual em tela de 60 ou de 120 Hz
-    if (Math.abs(alvo - p) < 0.0004) { p = alvo; antes = 0; } else quadro = requestAnimationFrame(passo);
-    vaso.gira(uDe(p));
+    p += (alvo - p) * (1 - Math.exp(-dt / 150));  // a inércia do giro, igual em tela de 60 ou de 120 Hz
+    if (Math.abs(alvo - p) < 0.0002) p = alvo;
+    pinta(agora);
+    if (naTela && !document.hidden && larga.matches) quadro = requestAnimationFrame(passo); else antes = 0;
   }
+  const acorda = () => { if (!quadro && vivo && naTela && !document.hidden) quadro = requestAnimationFrame(passo); };
   function rola() {
     if (!vivo || !perto || !larga.matches) return;
     alvo = progresso(); ativa(Math.round(alvo * (n - 1)));
-    if (!quadro && alvo !== p) quadro = requestAnimationFrame(passo);
+    if (alvo > 0.03) sec.classList.add('rolou');
+    acorda();
   }
-  ativa(Math.round(alvo * (n - 1))); vaso.gira(uDe(p)); vaso.agora();
+  new IntersectionObserver(es => { naTela = es[es.length - 1].isIntersecting; if (naTela) { if (Math.abs(alvo - p) > 0.3) p = alvo; acorda(); } }).observe(trilho);
+  document.addEventListener('visibilitychange', acorda);
+  ativa(Math.round(alvo * (n - 1))); pinta(0); vaso.agora();
   addEventListener('scroll', rola, { passive: true });
   /* a página mudou de tamanho (janela, fonte que chegou, imagem acima): mede de novo, fora da rolagem */
   let medir = 0;
