@@ -212,3 +212,25 @@
     if (d.readyState === 'complete') depois(); else w.addEventListener('load', depois);
   }
 })();
+
+/* Os laços de vídeo (brasa, oficina e o Hefesto no celular): só carregam quando chegam perto da tela,
+   pausam fora dela e não existem para quem pediu menos movimento ou economia de dados. A imagem fica embaixo. */
+(function () {
+  var c = navigator.connection || {};
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || !('IntersectionObserver' in window)) return;
+  var vs = document.querySelectorAll('video[data-laco]');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (!v.getAttribute('src')) {
+          if (v.dataset.media && !matchMedia(v.dataset.media).matches) { io.unobserve(v); return; }
+          v.addEventListener('playing', function () { v.classList.add('tocando'); }, { once: true });
+          v.src = v.dataset.src;
+        }
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else if (v.getAttribute('src')) v.pause();
+    });
+  }, { rootMargin: '300px 0px' });
+  vs.forEach(function (v) { io.observe(v); });
+})();

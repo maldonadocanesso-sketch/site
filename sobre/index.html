@@ -20,14 +20,10 @@ Só entram aqui fatos que estão no CLAUDE.md, em _data ou na versão anterior d
 <div class="in">
 
   <section class="in-sec in-perfil" aria-labelledby="h-quem">
-    <!-- FOTO: a foto real do Rafael entra aqui, no lugar da figura. Salvar em assets/img/rafael-canesso-960x1200.jpg (4:5)
-         e trocar a linha do include figura.html por:
-         <img src="{{ '/assets/img/rafael-canesso-960x1200.jpg' | relative_url }}" alt="Rafael Maldonado Canesso" width="960" height="1200" decoding="async">
-         Depois, trocar a legenda por "Rafael Maldonado Canesso" e acrescentar "image" ao Person em _includes/schema.html. -->
     <figure class="in-retrato">
-      <div class="in-retrato__quadro">{% include figura.html chave="atena" %}</div>
+      <div class="in-retrato__quadro"><picture><source type="image/webp" srcset="{{ '/assets/img/rafael-canesso-640x800.webp' | relative_url }}"><img src="{{ '/assets/img/rafael-canesso-640x800.jpg' | relative_url }}" alt="Retrato de Rafael Maldonado Canesso, de terno escuro e camisa branca" width="640" height="800" decoding="async"></picture></div>
       <span class="meandro" aria-hidden="true"></span>
-      <figcaption>Atena e a coruja</figcaption>
+      <figcaption>Rafael Maldonado Canesso</figcaption>
     </figure>
     <div class="in-sec__corpo">
       <h2 id="h-quem" class="so-leitor">Quem eu sou</h2>

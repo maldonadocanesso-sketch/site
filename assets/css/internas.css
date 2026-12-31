@@ -189,3 +189,7 @@
   .in-pares > *, .in-ficha > div, .in-duo > div, .in-perfis li { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 .in .porta > .botao { grid-row: 4; align-self: end; }
+
+/* o livro: a fotografia da capa em cima, o texto embaixo */
+.in .pub-book { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 2.4vw, 34px); }
+.in .pub-book-foto { display: block; width: 100%; max-width: 760px; height: auto; border: 1px solid var(--verniz); background: var(--noite); }

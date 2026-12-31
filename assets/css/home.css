@@ -26,8 +26,11 @@
   /* ═══ I. Abertura ═══ */
   .abertura { position: relative; background: var(--noite); view-timeline-name: --abertura; }
   .palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--noite); }
-  .palco picture, .palco__img, .cena { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .palco picture, .palco__img, .palco__video, .cena { position: absolute; inset: 0; width: 100%; height: 100%; }
   .palco__img { object-fit: cover; object-position: 74% 50%; }
+  .palco__video { display: none; object-fit: cover; }
+  .laco { opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
+  .laco.tocando { opacity: 1; }
   .cena { opacity: 0; transition: opacity 1.4s ease; }
   .cena.viva { opacity: 1; }
   .palco__luz, .palco__veu { position: absolute; inset: 0; pointer-events: none; }
@@ -67,8 +70,9 @@
   .fala__texto b { font-weight: 400; color: var(--brasa); white-space: nowrap; }
 
   @media (max-width: 700px) {
-    .palco picture { top: 7svh; height: 97svh; }
-    .palco__img { object-position: 50% 100%; }
+    .palco picture, .palco__video { top: 7svh; height: 97svh; }
+    .palco__img, .palco__video { object-position: 50% 100%; }
+    .palco__video { display: block; }
     .palco__veu { background: linear-gradient(180deg, rgb(11 10 9 / .55) 0, rgb(11 10 9 / 0) 34%), linear-gradient(0deg, rgb(11 10 9 / .96) 0, rgb(11 10 9 / .82) 17%, rgb(11 10 9 / 0) 36%); }
     .quadro { padding: 86px var(--margem) 40px; }
     .quadro > * { max-width: none; }
@@ -241,6 +245,9 @@
   .estante { display: grid; gap: 22px; position: sticky; top: 96px; }
   .estante .rotulo { color: var(--tinta-2); }
   .estante picture { margin: 0 -6% 4px; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 78%, transparent 100%); }
+  .estante__capa { display: block; overflow: hidden; border: 1px solid var(--fio-escuro); background: var(--noite); }
+  .estante__capa img { display: block; width: 100%; height: auto; transition: transform .9s var(--sai); }
+  .estante__capa:hover img { transform: scale(1.04); }
   .estante__item { display: grid; gap: 8px; padding-top: 18px; border-top: 1px solid var(--fio-escuro); }
   .estante__item b { font: 400 25px/1.08 var(--serifa); }
   .estante__item a { transition: color .3s; text-decoration: none; }
@@ -259,8 +266,8 @@
 
   /* ═══ VII. Quem escreve e contato ═══ */
   .fecho { position: relative; isolation: isolate; background: var(--noite); color: var(--osso); min-height: 100svh; padding: clamp(96px, 12vw, 170px) var(--margem) clamp(56px, 7vw, 110px); display: grid; gap: clamp(56px, 9vw, 150px); align-content: space-between; overflow: hidden; }
-  .fecho__fundo, .fecho__fundo img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-  .fecho__fundo img { object-fit: cover; object-position: 100% 50%; }
+  .fecho__fundo, .fecho__fundo img, .fecho__fundo video { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .fecho__fundo img, .fecho__fundo video { object-fit: cover; object-position: 100% 50%; }
   .fecho__sobre { display: grid; gap: 26px; max-width: 880px; justify-items: start; }
   .sobre__texto { font: 400 clamp(25px, 2.7vw, 41px)/1.14 var(--serifa); letter-spacing: -.005em; }
   .fecho__contato { display: grid; gap: 20px; justify-items: start; }
@@ -273,7 +280,7 @@
   @media (max-width: 700px) {
     .fecho { padding-bottom: 44svh; }
     .fecho__fundo { top: auto; height: 46svh; }
-    .fecho__fundo img { object-position: 92% 60%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%); mask-image: linear-gradient(180deg, transparent 0, #000 30%); }
+    .fecho__fundo img, .fecho__fundo video { object-position: 92% 60%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%); mask-image: linear-gradient(180deg, transparent 0, #000 30%); }
   }
 
   /* Trilho dos capítulos: algarismos romanos que servem de índice */
@@ -297,7 +304,7 @@
 @layer ajustes {
   /* Peso: as máscaras do Ático (figuras da ânfora e a procissão dos divisores) só baixam quando o bloco chega perto da tela.
      Quem liga .longe é o <head>; quem põe .perto é o script do fim do index.html. Sem script, nada disto vale. */
-  .longe .is-home :is(.divisor, .anfora):not(.perto) :is(.figura, .friso--procissao) { -webkit-mask-image: none; mask-image: none; visibility: hidden; }
+  .longe .is-home :is(.divisor, .anfora):not(.perto):not(.rodape__procissao) :is(.figura, .friso--procissao) { -webkit-mask-image: none; mask-image: none; visibility: hidden; }
   /* no celular cada porta tem a foto como fundo de CSS, que não aceita loading="lazy": espera o mesmo sinal */
   .longe .is-home .h-portas:not(.perto) .h-porta { background-image: none; }
 }
@@ -322,7 +329,7 @@
     html.js:not(.ja-viu) .nome .l:nth-child(3) > span { --i: 2; }
     html.js:not(.ja-viu) .nome .l:nth-child(4) > span { --i: 3.4; }
     html.js:not(.ja-viu) .quadro--titulo .rotulo, html.js:not(.ja-viu) .quadro__base, html.js:not(.ja-viu) .ficha, html.js:not(.ja-viu) .role, html.js:not(.ja-viu) .trilho, html.js:not(.ja-viu) .is-home .topo { animation: aparece 1.3s 1.55s var(--sai) both; }
-    html.js:not(.ja-viu) .palco__img { animation: aproxima 2.6s .62s var(--sai) both; }
+    html.js:not(.ja-viu) :is(.palco__img, .palco__video) { animation: aproxima 2.6s .62s var(--sai) both; }
     @keyframes sobe { from { transform: translateY(108%); } }
     @keyframes aproxima { from { transform: scale(1.07); } }
 
@@ -334,8 +341,8 @@
     @supports (animation-timeline: view()) {
       /* A luz anda sobre o Hefesto conforme a rolagem: do corpo inteiro para o rosto, do rosto para o martelo, e apaga */
       .palco__luz { animation: luz linear both; animation-timeline: --abertura; animation-range: contain 0% contain 100%; }
-      html.js:not(.ja-viu) .palco__img { animation-name: aproxima, recua; animation-duration: 2.6s, auto; animation-delay: .62s, 0s; animation-timing-function: var(--sai), linear; animation-fill-mode: both, none; animation-timeline: auto, --abertura; animation-range: normal, contain 0% contain 100%; }
-      html.ja-viu .palco__img, html:not(.js) .palco__img { animation: recua linear both; animation-timeline: --abertura; animation-range: contain 0% contain 100%; }
+      html.js:not(.ja-viu) :is(.palco__img, .palco__video) { animation-name: aproxima, recua; animation-duration: 2.6s, auto; animation-delay: .62s, 0s; animation-timing-function: var(--sai), linear; animation-fill-mode: both, none; animation-timeline: auto, --abertura; animation-range: normal, contain 0% contain 100%; }
+      html.ja-viu :is(.palco__img, .palco__video), html:not(.js) .palco__img { animation: recua linear both; animation-timeline: --abertura; animation-range: contain 0% contain 100%; }
       @keyframes luz {
         0% { --esc: 0; --lx: 62%; --ly: 40%; --lr: 160vmax; }
         22% { --esc: .9; --lx: 71%; --ly: 26%; --lr: 34vmax; }
@@ -366,7 +373,7 @@
       .h-faixa__img { animation: deriva linear both; animation-timeline: view(); animation-range: cover; }
       .h-portas__fundo img { animation: abre-porta linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
       @keyframes abre-porta { from { transform: scale(1.14); filter: brightness(.35); } }
-      .fecho__fundo img { animation: aquece linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+      .fecho__fundo img, .fecho__fundo video { animation: aquece linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
     }
   }
 

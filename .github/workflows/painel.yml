@@ -1,0 +1,118 @@
+# Painel de vídeos: uma vez por dia lê o feed público do canal no YouTube, atualiza _data/ultimos.yml e as
+# capas em assets/img/videos/ e faz commit só quando algo mudou. Sem vídeo novo, não há commit nem reconstrução.
+#
+# ── O PONTO QUE EXIGE UMA DECISÃO DO DONO ───────────────────────────────────────────────────────────────
+# O relatório design/pesquisa-2027/08-painel-redes.md (seção 6) conferiu na documentação do GitHub Pages:
+#   "Commits pushed by a GitHub Actions workflow that uses the GITHUB_TOKEN do not trigger a GitHub Pages build."
+#   https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+# Ou seja: se este robô fizer o push com o token padrão, o arquivo muda no repositório e o site no ar
+# continua igual até o próximo push feito por uma pessoa.
+#
+# A saída preparada aqui é uma CHAVE DE DEPLOY. Push feito com ela conta como push comum e reconstrói o site.
+# O que o dono precisa criar, uma vez só (nada disso foi criado por este arquivo):
+#   1. Em qualquer computador:  ssh-keygen -t ed25519 -C "painel-de-videos" -f painel -N ""
+#      Saem dois arquivos: "painel" (a chave privada) e "painel.pub" (a pública).
+#   2. No GitHub, repositório maldonadocanesso-sketch/site: Settings > Deploy keys > Add deploy key.
+#      Título "painel-de-videos", colar o conteúdo de painel.pub e MARCAR "Allow write access".
+#   3. No mesmo repositório: Settings > Secrets and variables > Actions > New repository secret.
+#      Nome DEPLOY_KEY (exatamente assim), valor: o conteúdo inteiro do arquivo "painel", com as linhas
+#      BEGIN e END.
+#   4. Apagar os dois arquivos do computador.
+#
+# Enquanto o segredo DEPLOY_KEY não existir, o fluxo cai para o GITHUB_TOKEN: o commit acontece e, em seguida,
+# ele pede a reconstrução do Pages pela API (passo "Pedir a reconstrução"). Esse pedido é uma tentativa: não foi
+# testado neste repositório. Se ele falhar, a execução termina em vermelho e o GitHub avisa o dono por e-mail,
+# porque nesse caso o commit entrou e o site no ar ficou para trás. Com a chave criada, o passo é pulado.
+#
+# Por que não há laço de commit: este fluxo só começa pelo relógio ou pelo botão manual (não há "on: push"),
+# e o commit só acontece quando o feed do canal muda. Um push dele nunca chama ele mesmo.
+#
+# Outras coisas para saber:
+#   - Fluxo agendado só roda a partir do ramo padrão (main). Neste ramo de trabalho ele fica parado.
+#   - O GitHub desliga fluxo agendado depois de 60 dias sem atividade em repositório público. Basta reativar
+#     na aba Actions.
+#   - Para atualizar na hora, depois de publicar um vídeo: aba Actions > Painel de vídeos > Run workflow,
+#     ou no terminal: gh workflow run painel.yml
+#   - Agora há um segundo autor na main. Antes de um push feito à mão: git pull --rebase
+#   - A duração de cada vídeo sai da página pública do YouTube. De dentro do GitHub o YouTube às vezes
+#     responde com tela de consentimento; nesse caso o cartão sai sem a duração, sem quebrar nada.
+
+name: Painel de vídeos
+
+on:
+  schedule:
+    # Horário em UTC. 21:17 UTC = 18h17 em Brasília. Minuto quebrado de propósito: na hora cheia a fila atrasa.
+    - cron: "17 21 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # o commit, quando cai para o GITHUB_TOKEN
+  pages: write      # o pedido de reconstrução, quando cai para o GITHUB_TOKEN
+
+concurrency:
+  group: painel-de-videos
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TEM_CHAVE: ${{ secrets.DEPLOY_KEY != '' }}
+    steps:
+      # Com ssh-key preenchida o checkout configura o push por SSH com a chave de deploy.
+      # Com o segredo vazio, ele usa o GITHUB_TOKEN sozinho.
+      - uses: actions/checkout@v7
+        with:
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # O script não usa pacote do npm. Para cortar e reduzir as capas ele chama o cwebp, se existir.
+      # Sem ele, guarda os tamanhos que o YouTube já entrega.
+      - name: Instalar o cwebp
+        continue-on-error: true
+        run: command -v cwebp || (sudo apt-get update -qq && sudo apt-get install -y -qq webp)
+
+      - name: Ler o feed e gravar os dados
+        run: node design/ferramentas/ultimos.mjs
+
+      # Uma linha por execução na página do fluxo, para saber de relance se houve novidade.
+      - name: Resumo
+        if: always()
+        run: |
+          {
+            echo "### Painel de vídeos"
+            git status --short _data/ultimos.yml assets/img/videos | sed 's/^/    /'
+            git diff --quiet -- _data/ultimos.yml && echo "Dados sem mudança." || echo "Dados mudaram."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit só se mudou
+        id: commit
+        run: |
+          git add _data/ultimos.yml assets/img/videos
+          if git diff --cached --quiet; then
+            echo "Sem novidade."
+            echo "mudou=nao" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Painel: vídeos novos do canal"
+          git pull --rebase --autostash
+          git push
+          echo "mudou=sim" >> "$GITHUB_OUTPUT"
+
+      - name: Pedir a reconstrução do Pages (só sem a chave de deploy)
+        if: steps.commit.outputs.mudou == 'sim' && env.TEM_CHAVE != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          echo "::warning::Push feito com o GITHUB_TOKEN, que não reconstrói o Pages. Pedindo a reconstrução pela API. Para dispensar este passo, crie o segredo DEPLOY_KEY (instruções no topo de .github/workflows/painel.yml)."
+          if ! gh api --method POST "repos/$REPO/pages/builds"; then
+            echo "::error::O commit entrou, mas o pedido de reconstrução do Pages falhou: o site no ar continua com os vídeos antigos até o próximo push feito por uma pessoa. Crie o segredo DEPLOY_KEY (instruções no topo de .github/workflows/painel.yml)."
+            exit 1
+          fi

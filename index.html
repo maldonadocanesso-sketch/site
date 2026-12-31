@@ -34,6 +34,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
       <source type="image/webp" srcset="{{ '/assets/img/forja/hefesto-1100.webp' | relative_url }} 1100w, {{ '/assets/img/forja/hefesto-1672.webp' | relative_url }} 1672w" sizes="100vw">
       <img class="palco__img" src="{{ '/assets/img/forja/hefesto-1672.webp' | relative_url }}" width="1672" height="941" alt="{{ site.data.arte.obras.hefesto.alt }}" fetchpriority="high" decoding="async" data-mapa="{{ '/assets/img/forja/hefesto-prof.webp' | relative_url }}">
     </picture>
+    <video class="palco__video laco" data-laco data-media="(max-width: 700px)" data-src="{{ '/assets/video/hefesto-v.mp4' | relative_url }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="palco__luz" aria-hidden="true"></div>
     <div class="palco__veu" aria-hidden="true"></div>
   </div>
@@ -136,6 +137,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
       <source type="image/webp" srcset="{{ '/assets/img/forja/oficina-900.webp' | relative_url }} 900w, {{ '/assets/img/forja/oficina-1672.webp' | relative_url }} 1672w" sizes="100vw">
       <img class="h-faixa__img" src="{{ '/assets/img/forja/oficina-1672.webp' | relative_url }}" width="1672" height="941" alt="Mão de mármore segurando um martelo de bronze sobre a bigorna, ao lado de um lingote em brasa" loading="lazy" decoding="async">
     </picture>
+    <video class="h-faixa__img laco" data-laco data-src="{{ '/assets/video/oficina.mp4' | relative_url }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="h-faixa__texto">
       <p class="capitulo"><b>III</b><span>A oficina</span></p>
       <h2 id="h-oficina" data-linhas>Calculadoras tributárias, <em>sem cadastro</em></h2>
@@ -250,10 +252,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
 
     <aside class="estante" aria-labelledby="h-estante">
       <h3 class="rotulo" id="h-estante">Livro e colunas</h3>
-      <picture>
-        <source type="image/avif" srcset="{{ '/assets/img/forja/livro-900.avif' | relative_url }}">
-        <img src="{{ '/assets/img/forja/livro-900.webp' | relative_url }}" width="900" height="456" alt="Livro aberto e rolo de papiro esculpidos em mármore" loading="lazy" decoding="async">
-      </picture>
+      <a class="estante__capa" href="{{ '/publicacoes/' | relative_url }}#livro"><img src="{{ '/assets/img/livro-capa-900.webp' | relative_url }}" width="900" height="600" alt="Livro de capa preta: Tributação sobre Lucros e Dividendos, de Rafael Maldonado Canesso, Série Tributação Aplicada, volume 10, do IBDT" loading="lazy" decoding="async"></a>
       <div class="estante__item" data-surge>
         <span class="rotulo">Livro · IBDT, 2025</span>
         <a href="{{ '/publicacoes/' | relative_url }}"><b>{{ site.data.publicacoes.livro.titulo }}</b></a>
@@ -284,11 +283,14 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
 
 <!-- VII. QUEM ESCREVE E CONTATO -->
 <section class="fecho" id="sobre" data-tom="escuro" aria-labelledby="h-sobre">
-  <picture class="fecho__fundo">
+  <div class="fecho__fundo">
+  <picture>
     <source type="image/avif" srcset="{{ '/assets/img/forja/brasa-900.avif' | relative_url }} 900w, {{ '/assets/img/forja/brasa-1672.avif' | relative_url }} 1672w" sizes="100vw">
     <source type="image/webp" srcset="{{ '/assets/img/forja/brasa-900.webp' | relative_url }} 900w, {{ '/assets/img/forja/brasa-1672.webp' | relative_url }} 1672w" sizes="100vw">
     <img src="{{ '/assets/img/forja/brasa-1672.webp' | relative_url }}" width="1672" height="941" alt="Braseiro de bronze com carvões acesos no escuro" loading="lazy" decoding="async">
   </picture>
+  <video class="laco" data-laco data-src="{{ '/assets/video/brasa.mp4' | relative_url }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  </div>
   <div class="fecho__sobre">
     <p class="capitulo"><b>VII</b><span>Quem escreve</span></p>
     <h2 id="h-sobre" class="so-leitor">Sobre Rafael Maldonado Canesso</h2>
@@ -304,4 +306,4 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
 
 {%- comment -%} Peso da primeira carga: as figuras de cerâmica e a procissão são máscaras de CSS, que o navegador baixa
 mesmo longe da tela, e no celular o fundo de cada porta também é imagem de CSS. A classe .longe (posta no <head> pelo layout) segura essas imagens; aqui cada bloco as solta quando chega perto. {%- endcomment %}
-<script>(function(d){var r=d.documentElement,b=d.querySelectorAll('.is-home main .divisor, .is-home main .anfora, .is-home main .h-portas');if(!('IntersectionObserver' in window)||!b.length){r.classList.remove('longe');return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('perto');o.unobserve(e.target)}})},{rootMargin:'1400px 0px'});b.forEach(function(x){o.observe(x)})})(document)</script>
+<script>(function(d){var r=d.documentElement,b=d.querySelectorAll('.is-home .divisor, .is-home main .anfora, .is-home main .h-portas');if(!('IntersectionObserver' in window)||!b.length){r.classList.remove('longe');return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('perto');o.unobserve(e.target)}})},{rootMargin:'1400px 0px'});b.forEach(function(x){o.observe(x)})})(document)</script>

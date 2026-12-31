@@ -187,6 +187,18 @@
   /* ── Rodapé (Forja) ── */
   .rodape { background: var(--noite); color: var(--osso); border-top: 1px solid var(--fio-claro); padding: clamp(40px, 5vw, 72px) var(--margem) 30px; overflow: hidden; --fundo: var(--noite); --frente: var(--osso); --acento: var(--brasa); }
   .rodape__nome { font: 400 clamp(40px, 9.1vw, 164px)/.9 var(--serifa); letter-spacing: -.025em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgb(237 232 223 / .34); margin-left: -.02em; }
+  .rodape__nome span, .rodape__nome em { background: linear-gradient(90deg, var(--osso) 0 50%, transparent 50% 100%) 100% 0 / 201% 100% no-repeat; -webkit-background-clip: text; background-clip: text; }
+  .rodape__nome em { font-style: italic; -webkit-text-stroke-color: rgb(226 88 30 / .7); background-image: linear-gradient(90deg, var(--brasa) 0 50%, transparent 50% 100%); padding-right: .06em; }
+  .rodape__friso { --friso-h: clamp(.7rem, 1.1vw, 1rem); color: var(--argila); opacity: .85; margin-top: clamp(14px, 1.8vw, 26px); }
+  .rodape__procissao { border-top: 1px solid var(--fio-claro); }
+  .zap { position: fixed; right: clamp(14px, 2vw, 28px); bottom: clamp(14px, 2vw, 28px); z-index: 58; width: 62px; height: 62px; display: block; border-radius: 50%; text-decoration: none; filter: drop-shadow(0 8px 16px rgb(0 0 0 / .5)); transition: translate .35s, filter .35s; }
+  .zap svg { display: block; width: 100%; height: 100%; }
+  .zap__anel { transform-origin: 32px 32px; transition: transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+  .zap:hover, .zap:focus-visible { translate: 0 -3px; filter: drop-shadow(0 12px 22px rgb(0 0 0 / .6)); }
+  .zap:hover .zap__anel, .zap:focus-visible .zap__anel { transform: rotate(90deg); }
+  .zap__rotulo { position: absolute; right: calc(100% + 12px); top: 50%; translate: 8px -50%; white-space: nowrap; padding: 9px 14px; background: var(--verniz); color: var(--engobe); border: 1px solid var(--argila); font: 600 .75rem/1 var(--rotulo); letter-spacing: .18em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .3s, translate .3s; }
+  .zap:hover .zap__rotulo, .zap:focus-visible .zap__rotulo { opacity: 1; translate: 0 -50%; }
+  @media (max-width: 700px) { .zap { width: 54px; height: 54px; } .zap__rotulo { display: none; } }
   .rodape__grade { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 34px clamp(28px, 5vw, 96px); margin-top: clamp(32px, 4.4vw, 64px); font-size: .96875rem; line-height: 1.5; color: var(--cinza); }
   .rodape__oab { display: grid; gap: 4px; align-content: start; justify-items: start; }
   .rodape__oab b { font: 400 1.4375rem/1.2 var(--serifa); color: var(--osso); }
@@ -198,6 +210,7 @@
   .rodape nav a:hover { color: var(--brasa); }
   .rodape__nota { display: grid; gap: 10px; align-content: start; }
   .rodape__pe { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 30px; margin-top: clamp(28px, 4vw, 52px); padding-top: 18px; border-top: 1px solid var(--fio-claro); font: 600 .8125rem/1.4 var(--rotulo); letter-spacing: .16em; text-transform: uppercase; color: var(--cinza); }
+  .rodape__pe { padding-right: 84px; }
   .rodape__pe a { text-decoration: none; }
   .rodape__pe a:hover { color: var(--brasa); }
   @media (max-width: 900px) {
@@ -580,6 +593,8 @@
       .rows > li, .video-card, .cred, .porta, .pub-list li, .post-content > h2, .post-content > blockquote, .prose > h2 { animation: surge linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
       .post-fecho__obra img { animation: aquece linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
       .rodape__nome { animation: passa linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+      .rodape__nome span, .rodape__nome em { animation: enche linear both; animation-timeline: view(); animation-range: entry 20% cover 42%; }
+      @keyframes enche { from { background-position: 100% 0; } to { background-position: 0 0; } }
       @keyframes passa { from { transform: translateX(6%); } to { transform: translateX(-3%); } }
     }
   }
@@ -596,7 +611,7 @@
   @media print {
     html, body { background: #fff !important; }
     body { display: block; min-height: 0; color: #111; }
-    .topo, .rodape__nome, .rodape__grade, .prancha, .post-toc, .post-footer, .post-fecho, .related, .video-embed, .temario, .divisor, .faiscas, .pular, .marca-texto { display: none !important; }
+    .topo, .zap, .rodape__friso, .rodape__nome, .rodape__grade, .prancha, .post-toc, .post-footer, .post-fecho, .related, .video-embed, .temario, .divisor, .faiscas, .pular, .marca-texto { display: none !important; }
     .cabeca, .faixa, .related, .conta, .resultado, .post-body { background: none !important; }
     .cabeca { border-bottom: 1px solid #111; }
     .cabeca::after { display: none; }

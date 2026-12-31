@@ -19,7 +19,7 @@ Toda página interna leva a trilha (BreadcrumbList). O degrau do meio sai sozinh
 nas outras, o front matter pode dar trilha_pai: "Nome" e trilha_pai_url: "/endereco/". trilha_nome troca o último nome.
 
 Campos de data que o bloco lê: date (publicação), revisado_em (última conferência de verdade; vira dateModified).
-Sem LegalService, sem FAQPage, sem nota ou avaliação, sem image no Person enquanto não houver foto real, sem endereço.
+Sem LegalService, sem FAQPage, sem nota ou avaliação, sem endereço.
 O Liquid daqui fica no que a prévia sem Ruby entende (design/ferramentas/previa.py): if, for, assign e filtros simples.
 {%- endcomment -%}
 {%- assign sc_raiz = '/' | absolute_url -%}
@@ -75,6 +75,7 @@ O Liquid daqui fica no que a prévia sem Ruby entende (design/ferramentas/previa
       "alternateName": "Rafael Canesso",
       "url": "{{ sc_sobre }}",
       "jobTitle": "Advogado tributarista",
+      "image": "{{ '/assets/img/rafael-canesso-640x800.jpg' | absolute_url }}",
       "description": "Advogado tributarista e empresarial, mestre pelo IBDT e doutorando em Direito Tributário na PUC-SP. Head of Tax da Veiga Partners.",
       "identifier": { "@type": "PropertyValue", "propertyID": "OAB/SP", "value": "462.853" },
       "worksFor": { "@type": "Organization", "name": "Veiga Partners" },

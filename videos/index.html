@@ -76,20 +76,28 @@ nav: videos
         <p class="pn-capitulo"><b>IV</b><span>Catálogo</span></p>
         <h2 id="catalogo-t" style="margin-top: clamp(18px, 2.4vw, 34px)">As séries <em>do canal</em></h2>
       </div>
-      <p class="pn-texto">São {{ vd_total }} vídeos em {{ site.data.videos.series.size }} séries. Clique em um título e o vídeo abre aqui mesmo, sem sair da página.</p>
+      <p class="pn-texto">São {{ vd_total }} vídeos em {{ site.data.videos.series.size }} séries. O vídeo abre aqui mesmo.</p>
     </div>
     <div class="pn-series">
       {%- for serie in site.data.videos.series %}
+      {%- assign vd_1 = serie.videos | first -%}
+      {%- assign vd_nome = serie.nome | replace: " — ", ", " %}
       <section class="pn-serie" aria-labelledby="serie-{{ forloop.index }}">
+        <a class="pn-serie__capa" href="https://www.youtube.com/watch?v={{ vd_1.id }}" target="_blank" rel="noopener" data-yt="{{ vd_1.id }}" data-yt-titulo="{{ vd_1.titulo | replace: ' — ', ', ' | escape }}" aria-label="Assistir ao primeiro vídeo da série {{ vd_nome | escape }}">
+          <img src="{{ '/assets/img/videos/c-' | append: vd_1.id | append: '-640.webp' | relative_url }}" width="640" height="360" alt="" loading="lazy" decoding="async">
+          <span class="pn-serie__toca" aria-hidden="true"></span>
+        </a>
         <p class="pn-serie__num">Série {{ forloop.index }} · {{ serie.videos.size }} vídeos</p>
-        <h3 id="serie-{{ forloop.index }}">{{ serie.nome | replace: " — ", ", " }}</h3>
-        <p class="pn-serie__desc">{{ serie.desc | replace: " — ", ", " }}</p>
-        <ol class="pn-programa">
-          {%- for v in serie.videos %}
-          {%- assign vd_t = v.titulo | replace: " — ", ", " %}
-          <li><a href="https://www.youtube.com/watch?v={{ v.id }}" target="_blank" rel="noopener" data-yt="{{ v.id }}" data-yt-titulo="{{ vd_t | escape }}"><span class="pn-programa__t">{{ vd_t }}</span><span class="pn-programa__d"><span class="pn-so-leitor">duração </span>{{ v.dur }}</span></a></li>
-          {%- endfor %}
-        </ol>
+        <h3 id="serie-{{ forloop.index }}">{{ vd_nome }}</h3>
+        <details class="pn-serie__lista">
+          <summary>Ver os {{ serie.videos.size }} vídeos</summary>
+          <ol class="pn-programa">
+            {%- for v in serie.videos %}
+            {%- assign vd_t = v.titulo | replace: " — ", ", " %}
+            <li><a href="https://www.youtube.com/watch?v={{ v.id }}" target="_blank" rel="noopener" data-yt="{{ v.id }}" data-yt-titulo="{{ vd_t | escape }}"><img class="pn-programa__m" src="{{ '/assets/img/videos/m-' | append: v.id | append: '-240.webp' | relative_url }}" width="240" height="135" alt="" loading="lazy" decoding="async"><span class="pn-programa__t">{{ vd_t }}</span><span class="pn-programa__d"><span class="pn-so-leitor">duração </span>{{ v.dur }}</span></a></li>
+            {%- endfor %}
+          </ol>
+        </details>
       </section>
       {%- endfor %}
     </div>

@@ -1,0 +1,23 @@
+# Monta o site com o mesmo Jekyll do GitHub Pages em qualquer ramo que não seja a main,
+# para conferir o Liquid de verdade antes de publicar. Não publica nada: só guarda o resultado.
+name: Confere a montagem
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: ./_site
+          retention-days: 3
