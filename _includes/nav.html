@@ -6,7 +6,10 @@ numerada e com o Contato no fim. A aba aberta vem de page.nav; Doutorado, Práti
 {%- if page.layout == 'post' or nv_aqui == 'doutorado' or nv_aqui == 'pratica' or nv_aqui == 'ideias' -%}{%- assign nv_aqui = 'diario' -%}{%- endif -%}
 {%- assign nv_g = false -%}
 {%- if include.modo == 'gaveta' -%}{%- assign nv_g = true -%}{%- endif -%}
-<a href="{{ '/atuacao/' | relative_url }}"{% if nv_aqui == 'atuacao' %} aria-current="page"{% endif %}>{% if nv_g %}<i>I</i>{% endif %}Atuação</a>
+{%- comment -%} Enquanto /atuacao/ for rascunho, o link leva à seção da página inicial. {%- endcomment -%}
+{%- assign nv_pg = site.pages | where: "url", "/atuacao/" | first -%}
+{%- assign nv_at = '/#atuacao' -%}{%- if nv_pg -%}{%- assign nv_at = '/atuacao/' -%}{%- endif -%}
+<a href="{{ nv_at | relative_url }}"{% if nv_aqui == 'atuacao' %} aria-current="page"{% endif %}>{% if nv_g %}<i>I</i>{% endif %}Atuação</a>
 <a href="{{ '/ferramentas/' | relative_url }}"{% if nv_aqui == 'ferramentas' %} aria-current="page"{% endif %}>{% if nv_g %}<i>II</i>{% endif %}Ferramentas</a>
 <a href="{{ '/diario/' | relative_url }}"{% if nv_aqui == 'diario' %} aria-current="page"{% endif %}>{% if nv_g %}<i>III</i>{% endif %}Diário</a>
 <a href="{{ '/videos/' | relative_url }}"{% if nv_aqui == 'videos' %} aria-current="page"{% endif %}>{% if nv_g %}<i>IV</i>{% endif %}Vídeos</a>

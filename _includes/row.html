@@ -1,5 +1,5 @@
 {%- comment -%} Linha do índice; recebe post e n (número de tombo: a primeira entrada do diário é a 01) {%- endcomment -%}
-<li>
+<li data-frente="{{ include.post.categoria | default: 'diario' }}">
   <a class="row" href="{{ include.post.url | relative_url }}">
     <span class="row-no"><span class="so-leitor">Entrada </span>{% if include.n < 10 %}0{% endif %}{{ include.n }}</span>
     <div class="row-main">
@@ -9,7 +9,7 @@
     <span class="row-meta">
       <span class="tema">{{ include.post.categoria_label | default: "Diário" }}</span>
       <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: "%d.%m.%Y" }}</time>
-      <span>{{ include.post.content | number_of_words | divided_by: 190 | at_least: 1 }} min</span>
+      <span>{{ include.post.content | number_of_words | divided_by: 190 | at_least: 1 }} min<span class="so-leitor"> de leitura</span></span>
     </span>
   </a>
 </li>

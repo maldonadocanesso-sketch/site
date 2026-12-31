@@ -1,0 +1,10 @@
+[
+ {"nome":"darf-1440","l":1440,"a":900,"url":"ferramentas/darf-em-atraso/","intro":1500,"espera":500,"diz":"[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"},
+ {"nome":"darf-390","l":390,"a":844,"movel":true,"url":"ferramentas/darf-em-atraso/","intro":1500,"espera":500,"diz":"[document.documentElement.scrollWidth, innerWidth]"},
+ {"nome":"darf-conta-1440","l":1440,"a":900,"url":"ferramentas/darf-em-atraso/#v=1000000&d=2026-09-18&p=2026-09-21","intro":1500,"espera":500,"js":"document.querySelector('#conta').scrollIntoView()","diz":"[document.querySelector('#r-total').innerText, document.querySelector('#r-multa').innerText, document.querySelector('#r-juros').innerText, document.querySelector('#r-leituras').innerText]"},
+ {"nome":"darf-conta-390","l":390,"a":844,"movel":true,"url":"ferramentas/darf-em-atraso/#v=123456&d=2026-04-30&p=2026-08-20","intro":1500,"espera":500,"js":"document.querySelector('.resultado').scrollIntoView()","diz":"[document.documentElement.scrollWidth, document.querySelector('#r-total').innerText, document.querySelector('#r-multa-nota').innerText, document.querySelector('#r-juros-nota').innerText]"},
+ {"nome":"darf-1440-inteira","l":1440,"a":900,"url":"ferramentas/darf-em-atraso/#v=1000000&d=2026-09-30&p=2026-10-20","intro":1500,"espera":500,"inteira":true},
+ {"nome":"darf-390-inteira","l":390,"a":844,"movel":true,"url":"ferramentas/darf-em-atraso/#v=1000000&d=2026-11-19&p=2026-11-25","intro":1500,"espera":500,"inteira":true},
+ {"nome":"darf-impressao","l":794,"a":1123,"url":"ferramentas/darf-em-atraso/#v=1000000&d=2026-09-18&p=2026-09-21","intro":1500,"espera":500,"impressao":true},
+ {"nome":"darf-sem-js-1440","l":1440,"a":900,"url":"ferramentas/darf-em-atraso/","semjs":true,"y":500}
+]

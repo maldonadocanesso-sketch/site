@@ -1,23 +1,31 @@
 ---
-layout: default
+layout: ferramenta
 title: "Calculadora do aluguel na reforma tributária em 2027"
 description: "Veja se o aluguel paga IBS e CBS em 2027 e estime o valor por mês: residencial, comercial ou temporada, em nome da pessoa física ou da empresa."
 nav: ferramentas
 ferramenta: "Calculadora do aluguel"
+h1: "Calculadora do aluguel <em>na reforma tributária</em>"
+lede: "Você deve ter ouvido que vão taxar o aluguel em 2027. Calma: a pessoa física só entra no IBS e na CBS com mais de três imóveis alugados e receita acima do limite da lei. Informe os imóveis e o aluguel, e a conta diz se a sua locação entra e quanto daria por mês."
+figura: cena-reforma
+recursos: ["Pessoa física ou empresa", "Residencial, comercial e temporada", "Opção dos contratos assinados até 16/01/2025", "Estimativa para 2033"]
+base_legal_url: "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"
+revisado_em: 2026-12-31
+estilos: [painel, ferramentas]
 image: "/assets/img/og-padrao.jpg"
 ---
 {%- comment -%}
 Regra conferida em 31/12/2026 na LC 214/2025 (arts. 251, 253, 255, 260, 261, 281, 475 e 487, com a LC 227/2026) e no Decreto 12.955/2026
 (arts. 364, 377, 378, 382, 383 e 463). A conta está em conta.js, testada por design/ferramentas/aluguel.test.mjs.
 Rever: valores oficiais do IPCA, decisão do Plenário do STF sobre 1º/03/2027 e, em 2028, as alíquotas do ano seguinte.
+O cabeçalho vem do layout ferramenta; a disposição em duas colunas, o sumário, a base legal e o vídeo na fachada são de assets/css/ferramentas.css (prefixo ft-).
+O texto foi reescrito na repaginação de 31/12/2026 sem mudar regra, número nem artigo. A Dona Marta e o Seu João são inventados, e os números dela são os do exemplo que a página já tinha.
 {%- endcomment -%}
+{%- assign ft_f = site.data.ferramentas | where: "url", page.url | first -%}
 <style>
   .conta [hidden] { display: none; }
   .tipo { border: 0; padding: 0; margin: 0; }
   .tipo legend { padding: 0; font: 600 1.25rem/1.2 var(--titulo); color: var(--tinta); }
   .tipo .campos { margin-top: 10px; }
-  .do-video { margin-block: clamp(36px, 5vw, 60px); }
-  .do-video h2 { font-size: 1.7rem; margin-bottom: 16px; }
   .detalhe { overflow-x: auto; border-block: 1px solid var(--linha); }
   .detalhe table { width: 100%; border-collapse: collapse; font: 400 .92rem/1.4 var(--sistema); font-variant-numeric: tabular-nums lining-nums; }
   .detalhe th, .detalhe td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--linha); text-align: right; white-space: nowrap; }
@@ -27,20 +35,19 @@ Rever: valores oficiais do IPCA, decisão do Plenário do STF sobre 1º/03/2027 
   .veredito { font: 600 1.7rem/1.2 var(--titulo); color: var(--tinta); }
 </style>
 
-<header class="cabeca wrap">
-  <div class="inner">
-    <div class="cabeca-texto">
-      <nav class="crumbs placa" aria-label="Você está em"><a href="{{ '/' | relative_url }}">Início</a> <span aria-hidden="true">/</span> <a href="{{ '/ferramentas/' | relative_url }}">Ferramentas</a></nav>
-      <h1>O aluguel <em>na reforma tributária</em></h1>
-      <p class="lede">Veja se a sua locação entra no IBS e na CBS em 2027 e quanto isso daria por mês.</p>
-    </div>
-    {% include prancha.html arte="jano" %}
-  </div>
-</header>
+<div class="list-wrap ft-palco wrap"><div class="inner">
 
-<div class="list-wrap wrap"><div class="inner">
+  <dl class="ft-fatos">
+    <div><dt>Base</dt><dd>{{ ft_f.base }}</dd></div>
+    <div><dt>Conferida em</dt><dd><time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time>, por mim</dd></div>
+    {%- if ft_f.exporta.size > 0 %}
+    <div><dt>Você leva</dt><dd>{{ ft_f.exporta | join: ", " }}</dd></div>
+    {%- endif %}
+    <div><dt>Volto a conferir</dt><dd>{{ ft_f.rever }}</dd></div>
+  </dl>
 
-  <form class="conta" id="conta" novalidate>
+  <form class="conta ft-conta ft-conta--gruda" id="conta" novalidate>
+    <div class="ft-campos">
     <h2>Seus números</h2>
 
     <fieldset class="campo">
@@ -86,6 +93,8 @@ Rever: valores oficiais do IPCA, decisão do Plenário do STF sobre 1º/03/2027 
       <div class="opcoes"><label><input type="checkbox" id="antigo"> Com prazo determinado e assinado até 16/01/2025</label></div>
     </fieldset>
 
+    </div>
+
     <div class="resultado" aria-live="polite">
       <p class="nota inteira" id="r-aviso"></p>
       <div class="inteira" data-conta hidden><span class="placa">Em 2027</span><b class="veredito" id="r-veredito"></b><span class="nota" id="r-motivo"></span></div>
@@ -105,39 +114,56 @@ Rever: valores oficiais do IPCA, decisão do Plenário do STF sobre 1º/03/2027 
   </form>
   <noscript><p class="nota">A conta precisa de JavaScript para funcionar. A regra e um exemplo feito à mão estão logo abaixo.</p></noscript>
 
-  <section class="do-video" aria-labelledby="h-video">
-    <h2 id="h-video">A explicação em vídeo</h2>
-    <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/mumMeTfwNuE" title="O imposto novo no aluguel em 2027" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-  </section>
-
   {% include proximo-passo.html passo="conversa-aluguel" origem="aluguel" %}
 
 </div></div>
 
-<div class="prose">
-  <h2 id="quem">Quem paga IBS e CBS sobre aluguel</h2>
-  <p>A pessoa física entra quando, no ano anterior, alugou mais de três imóveis distintos e recebeu mais de R$&nbsp;240 mil com isso. As duas condições precisam aparecer juntas (LC 214/2025, art. 251, § 1º, I). O valor é corrigido pelo IPCA desde janeiro de 2025 e estava perto de R$&nbsp;260,5 mil em outubro de 2026.</p>
-  <p>Há uma entrada no próprio ano, para quem tem mais de três imóveis alugados e passa do limite em mais de 20%, algo perto de R$&nbsp;312,6 mil (art. 251, § 2º, II, e Decreto 12.955/2026, art. 382).</p>
-  <p>Para a empresa no regime regular não existe piso. Um imóvel alugado já basta.</p>
+<div class="ft-leitura wrap"><div class="inner">
+  <nav class="ft-sumario" aria-labelledby="h-sumario">
+    <p class="placa" id="h-sumario">As perguntas desta página</p>
+    <ol>
+      <li><a href="#quem">Quem paga IBS e CBS sobre aluguel?</a></li>
+      <li><a href="#quanto">Quanto o aluguel paga em 2027?</a></li>
+      <li><a href="#temporada">Como fica o aluguel por temporada, tipo Airbnb?</a></li>
+      <li><a href="#iptu">O IPTU e o condomínio entram na conta?</a></li>
+      <li><a href="#antigo-regra">Meu contrato foi assinado até 16 de janeiro de 2025. Muda alguma coisa?</a></li>
+      <li><a href="#depois">E depois de 2027, quanto fica?</a></li>
+      <li><a href="#data">A partir de quando o aluguel paga?</a></li>
+      <li><a href="#fora">O que esta conta deixa de fora?</a></li>
+      <li><a href="#base">Base legal</a></li>
+      <li><a href="#citar">Como citar esta conta</a></li>
+    </ol>
+  </nav>
+  <div class="prose">
+  <h2 id="quem">Quem paga IBS e CBS sobre aluguel?</h2>
+  <p>Você deve ter ouvido que o aluguel vai ser taxado em 2027. Para a pessoa física, a lei põe dois testes antes disso. Ela entra quando, no ano anterior, alugou mais de três imóveis distintos e recebeu mais de R$&nbsp;240 mil com isso, e as duas condições precisam aparecer juntas (LC 214/2025, art. 251, § 1º, I). O valor é corrigido pelo IPCA desde janeiro de 2025 e estava perto de R$&nbsp;260,5 mil em outubro de 2026.</p>
+  <p>Vamos supor que o Seu João tem dois apartamentos alugados. Ele fica fora do IBS e da CBS, porque a pessoa física só entra com mais de três imóveis. Já a Dona Marta tem cinco apartamentos e recebeu R$&nbsp;360 mil em 2026. Ela passa nos dois testes e entra em 2027.</p>
+  <p>Há também uma entrada no próprio ano, para quem tem mais de três imóveis alugados e passa do limite em mais de 20%, algo perto de R$&nbsp;312,6 mil (art. 251, § 2º, II, e Decreto 12.955/2026, art. 382).</p>
+  <p>Para a empresa no regime regular não existe piso, e um imóvel alugado já basta.</p>
 
-  <h2 id="quanto">Como a conta é feita</h2>
-  <p>Em 2027, a CBS é de 10,4% e o IBS, de 0,1%. Somam 10,5%. A locação tem redução de 70% (art. 261, parágrafo único), e a alíquota cai para 3,15%.</p>
+  <h2 id="quanto">Quanto o aluguel paga em 2027?</h2>
+  <p>Em 2027, a CBS é de 10,4% e o IBS, de 0,1%, o que soma 10,5%. A Dona Marta aplica uma alíquota menor, porque a locação tem redução de 70% (art. 261, parágrafo único), e os 10,5% caem para 3,15%.</p>
   <p>No aluguel residencial, a lei ainda desconta da base um redutor social de R$&nbsp;600 por mês e por imóvel, também corrigido pelo IPCA (art. 260). Esta página usa R$&nbsp;651, a referência de outubro de 2026.</p>
-  <p>Exemplo: cinco apartamentos de R$&nbsp;6.000 somam R$&nbsp;30.000 por mês. O redutor tira R$&nbsp;3.255 e sobra uma base de R$&nbsp;26.745. Com 3,15%, o valor é de R$&nbsp;842,47 por mês. Cinco salas comerciais pelo mesmo preço pagariam R$&nbsp;945, porque o redutor vale só para uso residencial.</p>
+  <p>Agora a conta dela. Os cinco apartamentos de R$&nbsp;6.000 somam R$&nbsp;30.000 por mês. O redutor tira R$&nbsp;3.255 e sobra uma base de R$&nbsp;26.745. Com 3,15%, o valor é de R$&nbsp;842,47 por mês. Se fossem cinco salas comerciais pelo mesmo preço, ela pagaria R$&nbsp;945, porque o redutor vale só para uso residencial.</p>
 
-  <h2 id="temporada">Temporada e Airbnb</h2>
-  <p>Imóvel residencial alugado por até 90 dias seguidos segue as regras da hotelaria (art. 253). A redução é de 40%, e a alíquota de 2027 fica em 6,3%, sem redutor. Os dois testes da pessoa física continuam valendo, e as diárias somam com os outros aluguéis.</p>
+  <h2 id="temporada">Como fica o aluguel por temporada, tipo Airbnb?</h2>
+  <p>Imóvel residencial alugado por até 90 dias seguidos segue as regras da hotelaria (art. 253). A redução é de 40%, e a alíquota de 2027 fica em 6,3%, sem redutor. Os dois testes da pessoa física continuam valendo, e as diárias somam com os outros aluguéis na hora de contar o limite.</p>
 
-  <h2 id="iptu">IPTU e condomínio</h2>
-  <p>Os tributos sobre o imóvel e as despesas de condomínio ficam fora da base (art. 255, § 2º). O regulamento pede duas coisas: que o inquilino suporte esses valores e que exista prova inequívoca do pagamento (Decreto 12.955/2026, art. 364). Um aluguel fechado, com tudo dentro e sem separação, corre o risco de ser tributado inteiro.</p>
+  <h2 id="iptu">O IPTU e o condomínio entram na conta?</h2>
+  <p>Os tributos sobre o imóvel e as despesas de condomínio ficam fora da base (art. 255, § 2º). Só que o regulamento pede duas coisas: que o inquilino suporte esses valores e que exista prova inequívoca do pagamento (Decreto 12.955/2026, art. 364). Um aluguel fechado, com tudo dentro e sem separação, corre o risco de ser tributado inteiro. Por isso, confira se o contrato e o recibo mostram em separado o que é aluguel e o que é IPTU e condomínio.</p>
 
-  <h2 id="antigo-regra">Contrato assinado até 16 de janeiro de 2025</h2>
-  <p>Quem tem contrato com prazo determinado assinado até essa data, e consegue prová-la, pode escolher 3,65% sobre toda a receita da locação (art. 487). A escolha não tem volta e dispensa o redutor e os créditos. No residencial, dura até o fim do prazo original ou até 31/12/2028, o que vier antes. No não residencial, vai até o fim do prazo original, e a lei e o regulamento trazem exigências próprias de prova e de registro.</p>
+  <h2 id="antigo-regra">Meu contrato foi assinado até 16 de janeiro de 2025. Muda alguma coisa?</h2>
+  <p>Pode mudar. Quem tem contrato com prazo determinado assinado até 16 de janeiro de 2025, e consegue provar essa data, pode escolher 3,65% sobre toda a receita da locação (art. 487). A escolha não tem volta e dispensa o redutor e os créditos.</p>
+  <p>No residencial, ela dura até o fim do prazo original ou até 31/12/2028, o que vier antes. No não residencial, vai até o fim do prazo original, e a lei e o regulamento trazem exigências próprias de prova e de registro. Na conta, marque a opção do contrato antigo e compare os dois números antes de decidir.</p>
 
-  <h2 id="depois">De 2027 a 2033</h2>
+  <h2 id="depois">E depois de 2027, quanto fica?</h2>
   <p>O IBS fica em 0,1% em 2027 e 2028 e sobe por etapas a partir de 2029, até a troca completa em 2033. A alíquota final ainda não existe. A estimativa desta página usa 26,5%, o patamar que a lei manda perseguir (art. 475, § 11), o que daria 7,95% na locação comum e 15,9% na temporada.</p>
 
-  <h2 id="fora">O que esta conta não cobre</h2>
+  <h2 id="data">A partir de quando o aluguel paga?</h2>
+  <!-- CONFERIR: a data de 1º/03/2027 vem do acordo homologado no STF em dezembro de 2026, que ainda dependia de referendo do Plenário em 31/12/2026. Rever este parágrafo, o "De março a dezembro" do resultado e o conta.js quando o Plenário decidir. -->
+  <p>A cobrança começa em 1º de março de 2027, pela data fixada no acordo homologado no Supremo, que ainda depende do Plenário. Se a data mudar, esta página muda junto.</p>
+
+  <h2 id="fora">O que esta conta deixa de fora?</h2>
   <ul>
     <li>Imposto de Renda, que continua sendo devido à parte.</li>
     <li>Créditos do imposto pago em obra, manutenção e administração, que podem reduzir o valor.</li>
@@ -145,12 +171,75 @@ Rever: valores oficiais do IPCA, decisão do Plenário do STF sobre 1º/03/2027 
     <li>Simples Nacional, venda de imóvel, locação entre partes relacionadas e uso misto do mesmo imóvel.</li>
     <li>Imóvel residencial com aluguel menor que o redutor. A conta usa a soma, e a lei limita o desconto imóvel por imóvel.</li>
   </ul>
+  <p>Os valores corrigidos pelo IPCA são aproximados, então confira o número oficial do mês antes de decidir. E leve o resultado ao seu contador com os contratos na mão, porque é neles que estão o prazo, a data de assinatura e quem paga o IPTU.</p>
+  <p>Se você é contador e está fazendo esta conta para um cliente, deixei uma página <a href="{{ '/contadores/' | relative_url }}">para contadores, sobre como funciona o trabalho em conjunto</a>.</p>
+  </div>
+</div></div>
 
-  <h2 id="data">A partir de quando</h2>
-  <p>A cobrança começa em 1º de março de 2027, pela data fixada no acordo homologado no Supremo, que ainda depende do Plenário. Se a data mudar, esta página muda junto.</p>
+<section class="ft-base wrap" aria-labelledby="base">
+  <div class="inner">
+    <div>
+      <h2 id="base">Base legal</h2>
+      <ul class="ft-base__lista">
+        <li><b><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025</a>, art. 251, §§ 1º, 2º e 5º</b> Os dois testes da pessoa física, a entrada no próprio ano e a correção do limite pelo IPCA.</li>
+        <li><b>LC 214/2025, arts. 253 e 281</b> A locação por até 90 dias segue a hotelaria, com redução de 40%.</li>
+        <li><b>LC 214/2025, arts. 255, § 2º, 260 e 261</b> IPTU e condomínio fora da base, redutor social e redução de 70% na locação.</li>
+        <li><b>LC 214/2025, arts. 475, § 11, e 487</b> O patamar de 26,5% e a opção de 3,65% dos contratos antigos. Os artigos estão com a redação da LC 227/2026.</li>
+        <li><b><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D12955.htm" target="_blank" rel="noopener">Decreto 12.955/2026</a>, arts. 364 e 382</b> A prova do que o inquilino paga à parte e a entrada da pessoa física no regime.</li>
+        <li><b><a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs" target="_blank" rel="noopener">Comunicado Conjunto RFB/CGIBS</a>, de 24/12/2026</b> O começo da cobrança em 1º de março de 2027 e as alíquotas de 10,4% e de 0,1%.</li>
+        <li><b>Cartilha da Receita Federal</b> <span><a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/cartilhas-e-folhetos/cartilhas-da-reforma-tributaria-do-consumo/cartilha_receita_federal_aluguel.pdf" target="_blank" rel="noopener">Cartilha sobre a locação de imóveis</a>, em PDF.</span></li>
+      </ul>
+      <!-- CONFERIR: o endereço antigo da cartilha da Receita (cartilha_receita_federal_locacao_imoveis.pdf) dava erro 404 em 31/12/2026. O link acima é o da página de cartilhas da Receita nesse dia; confirmar que é o mesmo documento. -->
+    </div>
+    <div class="ft-base__lado">
+      <div class="ft-conferido">
+        <span class="placa">Conferido em</span>
+        <b><time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time></b>
+        <span class="nota">Por Rafael Maldonado Canesso, advogado, OAB/SP 462.853. Volto a conferir {{ ft_f.rever }}.</span>
+      </div>
+      <div>
+        <h2 id="citar">Como citar esta conta</h2>
+        <p>Se o resultado for para um e-mail ao cliente, um parecer ou uma peça, a referência pronta é esta:</p>
+        <p class="ft-citar" id="citacao">CANESSO, Rafael Maldonado. <strong>{{ page.title }}</strong>. 2026. Disponível em: {{ page.url | absolute_url }}. Acesso em: <span id="acesso">dia, mês e ano da consulta</span>.</p>
+        <p class="ft-citar-linha"><button class="botao" type="button" id="citar-copiar">Copiar a referência</button> <span class="nota" id="citar-aviso" role="status"></span></p>
+      </div>
+      <p class="nota">O que você digita fica no seu aparelho. O resultado é uma estimativa informativa.</p>
+    </div>
+  </div>
+</section>
 
-  <p class="nota">Fontes: <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025</a>, com a redação da LC 227/2026, Decreto 12.955/2026 e <a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/cartilhas/cartilha_receita_federal_locacao_imoveis.pdf/" target="_blank" rel="noopener">cartilha da Receita Federal sobre locação</a>, conferidas em 31/12/2026. Os valores corrigidos pelo IPCA são aproximados: confira o número oficial do mês antes de decidir. O que você digita fica no seu aparelho. O resultado é uma estimativa informativa.</p>
-</div>
+{%- if ft_f.video %}
+{%- assign ft_v = site.data.ultimos.videos | where: "id", ft_f.video.id | first -%}
+{%- if ft_v == nil %}{% assign ft_v = ft_f.video %}{% endif %}
+<section class="pn ft-video" aria-labelledby="h-video">
+  <div class="ft-video__grade">
+    <div class="ft-video__texto">
+      <p class="pn-capitulo"><span>Do canal</span></p>
+      <h2 id="h-video">O imposto novo no aluguel, <em>em vídeo</em></h2>
+      <p class="pn-texto">O título é de vídeo, feito para você parar e ouvir. A conta e os artigos da lei estão nesta página.</p>
+    </div>
+    <div class="ft-video__tela">
+      {% include yt-fachada.html v=ft_v nivel="h3" %}
+    </div>
+  </div>
+</section>
+<script src="{{ '/assets/js/yt.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- endif %}
+
+<section class="ft-outras wrap" aria-labelledby="h-outras">
+  <div class="inner">
+    <h2 id="h-outras">Outras contas da oficina</h2>
+    <ul>
+      {%- for f in site.data.ferramentas %}
+      {%- if f.url != page.url %}
+      <li><a class="ft-outra" href="{{ f.url | relative_url }}"><b>{{ f.numero }}</b><h3>{{ f.nome }}</h3><span class="ft-outra__p">{{ f.pergunta }}</span><span class="seta">Fazer a conta</span></a></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+    <p><a class="seta" href="{{ '/ferramentas/' | relative_url }}">Ver todas as calculadoras</a></p>
+  </div>
+</section>
+
 
 <script src="{{ '/ferramentas/aluguel/conta.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>
@@ -212,5 +301,18 @@ Rever: valores oficiais do IPCA, decisão do Plenário do STF sobre 1º/03/2027 
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   window.addEventListener('pageshow', mostrar);
   mostrar();
+})();
+</script>
+<script>
+/* como citar: põe a data de hoje na referência e copia o texto */
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, d = new Date();
+  var ABREV = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+  $('acesso').textContent = d.getDate() + ' ' + ABREV[d.getMonth()] + ' ' + d.getFullYear();
+  $('citar-copiar').addEventListener('click', function () {
+    var t = $('citacao').textContent.replace(/\s+/g, ' ').trim(), ok = function () { $('citar-aviso').textContent = 'Referência copiada.'; };
+    var aMao = function () { var r = document.createRange(); r.selectNodeContents($('citacao')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); $('citar-aviso').textContent = 'Selecionei a referência. Copie com Ctrl+C.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, aMao); else aMao();
+  });
 })();
 </script>

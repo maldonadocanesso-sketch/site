@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Rafael Maldonado Canesso, advogado tributarista"
-description: "Rafael Maldonado Canesso, advogado tributarista (OAB/SP 462.853). Calculadoras sem cadastro, artigos e vídeos de direito tributário para empresa e contador."
+description: "Rafael Maldonado Canesso, advogado tributarista, OAB/SP 462.853. Calculadoras sem cadastro, artigos e vídeos de direito tributário para empresa e contador."
 image: "/assets/img/forja/og-forja.jpg"
 body_class: is-home
 css: home
@@ -103,7 +103,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
         <a class="h-porta h-porta--1" href="{{ '/comece/' | relative_url }}#empresa">
           <span class="h-porta__n" aria-hidden="true">i</span>
           <h3>Sou empresa</h3>
-          <p>Me conte em duas linhas o que a empresa faz e qual é a dúvida. Não precisa mandar documento agora.</p>
+          <p>Se a dúvida é o preço com a CBS em 2027 ou uma dívida com a União, comece por esta porta e me diga o que a empresa faz.</p>
           <span class="seta">Entrar como empresa</span>
         </a>
       </li>
@@ -125,6 +125,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
       </li>
     </ul>
   </div>
+  <p class="nota h-portas__mais">Para o escritório de contabilidade, escrevi uma página só sobre o <a href="{{ '/contadores/' | relative_url }}">apoio jurídico tributário ao escritório contábil</a>.</p>
 </section>
 
 <!-- III. A OFICINA -->
@@ -160,7 +161,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
         <p class="selic__escala" aria-hidden="true"><span id="selic-de">2012</span><label for="selic-mes" class="rotulo">Arraste o mês do vencimento</label><span id="selic-ate">2026</span></p>
       </div>
       <div class="selic__pe">
-        <p class="nota">A Selic do tributo federal é somada mês a mês, sem juro sobre juro. O mês do vencimento fica de fora e o mês do pagamento entra com 1% fixo. A multa de mora não está aqui, e o valor final do Darf você tira no Sicalc.</p>
+        <p class="nota">A Selic do tributo federal é somada mês a mês, sem juro sobre juro. O mês do vencimento fica de fora e o mês do pagamento entra com 1% fixo. A multa de mora não está aqui, e o valor final do Darf você tira no Sicalc. A regra é a do <a href="https://www.planalto.gov.br/ccivil_03/leis/l9430.htm#art61" target="_blank" rel="noopener">art. 61, § 3º, da Lei 9.430/1996</a>.</p>
         <a class="botao botao--tinta" href="{{ '/ferramentas/selic/' | relative_url }}" data-magnetico>Abrir a calculadora com o meu valor</a>
       </div>
     </div>
@@ -186,7 +187,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
 <!-- IV. ATUAÇÃO: a segunda voz. Friso, a ânfora que gira com a rolagem (uma cena por área) e friso -->
 {% include friso.html tom="negra" %}
 <div data-tom="engobe">
-{% include anfora.html cenas=site.data.atuacao id="atuacao" rotulo="IV · Atuação" titulo="Advogado tributarista <em>para empresas</em>" texto="São seis frentes, e em todas o primeiro passo é igual: você me conta o problema em duas linhas, eu leio e respondo dizendo se o assunto pede uma conversa." %}
+{% include anfora.html cenas=site.data.atuacao id="atuacao" capitulo="IV" rotulo="Atuação" titulo="Advogado tributarista <em>para empresas</em>" texto="São seis frentes, e em todas o primeiro passo é igual: você me conta o problema em duas linhas, eu leio e respondo dizendo se o assunto pede uma conversa." %}
 <p class="nota h-ressalva">Nada aqui é promessa de resultado. Cada caso pede a leitura do processo e dos documentos antes de qualquer opinião.</p>
 </div>
 {% include friso.html figuras="nao" %}
@@ -194,7 +195,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
 <!-- V. EM CARTAZ: os últimos vídeos e as redes -->
 <div data-tom="escuro" class="h-cartaz">
 {%- if site.data.ultimos.videos %}
-{% include painel-videos.html capitulo="V" id="videos" %}
+{% include painel-videos.html capitulo="V" id="videos" arte="mascara" %}
 {%- else %}
 <section class="cartaz" id="videos" aria-labelledby="h-videos">
   <header class="h-cab">
@@ -291,7 +292,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
   <div class="fecho__sobre">
     <p class="capitulo"><b>VII</b><span>Quem escreve</span></p>
     <h2 id="h-sobre" class="so-leitor">Sobre Rafael Maldonado Canesso</h2>
-    <p class="sobre__texto" data-linhas>Sou advogado tributarista e empresarial, e cuido da área tributária da Veiga Partners. Fiz o mestrado no IBDT, que virou livro em 2025, e hoje faço o doutorado em Direito Tributário na PUC-SP. Desde 2019 eu também gravo e escrevo sobre o que vou aprendendo, primeiro no YouTube, depois no Migalhas e agora aqui.</p>
+    <p class="sobre__texto" data-linhas>Sou advogado tributarista e empresarial, e cuido da área tributária da Veiga Partners. Fiz o mestrado no IBDT, e a dissertação virou livro em 2025. Hoje faço o doutorado em Direito Tributário na PUC-SP. Desde 2019 eu gravo no YouTube o que vou aprendendo. Em 2022 e 2023 escrevi no Migalhas, e hoje o texto mora aqui, ao lado das calculadoras.</p>
     <a class="seta" href="{{ '/sobre/' | relative_url }}">Ler a página Sobre</a>
   </div>
   <div class="fecho__contato" id="contato">
@@ -302,5 +303,5 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
 </section>
 
 {%- comment -%} Peso da primeira carga: as figuras de cerâmica e a procissão são máscaras de CSS, que o navegador baixa
-mesmo longe da tela. A classe .longe (posta no <head> pelo layout) segura as máscaras; aqui cada bloco a solta quando chega perto. {%- endcomment %}
-<script>(function(d){var r=d.documentElement,b=d.querySelectorAll('.is-home main .divisor, .is-home main .anfora');if(!('IntersectionObserver' in window)||!b.length){r.classList.remove('longe');return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('perto');o.unobserve(e.target)}})},{rootMargin:'1400px 0px'});b.forEach(function(x){o.observe(x)})})(document)</script>
+mesmo longe da tela, e no celular o fundo de cada porta também é imagem de CSS. A classe .longe (posta no <head> pelo layout) segura essas imagens; aqui cada bloco as solta quando chega perto. {%- endcomment %}
+<script>(function(d){var r=d.documentElement,b=d.querySelectorAll('.is-home main .divisor, .is-home main .anfora, .is-home main .h-portas');if(!('IntersectionObserver' in window)||!b.length){r.classList.remove('longe');return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('perto');o.unobserve(e.target)}})},{rootMargin:'1400px 0px'});b.forEach(function(x){o.observe(x)})})(document)</script>

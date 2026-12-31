@@ -1,0 +1,73 @@
+/* Calculadora de Darf em atraso (ferramentas/darf-em-atraso/). Carregado pelo front matter "estilos: [darf]", depois do main.css.
+   Só classes com prefixo dx- e regras presas à página. Cores, letras e medidas vêm das variáveis do main.css. */
+
+/* o título é mais comprido que o das outras contas */
+.cabeca:has(+ .list-wrap .dx-conta) h1 { font-size: clamp(2.7rem, 6.2vw, 6.4rem); max-width: 13em; }
+
+.dx-conta [hidden] { display: none !important; }
+.dx-conta input[type=date] { min-width: 0; -webkit-appearance: none; appearance: none; }
+.dx-conta input[type=date]::-webkit-date-and-time-value { text-align: left; }
+.dx-inicio { padding: 18px 20px 20px; border: 1px solid var(--fio-escuro); background: var(--osso); }
+.dx-inicio .dx-linha input { flex: 1 1 220px; max-width: 320px; }
+.dx-linha { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.dx-conta .resultado .nota { max-width: 68ch; }
+.dx-leituras p { font: 400 1.0625rem/1.55 var(--texto); color: var(--tinta); max-width: 68ch; text-wrap: pretty; }
+.dx-leituras { padding-left: 18px; border-left: 3px solid var(--brasa-funda); }
+.dx-alerta { padding: 14px 18px; border: 1px solid var(--brasa-funda); background: var(--osso-3); font: 400 1rem/1.5 var(--texto); color: var(--tinta); max-width: 72ch; }
+.dx-oficial { padding: 16px 18px; background: var(--tinta); color: var(--osso); max-width: none !important; }
+.dx-oficial strong { font-weight: 600; }
+.dx-oficial a { color: var(--brasa-clara); }
+
+.dx-memoria { max-height: 318px; overflow: auto; border-block: 1px solid var(--linha); }
+.dx-memoria table { width: 100%; border-collapse: collapse; font: 400 .92rem/1.4 var(--sistema); font-variant-numeric: tabular-nums lining-nums; }
+.dx-memoria caption { text-align: left; }
+.dx-memoria th, .dx-memoria td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--linha); text-align: right; white-space: nowrap; }
+.dx-memoria :is(th, td):first-child { text-align: left; }
+.dx-memoria tbody th { font-weight: 500; color: var(--tinta); }
+.dx-memoria thead th { position: sticky; top: 0; background: var(--papel-2); font-weight: 600; color: var(--tinta); }
+.dx-memoria:focus-visible { outline: 2px solid var(--brasa-funda); outline-offset: 2px; }
+
+.dx-caso > .nota { margin: 0; }
+.dx-caso .campos { gap: 14px 20px; margin-top: 8px; }
+.dx-caso .campo input:not([type=radio], [type=checkbox]) { min-height: 44px; font-size: 1rem; }
+.dx-caso .dx-larga { grid-column: 1 / -1; }
+.dx-botoes { display: flex !important; flex-wrap: wrap; gap: 10px; align-items: center; }
+.dx-botoes[hidden] { display: none !important; }
+#copia { width: 100%; min-height: 200px; padding: 12px 14px; border: 1px solid var(--tinta-3); background: #fff; color: var(--tinta); font: 400 .86rem/1.5 var(--sistema); }
+.dx-papel { display: none; }
+
+.passo p a { color: var(--brasa-funda); text-underline-offset: 3px; }
+.dx-citar { padding: 14px 18px; border-left: 3px solid var(--brasa-funda); background: var(--osso-2); font: 400 .95rem/1.6 var(--sistema); overflow-wrap: anywhere; }
+.prose .dx-linha { margin-top: .8em; }
+
+@media (max-width: 480px) {
+  .dx-botoes .botao, .dx-inicio .botao { flex: 1 1 100%; min-height: 50px; }
+  .dx-inicio { padding: 14px; }
+  .dx-inicio .dx-linha input { max-width: none; }
+}
+
+/* A memória impressa vai para arquivo e para processo: só o cabeçalho, os dados, o resultado e as duas tabelas. */
+@media print {
+  @page { size: A4; margin: 14mm 12mm 16mm; }
+  .dx-com-conta .lede, .dx-com-conta .crumbs, .dx-com-conta .byline, .dx-com-conta .prancha, .dx-com-conta .conta > :not(.resultado), .dx-com-conta .dx-botoes, .dx-com-conta .dx-caso,
+  .dx-com-conta .passo, .dx-com-conta .prose, .dx-com-conta #r-aviso, .dx-com-conta #fonte { display: none !important; }
+  body.dx-com-conta > :is(header, footer, .skip, .pular, .topo, .rodape), .dx-com-conta #nav { display: none !important; }
+  .dx-com-conta .cabeca h1 { font-size: 20pt; }
+  .dx-com-conta .cabeca .inner { padding-block: 0 8px; }
+  .dx-com-conta .conta, .dx-com-conta .conta .resultado { display: block; border: 0; padding: 0; margin: 0; max-width: none; background: none; }
+  .dx-com-conta .conta .resultado > div { margin-bottom: 12px; }
+  .dx-com-conta .dx-papel { display: block; color: #111; }
+  .dx-papel + .dx-papel { margin-top: 6px; }
+  #p-dados { margin-bottom: 14px; }
+  .dx-pe { font-size: 9pt; line-height: 1.45; }
+  .dx-oficial { background: none; color: #111; padding: 0; border-top: 1px solid #111; padding-top: 8px; }
+  .dx-oficial a { color: #111; }
+  .dx-memoria { max-height: none; overflow: visible; }
+  .dx-memoria thead { display: table-header-group; }
+  .dx-memoria th, .dx-memoria td { padding-block: 3px; }
+  .dx-memoria thead th { position: static; background: none; }
+  .dx-memoria tr { break-inside: avoid; }
+}
+
+.dx-conta + noscript .nota { margin-top: 14px; }

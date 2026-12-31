@@ -1,0 +1,44 @@
+/* Calculadora de dividendos e imposto mínimo (ferramentas/dividendos/). Carregado por "estilos: [dividendos]".
+   Só classes novas, com prefixo dv-, sobre as peças da conta do main.css (.conta, .campo, .resultado, .numero, .nota). */
+.conta [hidden] { display: none !important; }
+.dv-rascunho { margin: 0 0 22px; padding: 10px 14px; max-width: 860px; border: 1px dashed var(--brasa-funda); color: var(--brasa-funda); }
+.conta .opcoes label:has([type=checkbox]) { justify-content: flex-start; text-align: left; line-height: 1.25; }
+.conta .campo .nota a { color: var(--brasa-funda); }
+.dv-carga { max-width: 100%; }
+.dv-pct { position: relative; display: block; max-width: 22rem; }
+.dv-pct::after { content: "%"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font: 600 .9375rem/1 var(--rotulo); color: var(--tinta-2); }
+.dv-pct input[type] { padding-right: 38px; }
+.dv-pct input::placeholder { font-size: 1rem; }
+.dv-ajuda { margin-top: 6px; border-top: 1px solid var(--linha); padding-top: 12px; }
+.dv-ajuda summary { cursor: pointer; width: fit-content; font: 600 1rem/1.3 var(--rotulo); letter-spacing: .14em; text-transform: uppercase; color: var(--brasa-funda); padding: 6px 0; }
+.dv-ajuda summary:focus-visible { outline: 2px solid var(--brasa-funda); outline-offset: 3px; }
+.dv-ajuda[open] summary { margin-bottom: 14px; }
+.dv-ajuda .nota { margin-top: 12px; }
+.conta .resultado .nota { max-width: 68ch; }
+.conta .resultado .nota a { color: var(--brasa-funda); }
+.dv-memoria { overflow-x: auto; border-block: 1px solid var(--tinta); }
+.dv-memoria table { width: 100%; border-collapse: collapse; font: 400 .96875rem/1.4 var(--texto); font-variant-numeric: tabular-nums lining-nums; }
+.dv-memoria th, .dv-memoria td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: top; }
+.dv-memoria :is(th, td):last-child { text-align: right; white-space: nowrap; padding-right: 0; }
+.dv-memoria thead th { font: 600 .875rem/1.3 var(--rotulo); letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); border-bottom-color: var(--tinta); }
+.dv-memoria tbody th { font-weight: 500; color: var(--tinta); }
+.dv-memoria td:nth-child(2) { color: var(--tinta-2); }
+.dv-memoria tbody tr:last-child :is(th, td) { border-bottom: 0; }
+.dv-memoria .dv-forte :is(th, td:last-child) { font-weight: 600; color: var(--tinta); }
+@media (min-width: 620px) { .conta > .resultado { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.resultado > .dv-botoes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+@media (max-width: 560px) {
+  .dv-botoes .botao { flex: 1 1 100%; min-height: 50px; }
+  .dv-memoria table, .dv-memoria tbody, .dv-memoria tr { display: block; }
+  .dv-memoria thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dv-memoria tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+  .dv-memoria tbody tr:last-child { border-bottom: 0; }
+  .dv-memoria :is(th, td) { padding: 0; border: 0; }
+  .dv-memoria td:nth-child(2) { grid-column: 1; grid-row: 2; font-size: .875rem; overflow-wrap: anywhere; }
+  .dv-memoria td:last-child { grid-column: 2; grid-row: 1; }
+}
+@media print {
+  .dv-rascunho, .dv-botoes, .dv-ajuda, .conta ~ .passo { display: none !important; }
+  .dv-memoria { overflow: visible; }
+  .dv-memoria tr { break-inside: avoid; }
+}

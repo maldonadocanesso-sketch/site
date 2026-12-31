@@ -1,0 +1,134 @@
+---
+layout: pagina
+title: "Para contadores: apoio jurídico tributário ao escritório"
+description: "Parecer, defesa administrativa, consulta formal e reforma tributária para os clientes do escritório contábil. Como funciona o trabalho em conjunto."
+nav: contadores
+trilha_nome: "Para contadores"
+estilos: [internas]
+rotulo: "Trabalho em conjunto"
+h1: "Apoio jurídico tributário <em>para contadores</em>"
+lede: "Você já deve ter ouvido que advogado e contador disputam o mesmo cliente. Calma, comigo a divisão é simples: você cuida da apuração e eu entro quando o assunto vira discussão com o Fisco, sempre com você na sala. O cliente é seu e continua sendo."
+figura: cena-acordo
+revisado_em: 2026-12-31
+---
+{%- comment -%}
+Porta do contador. Página sem regra jurídica (por isso nasce publicada): o que eu faço, o que o contador faz e as contas
+que ele pode usar. A âncora /comece/#contador continua existindo e aponta para cá.
+OAB: só "atuação conjunta". Nada sobre honorário, comissão ou indicação.
+{%- endcomment -%}
+<div class="in">
+
+  <section class="in-sec" id="divisao" aria-labelledby="h-divisao">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>I</b><span>Quem faz o quê</span></p>
+      <h2 id="h-divisao">O que fica com você e o que fica <em>comigo</em></h2>
+      <p>Eu entro quando o número que você apurou vira discussão com o Fisco, e saio quando ela termina.</p>
+    </header>
+    <div class="in-sec__corpo">
+      <div class="in-duo">
+        <div>
+          <p class="rotulo">Com você, contador</p>
+          <h3>A apuração e a rotina do cliente</h3>
+          <ul>
+            <li>A escrituração e o fechamento de cada mês</li>
+            <li>A apuração dos tributos e a entrega das obrigações</li>
+            <li>A folha e o dia a dia com o dono da empresa</li>
+            <li>Os números que sustentam qualquer defesa que venha depois</li>
+          </ul>
+        </div>
+        <div>
+          <p class="rotulo">Comigo, advogado</p>
+          <h3>A discussão com o Fisco</h3>
+          <ul>
+            <li>A defesa e os recursos quando chega um auto de infração</li>
+            <li>A execução fiscal e a dívida inscrita</li>
+            <li>A leitura do edital antes de um acordo com a PGFN ou com o Estado</li>
+            <li>O parecer e a consulta formal, quando a dúvida é de interpretação</li>
+            <li>A revisão de preço e de contrato com o IBS e a CBS</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="in-sec" id="exemplo" aria-labelledby="h-exemplo">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>II</b><span>Na prática</span></p>
+      <h2 id="h-exemplo">Como isso funciona com o <em>Seu João</em></h2>
+    </header>
+    <div class="in-sec__corpo">
+      <div class="in-texto">
+        <p>Vamos supor que o Seu João, dono de uma distribuidora que você atende há dez anos, receba numa terça-feira um auto de infração de R$ 180 mil. A primeira ligação dele é para você, como sempre foi. Você me escreve, manda o auto e a apuração do período, e a gente lê os dois lado a lado.</p>
+        <p>Na conversa com o Seu João você está junto, porque quem conhece os números dele é você. Eu escrevo a defesa e cuido do processo. Você continua fechando o mês dele, e quando o processo acaba a empresa segue na sua carteira, do jeito que estava.</p>
+        <p class="in-nota">O Seu João e a distribuidora são inventados, e o valor serve só de exemplo. Eu não cito cliente nem caso neste site.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="in-sec in-banda" id="contas" aria-labelledby="h-contas">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>III</b><span>Para o seu dia</span></p>
+      <h2 id="h-contas">As contas que você pode <em>usar</em></h2>
+      <p>São abertas, sem cadastro, e rodam no seu aparelho. Pode usar com o cliente ao lado e pode mandar o link para ele.</p>
+    </header>
+    <div class="in-sec__corpo">
+      <ol class="rows contas-lista">
+        {%- for f in site.data.ferramentas %}
+        <li>
+          <a class="row" href="{{ f.url | relative_url }}">
+            <span class="row-no">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+            <div class="row-main">
+              <h3>{{ f.nome }}</h3>
+              <span class="row-sum">{{ f.texto }}</span>
+            </div>
+            <span class="row-ir"><span class="ler seta">Fazer a conta</span></span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ol>
+      <a class="seta" href="{{ '/ferramentas/' | relative_url }}">Ver todas as calculadoras</a>
+      <div class="in-texto">
+        <p>Cada conta mostra o artigo da lei em que se apoia e avisa o que ela não cobre. Os textos do <a href="{{ '/diario/' | relative_url }}">diário</a> seguem a mesma regra, e você pode repassar qualquer um deles.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="in-sec" id="como" aria-labelledby="h-como">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>IV</b><span>O primeiro contato</span></p>
+      <h2 id="h-como">Como a conversa <em>começa</em></h2>
+    </header>
+    <div class="in-sec__corpo">
+      <ol class="in-pares in-pares--num">
+        <li>
+          <h3>Você me escreve</h3>
+          <p>Duas linhas bastam: o assunto e a dúvida. Não precisa dizer o nome do cliente nem mandar documento na primeira mensagem.</p>
+        </li>
+        <li>
+          <h3>Eu respondo</h3>
+          <p>Digo se o assunto pede advogado ou se dá para resolver na apuração. Quando a resposta é a segunda, ela fica com você.</p>
+        </li>
+        <li>
+          <h3>A gente conversa junto</h3>
+          <p>Se o caso seguir, a reunião com o cliente é com você presente, e o que for combinado com ele você fica sabendo.</p>
+        </li>
+        <li>
+          <h3>Cada um no seu papel</h3>
+          <p>Eu assino a parte jurídica e você segue com a contabilidade. A atuação é conjunta e cada um responde pelo que faz.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="in-fecho" id="escrever" aria-labelledby="h-escrever">
+    <div class="in-fecho__texto">
+      <p class="placa">Atuação conjunta</p>
+      <h2 id="h-escrever">Tem um caso que <em>pede advogado</em></h2>
+      <p>Me escreva dizendo o assunto e a dúvida. Eu leio e respondo dizendo se pede uma conversa.</p>
+      {% include contato-botao.html assunto="um caso de cliente" mensagem="Olá, Rafael. Sou contador e quero conversar sobre um caso de cliente." origem="contadores" botao="Escrever como contador" campos="O assunto|Minha dúvida" %}
+      <p class="in-nota">Se quiser saber antes quem eu sou, a página <a href="{{ '/sobre/' | relative_url }}">Sobre</a> tem a formação, as publicações e o registro na OAB.</p>
+    </div>
+    <div class="in-fecho__figura">{% include figura.html chave="hermes" decorativa=true %}</div>
+  </section>
+
+</div>

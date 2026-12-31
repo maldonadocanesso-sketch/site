@@ -1,0 +1,133 @@
+/* Guias (coleção _guias/, o índice /guias/ e o pilar /reforma-tributaria/). Carregado por `estilos: [guias]`.
+   Usa as variáveis e as peças de main.css; tudo o que é novo leva o prefixo guia-. Fica fora das camadas do main.css. */
+
+/* ── Faixa de rascunho: só existe enquanto a página tem rascunho: true ── */
+.guia-rascunho { background: var(--argila); color: var(--verniz); border-bottom: 2px solid var(--verniz); }
+.guia-rascunho p { padding-block: 10px; font: 600 .9375rem/1.35 var(--rotulo); letter-spacing: .14em; text-transform: uppercase; }
+.guia-rascunho b { font-weight: 600; background: var(--verniz); color: var(--engobe); padding: 2px 8px 1px; margin-right: 8px; }
+
+/* ── Cabeçalho: o título e, logo abaixo, a resposta ── */
+.guia-cabeca h1 { max-width: 15em; }
+/* em tela larga o título do guia é menor que o das seções, para a resposta curta caber na primeira tela */
+@media (min-width: 900px) { .guia-cabeca h1 { font-size: clamp(3rem, 5.2vw, 5.4rem); line-height: .94; } }
+.guia-resposta { display: grid; gap: 8px; max-width: 40em; padding: 18px 0 2px 22px; border-left: 3px solid var(--argila-funda); }
+.guia-resposta .placa { color: var(--argila-funda); }
+.guia-resposta p:last-child { font: 400 clamp(1.1875rem, 1.6vw, 1.4375rem)/1.46 var(--texto); color: var(--verniz); text-wrap: pretty; }
+
+/* ── Corpo: sumário à esquerda (no HTML, sem depender de script) e a leitura ── */
+.guia-toc { grid-column: 1; grid-row: 1; justify-self: end; align-self: start; position: sticky; top: calc(var(--topo) + 40px); display: grid; gap: 16px; max-width: 15em; max-height: calc(100svh - var(--topo) - 80px); overflow-y: auto; }
+.guia-toc .placa { color: var(--tinta-2); }
+.guia-toc ol { list-style: none; display: grid; gap: 10px; counter-reset: gs; margin: 0; padding: 0; }
+.guia-toc li { counter-increment: gs; display: grid; grid-template-columns: 2.2em 1fr; font-size: 1rem; line-height: 1.3; }
+.guia-toc li::before { content: counter(gs, upper-roman); font: italic 400 1.0625rem var(--serifa); color: var(--brasa-funda); }
+.guia-toc a { color: var(--tinta-2); text-decoration: none; padding: 2px 0; transition: color .3s; }
+.guia-toc a:hover { color: var(--brasa-funda); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (max-width: 1040px) {
+  .guia-toc { grid-column: 1; position: static; justify-self: stretch; max-width: var(--coluna); width: 100%; max-height: none; margin: 0 auto 40px; padding-bottom: 26px; border-bottom: 1px solid var(--fio-escuro); }
+  .guia-toc a { padding: 6px 0; }
+}
+.guia-texto h2 { scroll-margin-top: calc(var(--topo) + 28px); }
+.guia-texto h3 { scroll-margin-top: calc(var(--topo) + 28px); }
+/* fora da numeração romana: o bloco de links do fim, a base legal e o registro de mudanças */
+.post-content.guia-texto h2#continuar, .post-content .guia-fontes h2, .post-content .guia-mudancas h2 { counter-increment: none; }
+.post-content.guia-texto h2#continuar::before, .post-content .guia-fontes h2::before, .post-content .guia-mudancas h2::before { content: none; }
+.guia-toc li.guia-toc__fim { counter-increment: none; }
+.guia-toc li.guia-toc__fim::before { content: ""; }
+.guia-texto table { max-width: none; }
+.guia-texto th { white-space: nowrap; }
+.guia-texto caption { caption-side: top; text-align: left; font: 600 .875rem/1.3 var(--rotulo); letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); padding-bottom: 10px; }
+.guia-texto td:first-child { font-weight: 500; }
+.guia-texto td.guia-num, .guia-texto th.guia-num { text-align: right; white-space: nowrap; }
+
+/* tabela que passa da coluna de leitura em tela larga e vira fichas no celular (os rótulos vêm de data-r) */
+.guia-texto table.guia-fichas { display: table; width: 100%; }
+.guia-fichas--curta td:first-child { white-space: nowrap; padding-right: 28px; }
+@media (min-width: 1360px) { .guia-texto > table.guia-fichas:has(th:nth-child(5)) { width: calc(100% + 13rem); max-width: none; } }
+@media (max-width: 760px) {
+  .guia-texto table.guia-fichas, .guia-fichas tbody, .guia-fichas tr { display: block; }
+  .guia-fichas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .guia-fichas caption { display: block; }
+  .guia-fichas tr { padding: 14px 0 12px; border-bottom: 1px solid var(--tinta); }
+  .guia-texto .guia-fichas td { display: block; border: 0; padding: 3px 0; white-space: normal; }
+  .guia-texto .guia-fichas td[data-r] { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 12px; }
+  .guia-fichas td[data-r]::before { content: attr(data-r); font: 600 .8125rem/1.7 var(--rotulo); letter-spacing: .14em; text-transform: uppercase; color: var(--brasa-funda); }
+  .guia-texto .guia-fichas td:first-child { font: 400 1.4rem/1.15 var(--serifa); padding-bottom: 6px; }
+  .guia-texto .guia-fichas td.guia-num { text-align: left; font-weight: 600; }
+  .guia-conta .guia-fichas tr { border-bottom-color: rgb(20 17 15 / .3); }
+  .guia-conta .guia-fichas tr:last-child { border-bottom: 0; }
+}
+
+/* ── A conta feita: o exemplo com personagem e número ── */
+.guia-conta { margin: 2em 0; padding: clamp(20px, 2.6vw, 32px); background: var(--engobe); color: var(--verniz); border-top: 2px solid var(--verniz); border-bottom: 2px solid var(--verniz); }
+.guia-conta > .placa { color: var(--argila-funda); margin-bottom: .6em; }
+.guia-conta p { margin: .7em 0; }
+.guia-conta p:last-child { margin-bottom: 0; }
+.guia-conta table { display: table; width: 100%; margin: 1em 0 .4em; font-size: 1.0625rem; }
+.guia-conta th { white-space: normal; }
+.guia-conta th { border-bottom-color: var(--verniz); }
+.guia-conta td { border-bottom-color: rgb(20 17 15 / .22); }
+.guia-conta tr.guia-total td { border-bottom: 0; border-top: 1px solid var(--verniz); font-weight: 600; }
+.post-content .guia-conta a { color: var(--argila-funda); }
+.guia-conta .botao { margin-top: .6em; }
+.post-content .guia-conta a.botao { color: var(--verniz); text-decoration: none; }
+.post-content .guia-conta a.botao:hover { color: var(--engobe); background: var(--verniz); border-color: var(--verniz); }
+
+/* ── O que eu não sei, ou depende de decisão pendente ── */
+.guia-aberto { margin: 2em 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--tinta); }
+.guia-aberto > .placa { color: var(--tinta-2); margin-bottom: .4em; }
+.guia-aberto p { margin: .6em 0; }
+
+/* ── Passos numerados: a providência ── */
+.post-content ol.guia-passos { list-style: none; margin-left: 0; counter-reset: gp; display: grid; gap: 14px; }
+.post-content ol.guia-passos > li { counter-increment: gp; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); margin: 0; padding: 0; }
+.post-content ol.guia-passos > li::before { content: counter(gp); font: italic 400 1.9em/1 var(--serifa); color: var(--brasa-funda); }
+
+/* ── Leituras vizinhas: área de atuação, calculadora e textos do diário ── */
+.guia-vizinhos { list-style: none; margin: 1.4em 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--tinta); }
+.post-content ul.guia-vizinhos { margin-left: 0; }
+.post-content ul.guia-vizinhos li { margin: 0; padding: 0; border-bottom: 1px solid var(--fio-escuro); }
+.post-content ul.guia-vizinhos a { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 4px 18px; align-items: baseline; padding: 16px 0; text-decoration: none; color: var(--tinta); }
+.guia-vizinhos a span:first-child { font: 600 .875rem/1.3 var(--rotulo); letter-spacing: .16em; text-transform: uppercase; color: var(--brasa-funda); }
+.guia-vizinhos a span:last-child { font: 400 clamp(1.3rem, 1.9vw, 1.6rem)/1.12 var(--serifa); transition: color .3s; }
+.post-content ul.guia-vizinhos a:hover span:last-child { color: var(--brasa-funda); }
+@media (max-width: 560px) { .post-content ul.guia-vizinhos a { grid-template-columns: 1fr; } }
+
+/* ── Glossário ── */
+.guia-glossario { margin: 1.4em 0; display: grid; gap: 0; border-top: 1px solid var(--tinta); }
+.guia-glossario div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 4px 18px; padding: 14px 0; border-bottom: 1px solid var(--fio-escuro); }
+.guia-glossario dt { font: 400 1.35rem/1.15 var(--serifa); }
+.guia-glossario dd { font-size: 1.0625rem; line-height: 1.5; color: var(--tinta-2); }
+@media (max-width: 560px) { .guia-glossario div { grid-template-columns: 1fr; } }
+
+/* ── Base legal e registro de mudanças ── */
+.guia-fontes, .guia-mudancas { margin-top: 3.2em; padding-top: 1.6em; border-top: 2px solid var(--tinta); }
+.post-content .guia-fontes h2, .post-content .guia-mudancas h2 { margin-top: 0; font-size: clamp(1.8rem, 2.8vw, 2.5rem); }
+.guia-fontes > p { font-size: 1.0625rem; color: var(--tinta-2); }
+.post-content .guia-fontes ul, .post-content .guia-mudancas ul { list-style: none; margin-left: 0; display: grid; gap: 0; }
+.post-content .guia-fontes li, .post-content .guia-mudancas li { margin: 0; padding: 11px 0; border-bottom: 1px solid var(--fio-escuro); font-size: 1.0625rem; line-height: 1.45; display: grid; gap: 2px; }
+.guia-fontes li span { color: var(--tinta-2); font-size: 1rem; }
+.guia-mudancas li { grid-template-columns: 7em minmax(0, 1fr); }
+.guia-mudancas time { font: 600 .875rem/1.6 var(--rotulo); letter-spacing: .14em; color: var(--brasa-funda); }
+.post-content .guia-aviso { margin-top: 2.2em; }
+
+/* ── Fecho: o texto do contato é mais comprido do que o dos artigos ── */
+.guia-fecho .passo h2 { font-size: clamp(2.3rem, 5vw, 4.6rem); }
+
+/* ── Índice /guias/ ── */
+.guia-indice > .inner { padding-block: clamp(40px, 6vw, 80px) clamp(64px, 9vw, 120px); display: grid; gap: clamp(24px, 3vw, 40px); }
+.guia-indice__lista { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--tinta); }
+.guia-indice__lista li { border-bottom: 1px solid var(--fio-escuro); }
+.guia-indice__lista a { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; gap: 8px clamp(16px, 3vw, 44px); align-items: baseline; padding: clamp(20px, 2.6vw, 34px) 0; text-decoration: none; color: var(--tinta); }
+.guia-indice__lista i { font: italic 400 clamp(1.6rem, 2.4vw, 2.2rem)/1 var(--serifa); color: var(--brasa-funda); }
+.guia-indice__lista b { display: block; font: 400 clamp(1.7rem, 3vw, 2.8rem)/1.02 var(--serifa); letter-spacing: -.012em; transition: color .3s; text-wrap: balance; }
+.guia-indice__lista span { display: block; margin-top: 10px; font-size: 1.0625rem; line-height: 1.5; color: var(--tinta-2); max-width: 44em; text-wrap: pretty; }
+.guia-indice__lista em { font: 600 .875rem/1.3 var(--rotulo); font-style: normal; letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-3); white-space: nowrap; }
+.guia-indice__lista a:hover b { color: var(--brasa-funda); }
+@media (max-width: 700px) {
+  .guia-indice__lista a { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .guia-indice__lista em { grid-column: 2; }
+}
+
+@media print {
+  .guia-rascunho, .guia-toc, .guia-fecho { display: none; }
+}

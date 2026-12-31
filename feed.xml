@@ -1,0 +1,36 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+O feed do diário (Atom), escrito à mão no lugar do plugin jekyll-feed. O nome do site é "Rafael Maldonado Canesso";
+"Diário Tributário" continua sendo o nome desta seção e deste feed. Vão os 20 textos mais recentes, inteiros.
+{%- endcomment -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="pt-BR">
+  <title>Diário Tributário, de Rafael Maldonado Canesso</title>
+  <subtitle>As entradas do diário de Rafael Maldonado Canesso, advogado tributarista: reforma tributária, prática e doutorado.</subtitle>
+  <id>{{ '/feed.xml' | absolute_url }}</id>
+  <link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ '/diario/' | absolute_url }}" rel="alternate" type="text/html" hreflang="pt-BR"/>
+  <updated>{% if site.posts.first %}{{ site.posts.first.date | date_to_xmlschema }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}</updated>
+  <author>
+    <name>Rafael Maldonado Canesso</name>
+    <uri>{{ '/sobre/' | absolute_url }}</uri>
+  </author>
+  <rights>© Rafael Maldonado Canesso</rights>
+  {%- for fd_p in site.posts limit: 20 %}
+  <entry xml:lang="pt-BR">
+    <title type="html">{{ fd_p.title | escape }}</title>
+    <link href="{{ fd_p.url | absolute_url }}" rel="alternate" type="text/html"/>
+    <id>{{ fd_p.url | absolute_url }}</id>
+    <published>{{ fd_p.date | date_to_xmlschema }}</published>
+    <updated>{% if fd_p.revisado_em %}{{ fd_p.revisado_em | date: "%Y-%m-%dT00:00:00-03:00" }}{% else %}{{ fd_p.date | date_to_xmlschema }}{% endif %}</updated>
+    {%- if fd_p.categoria_label %}
+    <category term="{{ fd_p.categoria_label | escape }}"/>
+    {%- endif %}
+    <summary type="html">{{ fd_p.description | default: fd_p.resumo | escape }}</summary>
+    <content type="html" xml:base="{{ fd_p.url | absolute_url }}">{{ fd_p.content | escape }}</content>
+  </entry>
+  {%- endfor %}
+</feed>

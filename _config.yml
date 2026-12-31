@@ -1,6 +1,7 @@
-title: "Diário Tributário"
-tagline: "Estudos, ideias e indagações de Rafael Maldonado Canesso"
-description: "O diário de Rafael Maldonado Canesso na jornada do direito tributário: doutorado na PUC-SP, prática tributária, leituras, vídeos e indagações."
+# O nome do site é o nome dele. "Diário Tributário" é o nome da seção /diario/ e do feed (feed.xml).
+title: "Rafael Maldonado Canesso"
+tagline: "Advogado tributarista"
+description: "Análises, calculadoras e vídeos de direito tributário, por Rafael Maldonado Canesso, advogado tributarista (OAB/SP 462.853)."
 author:
   name: "Rafael Maldonado Canesso"
   email: "maldonadocanesso@gmail.com"
@@ -16,12 +17,21 @@ contato:
 # Cartão grande ao compartilhar: twitter:card vai direto no _layouts/default.html
 # (sem conta no X, o bloco twitter: do jekyll-seo-tag gerava "@" vazio).
 
-# Dados estruturados (jekyll-seo-tag): perfis oficiais do autor
-social:
-  name: "Rafael Maldonado Canesso"
-  links:
-    - "https://www.youtube.com/@rafaelmaldonadocanesso"
-    - "https://www.migalhas.com.br/autor/rafael-maldonado-canesso"
+# Medição de visitas (GoatCounter, sem cookie). Nasce desligada: para ligar, criar a conta, pôr o código
+# (a parte antes de .goatcounter.com) e trocar ligada para true. Quem lê: _includes/medicao.html e
+# _includes/privacidade-medicao.html. O caminho contado é sempre o endereço fixo da página, sem ? nem #.
+medicao:
+  ligada: false
+  goatcounter: ""
+
+# Perfis oficiais do autor: o sameAs dos dados estruturados (_includes/schema.html). Só endereço conferido.
+perfis:
+  - "https://www.youtube.com/@rafaelmaldonadocanesso"
+  - "https://www.linkedin.com/in/rafael-maldonado-canesso-8198a0201/"
+  - "https://www.migalhas.com.br/autor/rafael-maldonado-canesso"
+  - "https://www.instagram.com/canesso.tributario/"
+  - "https://www.tiktok.com/@canesso.tributario"
+  - "https://revistas.apet.org.br/index.php/rdta/article/view/825"
 url: "https://rafaelcanesso.com"
 baseurl: ""
 lang: "pt-BR"
@@ -36,13 +46,15 @@ markdown: kramdown
 kramdown:
   input: GFM
 
-plugins:
-  - jekyll-feed
-  - jekyll-seo-tag
-  - jekyll-sitemap
+# Sem plugin de SEO: o <head> sai do _layouts/default.html, os dados estruturados do _includes/schema.html,
+# e o sitemap.xml e o feed.xml da raiz são escritos à mão em Liquid (com lastmod verdadeiro e imagens).
+plugins: []
 
-feed:
-  path: feed.xml
+# Coleções. Guias: _guias/<slug>.html vira /guias/<slug>/ (layout guia, estilo assets/css/guias.css).
+collections:
+  guias:
+    output: true
+    permalink: /guias/:name/
 
 defaults:
   - scope:
@@ -54,6 +66,12 @@ defaults:
       type: "posts"
     values:
       layout: "post"
+  - scope:
+      path: ""
+      type: "guias"
+    values:
+      layout: "guia"
+      estilos: ["guias"]
   - scope:
       path: "google2573b1e52d4b4e53.html"   # arquivo de verificação: fora do sitemap
     values:

@@ -1,4 +1,9 @@
-{%- comment -%} Índice de uma frente; recebe cat="doutorado|pratica|ideias" {%- endcomment -%}
+{%- comment -%}
+Índice de uma frente; recebe cat="doutorado|pratica|ideias". O número de cada entrada é o do diário inteiro
+(a primeira é a 01 e o número não muda). Sem entrada, mostra o estado vazio com a coruja.
+{%- endcomment -%}
+{%- assign ls_n = site.posts | where: "categoria", include.cat | size -%}
+{%- if ls_n > 0 %}
 <ol class="rows">
   {% for post in site.posts %}
     {% if post.categoria == include.cat %}
@@ -7,3 +12,10 @@
     {% endif %}
   {% endfor %}
 </ol>
+{%- else %}
+<div class="vazio">
+  {% include figura.html chave="coruja" decorativa=true %}
+  <b>Ainda sem entradas</b>
+  <p>Esta frente do diário ainda não tem texto. As outras estão no <a href="{{ '/diario/' | relative_url }}">índice inteiro</a>.</p>
+</div>
+{%- endif %}

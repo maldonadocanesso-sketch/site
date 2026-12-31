@@ -5,14 +5,18 @@ date: 2026-08-11
 categoria: ideias
 categoria_label: "Ideias"
 resumo: "Como concilio a advocacia em tempo integral com as leituras do doutorado: leitura em camadas, um critério honesto de descarte e fichamento imediato ao fim de cada texto."
-description: "Como concilio a advocacia em tempo integral com as leituras do doutorado: leitura em camadas, um critério honesto de descarte e fichamento imediato ao fim de cada texto."
+description: "Como concilio a advocacia em tempo integral com as leituras do doutorado: leitura em camadas, critério honesto de descarte e fichamento imediato."
+marca: "3 por dia"
 image: "/assets/img/og/como-leio-tres-artigos-por-dia.jpg"
 arte: leitor
+estilos: [painel, posts]
 ---
 
 Quando conto que faço doutorado na PUC-SP sem largar a advocacia em tempo integral, a pergunta que mais escuto é alguma variação de "onde você acha tempo para ler?". A resposta honesta é menos impressionante do que a pergunta imagina. O tempo vem de frestas pequenas que aprendi a proteger ao longo do dia, e o volume de leitura integral que eu de fato realizo é bem menor do que o número de três artigos sugere, porque o que mudou minha vida acadêmica foi abandonar o hábito de ler artigo científico do jeito que se lê romance, da primeira à última página, na ordem em que o autor dispôs as coisas. Gravei um vídeo no canal explicando o método, e este post é a versão escrita, com algumas honestidades que a câmera às vezes engole.
 
-<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/8OBhCjokVeA" title="Como ler 3 ou mais artigos científicos por dia" allowfullscreen loading="lazy"></iframe></div>
+{% assign pt_v = site.data.ultimos.videos | where: "id", "8OBhCjokVeA" | first %}
+<div class="pn pt-video pt-video--longo">{% if pt_v %}{% include yt-fachada.html v=pt_v nivel="span" %}{% else %}<a class="pt-video__reserva" href="https://www.youtube.com/watch?v=8OBhCjokVeA" target="_blank" rel="noopener">Assistir no YouTube: Como ler 3 ou mais artigos científicos por dia</a>{% endif %}</div>
+<script src="{{ '/assets/js/yt.js' | relative_url }}" defer></script>
 
 ## A leitura em camadas
 
@@ -43,3 +47,5 @@ Agora, a parte honesta. Nem todo dia funciona, e método nenhum sobrevive intact
 E tem semana em que quebra mesmo, porque o contencioso não pergunta se estou em dia com a bibliografia. Aprendi, com alguma dificuldade, a não transformar isso em culpa, já que a recaída cabe dentro do método. O que procuro evitar é a desistência que se disfarça de promessa, aquele "semana que vem eu compenso" que quase nunca se cumpre.
 
 Nos próximos posts quero abrir a caixa-preta do fichamento em si: o que anoto, como organizo as fichas e de que maneira isso vira texto de tese mais adiante. Por ora, o método segue como está, com as falhas que descrevi incluídas no pacote.
+
+<p class="pt-irmas"><span class="placa">Do mesmo assunto</span> <a href="{{ '/diario/radar-de-leituras-da-tese/' | relative_url }}">Radar de leituras da tese</a> <a href="{{ '/diario/por-que-este-diario-existe/' | relative_url }}">Por que este diário existe</a></p>

@@ -6,8 +6,10 @@ categoria: doutorado
 categoria_label: "Doutorado"
 resumo: "Os seis eixos bibliográficos que organizam a tese sobre tributação cedular da renda do capital e o que eu procuro em cada um deles."
 description: "Os seis eixos bibliográficos que organizam a tese sobre tributação cedular da renda do capital e o que eu procuro em cada um deles."
+marca: "6 eixos"
 image: "/assets/img/og/radar-de-leituras-da-tese.jpg"
 arte: coruja
+estilos: [posts]
 ---
 
 Existe um momento no doutorado em que a pilha de livros para de crescer de forma aleatória e começa a tomar a forma do argumento. Ainda não cheguei lá por completo, para ser honesto, mas já consigo olhar para a estante e enxergar nela um desenho da tese. A ideia deste post é servir de radar: registrar os seis eixos em torno dos quais a bibliografia do projeto está organizada e, sobretudo, o que estou procurando em cada um deles, porque uma lista de títulos diz pouco quando vem desacompanhada da pergunta que se leva a cada livro. Aviso desde já que o que segue é bastidor de pesquisa, com tudo o que isso tem de provisório; resenhas ficam para outra ocasião.
@@ -39,3 +41,5 @@ O sexto eixo fecha o círculo com Marco Aurélio Greco, Martha Leão, Heleno Tor
 ***
 
 Uma confissão de método para encerrar: essa organização em eixos é bem menos arrumada na prática do que parece no papel. Livros migram de um eixo para outro conforme a leitura avança, alguns resistem abertamente à minha hipótese (e esses, tenho aprendido, são os mais valiosos) e a lista inteira muda a cada orientação. Escrever este radar me obrigou a admitir para onde o argumento está apontando, o que por si só já justificaria o post. Alguns dos melhores achados da pesquisa até aqui vieram de indicação alheia, de gente que leu coisas que eu dificilmente encontraria sozinho, e imagino que a estante ainda vá mudar bastante por causa disso. Por ora, pretendo voltar a este radar depois da próxima orientação, para conferir quantos livros terão trocado de eixo até lá.
+
+<p class="pt-irmas"><span class="placa">Do mesmo assunto</span> <a href="{{ '/diario/neo-estratificacao-fiscal/' | relative_url }}">Neo-estratificação fiscal</a> <a href="{{ '/diario/como-leio-tres-artigos-por-dia/' | relative_url }}">Como leio três artigos por dia</a></p>

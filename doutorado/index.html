@@ -1,24 +1,25 @@
 ---
-layout: default
+layout: pagina
 title: "Doutorado em Direito Tributário na PUC-SP"
-description: "O doutorado de Rafael Maldonado Canesso na PUC-SP em tempo real: aulas, fichamentos e a tese sobre a tributação cedular da renda do capital."
+description: "O doutorado de Rafael Maldonado Canesso na PUC-SP enquanto acontece: aulas, leituras e a tese sobre a tributação da renda do capital."
 nav: doutorado
+trilha_nome: "Doutorado"
+estilos: [internas]
+rotulo: "PUC-SP, Núcleo III"
+h1: "<em>Doutorado</em>"
+lede: "As aulas, as leituras e a tese sobre a tributação da renda do capital, que eu escrevo na PUC-SP com orientação da Profa. Dra. Luiza Nagib. Eu publico enquanto estudo, e por isso algumas ideias aparecem aqui antes de estarem prontas."
 ---
-<header class="cabeca wrap">
-  <div class="inner">
-    <div class="cabeca-texto">
-      <p class="placa">PUC-SP</p>
-      <h1><em>Doutorado</em></h1>
-      <p class="lede">O caminho da tese em tempo real: aulas do Núcleo III, fichamentos, seminários e a construção da pesquisa sobre a tributação da renda do capital, sob orientação da Profa. Dra. Luiza Nagib.</p>
+{%- assign n_frente = site.posts | where: "categoria", "doutorado" | size -%}
+<div class="in">
+  {% include temario.html %}
+  <div class="in-indice">
+    <aside class="in-indice__lado" aria-label="Sobre esta frente do diário">
+      <p class="in-numero"><b>{% if n_frente < 10 %}0{% endif %}{{ n_frente }}</b> {% if n_frente == 1 %}entrada{% else %}entradas{% endif %}</p>
+      <p>Para quem estuda direito tributário ou quer ver uma tese sendo escrita. O tema e as ideias são públicos, e eu conto o que li e o que mudou no meu raciocínio.</p>
+    </aside>
+    <div>
+      <h2 class="so-leitor">Entradas</h2>
+      {% include lista.html cat="doutorado" %}
     </div>
-    {% include prancha.html arte="atena" %}
   </div>
-</header>
-
-<section class="index wrap">
-  <div class="inner">
-    {% include temario.html %}
-    <h2 class="so-leitor">Entradas</h2>
-    {% include lista.html cat="doutorado" %}
-  </div>
-</section>
+</div>

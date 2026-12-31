@@ -56,6 +56,7 @@
 .anfora { background: var(--atico-engobe); color: var(--atico-verniz); padding: clamp(3.5rem, 8vw, 7rem) var(--anfora-margem, var(--margem, clamp(1.15rem, 4vw, 4.5rem))); position: relative; }
 .anfora-cab { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .8rem 3rem; margin-bottom: clamp(1.8rem, 4.5vw, 3.5rem); }
 .anfora-rotulo { width: 100%; margin: 0; font: 400 var(--atico-corpo-rotulo, .84rem)/1.4 var(--atico-fonte-rotulo); letter-spacing: .14em; text-transform: uppercase; color: var(--atico-argila-funda); }
+.anfora-capitulo { width: 100%; margin: 0 0 .35rem; }
 .anfora-titulo { margin: 0; font: 400 clamp(2.4rem, 6vw, 5.4rem)/.95 var(--atico-fonte-titulo); letter-spacing: -.015em; text-wrap: balance; }
 .anfora-texto { margin: 0; max-width: 27em; color: var(--atico-terra); font-size: clamp(1rem, 1.2vw, 1.15rem); line-height: 1.5; text-wrap: pretty; }
 .anfora-vaso { display: none; }
@@ -93,6 +94,7 @@
   .em-cena .anfora-trilho { height: calc(100vh + var(--anfora-n, 6) * 58vh); height: calc(100svh + var(--anfora-n, 6) * 58svh); }
   .em-cena .anfora-quadro { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: calc(var(--anfora-topo, 0px) + clamp(1.2rem, 3.4vh, 2.6rem)) 0 1.2rem; }
   .em-cena .anfora-cab { margin-bottom: 0; }
+  @media (max-height: 780px) { .em-cena .anfora-capitulo { margin-bottom: 0; } .em-cena .anfora-capitulo b { font-size: 30px; } }
   .em-cena .anfora-titulo { font-size: clamp(2.2rem, 4.6vw, 4.6rem); }
   .em-cena .anfora-palco { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1rem, 3vw, 4rem); min-height: 0; }
   .em-cena .anfora-vaso { display: block; position: relative; min-height: 0; }
@@ -106,7 +108,7 @@
   .em-cena .anfora-cena { padding: .72rem 0 .78rem; border-top: 1px solid rgb(20 17 15 / .28); cursor: pointer; transition: border-color .4s; }
   .em-cena .anfora-janela { display: none; }
   .em-cena .anfora-nome { font-size: clamp(1.2rem, 2.1vw, 1.95rem); opacity: .58; transition: opacity .45s var(--atico-suave), font-size .45s var(--atico-suave); }
-  .em-cena .anfora-cena:not(.ativa):hover .anfora-nome { opacity: 1; }
+  .em-cena .anfora-cena:not(.ativa):hover .anfora-nome, .em-cena .anfora-cena:focus-within .anfora-nome { opacity: 1; }
   /* o texto fechado continua no leitor de tela e no Tab: quando o foco chega nele, o script leva a rolagem até a cena */
   .em-cena .anfora-miolo { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; transition: grid-template-rows .55s var(--atico-suave), margin .55s var(--atico-suave), opacity .4s; }
   .em-cena .anfora-miolo > div { overflow: hidden; min-height: 0; padding-inline: 6px; margin-inline: -6px; } /* a folga deixa o contorno do foco inteiro */

@@ -1,0 +1,54 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+O mapa do site, escrito à mão (o plugin jekyll-sitemap saiu do _config.yml). Entra toda página com endereço terminado
+em barra, todo post e todo documento de coleção publicado (cada endereço sai de _includes/sitemap-url.html). Fica de fora quem tem sitemap: false, noindex: true ou
+published: false (o Jekyll nem monta). O que cada página pode dar no front matter:
+  revisado_em ou last_modified_at   a data da última conferência de verdade; vira o lastmod. Sem ela, o post usa a
+                                    própria data, os índices usam a do post mais recente e as demais ficam sem lastmod
+                                    (data inventada queima o sinal: o Google só usa lastmod que confere com a página)
+  image                             o cartão da página (a imagem padrão não entra); no post entra também a escultura (arte)
+  imagens: ["/assets/img/a.jpg"]    outras imagens da página que o robô não acharia sozinho
+  video: "ID do YouTube", com video_titulo e video_descricao (opcionais): a página de um vídeo só
+Sem priority nem changefreq, que o Google ignora.
+{%- endcomment -%}
+{%- assign sm_indices = "|/|/diario/|/doutorado/|/pratica/|/ideias/|" -%}
+{%- assign sm_recente = site.posts.first -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+{%- for sm_p in site.pages %}
+{%- assign sm_fim = sm_p.url | split: "/" | last -%}
+{%- assign sm_fora = false -%}
+{%- if sm_fim contains "." or sm_p.sitemap == false or sm_p.noindex or sm_p.published == false -%}{%- assign sm_fora = true -%}{%- endif -%}
+{%- if sm_fora == false %}
+{%- assign sm_chave = "|" | append: sm_p.url | append: "|" -%}
+{%- assign sm_data = sm_p.revisado_em | default: sm_p.last_modified_at -%}
+{%- if sm_indices contains sm_chave and sm_recente -%}
+  {%- assign sm_data = sm_recente.date -%}
+  {%- if sm_p.url != "/" and sm_p.url != "/diario/" -%}
+    {%- assign sm_da_frente = site.posts | where: "categoria", sm_p.nav | first -%}
+    {%- if sm_da_frente -%}{%- assign sm_data = sm_da_frente.date -%}{%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- include sitemap-url.html p=sm_p data=sm_data -%}
+{%- endif %}
+{%- endfor %}
+{%- for sm_p in site.posts %}
+{%- assign sm_fora = false -%}
+{%- if sm_p.sitemap == false or sm_p.noindex -%}{%- assign sm_fora = true -%}{%- endif -%}
+{%- if sm_fora == false %}
+{%- assign sm_data = sm_p.revisado_em | default: sm_p.last_modified_at | default: sm_p.date -%}
+{%- include sitemap-url.html p=sm_p data=sm_data -%}
+{%- endif %}
+{%- endfor %}
+{%- for sm_p in site.documents %}
+{%- assign sm_fora = false -%}
+{%- if sm_p.collection == "posts" or sm_p.sitemap == false or sm_p.noindex or sm_p.published == false -%}{%- assign sm_fora = true -%}{%- endif -%}
+{%- if sm_fora == false %}
+{%- assign sm_data = sm_p.revisado_em | default: sm_p.last_modified_at -%}
+{%- include sitemap-url.html p=sm_p data=sm_data -%}
+{%- endif %}
+{%- endfor %}
+</urlset>

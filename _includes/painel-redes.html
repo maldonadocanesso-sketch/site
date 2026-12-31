@@ -21,11 +21,17 @@
 {%- assign rd_n = rd_lista.size -%}
 {%- if rd_n > rd_limite -%}{%- assign rd_n = rd_limite -%}{%- endif -%}
 <div class="pn pn-redes-bloco">
-  <h3 class="pn-rotulo pn-redes-titulo{% if rd_titulo == 'nao' %} pn-so-leitor{% endif %}" id="{{ rd_id }}">{% if rd_titulo == 'nao' %}Onde eu publico{% else %}{{ rd_titulo }}{% endif %}</h3>
+  <div class="pn-redes-cabeca">
+    <h3 class="pn-redes-titulo{% if rd_titulo == 'nao' %} pn-so-leitor{% endif %}" id="{{ rd_id }}">{% if rd_titulo == 'nao' or rd_titulo == 'Onde eu publico' %}Onde eu <em>publico</em>{% else %}{{ rd_titulo }}{% endif %}</h3>
+    {%- if rd_titulo != 'nao' and rd_tipo == "" %}
+    <p class="pn-redes-nota">Cada link abre a minha conta em outra aba. Aqui no site nenhuma rede é carregada.</p>
+    {%- endif %}
+  </div>
   <ul class="pn-redes" aria-labelledby="{{ rd_id }}" style="--pn-n: {{ rd_n }}">
     {%- for r in rd_lista -%}
     {%- if forloop.index <= rd_limite %}
     <li><a class="pn-rede pn-rede--{{ r.chave }}" href="{{ r.url }}" target="_blank" rel="noopener me">
+      <span class="pn-rede__marca">
       {%- if r.chave == "youtube" %}
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg>
       {%- elsif r.chave == "linkedin" %}
@@ -37,11 +43,13 @@
       {%- elsif r.chave == "migalhas" %}
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3.5h10.5L19 7v13.5H5zM15.5 3.5V7H19M8.5 11h7M8.5 14h7M8.5 17h4.5"/></svg>
       {%- else %}
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.600 0 17M12 3.5c-2.6 2.4-2.6 14.600 0 17"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/></svg>
       {%- endif %}
       <span class="pn-rotulo">{{ r.nome }}</span>
+      </span>
       <b>{{ r.arroba }}</b>
       <span class="pn-rede__o">{{ r.linha }}</span>
+      <span class="pn-rede__vai" aria-hidden="true"></span>
       <span class="pn-so-leitor"> (abre em outra aba)</span>
     </a></li>
     {%- endif -%}

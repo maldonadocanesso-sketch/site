@@ -1,0 +1,44 @@
+/* FRENTE POSTS · peças que só os artigos do diário usam. Prefixo .pt-.
+   Carregado pelo front matter do post: `estilos: [posts]`, ou `estilos: [painel, posts]` quando o texto
+   tem vídeo (o painel.css traz a fachada .pn- e precisa vir antes). Usa as variáveis do main.css e fica
+   fora das camadas, para valer sobre .post-content sem mexer nele. */
+
+/* Aviso de atualização no começo do texto (antes era uma citação, que no desenho novo sai em letra de título) */
+.post-content .pt-aviso { margin: 0 0 2.2em; padding: 1.15em 1.35em 1.2em; background: var(--engobe); border-left: 3px solid var(--argila-funda); color: var(--tinta-2); font-size: .9em; line-height: 1.56; }
+.post-content .pt-aviso p { margin: 0; }
+.post-content .pt-aviso strong { font: 600 .92em/1.2 var(--rotulo); letter-spacing: .14em; text-transform: uppercase; color: var(--argila-funda); margin-right: .35em; }
+.post-content .pt-aviso + p { margin-top: 0; }
+
+/* Vídeo do canal dentro do texto: a fachada do painel (nada do YouTube na carga), em cartão de forja */
+.post-content .pt-video { margin: 2.2em 0; padding: clamp(14px, 2vw, 24px); }
+.post-content .pt-video .pn-fachada { align-items: start; }
+.post-content .pt-video .pn-titulo { display: block; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.04; }
+.post-content .pt-video .pn-meta { margin-top: 0; }
+.post-content .pt-video .pn-tela img { filter: none; }
+.post-content .pt-video .pn-ver { opacity: 1; transform: none; }
+.post-content .pt-video .pn-ligacoes { display: none; } /* a ligação "Ler o artigo" apontaria para esta mesma página */
+.post-content .pt-video--short .pn-fachada { grid-template-columns: clamp(112px, 30%, 190px) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: clamp(16px, 2.6vw, 30px); row-gap: 10px; }
+.post-content .pt-video--short .pn-tela { grid-column: 1; grid-row: 1 / -1; }
+.post-content .pt-video--short .pn-meta { grid-column: 2; grid-row: 2; }
+.post-content .pt-video--short .pn-titulo { grid-column: 2; grid-row: 3; }
+.post-content .pt-video--longo .pn-fachada { gap: 14px; }
+.post-content .pt-video__reserva { display: block; padding: 6px 2px; font: 600 1rem/1.3 var(--rotulo); letter-spacing: .14em; text-transform: uppercase; color: #EDE8DF; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Base legal: lista de fontes com link, em corpo menor que a leitura */
+.post-content #base-legal + ul { margin-left: 1.1em; font-size: 1rem; line-height: 1.5; color: var(--tinta-2); }
+.post-content #base-legal + ul li { margin: .5em 0; }
+.post-content #base-legal + ul + .nota { margin-top: 1.6em; }
+
+/* Do mesmo assunto: as páginas irmãs e a conta ligada ao texto */
+.post-content .pt-irmas { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; margin: 1.8em 0 0; font-size: 1.0625rem; line-height: 1.35; }
+.post-content .pt-irmas .placa { flex-basis: 100%; margin-bottom: 4px; }
+
+@media (max-width: 520px) {
+  .post-content .pt-video { margin-inline: 0; padding: 12px; }
+  .post-content .pt-video .pn-titulo { font-size: 22px; }
+  .post-content .pt-irmas { gap: 10px 20px; }
+}
+@media print {
+  .post-content .pt-video { display: none; }
+  .post-content .pt-aviso { background: none; border: 1px solid #999; }
+}

@@ -1,0 +1,272 @@
+---
+layout: default
+---
+{%- comment -%}
+Páginas de atuação (modelos 1 e 2 do relatório 15 e o índice da decisão 10 da síntese). Estilo em assets/css/atuacao.css.
+Tudo o que aparece vem do front matter da página, para o texto ser lido e corrigido em um lugar só:
+  tipo          "area" (uma das seis de _data/atuacao.yml), "indice" (/atuacao/) ou "local" (/atuacao/abc-paulista/)
+  area          o slug da área em _data/atuacao.yml (só no tipo area): dá o número e o nome curto
+  h1            o título com <em>; rotulo, a linha pequena acima dele
+  figura        chave de _data/figuras.yml (a cena da área)
+  resposta      a resposta direta, de 40 a 60 palavras, logo abaixo do H1
+  revisado_em   data da conferência (linha "Por Rafael Maldonado Canesso, OAB/SP 462.853. Conferido em")
+  rascunho      true mostra a tarja de rascunho no alto
+  servico       o nome do serviço, em uma linha (o _includes/schema.html usa no Service)
+  para_quem     lista de parágrafos
+  etapas        lista de {nome, texto}; etapas_titulo troca o título da seção
+  maos          lista de itens; maos_nota, a frase depois da lista
+  prazos        lista de {n, que, base, url}; prazos_nota
+  cidades       (tipo local) lista de {id, nome, abre, fatos: [{rotulo, texto, base, url}]}
+  blocos        seções livres: lista de {id, titulo, paragrafos: [..]}
+  perguntas     lista de {p, r}
+  contas        lista de {rotulo, titulo, texto, url}; leituras, lista de {titulo, url, nota}
+  fontes        lista de {nome, url}
+  contato       titulo, texto, botao, assunto, mensagem
+O corpo do arquivo (content) sai antes da base legal: é onde ficam os comentários CONFERIR.
+Dados estruturados: saem de _includes/schema.html, e este layout não escreve outro bloco. Nas páginas de área e na
+local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_url: "/atuacao/" e trilha_nome; o índice
+/atuacao/ é reconhecido pelo endereço e sai como CollectionPage. Sem LegalService e sem FAQPage.
+{%- endcomment -%}
+{%- assign at_rom = "I,II,III,IV,V,VI,VII,VIII,IX,X" | split: "," -%}
+{%- assign at_n = 0 -%}
+{%- for at_a in site.data.atuacao -%}{%- if at_a.slug == page.area -%}{%- assign at_n = forloop.index -%}{%- assign at_area = at_a -%}{%- endif -%}{%- endfor -%}
+{%- assign at_i = at_n | minus: 1 -%}
+{%- assign at_total = site.data.atuacao.size -%}
+{%- assign at_origem = page.url | replace: "/", " " | strip | replace: " ", "-" -%}
+{%- if page.rascunho %}
+<p class="at-rascunho" role="note"><b>Rascunho</b><span>Página ainda não lida pelo Rafael. Fica fora do ar (published: false) até a leitura.</span></p>
+{%- endif %}
+<header class="cabeca wrap at-cabeca at-cabeca--{{ page.tipo | default: 'area' }}">
+  <div class="inner">
+    <div class="cabeca-texto">
+      <nav class="crumbs placa" aria-label="Você está em"><a href="{{ '/' | relative_url }}">Início</a>{% if page.tipo != 'indice' %} <span aria-hidden="true">/</span> <a href="{{ '/atuacao/' | relative_url }}">Atuação</a>{% endif %}</nav>
+      {%- if at_n > 0 %}
+      <p class="placa at-ordem"><b>{{ at_rom[at_i] }}</b> de {{ at_rom[5] }} <span aria-hidden="true">·</span> {{ page.rotulo | default: "Área de atuação" }}</p>
+      {%- elsif page.rotulo %}
+      <p class="placa">{{ page.rotulo }}</p>
+      {%- endif %}
+      <h1>{{ page.h1 | default: page.title }}</h1>
+      {%- if page.resposta %}<p class="lede at-resposta">{{ page.resposta }}</p>{% endif %}
+      {%- if page.revisado_em %}<p class="byline"><span>Por <a href="{{ '/sobre/' | relative_url }}" rel="author">Rafael Maldonado Canesso</a>, OAB/SP 462.853</span><span>Conferido em <time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time></span></p>{% endif %}
+    </div>
+    {% include prancha.html figura=page.figura %}
+  </div>
+</header>
+
+<div class="at">
+{%- if page.tipo == 'indice' %}
+<section class="at-sec at-sec--areas wrap" aria-labelledby="h-areas">
+  <div class="inner at-grade">
+    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-areas">{{ page.areas_titulo | default: "As seis áreas" }}</h2>{% if page.areas_nota %}<p class="at-lado__nota">{{ page.areas_nota }}</p>{% endif %}</div>
+    <ol class="at-areas">
+      {%- for at_a in site.data.atuacao %}
+      <li class="at-area{% if forloop.index > 3 %} at-area--b{% endif %}">
+        <a href="{{ at_a.url | relative_url }}">
+          <span class="at-area__n" aria-hidden="true">{{ at_rom[forloop.index0] }}</span>
+          <span class="at-area__texto"><b>{{ at_a.nome }}</b><span>{{ at_a.frase }}</span><i class="seta">Ler sobre esta área</i></span>
+          <span class="at-janela">{% include figura.html chave=at_a.figura decorativa=true %}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+{%- endif %}
+
+{%- if page.para_quem %}
+<section class="at-sec wrap" aria-labelledby="h-quem">
+  <div class="inner at-grade">
+    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-quem">{{ page.para_quem_titulo | default: "Para quem é" }}</h2></div>
+    <div class="at-miolo">
+      {%- for at_p in page.para_quem %}
+      <p>{{ at_p }}</p>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if page.etapas %}
+<section class="at-sec at-sec--etapas wrap" aria-labelledby="h-etapas">
+  <span class="meandro at-borda" aria-hidden="true"></span>
+  <div class="inner at-grade">
+    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-etapas">{{ page.etapas_titulo | default: "O que eu faço em cada etapa" }}</h2>{% if page.etapas_nota %}<p class="at-lado__nota">{{ page.etapas_nota }}</p>{% endif %}</div>
+    <ol class="at-etapas">
+      {%- for at_e in page.etapas %}
+      <li class="at-etapa">
+        <span class="at-etapa__n" aria-hidden="true">{{ at_rom[forloop.index0] }}</span>
+        <h3>{{ at_e.nome }}</h3>
+        <p>{{ at_e.texto }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+  <span class="meandro at-borda" aria-hidden="true"></span>
+</section>
+{%- endif %}
+
+{%- if page.maos %}
+<section class="at-sec wrap" aria-labelledby="h-maos">
+  <div class="inner at-grade">
+    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-maos">{{ page.maos_titulo | default: "O que você precisa ter em mãos" }}</h2></div>
+    <div class="at-miolo">
+      <ul class="at-maos">
+        {%- for at_m in page.maos %}
+        <li>{{ at_m }}</li>
+        {%- endfor %}
+      </ul>
+      {%- if page.maos_nota %}<p class="at-depois">{{ page.maos_nota }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if page.prazos %}
+<section class="at-sec at-sec--prazos wrap" aria-labelledby="h-prazos">
+  <div class="inner at-grade">
+    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-prazos">{{ page.prazos_titulo | default: "Prazos da lei" }}</h2><p class="at-lado__nota">Lidos na fonte oficial em <time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time>. O link de cada linha abre o texto.</p></div>
+    <div class="at-miolo at-miolo--largo">
+      <ul class="at-prazos">
+        {%- for at_z in page.prazos %}
+        <li class="at-prazo">
+          <b class="at-prazo__n">{{ at_z.n }}</b>
+          <span class="at-prazo__que">{{ at_z.que }}</span>
+          <a class="at-prazo__base" href="{{ at_z.url }}" target="_blank" rel="noopener">{{ at_z.base }}</a>
+        </li>
+        {%- endfor %}
+      </ul>
+      {%- if page.prazos_nota %}<p class="at-depois">{{ page.prazos_nota }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- for at_c in page.cidades %}
+<section class="at-sec at-sec--cidade wrap" id="{{ at_c.id }}" aria-labelledby="h-{{ at_c.id }}">
+  <div class="inner at-grade">
+    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-{{ at_c.id }}">{{ at_c.nome }}</h2></div>
+    <div class="at-miolo at-miolo--largo">
+      {%- if at_c.abre %}<p>{{ at_c.abre }}</p>{% endif %}
+      <ul class="at-fatos">
+        {%- for at_f in at_c.fatos %}
+        <li class="at-fato">
+          <b class="placa">{{ at_f.rotulo }}</b>
+          <span>{{ at_f.texto }}</span>
+          <a class="at-prazo__base" href="{{ at_f.url }}" target="_blank" rel="noopener">{{ at_f.base }}</a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{%- endfor %}
+
+{%- for at_b in page.blocos %}
+<section class="at-sec wrap" id="{{ at_b.id }}" aria-labelledby="h-{{ at_b.id }}">
+  <div class="inner at-grade">
+    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-{{ at_b.id }}">{{ at_b.titulo }}</h2></div>
+    <div class="at-miolo">
+      {%- for at_p in at_b.paragrafos %}
+      <p>{{ at_p }}</p>
+      {%- endfor %}
+      {%- if at_b.itens %}
+      <ol class="at-passos">
+        {%- for at_p in at_b.itens %}
+        <li>{{ at_p }}</li>
+        {%- endfor %}
+      </ol>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{%- endfor %}
+
+{%- if page.perguntas %}
+<section class="at-sec wrap" aria-labelledby="h-perguntas">
+  <div class="inner at-grade">
+    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-perguntas">{{ page.perguntas_titulo | default: "Perguntas que chegam" }}</h2></div>
+    <div class="at-miolo at-perguntas">
+      {%- for at_q in page.perguntas %}
+      <h3>{{ at_q.p }}</h3>
+      <p>{{ at_q.r }}</p>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if page.contas or page.leituras %}
+<section class="at-sec at-sec--liga wrap" aria-labelledby="h-liga">
+  <div class="inner at-grade">
+    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-liga">{{ page.liga_titulo | default: "A conta e a leitura" }}</h2></div>
+    <div class="at-miolo at-miolo--largo">
+      {%- if page.liga_abre %}<p>{{ page.liga_abre }}</p>{% endif %}
+      <ul class="at-liga">
+        {%- for at_k in page.contas %}
+        <li><a href="{{ at_k.url | relative_url }}"><span class="placa">{{ at_k.rotulo | default: "Calculadora" }}</span><b>{{ at_k.titulo }}</b><span>{{ at_k.texto }}</span><i class="seta">Fazer a conta</i></a></li>
+        {%- endfor %}
+        {%- for at_k in page.leituras %}
+        <li><a href="{{ at_k.url | relative_url }}"><span class="placa">{{ at_k.rotulo | default: "Do diário" }}</span><b>{{ at_k.titulo }}</b><span>{{ at_k.nota }}</span><i class="seta">Ler o texto</i></a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{{ content }}
+
+{%- if page.fontes %}
+<section class="at-sec at-sec--base wrap" aria-labelledby="h-base">
+  <div class="inner at-grade">
+    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-base">Base legal</h2></div>
+    <div class="at-miolo at-miolo--largo">
+      <ul class="at-base">
+        {%- for at_f in page.fontes %}
+        <li><a href="{{ at_f.url }}" target="_blank" rel="noopener">{{ at_f.nome }}</a></li>
+        {%- endfor %}
+      </ul>
+      <p class="at-conferido">Por <a href="{{ '/sobre/' | relative_url }}" rel="author">Rafael Maldonado Canesso</a>, OAB/SP 462.853. Conferido em <time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time>. Esta página descreve o trabalho e repete o que a lei diz. Ela não substitui a leitura do seu caso nem promete resultado.</p>
+    </div>
+  </div>
+</section>
+{%- endif %}
+</div>
+
+{%- if page.contato %}
+<aside class="at-contato wrap" data-tom="argila" aria-labelledby="h-contato">
+  <div class="inner">
+    <div class="at-contato__texto">
+      <p class="placa">Contato</p>
+      <h2 id="h-contato">{{ page.contato.titulo }}</h2>
+      <p>{{ page.contato.texto }}</p>
+      {% include contato-botao.html assunto=page.contato.assunto mensagem=page.contato.mensagem botao=page.contato.botao origem=at_origem campos=page.contato.campos %}
+    </div>
+    <div class="at-contato__cena">{% include figura.html chave=page.figura decorativa=true %}</div>
+  </div>
+</aside>
+{%- endif %}
+
+{%- if page.tipo != 'indice' %}
+<nav class="at-outras wrap" data-tom="engobe" aria-labelledby="h-outras">
+  <div class="inner">
+    <div class="at-outras__cab">
+      <h2 id="h-outras">{% if page.tipo == 'local' %}Assuntos em que atuo{% else %}As outras áreas{% endif %}</h2>
+      <a class="seta" href="{{ '/atuacao/' | relative_url }}">Todas as áreas de atuação</a>
+    </div>
+    <ol class="at-areas at-areas--curta">
+      {%- for at_a in site.data.atuacao %}
+      {%- if at_a.slug != page.area %}
+      <li class="at-area{% if forloop.index > 3 %} at-area--b{% endif %}">
+        <a href="{{ at_a.url | relative_url }}">
+          <span class="at-area__n" aria-hidden="true">{{ at_rom[forloop.index0] }}</span>
+          <span class="at-area__texto"><b>{{ at_a.nome }}</b></span>
+          <span class="at-janela">{% include figura.html chave=at_a.figura decorativa=true %}</span>
+        </a>
+      </li>
+      {%- endif %}
+      {%- endfor %}
+    </ol>
+  </div>
+</nav>
+{%- endif %}

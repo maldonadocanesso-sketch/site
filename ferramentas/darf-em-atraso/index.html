@@ -1,0 +1,421 @@
+---
+layout: ferramenta
+title: "Calculadora de Darf em atraso: multa de mora e Selic"
+description: "Calcule a multa de mora de 0,33% ao dia, limitada a 20%, e os juros Selic de um Darf em atraso. Veja a conta aberta, dia a dia, e confira com o Sicalc."
+h1: "Calculadora de Darf em atraso, <em>com multa e Selic</em>"
+lede: "Esta calculadora soma a multa de mora e os juros Selic de um tributo federal pago depois do vencimento. Você informa o valor, o dia do vencimento e o dia do pagamento, e o resultado traz a multa, os juros, o total e a memória dia a dia. A regra está no art. 61 da Lei 9.430/1996. A conta é minha, sem vínculo com a Receita, e funciona sem cadastro."
+nav: ferramentas
+ferramenta: "Darf em atraso"
+estilos: [darf]
+recursos: ["Multa de mora dia a dia", "Juros Selic mês a mês", "Memória de cálculo em Excel", "Versão para imprimir"]
+base_legal_url: "https://www.planalto.gov.br/ccivil_03/leis/l9430.htm"
+revisado_em: 2026-12-31
+image: "/assets/img/og-padrao.jpg"
+published: false
+rascunho: true
+---
+{%- comment -%}
+RASCUNHO. Página jurídica nova: o Rafael lê antes de ir ao ar (tirar published: false e rascunho: true, e acrescentar a entrada em
+_data/ferramentas.yml).
+
+Regra lida na fonte em 31/12/2026:
+- Lei 9.430/1996, art. 61, caput e §§ 1º a 3º (multa de 0,33% ao dia, do primeiro dia subsequente ao vencimento até o dia do pagamento,
+  limitada a 20%; juros Selic do mês seguinte ao vencimento até o mês anterior ao pagamento, mais 1% no mês do pagamento); art. 44, I
+  (multa de ofício de 75%); art. 63, § 2º (liminar interrompe a multa de mora).
+- Receita Federal, "Como calcular multa de mora", "Como calcular juros de mora", "Informações úteis sobre o Sicalc" e glossário do Sicalc:
+  a contagem começa no primeiro dia ÚTIL depois do vencimento.
+- Lei 8.212/1991, art. 35; LC 123/2006, art. 21, I e § 3º; LC 214/2025, art. 29, §§ 2º a 4º; Decreto-Lei 1.025/1969, art. 1º.
+- Feriados: Lei 662/1949, art. 1º (redação da Lei 10.607/2002); Lei 6.802/1980; Lei 14.759/2023; Lei 9.093/1995, art. 2º.
+A conta está em conta.js (usa ../selic/conta.js e ../selic/taxas.js) e é testada por design/ferramentas/darf.test.mjs, com os casos de
+design/ferramentas/darf-casos.json, calculados à mão. A planilha sai de exportar.js, testada por design/ferramentas/darf-excel.test.mjs.
+O link da conta leva só valor e datas, depois do #. A identificação do caso nunca entra no link. Classes novas: prefixo dx-, em
+assets/css/darf.css.
+
+CONFERIR: nenhum caso foi tirado de um Darf emitido pelo Sicalc, porque o Sicalc pede CPF ou CNPJ e captcha. Antes de publicar, emitir
+no Sicalc três Darf de teste (vencimento em sexta com pagamento na segunda; vencimento em véspera de feriado; vencimento em dia comum) e
+comparar com a página. É o que confirma a contagem pelo dia útil e o arredondamento do centavo.
+CONFERIR: como o Sicalc arredonda o centavo da multa e dos juros (a página arredonda a metade para cima).
+CONFERIR: quais dias o Sicalc trata como não úteis além de sábado, domingo e feriado nacional (carnaval, Sexta-Feira da Paixão, Corpus
+Christi, feriado local). A página só pula sábado, domingo e feriado nacional de data fixa, e deixa a pessoa trocar o primeiro dia.
+{%- endcomment -%}
+
+<div class="list-wrap wrap"><div class="inner">
+
+  <form class="conta dx-conta" id="conta" novalidate autocomplete="off">
+    <h2>Seus números</h2>
+
+    <div class="campo">
+      <label for="valor">Valor do tributo</label>
+      <span class="em-reais"><input id="valor" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="valor-nota"></span>
+      <p class="nota" id="valor-nota">Só o principal, sem multa nem juros já calculados.</p>
+    </div>
+
+    <div class="campos">
+      <div class="campo">
+        <label for="venc">Dia do vencimento</label>
+        <input id="venc" type="date" min="1998-01-01" max="2099-12-31" aria-describedby="venc-nota">
+        <p class="nota" id="venc-nota">O último dia do prazo para pagar sem acréscimo.</p>
+      </div>
+      <div class="campo">
+        <label for="pag">Dia do pagamento</label>
+        <input id="pag" type="date" min="1998-01-01" max="2099-12-31" aria-describedby="pag-nota">
+        <p class="nota" id="pag-nota">O dia em que você vai pagar, ou em que pagou.</p>
+      </div>
+    </div>
+
+    <div class="campo dx-inicio" id="bloco-inicio" hidden>
+      <label for="inicio">Primeiro dia contado na multa</label>
+      <div class="dx-linha">
+        <input id="inicio" type="date" min="1998-01-02" max="2099-12-31" aria-describedby="inicio-nota">
+        <button class="botao" type="button" id="inicio-volta" hidden>Usar o dia sugerido</button>
+      </div>
+      <p class="nota" id="inicio-nota"></p>
+    </div>
+
+    <div class="resultado" aria-live="polite">
+      <p class="dx-papel inteira" id="p-dados"></p>
+      <p class="nota inteira" id="r-aviso">Preencha o valor e o dia do vencimento, e a conta aparece aqui.</p>
+      <div class="inteira" data-conta hidden><span class="placa">Total a pagar</span><b class="numero" id="r-total"></b><span class="nota" id="r-nota"></span></div>
+      <div data-conta hidden><span class="placa">Multa de mora</span><b class="numero menor" id="r-multa"></b><span class="nota" id="r-multa-nota"></span></div>
+      <div data-conta hidden><span class="placa">Juros Selic</span><b class="numero menor" id="r-juros"></b><span class="nota" id="r-juros-nota"></span></div>
+      <div class="inteira dx-leituras" data-conta hidden>
+        <span class="placa">As duas leituras do primeiro dia</span>
+        <p id="r-leituras"></p>
+      </div>
+      <p class="inteira dx-alerta" id="r-alerta" hidden></p>
+      <div class="inteira" data-conta hidden>
+        <span class="placa">Multa, dia a dia</span>
+        <div class="dx-memoria" tabindex="0" role="region" aria-label="Memória da multa, dia a dia">
+          <table>
+            <caption class="so-leitor">Memória da multa de mora</caption>
+            <thead><tr><th scope="col">Dia</th><th scope="col">Data</th><th scope="col">Percentual</th><th scope="col">Multa</th></tr></thead>
+            <tbody id="linhas-multa"></tbody>
+          </table>
+        </div>
+        <span class="nota" id="r-multa-fim"></span>
+      </div>
+      <div class="inteira" data-conta hidden id="bloco-juros">
+        <span class="placa">Juros, mês a mês</span>
+        <div class="dx-memoria" tabindex="0" role="region" aria-label="Memória dos juros, mês a mês">
+          <table>
+            <caption class="so-leitor">Memória dos juros Selic</caption>
+            <thead><tr><th scope="col">Mês</th><th scope="col">Taxa</th><th scope="col">Soma</th><th scope="col">Juros</th></tr></thead>
+            <tbody id="linhas-juros"></tbody>
+          </table>
+        </div>
+      </div>
+      <fieldset class="inteira campo dx-caso" data-conta hidden>
+        <legend>Identificação do Darf, se você quiser</legend>
+        <p class="nota" id="caso-nota">Estes quatro campos vão só para a planilha e para a impressão. Eles ficam fora do link e não saem do seu aparelho.</p>
+        <div class="campos">
+          <div class="campo"><label for="c-contribuinte">Contribuinte</label><input id="c-contribuinte" type="text" maxlength="100" autocomplete="off" aria-describedby="caso-nota"></div>
+          <div class="campo"><label for="c-codigo">Código de receita</label><input id="c-codigo" type="text" maxlength="40" autocomplete="off" aria-describedby="caso-nota"></div>
+          <div class="campo"><label for="c-periodo">Período de apuração</label><input id="c-periodo" type="text" maxlength="40" autocomplete="off" aria-describedby="caso-nota"></div>
+          <div class="campo dx-larga"><label for="c-observacao">Observação</label><input id="c-observacao" type="text" maxlength="240" autocomplete="off" aria-describedby="caso-nota"></div>
+        </div>
+      </fieldset>
+      <div class="inteira dx-botoes" data-conta hidden>
+        <button class="botao cheio" type="button" id="excel" data-biblioteca="{{ '/assets/js/vendor/write-excel-file/write-excel-file.min.js' | relative_url }}?v=4.1.24" data-exportar="{{ '/ferramentas/darf-em-atraso/exportar.js' | relative_url }}?v={{ site.time | date: '%s' }}">Baixar memória em Excel</button>
+        <button class="botao" type="button" id="imprimir">Imprimir ou salvar em PDF</button>
+        <button class="botao" type="button" id="copiar">Copiar a memória</button>
+        <button class="botao" type="button" id="link">Copiar o link desta conta</button>
+        <span class="nota" id="copiar-aviso" role="status"></span>
+        <textarea id="copia" readonly hidden aria-label="Memória de cálculo"></textarea>
+      </div>
+      <p class="nota inteira dx-oficial" data-conta hidden><strong>O valor oficial sai do Sicalc.</strong> Quem emite o Darf é o <a href="https://sicalc.receita.fazenda.gov.br/sicalc/principal" target="_blank" rel="noopener">Sicalc, da Receita Federal</a>. Use este resultado para conferir o que ele calcular e para guardar a memória.</p>
+      <p class="nota inteira" id="fonte"></p>
+      <p class="dx-papel inteira dx-pe" id="p-regra"></p>
+      <p class="dx-papel inteira dx-pe">Estimativa informativa, feita com os dados digitados. Não é parecer nem substitui a conferência do caso por profissional habilitado. Regra conferida em 31/12/2026. O valor oficial do Darf sai do Sicalc, da Receita Federal.</p>
+    </div>
+  </form>
+  <noscript><p class="nota">A conta precisa de JavaScript para funcionar. A regra e dois exemplos feitos à mão estão logo abaixo.</p></noscript>
+
+  <aside class="passo" aria-labelledby="h-passo">
+    <div class="passo-texto">
+      <h2 id="h-passo">Se a conta deixou dúvida</h2>
+      <p>O número é uma estimativa. Se o débito já foi inscrito em dívida ativa, a conta é outra, e ela está na página da <a href="{{ '/ferramentas/divida-ativa/' | relative_url }}">dívida ativa da União</a>. Se a dúvida é sobre o tributo ou sobre o vencimento, escreva contando qual é o Darf.</p>
+    </div>
+    <div class="passo-acao">
+      {% include contato-botao.html assunto="um Darf em atraso" origem="darf-em-atraso" botao="Escrever sobre este Darf" campos="Tributo e período|Minha dúvida" %}
+    </div>
+  </aside>
+
+</div></div>
+
+<div class="prose">
+  <h2 id="regra">Como calcular a multa e os juros de um Darf em atraso</h2>
+  <p>Você já deve ter ouvido que Darf atrasado paga 0,33% ao dia mais a Selic. A frase está certa, só que ela esconde duas contas separadas, cada uma com o seu relógio. A multa anda por dia e os juros andam por mês, e as duas são calculadas sobre o valor do tributo, sem uma entrar na base da outra.</p>
+  <p>A multa de mora é de 0,33% por dia de atraso e para em 20% (Lei 9.430/1996, art. 61, caput e § 2º). Com 60 dias ela está em 19,80%, e no 61º dia bateria 20,13%, então é ali que o limite entra. Depois disso você pode atrasar mais um ano que a multa continua nos 20%.</p>
+  <p>Os juros seguem a Selic, somada mês a mês, sem juros sobre juros (art. 61, § 3º). O mês do vencimento fica de fora. Entram as taxas do mês seguinte até o mês anterior ao do pagamento, e o mês do pagamento entra com 1% fixo, em qualquer dia. Então quem paga dentro do mês do vencimento só deve a multa, e a própria Receita dá esse exemplo: tributo que vence em 14 de novembro e é pago até 30 de novembro não tem juros.</p>
+
+  <h2 id="exemplo">Dois exemplos, feitos à mão</h2>
+  <p>O Seu João tinha um Darf de R$&nbsp;10.000 que venceu na quarta-feira, 30 de setembro de 2026, e pagou no dia 20 de outubro. A contagem da multa começa na quinta, 1º de outubro, e vai até o dia 20, o que dá 20 dias. Vinte vezes 0,33% são 6,60%, ou R$&nbsp;660 de multa. Nos juros, o mês seguinte ao vencimento já é o mês do pagamento, e por isso entra só o 1%, R$&nbsp;100. O Darf fica em R$&nbsp;10.760. Se quiser ver essa conta montada, <a href="#v=1000000&amp;d=2026-09-30&amp;p=2026-10-20">abra o exemplo do Seu João na calculadora</a>.</p>
+  <p>Agora a Dona Marta. O Darf dela, também de R$&nbsp;10.000, venceu na sexta-feira, 18 de setembro de 2026, e ela pagou na segunda, dia 21. Pela conta da Receita, o primeiro dia de atraso é a própria segunda, então é um dia só, 0,33%, R$&nbsp;33 de multa. Juros ela não deve, porque pagou no mês do vencimento. O total é R$&nbsp;10.033, e você pode <a href="#v=1000000&amp;d=2026-09-18&amp;p=2026-09-21">abrir o exemplo da Dona Marta</a> para ver a outra leitura ao lado.</p>
+
+  <h2 id="primeiro-dia">Dia subsequente ou dia útil subsequente</h2>
+  <p>O caso da Dona Marta mostra um ponto em que a lei e a Receita usam palavras diferentes. O art. 61, § 1º, da Lei 9.430/1996 manda calcular a multa "a partir do primeiro dia subsequente ao do vencimento", sem a palavra "útil". Já a Receita Federal, na página em que ensina a conta e no glossário do Sicalc, diz que a contagem começa "no primeiro dia útil a seguir do vencimento" e termina no dia do pagamento.</p>
+  <p>Na maior parte dos casos as duas frases dão o mesmo número, porque o dia seguinte ao vencimento é dia útil. Elas se separam quando o tributo vence na sexta ou na véspera de um feriado. Lendo a lei ao pé da letra, a Dona Marta teria três dias de atraso (sábado, domingo e segunda), 0,99%, R$&nbsp;99 de multa. Pela contagem da Receita, um dia e R$&nbsp;33.</p>
+  <p>Esta página usa a contagem da Receita no resultado principal, porque é o Sicalc que emite o Darf e é com ele que você vai conferir. A outra leitura aparece logo abaixo do resultado, com os dias e o valor, sempre que as duas não coincidem. Depois do primeiro dia, a contagem é em dias corridos nas duas leituras, com sábado, domingo e feriado.</p>
+  <p>Um cuidado com o dia útil. A página pula sábado, domingo e os feriados nacionais de data fixa. Ela não conhece feriado estadual nem municipal, e a Sexta-Feira da Paixão entra nesse grupo, porque a lei a trata como feriado municipal (Lei 9.093/1995, art. 2º). Também não conhece a segunda e a terça de carnaval. Se o seu vencimento cair na véspera de um desses dias, troque o campo "Primeiro dia contado na multa" pelo dia certo.</p>
+
+  <h2 id="dados">De onde vêm os dados e como a conta foi testada</h2>
+  <p>As taxas são as da série 4390 do Banco Central, a Selic acumulada no mês, as mesmas da <a href="{{ '/ferramentas/selic/' | relative_url }}">calculadora da Selic</a> deste site. De janeiro de 1998 a novembro de 2026 elas coincidem com a tabela de Selic acumulada da Receita Federal em todos os meses, o que foi conferido de novo em 31/12/2026. O Banco Central mostra o mês corrente com valor parcial, e a página espera o mês fechar antes de usar a taxa.</p>
+  <p>A multa foi testada com doze casos calculados à mão, passo a passo: vencimento em dia comum, em sexta-feira, em véspera de feriado nacional, na virada do ano, pagamento no 60º e no 61º dia, atraso de anos e o exemplo de juros da própria Receita. Os casos não saíram de um Darf emitido, porque o Sicalc pede o CPF ou o CNPJ do contribuinte e uma verificação de que quem está ali é uma pessoa. Por isso o aviso fica repetido: o número daqui serve para conferir, e o valor oficial é o do Sicalc. O arredondamento do sistema oficial pode variar em centavos.</p>
+  <!-- CONFERIR: emitir três Darf de teste no Sicalc (sexta com pagamento na segunda, véspera de feriado, dia comum) e comparar com a página antes de publicar. Se o Sicalc contar diferente, trocar este parágrafo e a regra em conta.js. -->
+
+  <h2 id="cobre">O que esta conta cobre</h2>
+  <p>Ela serve para tributo federal administrado pela Receita, pago por Darf, depois do vencimento e por iniciativa de quem deve, como o IRPJ, a CSLL e os demais tributos e contribuições que o Sicalc calcula. As contribuições previdenciárias seguem a mesma regra, porque a Lei 8.212/1991, art. 35, na redação da Lei 11.941/2009, manda aplicar o art. 61 da Lei 9.430/1996. Antes dessa redação a multa das contribuições seguia outra tabela, que a página não calcula.</p>
+
+  <h2 id="fora">Quando esta conta não serve</h2>
+  <ul>
+    <li>Multa de ofício e tributo cobrado em auto de infração. Ali a multa é outra, de 75% na regra geral (Lei 9.430/1996, art. 44, I), e o Sicalc também não calcula tributo lançado de ofício.</li>
+    <li>Multa por atraso na entrega de declaração. A multa de mora não incide sobre ela, segundo o glossário do Sicalc.</li>
+    <li>Débito já inscrito em dívida ativa da União. A cobrança leva um encargo que esta conta não conhece (Decreto-Lei 1.025/1969, art. 1º). Para a negociação, veja a página da <a href="{{ '/ferramentas/divida-ativa/' | relative_url }}">dívida ativa da União</a>.</li>
+    <li>Quotas do IRPF, do IRPJ e do ITR. Nelas os juros correm mesmo sem atraso, com contagem própria.</li>
+    <li>Simples Nacional. O encargo segue a legislação do imposto de renda (LC 123/2006, art. 21, § 3º), mas o pagamento é feito no documento único do Simples (art. 21, I), fora deste Darf.</li>
+    <li>IBS e CBS. A LC 214/2025, art. 29, §§ 2º a 4º, repete os mesmos percentuais, só que a página não foi testada para eles.</li>
+    <li>Tributo estadual e municipal, que segue a lei de cada lugar.</li>
+    <li>Débito com cobrança suspensa por liminar. A lei interrompe a multa de mora desde a concessão da liminar até 30 dias depois da publicação da decisão que considerar o tributo devido (Lei 9.430/1996, art. 63, § 2º), e a página não faz essa conta.</li>
+    <li>Vencimento anterior a janeiro de 1998. O art. 61 vale para fato gerador a partir de 1º de janeiro de 1997, e a série de taxas desta página começa em 1998.</li>
+  </ul>
+
+  <h2 id="perguntas">Perguntas sobre Darf em atraso</h2>
+  <h3 id="p-mesmo-mes">Paguei atrasado, mas dentro do mês do vencimento. Tem juros?</h3>
+  <p>Não tem. Os juros começam no mês seguinte ao do vencimento, e quem paga no mesmo mês deve só a multa de mora, pelos dias de atraso.</p>
+  <h3 id="p-limite">A multa de mora passa de 20%?</h3>
+  <p>Não passa. Ela sobe 0,33% por dia até o 61º dia de atraso e fica parada nos 20%. O que continua crescendo depois disso são os juros, que entram a cada mês.</p>
+  <h3 id="p-base">Os juros incidem sobre a multa?</h3>
+  <p>Nesta conta, não. A multa de mora e os juros são aplicados, cada um, sobre o valor do tributo, e depois somados. É assim que a Receita descreve o cálculo.</p>
+  <h3 id="p-fim-de-semana">O vencimento que eu tenho cai no sábado. O que eu ponho?</h3>
+  <p>O Sicalc só aceita vencimento em dia útil. Quando a data que você tem cai em sábado, domingo ou feriado, o dia certo do vencimento é o que aparece na Agenda Tributária da Receita. Confira lá e use esse dia. A página avisa quando a data digitada não é dia útil.</p>
+  <h3 id="p-sicalc">Se o Sicalc já faz a conta, para que serve esta página?</h3>
+  <p>O Sicalc emite o Darf, e o valor oficial é o dele. Aqui você vê os dias contados, a taxa de cada mês e as fórmulas, e baixa tudo em planilha, para conferir o número e guardar no arquivo da empresa.</p>
+
+  <h2 id="planilha">O que vem na planilha</h2>
+  <p>O botão "Baixar memória em Excel" monta um arquivo .xlsx com três abas. A primeira traz o principal, as três datas, os dias de atraso, a multa, os juros, o total e a tabela da multa dia a dia, além da conta pela letra da lei, para comparar. A segunda traz a Selic mês a mês. A terceira explica a regra, a base legal e o que a conta deixa de fora.</p>
+  <p>As células de conta são fórmulas. Se você trocar o valor de R$&nbsp;10.000 para R$&nbsp;25.000, ou mudar o dia do pagamento dentro do mesmo mês, a planilha refaz a multa sozinha. Contribuinte, código de receita, período de apuração e observação são opcionais e vão só para o arquivo, que é montado no seu aparelho.</p>
+
+  <h2 id="citar">Como citar esta conta</h2>
+  <p class="dx-citar" id="citacao">CANESSO, Rafael Maldonado. <strong>Calculadora de Darf em atraso: multa de mora e Selic</strong>. 2026. Disponível em: https://rafaelcanesso.com/ferramentas/darf-em-atraso/. Acesso em: <span id="acesso">dia, mês e ano da consulta</span>.</p>
+  <p class="dx-linha"><button class="botao" type="button" id="citar-copiar">Copiar a referência</button> <span class="nota" id="citar-aviso" role="status"></span></p>
+
+  <h2 id="base">Base legal</h2>
+  <ul>
+    <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l9430.htm" target="_blank" rel="noopener">Lei 9.430/1996</a>, art. 61: multa de mora de 0,33% por dia de atraso (caput), contada do primeiro dia subsequente ao do vencimento até o dia do pagamento (§ 1º), limitada a 20% (§ 2º), e juros pela Selic mais 1% no mês do pagamento (§ 3º). Art. 44, I, e art. 63, § 2º, para o que fica fora da conta.</li>
+    <li>Receita Federal, <a href="https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/pagamentos-e-parcelamentos/pagamento-em-atraso/como-calcular-multa-de-mora-acrescimos-legais" target="_blank" rel="noopener">Como calcular multa de mora</a> e <a href="https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/pagamentos-e-parcelamentos/pagamento-em-atraso/como-calcular-juros-de-mora-acrescimos-legais" target="_blank" rel="noopener">Como calcular juros de mora</a>: a contagem pelo primeiro dia útil e o exemplo dos juros.</li>
+    <li>Receita Federal, <a href="https://sicalc.receita.fazenda.gov.br/sicalc/glossario" target="_blank" rel="noopener">glossário do Sicalc</a> e <a href="https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/pagamentos-e-parcelamentos/darf-calculo-e-impressao-programa-sicalc-1/informacoes-uteis-sobre-o-sicalc" target="_blank" rel="noopener">Informações úteis sobre o Sicalc</a>: vencimento em dia útil e o que o programa não calcula.</li>
+    <li><a href="https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm" target="_blank" rel="noopener">Lei 8.212/1991</a>, art. 35 (redação da Lei 11.941/2009); <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" target="_blank" rel="noopener">LC 123/2006</a>, art. 21, I e § 3º; <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025</a>, art. 29, §§ 2º a 4º; <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del1025.htm" target="_blank" rel="noopener">Decreto-Lei 1.025/1969</a>, art. 1º.</li>
+    <li>Feriados nacionais: <a href="https://www.planalto.gov.br/ccivil_03/leis/l0662.htm" target="_blank" rel="noopener">Lei 662/1949</a>, art. 1º (redação da Lei 10.607/2002); <a href="https://www.planalto.gov.br/ccivil_03/leis/l6802.htm" target="_blank" rel="noopener">Lei 6.802/1980</a>; <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14759.htm" target="_blank" rel="noopener">Lei 14.759/2023</a>. Feriado religioso municipal: <a href="https://www.planalto.gov.br/ccivil_03/leis/l9093.htm" target="_blank" rel="noopener">Lei 9.093/1995</a>, art. 2º.</li>
+    <li>Taxas: <a href="https://dadosabertos.bcb.gov.br/dataset/4390-taxa-de-juros---selic-acumulada-no-mes" target="_blank" rel="noopener">série 4390 do Banco Central</a> e <a href="https://sicalc.receita.fazenda.gov.br/sicalc/selic/consulta" target="_blank" rel="noopener">tabela da Selic na Receita</a>.</li>
+  </ul>
+
+  <p class="nota">Regra conferida em 31/12/2026 por Rafael Maldonado Canesso, advogado, OAB/SP 462.853. A página busca as taxas no Banco Central, e o que você digita fica no seu aparelho: a planilha é montada no seu navegador, com uma biblioteca guardada neste site. O resultado é uma estimativa informativa, não é parecer e não substitui a conferência do caso. A página não é um serviço da Receita Federal. As outras contas do site estão em <a href="{{ '/ferramentas/' | relative_url }}">Ferramentas</a>.</p>
+</div>
+
+<script src="{{ '/ferramentas/selic/taxas.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/ferramentas/selic/conta.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/ferramentas/darf-em-atraso/conta.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script>
+(function () {
+  var S = window.Selic, D = window.Darf, taxas = S.abrir(window.SELIC_TAXAS), falhou = false, texto = '', atual = null, consulta = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('conta'), valor = $('valor'), venc = $('venc'), pag = $('pag'), inicio = $('inicio'), manual = false;
+  var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  var SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+  var nomeMes = function (m) { return MESES[+m.slice(5, 7) - 1] + ' de ' + m.slice(0, 4); };
+  var curto = function (m) { return m.slice(5, 7) + '/' + m.slice(0, 4); };
+  var br = function (d) { return d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4); };
+  var dia = function (d) { return SEMANA[D.semana(d)] + ', ' + br(d); };
+  var numero = function (n) { return (n / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var reais = function (c) { return 'R$\u00a0' + numero(c); };
+  var dias = function (n) { return n + (n === 1 ? ' dia' : ' dias'); };
+  /* o dia de hoje pelo calendário do aparelho, sem passar por fuso */
+  var agora = new Date(), hoje = agora.getFullYear() + '-' + ('0' + (agora.getMonth() + 1)).slice(-2) + '-' + ('0' + agora.getDate()).slice(-2);
+
+  /* aceita 123456, 123.456,78 e 123456.78; mantém os centavos digitados */
+  function partes(t) {
+    t = t.trim().replace(/^(\D*\d+)\.(\d{2})$/, '$1,$2');
+    var p = t.split(','), inteiro = p[0].replace(/\D/g, '').slice(0, 9);
+    return { inteiro: inteiro, centavos: p.length > 1 ? p[1].replace(/\D/g, '').slice(0, 2) : null };
+  }
+  function centavos() { var p = partes(valor.value); return p.inteiro ? +p.inteiro * 100 + +((p.centavos || '') + '00').slice(0, 2) : 0; }
+  function formatar() {
+    var p = partes(valor.value), novo = p.inteiro ? (+p.inteiro).toLocaleString('pt-BR') + (p.centavos === null ? '' : ',' + p.centavos) : '';
+    if (novo === valor.value) return;
+    var fim = valor.value.length - (valor.selectionStart || 0);
+    valor.value = novo;
+    if (document.activeElement === valor) { var c = Math.max(0, novo.length - fim); valor.setSelectionRange(c, c); }
+  }
+
+  function fonte() {
+    $('fonte').textContent = 'Taxas do Banco Central até ' + nomeMes(S.ultimo(taxas)) + '. Regra conferida em 31/12/2026.' + (falhou ? ' A consulta de agora ao Banco Central não funcionou, e a conta usa as taxas gravadas na página.' : '');
+  }
+  /* O link da conta: valor em centavos e as datas, depois do #. O que vem depois do # não é enviado ao servidor.
+     A identificação do Darf nunca entra aqui. */
+  function lerLink() {
+    var q = {}; location.hash.slice(1).split('&').forEach(function (p) { var x = p.split('='); if (x[1]) q[x[0]] = decodeURIComponent(x[1]); });
+    if (!/^\d{1,11}$/.test(q.v || '') || !D.valida(q.d) || !D.valida(q.p)) return false;
+    valor.value = numero(+q.v); venc.value = q.d; pag.value = q.p;
+    manual = D.valida(q.u) && q.u > q.d; inicio.value = manual ? q.u : D.primeiroUtil(q.d);
+    return true;
+  }
+  function fazerLink() { return location.origin + location.pathname + '#v=' + atual.c + '&d=' + atual.v + '&p=' + atual.p + (atual.r.ajustado ? '&u=' + atual.r.inicio : ''); }
+  function caso() { return { contribuinte: $('c-contribuinte').value, codigo: $('c-codigo').value, periodo: $('c-periodo').value, observacao: $('c-observacao').value }; }
+
+  function avisar(t) {
+    form.querySelectorAll('[data-conta]').forEach(function (e) { e.hidden = !!t; });
+    $('r-aviso').hidden = !t; $('r-aviso').textContent = t || '';
+    document.body.classList.toggle('dx-com-conta', !t);
+    if (t) { texto = ''; atual = null; $('p-dados').textContent = ''; $('p-regra').textContent = ''; $('r-alerta').hidden = true; }
+  }
+  function celulas(corpo, lista) {
+    var tr = document.createElement('tr');
+    lista.forEach(function (t, n) { var cel = document.createElement(n ? 'td' : 'th'); if (!n) cel.scope = 'row'; cel.textContent = t; tr.appendChild(cel); });
+    corpo.appendChild(tr);
+  }
+  /* o campo do primeiro dia: acompanha o vencimento enquanto a pessoa não mexe nele */
+  function arrumarInicio() {
+    var v = venc.value, tem = D.valida(v) && v >= D.PRIMEIRO;
+    $('bloco-inicio').hidden = !tem;
+    if (!tem) return;
+    var sugerido = D.primeiroUtil(v);
+    if (!manual || !D.valida(inicio.value) || inicio.value <= v) { manual = false; inicio.value = sugerido; }
+    if (inicio.value === sugerido) manual = false;
+    inicio.min = D.mais(v, 1);
+    $('inicio-volta').hidden = !manual;
+    $('inicio-nota').textContent = manual
+      ? 'Você trocou o dia. A página sugeria ' + dia(sugerido) + '.'
+      : 'A página sugere ' + dia(sugerido) + ', o primeiro dia útil depois do vencimento. Ela pula sábado, domingo e feriado nacional. Se houver feriado local ou dia sem expediente bancário no caminho, troque a data.';
+  }
+
+  function mostrar() {
+    var c = centavos(), v = venc.value, p = pag.value;
+    arrumarInicio(); fonte(); $('copiar-aviso').textContent = ''; $('copia').hidden = true;
+    if (!c || !v) return avisar('Preencha o valor e o dia do vencimento, e a conta aparece aqui.');
+    if (!p) return avisar('Preencha o dia do pagamento.');
+    var r = D.calcular({ centavos: c, vencimento: v, pagamento: p, inicioMulta: manual ? inicio.value : '' }, taxas);
+    if (r.erro === 'data') return avisar('Confira as duas datas.');
+    if (r.erro === 'antigo') return avisar('A conta começa em janeiro de 1998. Para vencimento anterior, ela não serve.');
+    if (r.erro === 'ordem') return avisar('O dia do pagamento precisa ser igual ou posterior ao do vencimento. Confira as duas datas.');
+    if (r.erro === 'inicio') return avisar('O primeiro dia contado na multa precisa ser posterior ao vencimento.');
+    if (r.erro) return avisar('A Selic de ' + nomeMes(r.mes) + ' ainda não está disponível aqui. Por enquanto, a conta vai até pagamento em ' + nomeMes(S.soma(S.ultimo(taxas), 1)) + '.');
+    avisar('');
+    atual = { c: c, v: v, p: p, r: r };
+
+    $('r-total').textContent = reais(r.total);
+    $('r-nota').textContent = r.atraso
+      ? 'Principal de ' + reais(c) + ', multa de ' + reais(r.multa) + ' e juros de ' + reais(r.juros) + ', para pagamento em ' + br(p) + '.'
+      : 'Pagamento no dia do vencimento: não há multa nem juros.';
+    $('r-multa').textContent = reais(r.multa);
+    $('r-multa-nota').textContent = !r.dias ? 'Nenhum dia de atraso contado.'
+      : r.teto ? dias(r.dias) + ' de atraso. A multa parou no limite de 20% em ' + br(r.diaDoTeto) + '.'
+      : r.dias === 1 ? '1 dia de atraso, ' + br(p) + ', a 0,33% por dia.'
+      : dias(r.dias) + ' de atraso, de ' + br(r.inicio) + ' a ' + br(p) + ', a 0,33% por dia: ' + numero(r.pct) + '%.';
+    $('r-juros').textContent = reais(r.juros);
+    var m = r.meses;
+    $('r-juros-nota').textContent = !m.length ? 'Pagamento no mês do vencimento: não há juros.'
+      : m.length === 1 ? 'Só o 1% do mês do pagamento.'
+      : numero(r.taxa) + '%: Selic de ' + curto(m[0].mes) + (m.length > 2 ? ' a ' + curto(m[m.length - 2].mes) : '') + ', mais 1% em ' + curto(p) + '.';
+
+    $('r-leituras').textContent = r.difere
+      ? (r.ajustado ? 'O resultado acima conta a multa a partir do dia que você informou, ' + dia(r.inicio) + ', e tem ' + dias(r.dias) + ' de atraso.'
+        : 'A Receita conta a multa do primeiro dia útil depois do vencimento, e por isso o resultado acima tem ' + dias(r.dias) + ' de atraso.') + ' Lendo o art. 61, § 1º, ao pé da letra, a contagem começaria em ' + dia(r.lei.inicio) + ', e daria ' + dias(r.lei.dias) + ', multa de ' + reais(r.lei.multa) + ' e total de ' + reais(r.lei.total) + (r.ajustado ? '.' : '. Esta página usa a contagem da Receita, que é a do Sicalc.')
+      : 'Neste caso as duas leituras dão o mesmo valor: a da Receita, que conta do primeiro dia útil depois do vencimento, e a do art. 61, § 1º, ao pé da letra, que conta do dia seguinte ao vencimento. A página usa a da Receita.';
+
+    var alertas = [];
+    if (!r.vencimentoUtil) alertas.push('O vencimento que você digitou, ' + dia(v) + ', não é dia útil. O Sicalc só aceita vencimento em dia útil: confira na Agenda Tributária qual é o dia de vencimento deste tributo e use esse dia.');
+    if (r.atraso && !r.pagamentoUtil) alertas.push('O pagamento que você digitou, ' + dia(p) + ', não é dia útil. O Sicalc considera a data de arrecadação do próximo dia útil. Se for o seu caso, troque para esse dia.');
+    $('r-alerta').hidden = !alertas.length; $('r-alerta').textContent = alertas.join(' ');
+
+    var cm = $('linhas-multa'); cm.textContent = '';
+    r.linhas.forEach(function (l) { celulas(cm, [l.n + 'º', br(l.dia), numero(l.pct) + '%', reais(l.multa)]); });
+    cm.closest('[data-conta]').hidden = !r.linhas.length;
+    $('r-multa-fim').textContent = r.dias > r.linhas.length ? 'Do 61º dia em diante a multa fica nos 20%. O atraso total é de ' + dias(r.dias) + '.' : '';
+    var cj = $('linhas-juros'); cj.textContent = '';
+    m.forEach(function (l) { celulas(cj, [curto(l.mes) + (l.final ? ' (1% fixo)' : ''), numero(l.taxa) + '%', numero(l.acumulada) + '%', reais(Math.round(c * l.acumulada / 10000))]); });
+    $('bloco-juros').hidden = !m.length;
+
+    var dados = 'Tributo federal pago em atraso. Principal de ' + reais(c) + '. Vencimento em ' + br(v) + '. Pagamento em ' + br(p) + '. Multa de mora contada de ' + br(r.inicio) +
+      (r.ajustado ? ' (dia informado por quem fez a conta)' : ' (primeiro dia útil depois do vencimento)') + ': ' + dias(r.dias) + ', ' + numero(r.pct) + '%. Juros: Selic simples do Banco Central (série 4390) e 1% no mês do pagamento, ' + numero(r.taxa) + '%. Conta feita em ' + new Date().toLocaleDateString('pt-BR') + ' em ' + location.origin + location.pathname + '.';
+    var k = caso(), ident = [['Contribuinte', k.contribuinte], ['Código de receita', k.codigo], ['Período de apuração', k.periodo], ['Observação', k.observacao]]
+      .filter(function (x) { return x[1].trim(); }).map(function (x) { return x[0] + ': ' + x[1].trim() + '. '; }).join('');
+    $('p-dados').textContent = ident + dados;
+    $('p-regra').textContent = 'Base legal: Lei 9.430/1996, art. 61, caput e §§ 1º a 3º. Contagem dos dias conforme a Receita Federal (primeiro dia útil depois do vencimento).' + (r.difere ? ' Pela leitura literal do § 1º: ' + dias(r.lei.dias) + ', multa de ' + reais(r.lei.multa) + ' e total de ' + reais(r.lei.total) + '.' : '');
+    texto = [dados, '', 'Multa de mora: ' + reais(r.multa) + ' (' + numero(r.pct) + '%)', 'Juros: ' + reais(r.juros) + ' (' + numero(r.taxa) + '%)', 'Total: ' + reais(r.total), '', 'Dia\tData\tPercentual (%)\tMulta (R$)']
+      .concat(r.linhas.map(function (l) { return l.n + '\t' + br(l.dia) + '\t' + numero(l.pct) + '\t' + numero(l.multa); }), ['', 'Mês\tTaxa (%)\tSoma (%)'],
+        m.map(function (l) { return curto(l.mes) + '\t' + numero(l.taxa) + '\t' + numero(l.acumulada); })).join('\n').replace(/\u00a0/g, ' ');
+  }
+
+  var dizer = function (t) { $('copiar-aviso').textContent = t; };
+  function copiar(t, pronto, pedido) {
+    var aMao = function () { var a = $('copia'); a.hidden = false; a.value = t; a.focus(); a.select(); dizer(pedido); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { dizer(pronto); }, aMao); else aMao();
+  }
+  $('imprimir').addEventListener('click', function () { window.print(); });
+  $('copiar').addEventListener('click', function () { copiar(texto, 'Memória copiada. As colunas abrem direto na planilha.', 'Copie o texto abaixo.'); });
+  $('link').addEventListener('click', function () {
+    if (!atual) return;
+    var url = fazerLink();
+    try { history.replaceState(null, '', url); } catch (e) {}
+    copiar(url, 'Link copiado. Ele leva o valor e as datas. A identificação do Darf fica de fora.', 'Copie o link abaixo.');
+  });
+  $('inicio-volta').addEventListener('click', function () { manual = false; mostrar(); });
+
+  /* A planilha. A biblioteca e o exportar.js só são pedidos aqui, no clique, e vêm deste site. O arquivo é montado na memória do navegador. */
+  var pedidos = {};
+  function carregar(src) {
+    return pedidos[src] || (pedidos[src] = new Promise(function (ok, erro) {
+      var s = document.createElement('script'); s.src = src; s.onload = ok;
+      s.onerror = function () { delete pedidos[src]; erro(new Error('não carregou: ' + src)); };
+      document.head.appendChild(s);
+    }));
+  }
+  $('excel').addEventListener('click', function () {
+    if (!atual) return;
+    var b = this, a = atual; b.disabled = true; dizer('Montando a planilha.');
+    Promise.all([carregar(b.dataset.biblioteca), carregar(b.dataset.exportar)]).then(function () {
+      var saida = window.DarfExcel.gerar(window.writeXlsxFile, { centavos: a.c, vencimento: a.v, pagamento: a.p, resultado: a.r, caso: caso(), ultimaTaxa: S.ultimo(taxas),
+        gravado: window.SELIC_GRAVADO, consulta: consulta, geradaEm: new Date(), versaoConta: D.VERSAO, conferida: D.CONFERIDA });
+      return saida.toBlob().then(function (blob) {
+        var url = URL.createObjectURL(blob), l = document.createElement('a');
+        l.href = url; l.download = saida.nome; l.hidden = true; document.body.appendChild(l); l.click();
+        setTimeout(function () { URL.revokeObjectURL(url); l.remove(); }, 1000);
+        dizer('Planilha pronta: ' + saida.nome + '. Ela foi montada aqui, no seu aparelho.');
+      });
+    }).catch(function () { dizer('A planilha não saiu neste navegador. Use "Copiar a memória" e cole no Excel.'); })
+      .then(function () { b.disabled = false; });
+  });
+
+  var ABREV = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+  $('acesso').textContent = agora.getDate() + ' ' + ABREV[agora.getMonth()] + ' ' + agora.getFullYear();
+  $('citar-copiar').addEventListener('click', function () {
+    var t = $('citacao').textContent.replace(/\s+/g, ' ').trim(), ok = function () { $('citar-aviso').textContent = 'Referência copiada.'; };
+    var aMao = function () { var r = document.createRange(); r.selectNodeContents($('citacao')); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $('citar-aviso').textContent = 'Selecionei a referência. Copie com Ctrl+C.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, aMao); else aMao();
+  });
+
+  form.addEventListener('input', function (e) {
+    if (e.target === valor) formatar();
+    if (e.target === inicio) manual = true;
+    mostrar();
+  });
+  window.addEventListener('hashchange', function () { if (lerLink()) { mostrar(); form.scrollIntoView(); } });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  /* ao recarregar, o navegador devolve aos campos o que estava digitado; se o endereço traz uma conta, vale a do endereço */
+  window.addEventListener('pageshow', function () { lerLink(); mostrar(); });
+  if (!lerLink() && !pag.value) pag.value = hoje;
+  mostrar();
+
+  /* busca os meses que faltam; o pedido leva só o número da série e as datas dela, nada do formulário */
+  var mesHoje = hoje.slice(0, 7);
+  if (S.soma(S.ultimo(taxas), 1) < mesHoje) {
+    var d1 = function (m) { return '01/' + m.slice(5) + '/' + m.slice(0, 4); };
+    var corta = window.AbortController ? new AbortController() : null;
+    if (corta) setTimeout(function () { corta.abort(); }, 10000);
+    fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.' + S.SERIE + '/dados?formato=json&dataInicial=' + d1(S.soma(S.ultimo(taxas), -2)) + '&dataFinal=' + d1(S.soma(mesHoje, 1)), corta ? { signal: corta.signal } : {})
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (s) { taxas = S.juntar(taxas, s); consulta = new Date(); mostrar(); })
+      .catch(function () { falhou = true; mostrar(); });
+  }
+})();
+</script>

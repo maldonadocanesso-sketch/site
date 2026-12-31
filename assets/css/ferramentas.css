@@ -1,0 +1,221 @@
+/* Ferramentas: o índice /ferramentas/ (a oficina, com as prateleiras) e as páginas de cada calculadora.
+   Entra pelo front matter: estilos: [ferramentas] (o índice) ou estilos: [painel, ferramentas] (as contas, que usam a fachada de vídeo).
+   Fica fora das camadas do main.css, e por isso vence as regras de lá. Classes novas com o prefixo ft-.
+   As classes das contas (conta, campos, campo, resultado, numero, nota...) continuam sendo as do main.css: aqui só muda a disposição.
+   Tokens: os do main.css (Forja: noite, osso, brasa. Ático: verniz, argila, engobe). */
+
+/* ───────────────────────── 1. O índice: a oficina ───────────────────────── */
+
+/* a faixa das três garantias, logo abaixo do cabeçalho */
+.ft-garantias { background: var(--verniz); color: var(--engobe); }
+.ft-garantias ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 64px); max-width: 1680px; margin-inline: auto; padding: clamp(22px, 2.6vw, 34px) 0; }
+.ft-garantias li { display: grid; gap: 6px; align-content: start; padding-left: 18px; border-left: 1px solid rgb(236 226 206 / .28); }
+.ft-garantias b { font: 600 1rem/1.2 var(--rotulo); letter-spacing: .18em; text-transform: uppercase; color: var(--argila-clara); }
+.ft-garantias span { font: 400 1.0625rem/1.45 var(--texto); color: rgb(236 226 206 / .88); text-wrap: pretty; }
+
+.ft-oficina > .inner { display: grid; gap: clamp(56px, 7vw, 112px); padding-block: clamp(48px, 6vw, 96px) clamp(56px, 7vw, 110px); }
+
+/* uma prateleira: o nome à esquerda, as contas em cima da tábua */
+.ft-prateleira { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 28px clamp(32px, 5vw, 90px); align-items: start; scroll-margin-top: calc(var(--topo) + 28px); }
+.ft-prateleira__nome { display: grid; gap: 16px; position: sticky; top: calc(var(--topo) + 32px); }
+.ft-prateleira__nome h2 { font-size: clamp(2.2rem, 3.4vw, 3.4rem); line-height: .96; }
+.ft-prateleira__nome p:not(.capitulo) { font: 400 1.0625rem/1.5 var(--texto); color: var(--tinta-2); max-width: 22em; text-wrap: pretty; }
+.ft-prateleira__pecas { display: grid; gap: 0; min-width: 0; }
+/* a tábua da prateleira: o fio grosso e o meandro embaixo das contas */
+.ft-tabua { display: block; height: 14px; margin-top: -1px; border-top: 3px solid var(--verniz); background: var(--verniz); -webkit-mask: linear-gradient(#000 0 0) top / 100% 3px no-repeat, var(--m-meandro) 0 6px / auto 8px repeat-x; mask: linear-gradient(#000 0 0) top / 100% 3px no-repeat, var(--m-meandro) 0 6px / auto 8px repeat-x; }
+
+.ft-cartoes { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); }
+.ft-cartoes > li { display: grid; min-width: 0; }
+.ft-cartao { position: relative; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 14px; align-content: start; padding: clamp(22px, 2.4vw, 34px) 0 clamp(24px, 2.6vw, 36px); border-top: 1px solid var(--fio-escuro); color: var(--tinta); text-decoration: none; }
+.ft-cartao__numero { display: grid; gap: 8px; }
+.ft-cartao__numero b { font: 400 clamp(4.4rem, 8.6vw, 8.4rem)/.82 var(--serifa); letter-spacing: -.03em; font-variant-numeric: lining-nums; color: var(--argila-funda); transition: color .35s, transform .7s var(--sai); transform-origin: left bottom; }
+.ft-cartao__numero span { font: 400 .96875rem/1.4 var(--texto); color: var(--tinta-2); max-width: 26em; text-wrap: pretty; }
+.ft-cartao h3 { font-size: clamp(1.8rem, 2.5vw, 2.5rem); line-height: 1; margin-top: 6px; transition: color .3s; }
+.ft-cartao__pergunta { font: italic 400 clamp(1.25rem, 1.6vw, 1.5rem)/1.22 var(--serifa); color: var(--tinta); max-width: 24em; text-wrap: pretty; }
+.ft-cartao__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 6px; min-height: 28px; font: 600 .875rem/1.3 var(--rotulo); letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-2); }
+.ft-cartao > .seta { color: var(--brasa-funda); justify-self: start; }
+.ft-cartao__meta i { font-style: normal; }
+.ft-selo { padding: 4px 8px 3px; border: 1px solid currentColor; color: var(--argila-funda); }
+.ft-cartao:hover h3 { color: var(--brasa-funda); }
+.ft-cartao:hover .ft-cartao__numero b { color: var(--brasa-funda); }
+.ft-cartao:hover .seta::after { transform: translateX(8px); }
+.ft-cartao:focus-visible { outline-offset: 6px; }
+.ft-cartao[data-encerrada] .ft-cartao__numero b { color: var(--tinta-3); }
+
+/* o que ainda está na bancada: sem link, sem data */
+.ft-bancada { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 22px; align-items: baseline; padding: 18px 0 20px; border-top: 1px dashed rgb(20 17 14 / .34); }
+.ft-bancada .placa { color: var(--tinta-2); }
+.ft-bancada ul { list-style: none; display: grid; gap: 6px; }
+.ft-bancada li { font: 400 1.0625rem/1.45 var(--texto); color: var(--tinta-2); text-wrap: pretty; }
+.ft-bancada li b { font-weight: 600; color: var(--tinta); }
+.ft-prateleira--vazia .ft-bancada { border-top: 0; padding-top: 4px; }
+
+.ft-fecho { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 48px; align-items: center; padding: clamp(26px, 3vw, 40px) 0 0; border-top: 1px solid var(--tinta); }
+.ft-fecho p { font: 400 1.0625rem/1.5 var(--texto); color: var(--tinta-2); max-width: 46em; text-wrap: pretty; }
+
+/* ───────────────────────── 2. A página de uma calculadora ───────────────────────── */
+
+/* a tira de fatos: base, conferência, o que a pessoa leva */
+.ft-fatos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0 clamp(20px, 3vw, 48px); margin: clamp(30px, 3.4vw, 52px) 0 0; border-top: 1px solid var(--tinta); }
+.ft-fatos > div { display: grid; gap: 6px; align-content: start; padding: 16px 0 4px; }
+.ft-fatos dt { font: 600 .875rem/1.3 var(--rotulo); letter-spacing: .18em; text-transform: uppercase; color: var(--brasa-funda); }
+.ft-fatos dd::first-letter { text-transform: uppercase; }
+.ft-fatos dd { margin: 0; font: 400 1.0625rem/1.4 var(--texto); color: var(--tinta); text-wrap: pretty; }
+
+/* a conta vem primeiro: a tira de fatos está antes dela no HTML (quem lê com leitor de tela ouve a base e a data antes de preencher)
+   e aparece depois dela na tela */
+.ft-palco > .inner { display: flex; flex-direction: column; padding-block: clamp(26px, 3.4vw, 48px) 0; }
+.ft-palco > .inner > * { order: 1; }
+.ft-palco > .inner > .ft-fatos { order: 2; }
+.ft-palco > .inner > .passo { order: 3; }
+.ft-palco > .inner > [hidden] { display: none; }
+
+/* cabeçalho mais baixo nas páginas de conta, para os campos aparecerem na primeira tela (o cabeçalho é do main.css; aqui só a medida) */
+main:has(.ft-palco) .cabeca .inner { padding-block: clamp(30px, 3.6vw, 54px) clamp(22px, 2.6vw, 36px); align-items: center; }
+main:has(.ft-palco) .cabeca h1 { font-size: clamp(2.8rem, 6vw, 6rem); line-height: .9; max-width: 13em; }
+main:has(.ft-palco) .cabeca-texto { gap: clamp(12px, 1.4vw, 18px); }
+main:has(.ft-palco) .cabeca .lede { max-width: 40em; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); }
+@media (min-width: 761px) { main:has(.ft-palco) .prancha { width: clamp(150px, 15vw, 230px); } }
+.ft-conta, .ft-palco .conta { max-width: none; }
+.ft-campos { display: grid; gap: 28px; align-content: start; min-width: 0; }
+.ft-palco .conta ~ .passo, .ft-palco .passo { max-width: none; }
+.ft-palco .prazo, .ft-palco .busca, .ft-palco #prazo { max-width: none; }
+.ft-palco .escolha { max-width: 720px; }
+
+/* o resultado: o número é a recompensa da conta, e em tela larga fica ao lado dos campos */
+.ft-conta .resultado { container-type: inline-size; position: relative; }
+.ft-conta .numero:not(.menor) { font-size: clamp(3.2rem, 19cqi, 10rem); line-height: .86; }
+/* a caixa do número grande ocupa a largura toda, para ele não quebrar no meio */
+.ft-conta .resultado > div:has(> .numero:not(.menor)) { grid-column: 1 / -1; }
+.ft-conta .resultado > .inteira:first-of-type .placa, .ft-conta .resultado > div:first-of-type .placa { color: var(--argila-funda); }
+
+@media screen and (min-width: 1180px) {
+  /* duas colunas: os campos em papel claro, o resultado em engobe. O fundo e o fio do meio são do formulário,
+     para a coluna mais curta poder acompanhar a rolagem sem deixar buraco de cor */
+  .ft-conta { --ft-corte: calc(100% / 2.12); position: relative; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-rows: auto 1fr; gap: 0; padding: 0; align-items: stretch; background: linear-gradient(to right, var(--osso-3) 0 var(--ft-corte), var(--engobe) var(--ft-corte)); }
+  .ft-conta::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--ft-corte); border-left: 1px solid var(--tinta); pointer-events: none; }
+  .ft-conta > .ft-campos { grid-column: 1; grid-row: 1 / span 2; padding: clamp(28px, 2.8vw, 44px); }
+  .ft-conta > .resultado { grid-column: 2; grid-row: 1; margin: 0; padding: calc(clamp(28px, 2.8vw, 44px) + 9px) clamp(28px, 2.8vw, 44px) clamp(28px, 2.8vw, 44px); border: 0; background: none; align-content: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+  .ft-conta > .resultado:last-child { margin: 0; }
+  .ft-conta > .resultado::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 9px; background: var(--verniz); -webkit-mask: var(--m-meandro) 0 0 / auto 100% repeat-x; mask: var(--m-meandro) 0 0 / auto 100% repeat-x; opacity: .9; }
+  .ft-conta > .saida { grid-column: 2; grid-row: 2; align-self: start; padding: 0 clamp(28px, 2.8vw, 44px) clamp(28px, 2.8vw, 44px); }
+  .ft-conta:has(> .saida) > .resultado { padding-bottom: 22px; }
+  /* resultado curto acompanha a rolagem enquanto a pessoa preenche */
+  @media (min-height: 780px) {
+    .ft-conta > .ft-campos { align-self: start; position: sticky; top: calc(var(--topo) + 9px); }
+    .ft-conta--gruda > .resultado { align-self: start; position: sticky; top: calc(var(--topo) + 9px); }
+  }
+  .ft-conta .memoria thead th { background: var(--engobe-2); }
+  .ft-conta .resultado .nota { max-width: 40em; }
+}
+@media screen and (max-width: 1179px) {
+  .ft-conta .numero:not(.menor) { font-size: clamp(3.2rem, 19cqi, 8rem); }
+}
+
+/* o texto da regra: coluna de leitura à esquerda, as perguntas da página ao lado */
+.ft-leitura > .inner { display: grid; grid-template-columns: minmax(0, var(--coluna)) minmax(240px, 340px); justify-content: space-between; gap: 40px clamp(40px, 7vw, 130px); padding-block: clamp(56px, 7vw, 110px) clamp(56px, 7vw, 100px); }
+.ft-leitura .prose { padding: 0; margin: 0; max-width: none; grid-column: 1; grid-row: 1; min-width: 0; }
+.ft-leitura .prose > * { max-width: var(--coluna); }
+.ft-leitura .prose > table, .ft-leitura .prose > .tabela { max-width: 100%; }
+.ft-leitura .prose h2 { font-size: clamp(2rem, 3.1vw, 3rem); scroll-margin-top: calc(var(--topo) + 28px); }
+.ft-sumario { grid-column: 2; grid-row: 1; align-self: start; position: sticky; top: calc(var(--topo) + 36px); display: grid; gap: 14px; padding-top: 16px; border-top: 1px solid var(--tinta); }
+.ft-sumario .placa { color: var(--tinta-2); }
+.ft-sumario ol { list-style: none; display: grid; gap: 0; counter-reset: ft-p; }
+.ft-sumario li { counter-increment: ft-p; }
+.ft-sumario a { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 0 6px; padding: 9px 0; border-bottom: 1px solid var(--fio-escuro); font: 400 1.0625rem/1.3 var(--texto); color: var(--tinta); text-decoration: none; text-wrap: pretty; transition: color .25s; }
+.ft-sumario a::before { content: counter(ft-p, upper-roman); font: italic 400 1.125rem/1.25 var(--serifa); color: var(--argila-funda); }
+.ft-sumario a:hover { color: var(--brasa-funda); }
+
+/* base legal, conferência e como citar: uma faixa de engobe, no registro do Ático */
+.ft-base { background: var(--engobe); color: var(--verniz); border-block: 2px solid var(--verniz); --fundo: var(--engobe); --frente: var(--verniz); --frente-2: var(--terra); --frente-3: var(--terra); --acento: var(--argila-funda); --fio: rgb(20 17 15 / .28); }
+.ft-base > .inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 44px clamp(40px, 6vw, 110px); padding-block: clamp(48px, 6vw, 92px); align-items: start; }
+.ft-base h2 { font-size: clamp(2rem, 3.1vw, 3rem); line-height: 1; margin-bottom: 18px; scroll-margin-top: calc(var(--topo) + 28px); }
+.ft-base__lista { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--verniz); }
+.ft-base__lista li { display: grid; gap: 4px; padding: 14px 0 15px; border-bottom: 1px solid rgb(20 17 15 / .22); font: 400 1.0625rem/1.45 var(--texto); color: var(--terra); text-wrap: pretty; }
+.ft-base__lista b { font-weight: 600; color: var(--verniz); }
+.ft-base a { color: var(--argila-funda); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ft-base a:hover { color: var(--verniz); }
+.ft-base__lado { display: grid; gap: clamp(28px, 3vw, 44px); }
+.ft-base__lado p { font: 400 1.0625rem/1.5 var(--texto); color: var(--terra); max-width: 34em; text-wrap: pretty; }
+.ft-base__lado p + p { margin-top: .8em; }
+.ft-conferido { display: grid; gap: 8px; padding: 18px 20px 20px; border: 1px solid var(--verniz); }
+.ft-conferido .placa { color: var(--argila-funda); }
+.ft-conferido b { font: 400 clamp(2.4rem, 3.6vw, 3.4rem)/.95 var(--serifa); letter-spacing: -.01em; font-variant-numeric: lining-nums; color: var(--verniz); }
+.ft-citar { margin: 12px 0 14px; padding: 14px 18px; border-left: 3px solid var(--argila-funda); background: rgb(255 255 255 / .38); font: 400 1rem/1.55 var(--texto); color: var(--verniz); overflow-wrap: anywhere; }
+.ft-base .sx-citar { border-left-color: var(--argila-funda); background: rgb(255 255 255 / .38); font-family: var(--texto); font-size: 1rem; color: var(--verniz); margin: 12px 0 14px; }
+.ft-base .sx-linha, .ft-citar-linha { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.ft-base .botao { min-height: 46px; padding: 12px 18px 11px; font-size: .9375rem; }
+.ft-base .nota { color: var(--terra); }
+
+/* o vídeo do canal, na fachada (registro da Forja; as peças pn- são do painel.css) */
+.pn.ft-video { padding: clamp(52px, 6.5vw, 104px) var(--margem); }
+.ft-video__grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 32px clamp(36px, 6vw, 110px); align-items: center; max-width: 1680px; margin-inline: auto; }
+.ft-video__texto { display: grid; gap: 20px; justify-items: start; }
+.pn.ft-video h2 { font-size: clamp(2.4rem, 4.4vw, 4.4rem); line-height: .95; }
+.pn.ft-video .pn-texto { font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); }
+.pn.ft-video .pn-fachada--short { max-width: 340px; }
+.pn.ft-video .pn-tela img { filter: none; }
+.pn.ft-video .pn-ver { opacity: 1; transform: none; }
+.pn.ft-video .pn-titulo { font-size: clamp(1.6rem, 2.4vw, 2.4rem); }
+.pn.ft-video .pn-ligacoes { display: none; }
+/* vídeo antigo, sem capa guardada no site: a tela vira um cartaz de verniz com o meandro */
+.pn.ft-video .pn-tela:not(:has(img)) { background: var(--verniz-2, #1E1915); border: 1px solid rgb(237 232 223 / .2); }
+.pn.ft-video .pn-tela:not(:has(img))::before { content: ""; position: absolute; inset: auto 0 0 0; height: 12px; background: var(--argila); -webkit-mask: var(--m-meandro) 0 0 / auto 100% repeat-x; mask: var(--m-meandro) 0 0 / auto 100% repeat-x; }
+.pn.ft-video .pn-tela:not(:has(img))::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: -26px 0 0 -16px; border: 26px solid transparent; border-left: 42px solid var(--brasa); border-right: 0; transition: transform .5s var(--sai); }
+.pn.ft-video .pn-fachada:hover .pn-tela:not(:has(img))::after { transform: scale(1.12); }
+
+/* as outras contas, no fim da página */
+.ft-outras > .inner { display: grid; gap: clamp(22px, 3vw, 36px); padding-block: clamp(48px, 6vw, 90px) clamp(60px, 8vw, 120px); }
+.ft-outras h2 { font-size: clamp(2rem, 3.1vw, 3rem); line-height: 1; }
+.ft-outras ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); border-top: 1px solid var(--tinta); }
+.ft-outras li { display: grid; }
+.ft-outra { display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; padding: 22px 0 24px; border-bottom: 1px solid var(--fio-escuro); color: var(--tinta); text-decoration: none; }
+.ft-outra b { font: 400 clamp(2.6rem, 4.2vw, 4rem)/.9 var(--serifa); letter-spacing: -.02em; font-variant-numeric: lining-nums; color: var(--argila-funda); transition: color .3s; }
+.ft-outra h3 { font-size: clamp(1.5rem, 2vw, 1.9rem); line-height: 1.02; transition: color .3s; }
+.ft-outra__p { font: 400 1.0625rem/1.45 var(--texto); color: var(--tinta-2); text-wrap: pretty; }
+.ft-outra .seta { color: var(--brasa-funda); margin-top: 4px; }
+.ft-outra:hover h3, .ft-outra:hover b { color: var(--brasa-funda); }
+.ft-outra:hover .seta::after { transform: translateX(8px); }
+
+/* ───────────────────────── 3. Telas menores ───────────────────────── */
+@media (max-width: 1100px) {
+  .ft-prateleira { grid-template-columns: minmax(0, 1fr); }
+  .ft-prateleira__nome { position: static; }
+  .ft-prateleira__nome p:not(.capitulo) { max-width: 34em; }
+  .ft-leitura > .inner { grid-template-columns: minmax(0, 1fr); }
+  .ft-sumario { grid-column: 1; grid-row: 1; position: static; max-width: var(--coluna); }
+  .ft-leitura .prose { grid-row: 2; }
+  .ft-base > .inner { grid-template-columns: minmax(0, 1fr); }
+  .ft-video__grade { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .ft-garantias ul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .ft-cartoes { grid-template-columns: minmax(0, 1fr); }
+  .ft-cartao__numero b { font-size: clamp(4.4rem, 24vw, 6.4rem); }
+  .ft-bancada { grid-template-columns: minmax(0, 1fr); }
+  .ft-fecho { grid-template-columns: minmax(0, 1fr); }
+  .ft-fecho .botao { width: 100%; }
+  .ft-outras ul { grid-template-columns: minmax(0, 1fr); }
+  .ft-fatos > div { padding-bottom: 0; }
+  .ft-base .botao { width: 100%; min-height: 50px; }
+  .ft-sumario a { padding: 12px 0; }
+}
+
+/* ───────────────────────── 4. Movimento (camada 0, só CSS) ───────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .ft-cartao:hover .ft-cartao__numero b { transform: translateX(8px); }
+  @supports (animation-timeline: view()) {
+    .ft-cartoes > li, .ft-outras li, .ft-base__lista li { animation: surge linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .ft-tabua { animation: ft-risca linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; transform-origin: left center; }
+    @keyframes ft-risca { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  }
+}
+
+/* ───────────────────────── 5. Papel ───────────────────────── */
+@media print {
+  .ft-sumario, .ft-video, .ft-outras, .ft-garantias, .ft-fatos { display: none !important; }
+  .com-conta :is(.ft-leitura, .ft-base) { display: none !important; }
+  .ft-base { background: none; border: 0; }
+  .ft-leitura > .inner, .ft-base > .inner { display: block; padding-block: 12px; }
+  .ft-cartoes > li, .ft-outras li, .ft-base__lista li { animation: none !important; opacity: 1 !important; transform: none !important; }
+}

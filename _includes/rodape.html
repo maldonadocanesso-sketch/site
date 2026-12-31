@@ -11,7 +11,10 @@
     <div class="rodape__menus">
       <nav aria-label="Rodapé: o site">
         <p class="rotulo">O site</p>
-        <a href="{{ '/atuacao/' | relative_url }}">Atuação</a>
+{%- comment -%} Enquanto /atuacao/ for rascunho, o link leva à seção da página inicial. {%- endcomment -%}
+{%- assign rd_pg = site.pages | where: "url", "/atuacao/" | first -%}
+{%- assign rd_at = '/#atuacao' -%}{%- if rd_pg -%}{%- assign rd_at = '/atuacao/' -%}{%- endif -%}
+        <a href="{{ rd_at | relative_url }}">Atuação</a>
         <a href="{{ '/ferramentas/' | relative_url }}">Ferramentas</a>
         <a href="{{ '/videos/' | relative_url }}">Vídeos</a>
         <a href="{{ '/sobre/' | relative_url }}">Sobre</a>

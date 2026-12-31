@@ -1,14 +1,17 @@
 ---
 layout: post
 title: "Catorze colunas depois: o que o Migalhas me ensinou sobre escrever"
+seo_title: "Catorze colunas no Migalhas: o que aprendi sobre escrever"
 date: 2026-08-09
 categoria: pratica
 categoria_label: "Da prática"
 resumo: "Um ano de colunas no Migalhas, do trust à multa isolada, e as lições que ficaram: clareza sob prazo, textos que envelhecem depressa e a ignorância que só a escrita revela."
-description: "Um ano de colunas no Migalhas, do trust à multa isolada, e as lições que ficaram: clareza sob prazo, textos que envelhecem depressa e a ignorância que só a escrita revela."
+description: "Um ano de colunas no Migalhas, do trust à multa isolada: clareza sob prazo, textos que envelhecem depressa e a ignorância que só a escrita revela."
+marca: "14"
 image: "/assets/img/og/catorze-colunas-migalhas.jpg"
 arte: sisifo
 passo: aula
+estilos: [posts]
 ---
 
 Entre julho de 2022 e junho de 2023, publiquei catorze colunas no Migalhas. Quando aceitei o convite, imaginei que o difícil seria achar assunto, e esse foi um engano típico de estreante, porque em direito tributário o país produz controvérsia mais depressa do que qualquer colunista consegue digitar. A dificuldade verdadeira estava em outro lugar, e precisei de alguns textos para descobrir onde.
@@ -42,3 +45,5 @@ De todas, a mais desconfortável de admitir veio por último. Eu tinha certeza d
 A coluna terminou em junho de 2023, e por um bom tempo achei que a lacuna seria preenchida por outra coluna, em outro veículo. Demorei a entender por que isso nunca aconteceu. A coluna é, por natureza, um formato de resposta, em que o tema da vez chega, você reage, publica e recomeça no mês seguinte. O que me faz falta agora é um formato de percurso, porque o doutorado na PUC-SP é um projeto de anos, com hipóteses que ainda vão mudar, com leituras capazes de me desmentir no meio do caminho e com uma tese em plena construção, e um projeto assim pede o registro paciente de um diário.
 
 Este espaço é a continuação daquele treino, com uma diferença que me parece honesta: aqui a ideia é pensar em público, com direito a dúvida registrada no dia em que aparece e a erro corrigido no post seguinte. Nos próximos textos, quero começar a abrir o caminho da tese e mostrar o que tenho encontrado pela frente. É para isso, afinal, que este diário existe.
+
+<p class="pt-irmas"><span class="placa">Do mesmo assunto</span> <a href="{{ '/publicacoes/' | relative_url }}">Livro, artigos e colunas</a> <a href="{{ '/diario/por-que-este-diario-existe/' | relative_url }}">Por que este diário existe</a></p>

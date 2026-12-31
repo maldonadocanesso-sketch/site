@@ -1,0 +1,119 @@
+[
+ {
+  "nome": "dividendos-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "ferramentas/dividendos/",
+  "intro": 1300,
+  "espera": 600,
+  "diz": "[document.documentElement.scrollWidth, innerWidth, document.querySelectorAll('h1').length]"
+ },
+ {
+  "nome": "dividendos-390",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "ferramentas/dividendos/",
+  "intro": 1300,
+  "espera": 600,
+  "diz": "[document.documentElement.scrollWidth, innerWidth]"
+ },
+ {
+  "nome": "dividendos-conta-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "ferramentas/dividendos/",
+  "intro": 1300,
+  "js": "(function(){var s=function(id,v){var e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));};s('mensal','100.000');s('outras','');s('pago','');s('carga','30');document.documentElement.style.scrollBehavior='auto';document.querySelector('.resultado').scrollIntoView();window.scrollBy(0,-110);})()",
+  "espera": 900,
+  "diz": "['r-minimo','r-mes','r-ano','r-saldo','r-redutor'].map(function(i){return document.getElementById(i).textContent}).concat([document.documentElement.scrollWidth,innerWidth,document.querySelectorAll('h1').length])"
+ },
+ {
+  "nome": "dividendos-memoria-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "ferramentas/dividendos/",
+  "intro": 1300,
+  "js": "(function(){var s=function(id,v){var e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));};s('mensal','100.000');s('outras','300.000');s('pago','20.000');s('carga','28');document.documentElement.style.scrollBehavior='auto';document.querySelector('.resultado').scrollIntoView();window.scrollBy(0,520);})()",
+  "espera": 900,
+  "diz": "['r-minimo','r-mes','r-ano','r-saldo','r-redutor'].map(function(i){return document.getElementById(i).textContent}).concat([document.documentElement.scrollWidth,innerWidth,document.querySelectorAll('h1').length])"
+ },
+ {
+  "nome": "dividendos-excel-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "ferramentas/dividendos/",
+  "intro": 1300,
+  "js": "new Promise(function(ok){var s=function(id,v){var e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));};s('mensal','75.000');s('irpj','280.000');s('lucro','1.000.000');document.querySelector('.dv-ajuda').open=true;document.documentElement.style.scrollBehavior='auto';document.getElementById('excel').scrollIntoView({block:'center'});document.getElementById('excel').click();setTimeout(ok,2500);})",
+  "espera": 400,
+  "diz": "[document.getElementById('excel-aviso').textContent, document.getElementById('ajuda-nota').textContent, document.getElementById('r-redutor').textContent, typeof window.DividendosExcel, performance.getEntriesByType('resource').map(function(r){return r.name}).filter(function(n){return n.indexOf('127.0.0.1')<0})]"
+ },
+ {
+  "nome": "dividendos-conta-390",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "ferramentas/dividendos/",
+  "intro": 1300,
+  "js": "(function(){var s=function(id,v){var e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));};s('mensal','100.000');s('outras','');s('pago','');s('carga','30');document.documentElement.style.scrollBehavior='auto';document.querySelector('.resultado').scrollIntoView();window.scrollBy(0,-90);})()",
+  "espera": 900,
+  "diz": "['r-minimo','r-mes','r-ano','r-saldo','r-redutor'].map(function(i){return document.getElementById(i).textContent}).concat([document.documentElement.scrollWidth,innerWidth,document.querySelectorAll('h1').length])"
+ },
+ {
+  "nome": "dividendos-memoria-390",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "ferramentas/dividendos/",
+  "intro": 1300,
+  "js": "(function(){var s=function(id,v){var e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));};s('mensal','100.000');s('outras','');s('pago','');s('carga','30');document.documentElement.style.scrollBehavior='auto';document.querySelector('.resultado').scrollIntoView();window.scrollBy(0,700);})()",
+  "espera": 900
+ },
+ {
+  "nome": "dividendos-form-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "ferramentas/dividendos/",
+  "intro": 1300,
+  "y": 560,
+  "espera": 600
+ },
+ {
+  "nome": "dividendos-form-390",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "ferramentas/dividendos/",
+  "intro": 1300,
+  "y": 1500,
+  "espera": 600
+ },
+ {
+  "nome": "dividendos-semjs-1440",
+  "l": 1440,
+  "a": 900,
+  "url": "ferramentas/dividendos/",
+  "semjs": true,
+  "y": 560,
+  "espera": 500
+ },
+ {
+  "nome": "dividendos-1440-inteira",
+  "l": 1440,
+  "a": 900,
+  "url": "ferramentas/dividendos/",
+  "intro": 1300,
+  "espera": 500,
+  "inteira": true
+ },
+ {
+  "nome": "dividendos-390-inteira",
+  "l": 390,
+  "a": 844,
+  "movel": true,
+  "url": "ferramentas/dividendos/",
+  "intro": 1300,
+  "espera": 500,
+  "inteira": true
+ }
+]

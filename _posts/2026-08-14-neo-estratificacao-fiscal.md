@@ -5,9 +5,11 @@ date: 2026-08-14
 categoria: doutorado
 categoria_label: "Doutorado"
 resumo: "Explico por que chamo de neo-estratificação fiscal o descompasso entre a tributação cedular da renda do capital e o perfil real dos 5,5 milhões de investidores que hoje passam pela B3."
-description: "Explico por que chamo de neo-estratificação fiscal o descompasso entre a tributação cedular da renda do capital e o perfil real dos 5,5 milhões de investidores que hoje passam pela B3."
+description: "Por que chamo de neo-estratificação fiscal o descompasso entre a tributação cedular da renda do capital e os 5,5 milhões de investidores da B3."
+marca: "5,5 mi"
 image: "/assets/img/og/neo-estratificacao-fiscal.jpg"
 arte: estratos
+estilos: [posts]
 ---
 
 Toda tese precisa de uma pergunta. A minha, antes de chegar à pergunta, precisou de um nome. Passei meses circulando o mesmo incômodo nas leituras do Núcleo III, nas orientações com a professora Luiza Nagib e nos corredores da PUC-SP, até que ele ganhou um rótulo: **neo-estratificação fiscal**. Este post é a primeira tentativa pública de explicar o que quero dizer com essa expressão, e confesso que o publico já esperando crítica, porque uma categoria nova só se prova quando alguém tenta derrubá-la.
@@ -47,3 +49,5 @@ Por isso este post. Quero saber se a categoria ilumina algo que os conceitos tra
 ***
 
 Nos próximos textos vou testar a categoria contra regimes concretos, começando pela Lei 15.270/2025, que rompeu a isenção de 1995 sem tocar na estrutura cedular e que, por isso mesmo, funciona quase como um experimento natural para o que defendo aqui. É a leitura que tenho na mesa para as próximas semanas.
+
+<p class="pt-irmas"><span class="placa">Do mesmo assunto</span> <a href="{{ '/diario/o-que-o-chile-me-ensinou/' | relative_url }}">O que o Chile me ensinou sobre dividendos</a> <a href="{{ '/diario/radar-de-leituras-da-tese/' | relative_url }}">Radar de leituras da tese</a></p>

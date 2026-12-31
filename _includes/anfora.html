@@ -5,12 +5,15 @@
             A primeira metade vai para o lado A do vaso (figuras negras) e o resto para o lado B (figuras vermelhas).
   id        id da seção (padrão: anfora)
   rotulo, titulo, texto   cabeçalho da seção; sem titulo, a seção sai sem cabeçalho e quem chama põe o seu
+  capitulo  o algarismo do capítulo (por exemplo "IV"): com ele o rótulo sai como os capítulos da página inicial
+            (.capitulo do main.css: algarismo em itálico, fio e nome); sem ele, o rótulo simples de sempre
   seta      texto do link de cada cena (padrão: Ler sobre esta área)
 
   Sem JavaScript, no celular e com movimento reduzido: a lista das cenas, cada uma com a sua figura
   (carrossel de arrastar na tela estreita). Em tela larga, com WebGL: o quadro fica preso, o vaso gira
   com a rolagem e a cena da frente abre o texto dela. O script do fim liga a classe .em-cena na hora, antes
   da primeira pintura, para a página não mudar de altura depois; se o vaso não montar, o módulo a tira.
+  Peso: o módulo (e com ele as texturas das cenas) só é pedido quando a seção chega a 1600 px da tela.
 {%- endcomment -%}
 {%- assign anf_id = include.id | default: 'anfora' -%}
 {%- assign anf_seta = include.seta | default: 'Ler sobre esta área' -%}
@@ -21,7 +24,8 @@
     <div class="anfora-quadro">
       {%- if include.titulo %}
       <header class="anfora-cab">
-        {%- if include.rotulo %}<p class="anfora-rotulo">{{ include.rotulo }}</p>{% endif %}
+        {%- if include.capitulo %}<p class="capitulo anfora-capitulo"><b>{{ include.capitulo }}</b><span>{{ include.rotulo }}</span></p>
+        {%- elsif include.rotulo %}<p class="anfora-rotulo">{{ include.rotulo }}</p>{% endif %}
         <h2 class="anfora-titulo" id="{{ anf_id }}-titulo">{{ include.titulo }}</h2>
         {%- if include.texto %}<p class="anfora-texto">{{ include.texto }}</p>{% endif %}
       </header>
@@ -35,11 +39,12 @@
           {%- for anf_c in include.cenas %}
           {%- assign anf_f = site.data.figuras[anf_c.figura] %}
           <li class="anfora-cena{% if forloop.index > anf_meio %} anfora-cena--b{% endif %}" data-fig="{{ '/assets/img/atico/' | append: anf_f.arquivo | append: '-' | append: anf_f.largura | append: '.webp' | relative_url }}">
-            <h3 class="anfora-nome">{% if anf_c.url %}<a href="{{ anf_c.url | relative_url }}">{{ anf_c.titulo }}</a>{% else %}{{ anf_c.titulo }}{% endif %}</h3>
+            {%- assign anf_pg = site.pages | where: "url", anf_c.url | first -%}
+            <h3 class="anfora-nome">{% if anf_c.url and anf_pg %}<a href="{{ anf_c.url | relative_url }}">{{ anf_c.titulo }}</a>{% else %}{{ anf_c.titulo }}{% endif %}</h3>
             <span class="anfora-janela">{% include figura.html chave=anf_c.figura %}</span>
             <div class="anfora-miolo"><div>
               {%- if anf_c.texto %}<p>{{ anf_c.texto }}</p>{% endif %}
-              {%- if anf_c.url %}<a class="anfora-seta" href="{{ anf_c.url | relative_url }}">{{ anf_seta }}<span class="anfora-so-leitor">: {{ anf_c.titulo }}</span></a>{% endif -%}
+              {%- if anf_c.url and anf_pg %}<a class="anfora-seta" href="{{ anf_c.url | relative_url }}">{{ anf_seta }}<span class="anfora-so-leitor">: {{ anf_c.titulo }}</span></a>{% endif -%}
             </div></div>
           </li>
           {%- endfor %}
@@ -48,4 +53,4 @@
     </div>
   </div>
 </section>
-<script>(function(){var s=document.currentScript,a=s.previousElementSibling,m=window.matchMedia,c=navigator.connection||{};if(!a||!m||!('noModule' in s)||!window.WebGLRenderingContext||c.saveData||(navigator.hardwareConcurrency||4)<4||!m('(min-width:900px) and (min-height:600px) and (prefers-reduced-motion:no-preference)').matches)return;a.classList.add('em-cena');var p=a.querySelector('.anfora-cena');if(p)p.classList.add('ativa');var j=document.createElement('script');j.type='module';j.src='{{ "/assets/js/anfora.js" | relative_url }}';j.onerror=function(){a.classList.remove('em-cena')};document.head.appendChild(j)})()</script>
+<script>(function(){var s=document.currentScript,a=s.previousElementSibling,m=window.matchMedia,c=navigator.connection||{};if(!a||!m||!('noModule' in s)||!window.WebGLRenderingContext||c.saveData||(navigator.hardwareConcurrency||4)<4||!m('(min-width:900px) and (min-height:600px) and (prefers-reduced-motion:no-preference)').matches)return;a.classList.add('em-cena');var p=a.querySelector('.anfora-cena');if(p)p.classList.add('ativa');var f=function(){if(window.__anforaPede)return;window.__anforaPede=1;var j=document.createElement('script');j.type='module';j.src='{{ "/assets/js/anfora.js" | relative_url }}';j.onerror=function(){[].forEach.call(document.querySelectorAll('[data-anfora]'),function(x){x.classList.remove('em-cena')})};document.head.appendChild(j)};if(!('IntersectionObserver' in window))return f();var o=new IntersectionObserver(function(e){for(var i=0;i<e.length;i++)if(e[i].isIntersecting){o.disconnect();f();break}},{rootMargin:'1600px 0px'});o.observe(a)})()</script>

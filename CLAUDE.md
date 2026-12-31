@@ -63,11 +63,19 @@ Todo post tem uma escultura. Escolher em `_data/arte.yml` a que conversa com o t
 
 ## SEO (o que já está montado)
 
-- Auditoria e fila de páginas em `design/seo.md`; mudança para domínio próprio em `design/migracao.md`; o método mensal está na skill `diretor-seo`.
-- Página de ferramenta leva `ferramenta: "Nome"` no front matter, que gera a trilha estruturada.
-- O `<head>` é montado pelo `_layouts/default.html`, sem o `jekyll-seo-tag`: cada página tem `title` e `description` no front matter, o layout põe " | Rafael Canesso" no fim quando cabe em 60 letras e `seo_title` troca só o `<title>`. O nome do site nos dados estruturados é "Rafael Maldonado Canesso"; "Diário Tributário" é o nome da seção `/diario/`.
-- O `robots.txt` da raiz vale para o domínio inteiro. `CNAME` guarda o domínio: não apagar.
-- O sitemap fica em `/sitemap.xml`; propriedade antiga no Search Console desde 22/11/2026, na conta pessoal do Rafael (verificação: `googled03c1e71b6cf69a9.html`, não apagar). O `google2573b1e52d4b4e53.html` é de outra conta; também fica.
+O plano e o detalhe estão em `design/seo.md` (público, sem número de lei); a mudança para o domínio próprio, em `design/migracao.md`; o método mensal, na skill `diretor-seo`.
+
+- **Nome do site:** "Rafael Maldonado Canesso" (`title` do `_config.yml`, `og:site_name` e `WebSite`). "Diário Tributário" é o nome da seção `/diario/` e do feed.
+- **Cabeçalho:** o `<head>` sai do `_layouts/default.html`, sem plugin (`plugins: []`). Cada página tem `title` (até 60 letras) e `description` (até 155, sem repetir); o layout põe " | Rafael Canesso" quando cabe e `seo_title` troca só o `<title>`. `sitemap: false` ou `noindex: true` tiram a página da busca.
+- **Dados estruturados:** `_includes/schema.html`, um bloco por página. `WebSite` e `Person` em todas; `ProfilePage` em `/sobre/`; `BlogPosting` nos posts; `WebApplication` com `ferramenta: "Nome"`; `Article` na coleção `guias` ou com `schema: artigo`; `WebPage` e `Service` com `schema: servico`; `CollectionPage` nos índices; trilha em todas as internas (`trilha_pai`, `trilha_pai_url`, `trilha_nome`). A página não escreve outro bloco do mesmo tipo. Sem `LegalService`, `FAQPage`, nota ou avaliação, sem `image` no `Person` até haver foto real, sem endereço. Os perfis do `sameAs` ficam em `perfis`, no `_config.yml`.
+- **Datas:** `revisado_em: AAAA-MM-DD` é a última conferência de verdade; vira a linha "Conferido em", o `dateModified` e o `lastmod`. Nunca trocar sem reler o conteúdo.
+- **Sitemap e feed:** `sitemap.xml` e `feed.xml` da raiz são escritos à mão em Liquid (cada endereço sai de `_includes/sitemap-url.html`). Rascunho (`published: false`) não entra. Imagem extra: `imagens: [...]` no front matter. O `robots.txt` da raiz vale para o domínio inteiro. `CNAME` guarda o domínio: não apagar.
+- **Search Console:** propriedade na conta pessoal do Rafael desde 22/11/2026 (verificação: `googled03c1e71b6cf69a9.html`, não apagar). O `google2573b1e52d4b4e53.html` é de outra conta; também fica.
+- **IndexNow:** a chave é o `.txt` da raiz. Depois de publicar: `node design/ferramentas/indexnow.mjs --desde AAAA-MM-DD` mostra o que mandaria, e com `--enviar` manda. Sem `--enviar`, nada sai.
+- **Malha de links:** `_data/malha.yml` diz, página por página, para onde apontar e com que texto. O link é escrito à mão no corpo; a auditoria lista o que falta.
+- **Medição:** desligada. Para ligar, criar a conta no GoatCounter, pôr o código em `medicao.goatcounter` e `ligada: true` no `_config.yml`, e incluir `{% include privacidade-medicao.html %}` no rodapé e nas páginas de calculadora, que hoje dizem que nada é contado. O contador (`assets/js/medicao.js`) usa o endereço fixo da página, nunca o que vem depois de `?` ou `#`, e marca o clique do botão de contato.
+- **Velocidade:** prefetch em todo link interno e pré-renderização só em página de leitura (regras no `default.html`); calculadora e página inicial nunca são pré-renderizadas. O GitHub Pages serve tudo com `max-age=600`, e o `?v=` de cada montagem cobre CSS e JS.
+- **Auditoria antes de publicar:** `bash design/ferramentas/montar.sh design/_previa-seo/jekyll` (Jekyll de verdade, com o Ruby de `C:\Ruby33-x64`) e `python design/ferramentas/seo.py auditar design/_previa-seo/jekyll`. Falha com título ou descrição repetidos ou longos, mais de um H1, imagem sem `alt` ou sem dimensão, link interno quebrado, canonical errado, JSON-LD inválido, página fora do sitemap, travessão no texto visível e palavra vetada pela OAB ("grátis", "gratuito", "especialista", "agende", "garantido"). Com a pasta servida, `node design/ferramentas/seo-navegador.mjs <pasta> <porta>` confere no Chrome o que só o navegador mostra.
 - Páginas de seção: `diario/`, `doutorado/`, `pratica/`, `ideias/`, `videos/`, `publicacoes/`, `sobre/` — filtram posts por `categoria`
 
 ## Fatos fixos (não alterar sem pedido do Rafael)

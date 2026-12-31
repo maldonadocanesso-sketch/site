@@ -5,9 +5,11 @@ date: 2026-08-12
 categoria: doutorado
 categoria_label: "Doutorado"
 resumo: "Por que fui buscar no Chile, com seus trinta anos de integração total, respostas para o problema brasileiro dos dividendos isentos, e o que o mestrado antecipou da Lei 15.270/2025."
-description: "Por que fui buscar no Chile, com seus trinta anos de integração total, respostas para o problema brasileiro dos dividendos isentos, e o que o mestrado antecipou da Lei 15.270/2025."
+description: "Por que fui buscar no Chile, com trinta anos de integração total, respostas para os dividendos isentos do Brasil, e o que o mestrado antecipou."
+marca: "30 anos"
 image: "/assets/img/og/o-que-o-chile-me-ensinou.jpg"
 arte: condor
+estilos: [posts]
 ---
 
 Quando conto que passei o mestrado no IBDT estudando o sistema tributário chileno, a reação mais comum é um sorriso educado, seguido da dúvida sobre por que não escolhi os Estados Unidos, a Alemanha ou o último relatório da OCDE. A escolha, que no início parecia exótica até para mim, acabou se revelando a decisão metodológica mais importante da dissertação, e nasceu de uma pergunta que me incomodava muito antes de eu saber formulá-la direito:
@@ -43,3 +45,5 @@ O debate que a dissertação tentou antecipar finalmente chegou, embora tenha ch
 ***
 
 É nesse ponto que o mestrado termina e o doutorado começa. Se a lição chilena é a de que integração é, antes de tudo, um problema de arquitetura do sistema, a pergunta que me acompanha agora é se faz sentido uma arquitetura que trata da mesma maneira o pequeno investidor e o grande acumulador apenas porque ambos recebem algo chamado dividendo. Essa é a pergunta da tese que estou construindo na PUC-SP, e confesso que ainda não sei dizer se a Lei 15.270 resolveu o problema de fundo ou apenas o adiou por alguns anos. Nos próximos posts pretendo destrinchar os dispositivos da lei um a um, começando pelo redutor, que me parece o mais mal compreendido deles.
+
+<p class="pt-irmas"><span class="placa">Do mesmo assunto</span> <a href="{{ '/diario/lei-15270-na-pratica/' | relative_url }}">A Lei 15.270 na prática</a> <a href="{{ '/diario/irpfm-e-o-conceito-de-renda/' | relative_url }}">O IRPFM e o conceito de renda</a></p>

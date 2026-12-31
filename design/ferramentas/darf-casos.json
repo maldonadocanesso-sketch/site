@@ -1,0 +1,142 @@
+{
+ "origem": "Casos da calculadora de Darf em atraso (ferramentas/darf-em-atraso/conta.js). Regra lida em 31/12/2026: Lei 9.430/1996, art. 61 (https://www.planalto.gov.br/ccivil_03/leis/l9430.htm); Receita Federal, 'Como calcular multa de mora' e 'Como calcular juros de mora' (https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/pagamentos-e-parcelamentos/pagamento-em-atraso); glossário do Sicalc (https://sicalc.receita.fazenda.gov.br/sicalc/glossario). O Sicalc pede CPF ou CNPJ e captcha, e por isso nenhum caso foi tirado de um Darf emitido: a multa foi calculada à mão, passo a passo, e a Selic vem da tabela da Receita já conferida em selic-casos.json. Valores em centavos, percentuais em centésimos de ponto (0,33% = 33).",
+ "fontes": {
+  "lei": "Lei 9.430/1996, art. 61, § 1º: 'A multa de que trata este artigo será calculada a partir do primeiro dia subseqüente ao do vencimento do prazo previsto para o pagamento do tributo ou da contribuição até o dia em que ocorrer o seu pagamento.' § 2º: 'O percentual de multa a ser aplicado fica limitado a vinte por cento.'",
+  "receita": "Receita Federal, Como calcular multa de mora: 'O número dos dias em atraso é calculado somando-se os dias, iniciando-se a contagem no primeiro dia útil a seguir do vencimento do tributo, e finalizando-a no dia em que ocorrer o seu pagamento. Se o percentual encontrado for maior que 20%, abandoná-lo e utilizar 20% como multa de mora.'",
+  "sicalc": "Glossário do Sicalc, Valor de multa de mora: 'O percentual aplicado é de 0,33% por dia de atraso, a partir do primeiro dia útil subsequente à data de vencimento do débito até o dia em que ocorrer o seu pagamento e fica limitado ao máximo de 20%.'",
+  "juros": "Receita Federal, Como calcular juros de mora: 'Não há cobrança de juros de mora para pagamentos feitos dentro do próprio mês de vencimento. Ex: tributo vence em 14/11, se pagar até 30/11, não pagará juros de mora, apenas a multa de mora.'"
+ },
+ "casos": [
+  {
+   "nome": "dia comum: vence na quarta, paga 20 dias depois, no mês seguinte",
+   "centavos": 1000000, "vencimento": "2026-09-30", "pagamento": "2026-10-20",
+   "passos": [
+    "30/09/2026 é quarta-feira; o primeiro dia útil seguinte é quinta, 01/10/2026.",
+    "Dias de 01/10 a 20/10, contando os dois: 20.",
+    "20 x 0,33% = 6,60%. 10.000,00 x 6,60% = 660,00.",
+    "Juros: o mês seguinte ao vencimento (outubro) é o próprio mês do pagamento, e entra só o 1%. 10.000,00 x 1% = 100,00.",
+    "Total: 10.000,00 + 660,00 + 100,00 = 10.760,00.",
+    "Leitura literal da lei: o primeiro dia subsequente também é 01/10. Mesmos 20 dias."
+   ],
+   "espera": { "inicio": "2026-10-01", "dias": 20, "pct": 660, "multa": 66000, "taxa": 100, "juros": 10000, "total": 1076000, "leiDias": 20, "leiMulta": 66000, "difere": false }
+  },
+  {
+   "nome": "vence na sexta, paga na segunda",
+   "centavos": 1000000, "vencimento": "2026-09-18", "pagamento": "2026-09-21",
+   "passos": [
+    "18/09/2026 é sexta-feira; o primeiro dia útil seguinte é segunda, 21/09/2026.",
+    "Receita: conta só o dia 21. 1 x 0,33% = 0,33%. 10.000,00 x 0,33% = 33,00.",
+    "Lei, literal: conta 19, 20 e 21. 3 x 0,33% = 0,99%. 10.000,00 x 0,99% = 99,00.",
+    "Juros: pagamento no mês do vencimento, zero.",
+    "Total pela Receita: 10.033,00. Pela leitura literal: 10.099,00."
+   ],
+   "espera": { "inicio": "2026-09-21", "dias": 1, "pct": 33, "multa": 3300, "taxa": 0, "juros": 0, "total": 1003300, "leiDias": 3, "leiMulta": 9900, "difere": true }
+  },
+  {
+   "nome": "vence na véspera de feriado nacional (19/11, com o 20/11 na sexta)",
+   "centavos": 250000, "vencimento": "2026-11-19", "pagamento": "2026-11-25",
+   "passos": [
+    "19/11/2026 é quinta-feira. 20/11 é feriado nacional (Lei 14.759/2023) e cai na sexta; 21 e 22 são sábado e domingo.",
+    "Primeiro dia útil seguinte: segunda, 23/11/2026.",
+    "Receita: 23, 24 e 25. 3 x 0,33% = 0,99%. 2.500,00 x 0,99% = 24,75.",
+    "Lei, literal: de 20 a 25. 6 x 0,33% = 1,98%. 2.500,00 x 1,98% = 49,50.",
+    "Juros: pagamento no mês do vencimento, zero."
+   ],
+   "espera": { "inicio": "2026-11-23", "dias": 3, "pct": 99, "multa": 2475, "taxa": 0, "juros": 0, "total": 252475, "leiDias": 6, "leiMulta": 4950, "difere": true }
+  },
+  {
+   "nome": "o exemplo da Receita para os juros: vence em 14/11 e paga em 30/11, só multa",
+   "centavos": 100000, "vencimento": "2023-11-14", "pagamento": "2023-11-30",
+   "passos": [
+    "14/11/2023 é terça-feira. 15/11 é feriado nacional (Lei 662/1949). Primeiro dia útil seguinte: quinta, 16/11/2023.",
+    "Receita: de 16 a 30. 15 x 0,33% = 4,95%. 1.000,00 x 4,95% = 49,50.",
+    "Lei, literal: de 15 a 30. 16 x 0,33% = 5,28%. 1.000,00 x 5,28% = 52,80.",
+    "Juros: zero, como no exemplo da Receita (pagamento dentro do mês do vencimento)."
+   ],
+   "espera": { "inicio": "2023-11-16", "dias": 15, "pct": 495, "multa": 4950, "taxa": 0, "juros": 0, "total": 104950, "leiDias": 16, "leiMulta": 5280, "difere": true }
+  },
+  {
+   "nome": "60 dias: ainda abaixo do limite (19,80%)",
+   "centavos": 500000, "vencimento": "2026-07-31", "pagamento": "2026-10-01",
+   "passos": [
+    "31/07/2026 é sexta-feira; primeiro dia útil seguinte: segunda, 03/08/2026.",
+    "Dias: agosto de 3 a 31 = 29; setembro = 30; outubro = 1. Total 60.",
+    "60 x 0,33% = 19,80%. 5.000,00 x 19,80% = 990,00.",
+    "Juros: Selic de agosto de 2026 (1,09%) + setembro de 2026 (1,08%) + 1% de outubro = 3,17%. 5.000,00 x 3,17% = 158,50.",
+    "Total: 5.000,00 + 990,00 + 158,50 = 6.148,50."
+   ],
+   "espera": { "inicio": "2026-08-03", "dias": 60, "pct": 1980, "multa": 99000, "taxa": 317, "juros": 15850, "total": 614850, "teto": false }
+  },
+  {
+   "nome": "61 dias: 20,13% vira 20%",
+   "centavos": 500000, "vencimento": "2026-07-31", "pagamento": "2026-10-02",
+   "passos": [
+    "Mesmo débito do caso anterior, pago um dia depois: 61 dias.",
+    "61 x 0,33% = 20,13%, acima do limite. Vale 20%. 5.000,00 x 20% = 1.000,00.",
+    "Juros iguais: 3,17%, 158,50. Total: 6.158,50."
+   ],
+   "espera": { "inicio": "2026-08-03", "dias": 61, "pct": 2000, "multa": 100000, "taxa": 317, "juros": 15850, "total": 615850, "teto": true, "diaDoTeto": "2026-10-02" }
+  },
+  {
+   "nome": "atraso longo, com centavos: limite de 20% e Selic de três meses",
+   "centavos": 123456, "vencimento": "2026-04-30", "pagamento": "2026-08-20",
+   "passos": [
+    "30/04/2026 é quinta-feira. 01/05 é feriado nacional e cai na sexta. Primeiro dia útil seguinte: segunda, 04/05/2026.",
+    "Dias: maio de 4 a 31 = 28; junho = 30; julho = 31; agosto = 20. Total 109. 109 x 0,33% = 35,97%, acima do limite. Vale 20%.",
+    "1.234,56 x 20% = 246,912, arredondado para 246,91.",
+    "Juros: maio (1,07%) + junho (1,12%) + julho (1,22%) + 1% de agosto = 4,41%. 1.234,56 x 4,41% = 54,444096, arredondado para 54,44.",
+    "Total: 1.234,56 + 246,91 + 54,44 = 1.535,91."
+   ],
+   "espera": { "inicio": "2026-05-04", "dias": 109, "pct": 2000, "multa": 24691, "taxa": 441, "juros": 5444, "total": 153591, "leiDias": 112, "leiMulta": 24691, "difere": false, "teto": true }
+  },
+  {
+   "nome": "atraso de anos: Selic conferida na tabela da Receita (64,84% de março de 2021 a dezembro de 2026)",
+   "centavos": 1000000, "vencimento": "2021-03-31", "pagamento": "2026-12-30",
+   "passos": [
+    "Multa no limite: 10.000,00 x 20% = 2.000,00.",
+    "Juros: 64,84%, o número da tabela de Selic acumulada da Receita para vencimento em 03/2021 e pagamento em 12/2026 (selic-casos.json). 10.000,00 x 64,84% = 6.484,00.",
+    "Total: 10.000,00 + 2.000,00 + 6.484,00 = 18.484,00."
+   ],
+   "espera": { "pct": 2000, "multa": 200000, "taxa": 6484, "juros": 648400, "total": 1848400, "teto": true }
+  },
+  {
+   "nome": "meio centavo sobe: R$ 50,00 com um dia de atraso",
+   "centavos": 5000, "vencimento": "2026-09-30", "pagamento": "2026-10-01",
+   "passos": [
+    "1 dia. 50,00 x 0,33% = 0,165, arredondado para 0,17.",
+    "Juros: 1% de outubro. 50,00 x 1% = 0,50. Total: 50,67."
+   ],
+   "espera": { "dias": 1, "pct": 33, "multa": 17, "taxa": 100, "juros": 50, "total": 5067 }
+  },
+  {
+   "nome": "pago no dia do vencimento: nada a acrescentar",
+   "centavos": 1000000, "vencimento": "2026-09-30", "pagamento": "2026-09-30",
+   "passos": ["Sem atraso: multa zero, juros zero."],
+   "espera": { "dias": 0, "pct": 0, "multa": 0, "taxa": 0, "juros": 0, "total": 1000000, "leiDias": 0, "leiMulta": 0, "atraso": false }
+  },
+  {
+   "nome": "primeiro dia informado por quem usa: carnaval de 2026 (a página não conhece dia sem expediente bancário)",
+   "centavos": 1000000, "vencimento": "2026-02-13", "pagamento": "2026-02-20", "inicioMulta": "2026-02-18",
+   "passos": [
+    "13/02/2026 é sexta-feira. A página sugere segunda, 16/02. Quem usa informa quarta, 18/02.",
+    "De 18 a 20: 3 dias. 3 x 0,33% = 0,99%. 10.000,00 x 0,99% = 99,00.",
+    "Lei, literal: de 14 a 20, 7 dias. 7 x 0,33% = 2,31%. 10.000,00 x 2,31% = 231,00.",
+    "Juros: pagamento no mês do vencimento, zero."
+   ],
+   "espera": { "inicio": "2026-02-18", "sugerido": "2026-02-16", "ajustado": true, "dias": 3, "pct": 99, "multa": 9900, "juros": 0, "total": 1009900, "leiDias": 7, "leiMulta": 23100, "difere": true }
+  },
+  {
+   "nome": "virada de ano: vence em 31/12, com o 1º de janeiro na sexta",
+   "centavos": 100000, "vencimento": "2026-12-31", "pagamento": "2027-01-05",
+   "passos": [
+    "31/12/2026 é quinta-feira. 01/01/2027 é feriado nacional (Lei 662/1949) e cai na sexta; 2 e 3 são sábado e domingo.",
+    "Primeiro dia útil seguinte: segunda, 04/01/2027.",
+    "Receita: 4 e 5. 2 x 0,33% = 0,66%. 1.000,00 x 0,66% = 6,60.",
+    "Lei, literal: de 1 a 5. 5 x 0,33% = 1,65%. 1.000,00 x 1,65% = 16,50.",
+    "Juros: o mês seguinte ao vencimento (janeiro) é o do pagamento, e entra só o 1%. 1.000,00 x 1% = 10,00.",
+    "Total pela Receita: 1.000,00 + 6,60 + 10,00 = 1.016,60."
+   ],
+   "espera": { "inicio": "2027-01-04", "dias": 2, "pct": 66, "multa": 660, "taxa": 100, "juros": 1000, "total": 101660, "leiDias": 5, "leiMulta": 1650, "difere": true }
+  }
+ ]
+}

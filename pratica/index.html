@@ -1,24 +1,25 @@
 ---
-layout: default
+layout: pagina
 title: "Prática tributária"
-description: "O que a advocacia tributária do dia a dia ensina: Lei 15.270/2025, dividendos, contencioso e as lições que a doutrina ainda não escreveu."
+description: "O que chega à mesa de quem advoga com tributo: reforma tributária, CBS, dividendos e prazos, com o artigo da lei e um exemplo com número."
 nav: pratica
+trilha_nome: "Da prática"
+estilos: [internas]
+rotulo: "Contencioso e consultoria"
+h1: "Da <em>prática</em>"
+lede: "O que chega à mesa de quem advoga com tributo: lei nova, prazo, decisão do Supremo e a conta que muda no caixa da empresa. Cada texto traz o artigo da lei e um exemplo com número."
 ---
-<header class="cabeca wrap">
-  <div class="inner">
-    <div class="cabeca-texto">
-      <p class="placa">Contencioso e consultoria</p>
-      <h1>Da <em>prática</em></h1>
-      <p class="lede">O que o dia a dia do direito tributário vem me ensinando: problemas reais que chegam à mesa, soluções que funcionaram e lições que a doutrina ainda não escreveu.</p>
+{%- assign n_frente = site.posts | where: "categoria", "pratica" | size -%}
+<div class="in">
+  {% include temario.html %}
+  <div class="in-indice">
+    <aside class="in-indice__lado" aria-label="Sobre esta frente do diário">
+      <p class="in-numero"><b>{% if n_frente < 10 %}0{% endif %}{{ n_frente }}</b> {% if n_frente == 1 %}entrada{% else %}entradas{% endif %}</p>
+      <p>Para quem tem empresa e para o contador que precisa explicar a novidade ao cliente. Eu não trato de cliente nem de caso, e os personagens dos exemplos são inventados.</p>
+    </aside>
+    <div>
+      <h2 class="so-leitor">Entradas</h2>
+      {% include lista.html cat="pratica" %}
     </div>
-    {% include prancha.html arte="temis" %}
   </div>
-</header>
-
-<section class="index wrap">
-  <div class="inner">
-    {% include temario.html %}
-    <h2 class="so-leitor">Entradas</h2>
-    {% include lista.html cat="pratica" %}
-  </div>
-</section>
+</div>

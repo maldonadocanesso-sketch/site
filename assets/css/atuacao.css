@@ -1,0 +1,203 @@
+/* Páginas de atuação (/atuacao/ e as páginas de área). Carregado por "estilos: [atuacao]" no front matter.
+   Cabeçalho no registro Ático (o .cabeca do main.css, com a cena da área na prancha) e leitura em osso.
+   Cada seção tem o título à esquerda e o texto à direita, em coluna de 68 caracteres. As etapas ficam em uma faixa de
+   verniz, com o fio de argila que desce conforme a página anda (figuras vermelhas). Tudo funciona sem script.
+   Classes novas com o prefixo at-. Usa as variáveis do main.css e não mexe em nenhuma regra de lá. */
+
+/* ── tarja de rascunho ── */
+.at-rascunho { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 10px var(--margem); background: var(--verniz); color: var(--engobe); font: 400 .9375rem/1.4 var(--texto); border-bottom: 1px solid var(--argila); }
+.at-rascunho b { font: 600 .875rem/1.2 var(--rotulo); letter-spacing: .2em; text-transform: uppercase; color: var(--argila-clara); }
+
+/* ── cabeçalho: o título é uma frase de busca, mais longa que a das outras seções ── */
+.at-cabeca h1 { font-size: clamp(2.7rem, 5.9vw, 6rem); line-height: .92; max-width: 13em; }
+.at-cabeca--indice h1, .at-cabeca--local h1 { max-width: 11em; }
+.at-ordem b { font: italic 400 1.5em/1 var(--serifa); letter-spacing: 0; text-transform: none; margin-right: .15em; }
+.at-resposta { max-width: 38em; color: var(--verniz); font-size: clamp(1.125rem, 1.4vw, 1.3125rem); line-height: 1.52; }
+.at-cabeca .prancha { align-self: end; width: clamp(200px, 27vw, 420px); }
+/* o painel toma a proporção da cena, com um céu de argila em cima: cena larga não fica perdida num quadrado */
+.at-cabeca .prancha__painel { aspect-ratio: auto; padding: 16% 7% 0; }
+.at-cabeca .prancha__painel .figura { width: 100%; height: auto; }
+
+/* ── o corpo: título à esquerda, texto à direita ── */
+.at { counter-reset: at; background: var(--osso); }
+.at-sec { counter-increment: at; border-top: 1px solid var(--fio-escuro); }
+.at-sec:first-child { border-top: 0; }
+.at-grade { display: grid; grid-template-columns: minmax(200px, 5fr) minmax(0, 11fr); gap: 22px clamp(28px, 5vw, 96px); padding-block: clamp(44px, 6.4vw, 96px); align-items: start; }
+.at-lado { display: grid; gap: 14px; align-content: start; position: sticky; top: calc(var(--topo) + 34px); }
+.at-num::before { content: counter(at, upper-roman); font: italic 400 clamp(1.75rem, 2.4vw, 2.4rem)/1 var(--serifa); color: var(--brasa-funda); }
+.at-lado h2 { font-size: clamp(2rem, 3.3vw, 3.2rem); line-height: .98; max-width: 9em; }
+.at-lado__nota { font: 400 .96875rem/1.5 var(--texto); color: var(--tinta-2); max-width: 22em; }
+.at-miolo { max-width: var(--coluna); font: 400 clamp(1.1875rem, 1.4vw, 1.3125rem)/1.62 var(--texto); color: var(--tinta); overflow-wrap: break-word; min-width: 0; }
+.at-miolo--largo { max-width: 60rem; }
+.at-miolo > p { margin: 0 0 1.05em; text-wrap: pretty; max-width: var(--coluna); }
+.at-miolo > p:last-child { margin-bottom: 0; }
+.at-miolo a:not(.at-prazo__base) { color: var(--brasa-funda); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .25s; }
+.at-miolo a:not(.at-prazo__base):hover { color: var(--tinta); }
+.at-depois { margin-top: 1.4em !important; font-size: 1.0625rem; line-height: 1.55; color: var(--tinta-2); }
+
+/* ── as etapas: faixa de verniz, figuras vermelhas ── */
+.at-sec--etapas { background: var(--verniz); color: var(--engobe); border-top: 0; padding-inline: 0; }
+.at-sec--etapas + .at-sec { border-top: 0; }
+.at-sec--etapas > .inner { padding-inline: var(--margem); max-width: calc(1680px + var(--margem) * 2); }
+.at-borda { --h: clamp(10px, 1.1vw, 15px); color: var(--argila); }
+.at-sec--etapas .at-num::before { color: var(--argila-clara); }
+.at-sec--etapas .at-lado__nota { color: rgb(236 226 206 / .8); }
+.at-etapas { list-style: none; position: relative; display: grid; gap: clamp(26px, 3.2vw, 44px); padding-left: clamp(54px, 5.6vw, 84px); max-width: 46rem; }
+.at-etapas::before, .at-etapas::after { content: ""; position: absolute; left: clamp(19px, 2vw, 27px); top: 8px; bottom: 8px; width: 2px; background: var(--verniz-3); }
+.at-etapas::after { background: var(--argila); transform-origin: top; }
+.at-etapa { position: relative; display: grid; gap: 8px; }
+.at-etapa__n { position: absolute; left: calc(clamp(54px, 5.6vw, 84px) * -1); top: -4px; z-index: 1; display: grid; place-items: center; width: clamp(40px, 4vw, 56px); height: clamp(40px, 4vw, 56px); border-radius: 50%; background: var(--verniz); border: 2px solid var(--argila); color: var(--argila-clara); font: italic 400 clamp(1.125rem, 1.5vw, 1.5rem)/1 var(--serifa); }
+.at-etapa h3 { font-size: clamp(1.6rem, 2.3vw, 2.2rem); line-height: 1.04; color: var(--engobe); }
+.at-etapa p { font: 400 clamp(1.0625rem, 1.25vw, 1.1875rem)/1.58 var(--texto); color: rgb(236 226 206 / .86); text-wrap: pretty; max-width: 36em; }
+.at-etapa a { color: var(--argila-clara); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.at-etapa a:hover { color: var(--engobe); }
+.at-sec--etapas :focus-visible { outline-color: var(--argila-clara); }
+
+/* ── o que ter em mãos ── */
+.at-maos { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--tinta); margin: 0; }
+.at-maos li { position: relative; padding: 15px 0 15px 42px; border-bottom: 1px solid var(--fio-escuro); font-size: clamp(1.125rem, 1.3vw, 1.25rem); line-height: 1.5; }
+.at-maos li::before { content: ""; position: absolute; left: 2px; top: 1.05em; width: 20px; height: 15px; background: var(--brasa-funda); -webkit-mask: var(--m-meandro) 0 50% / auto 100% no-repeat; mask: var(--m-meandro) 0 50% / auto 100% no-repeat; }
+
+/* ── prazos: o número é a imagem ── */
+.at-prazos, .at-fatos { list-style: none; margin: 0; border-top: 1px solid var(--tinta); }
+.at-prazo { display: grid; grid-template-columns: minmax(8.4rem, 15rem) minmax(0, 1fr); gap: 6px clamp(18px, 3vw, 44px); align-items: start; padding: clamp(18px, 2.2vw, 28px) 0; border-bottom: 1px solid var(--fio-escuro); }
+.at-prazo__n { font: italic 400 clamp(2.2rem, 3.9vw, 3.9rem)/.92 var(--serifa); letter-spacing: -.015em; color: var(--brasa-funda); font-variant-numeric: lining-nums; grid-row: span 2; text-wrap: balance; }
+.at-prazo__que { padding-top: .35em; font-size: clamp(1.0938rem, 1.3vw, 1.25rem); line-height: 1.5; text-wrap: pretty; max-width: 34em; }
+.at-prazo__base { justify-self: start; font: 600 .875rem/1.35 var(--rotulo); letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-2); text-decoration: underline; text-decoration-color: var(--brasa-funda); text-decoration-thickness: 1px; text-underline-offset: 4px; padding: 6px 0; transition: color .25s; }
+.at-prazo__base:hover { color: var(--brasa-funda); }
+
+/* ── página local: os fatos de cada cidade ── */
+.at-fato { display: grid; grid-template-columns: minmax(8.4rem, 13rem) minmax(0, 1fr); gap: 6px clamp(18px, 3vw, 44px); align-items: baseline; padding: clamp(16px, 2vw, 24px) 0; border-bottom: 1px solid var(--fio-escuro); }
+.at-fato > b { grid-row: span 2; color: var(--brasa-funda); padding-top: .35em; }
+.at-fato > span { font-size: clamp(1.0938rem, 1.3vw, 1.25rem); line-height: 1.5; text-wrap: pretty; max-width: 34em; }
+.at-fatos { margin-top: 1.4em; }
+
+/* ── passos numerados dos blocos livres ── */
+.at-passos { list-style: none; counter-reset: ps; margin: 1.2em 0 0; border-top: 1px solid var(--tinta); }
+.at-passos li { counter-increment: ps; position: relative; padding: 16px 0 16px 3.2em; border-bottom: 1px solid var(--fio-escuro); font-size: clamp(1.125rem, 1.3vw, 1.25rem); line-height: 1.5; }
+.at-passos li::before { content: counter(ps, upper-roman); position: absolute; left: 0; top: 14px; font: italic 400 1.5rem/1.2 var(--serifa); color: var(--brasa-funda); }
+
+/* ── perguntas ── */
+.at-perguntas h3 { font-size: clamp(1.55rem, 2.1vw, 2.05rem); line-height: 1.06; margin: 0 0 .45em; padding-top: 1.1em; border-top: 1px solid var(--fio-escuro); }
+.at-perguntas h3:first-child { padding-top: 0; border-top: 0; }
+.at-perguntas h3 + p { margin-bottom: 1.5em; }
+
+/* ── a conta e a leitura ── */
+.at-liga { list-style: none; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 clamp(20px, 3vw, 44px); }
+.at-miolo > p + .at-liga { margin-top: 1.6em; }
+.at-liga a { display: grid; gap: 10px; align-content: start; height: 100%; padding: 22px 0 26px; border-top: 1px solid var(--tinta); text-decoration: none !important; color: var(--tinta) !important; }
+.at-liga b { font: 400 clamp(1.5rem, 2vw, 1.9rem)/1.05 var(--serifa); transition: color .3s; }
+.at-liga a > span:not(.placa) { font-size: 1.0625rem; line-height: 1.5; color: var(--tinta-2); }
+.at-liga .seta { font-style: normal; color: var(--brasa-funda); margin-top: 4px; }
+.at-liga a:hover b { color: var(--brasa-funda); }
+.at-liga a:hover .seta::after { transform: translateX(8px); }
+
+/* ── base legal ── */
+.at-sec--base { background: var(--osso-2); }
+.at-sec--base .at-lado h2 { font-size: clamp(1.7rem, 2.4vw, 2.3rem); }
+.at-base { list-style: none; margin: 0; columns: 2 20rem; column-gap: clamp(24px, 4vw, 56px); font-size: 1.0625rem; line-height: 1.45; }
+.at-base li { break-inside: avoid; padding: 7px 0; }
+.at-conferido { margin-top: 1.6em !important; padding-top: 1.2em; border-top: 1px solid var(--tinta); font-size: 1rem; line-height: 1.55; color: var(--tinta-2); max-width: var(--coluna); }
+
+/* ── contato: painel de argila com a cena em verniz (figuras negras) ── */
+.at-contato { position: relative; isolation: isolate; overflow: hidden; border-top: 2px solid var(--verniz); }
+.at-contato::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--grao-escuro); mix-blend-mode: multiply; opacity: .5; pointer-events: none; }
+.at-contato > .inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 28px clamp(28px, 6vw, 110px); align-items: end; padding-block: clamp(48px, 7vw, 104px) 0; }
+.at-contato__texto { display: grid; gap: clamp(14px, 1.8vw, 22px); justify-items: start; padding-bottom: clamp(48px, 7vw, 104px); }
+.at-contato .placa { color: var(--verniz); }
+.at-contato h2 { font-size: clamp(2.4rem, 5vw, 4.8rem); line-height: .93; max-width: 11em; }
+.at-contato__texto > p:not(.placa) { font: 400 clamp(1.125rem, 1.45vw, 1.3125rem)/1.5 var(--texto); max-width: 30em; text-wrap: pretty; }
+.at-contato .botao.cheio { background: var(--verniz); border-color: var(--verniz); color: var(--engobe); margin-top: 6px; }
+.at-contato .botao.cheio:hover { background: var(--engobe); border-color: var(--engobe); color: var(--verniz); }
+.at-contato__cena { align-self: end; justify-self: end; width: min(100%, 520px); color: var(--verniz); }
+.at-contato__cena .figura { -webkit-mask-position: center bottom; mask-position: center bottom; max-height: 380px; margin-left: auto; }
+
+/* ── as áreas: no índice e no fim de cada página ── */
+.at-outras { border-top: 2px solid var(--verniz); }
+.at-outras > .inner { padding-block: clamp(44px, 6vw, 88px); display: grid; gap: clamp(22px, 3vw, 36px); }
+.at-outras__cab { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 40px; }
+.at-outras h2 { font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: .98; }
+.at-areas { list-style: none; margin: 0; border-top: 2px solid var(--verniz); }
+.at-area a { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; gap: 10px clamp(16px, 2.6vw, 40px); align-items: center; padding: clamp(18px, 2.2vw, 30px) 0; border-bottom: 1px solid rgb(20 17 15 / .28); text-decoration: none; color: var(--verniz); }
+.at-area__n { font: italic 400 clamp(1.4rem, 2vw, 2rem)/1 var(--serifa); color: var(--argila-funda); align-self: start; padding-top: .3em; }
+.at-area__texto { display: grid; gap: 10px; min-width: 0; }
+.at-area__texto b { font: 400 clamp(1.7rem, 3vw, 3rem)/1 var(--serifa); letter-spacing: -.012em; text-wrap: balance; transition: color .3s, translate .6s var(--sai); }
+.at-area__texto > span { font: 400 clamp(1.0625rem, 1.25vw, 1.1875rem)/1.5 var(--texto); color: var(--terra); max-width: 36em; text-wrap: pretty; }
+.at-area__texto .seta { font-style: normal; color: var(--argila-funda); }
+.at-janela { display: block; width: clamp(5.6rem, 11vw, 10rem); height: clamp(5.6rem, 11vw, 10rem); padding: .6rem .55rem .25rem; background: var(--argila); color: var(--verniz); overflow: hidden; transition: background-color .5s var(--sai), color .5s var(--sai); }
+.at-janela .figura { height: 100%; aspect-ratio: auto !important; -webkit-mask-position: center bottom; mask-position: center bottom; transition: scale .8s var(--sai); transform-origin: 50% 100%; }
+.at-area--b .at-janela { background: var(--verniz); color: var(--argila); }
+/* ao passar, a figura negra vira figura vermelha, e a vermelha vira negra */
+.at-area a:hover .at-janela, .at-area a:focus-visible .at-janela { background: var(--verniz); color: var(--argila); }
+.at-area--b a:hover .at-janela, .at-area--b a:focus-visible .at-janela { background: var(--argila); color: var(--verniz); }
+.at-area a:hover .at-janela .figura { scale: 1.06; }
+.at-area a:hover b { color: var(--argila-funda); translate: 8px 0; }
+.at-area a:hover .seta::after { transform: translateX(8px); }
+.at-areas--curta .at-area a { padding-block: 14px; }
+.at-areas--curta .at-area__texto b { font-size: clamp(1.45rem, 2.2vw, 2.1rem); }
+.at-areas--curta .at-janela { width: clamp(3.6rem, 5vw, 4.6rem); height: clamp(3.6rem, 5vw, 4.6rem); padding: .35rem .3rem .15rem; }
+.at-areas--curta .at-area__n { padding-top: 0; align-self: center; }
+/* no índice a lista ocupa a coluna do texto, sobre engobe */
+.at-sec--areas { background: var(--engobe); }
+.at-sec--areas .at-areas { max-width: 62rem; }
+.at-sec--areas + .at-sec { border-top: 2px solid var(--verniz); }
+
+@media (max-width: 760px) {
+  .at-cabeca .prancha { width: 100%; }
+  .at-cabeca .prancha__painel { padding: 10% 8% 0; }
+}
+@media (max-width: 900px) {
+  .at-grade { grid-template-columns: 1fr; gap: 20px; padding-block: 40px 44px; }
+  .at-lado { position: static; gap: 8px; }
+  .at-lado h2 { max-width: none; }
+  .at-prazo, .at-fato { grid-template-columns: 1fr; gap: 6px; }
+  .at-prazo__n, .at-fato > b { grid-row: auto; }
+  .at-prazo__que { padding-top: 0; }
+  .at-contato > .inner { grid-template-columns: 1fr; padding-top: 44px; }
+  .at-contato__texto { padding-bottom: 8px; }
+  .at-contato__cena { width: min(78%, 340px); justify-self: end; }
+  .at-contato__cena .figura { max-height: 240px; }
+  .at-contato .botao { width: 100%; min-height: 52px; }
+  .at-area a { grid-template-columns: 2.3rem minmax(0, 1fr) auto; }
+  .at-areas:not(.at-areas--curta) .at-area a { grid-template-columns: 2.3rem minmax(0, 1fr); }
+  .at-areas:not(.at-areas--curta) .at-area__n { grid-column: 1; grid-row: 1; }
+  .at-areas:not(.at-areas--curta) .at-area__texto { grid-column: 2; grid-row: 2; }
+  .at-areas:not(.at-areas--curta) .at-janela { grid-column: 2; grid-row: 1; width: 100%; height: auto; aspect-ratio: 5 / 3; padding: 1rem 1rem .4rem; }
+  .at-area a:hover b { translate: none; }
+  .at-base { columns: 1; }
+  .at-base li { padding: 11px 0; }
+  .at-prazo__base { padding: 12px 0; }
+  .at-etapas { padding-left: 54px; }
+  .at-etapas::before, .at-etapas::after { left: 19px; }
+  .at-etapa__n { left: -54px; width: 40px; height: 40px; }
+}
+
+/* ── movimento: só CSS, e só para quem aceita ── */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* o fio de argila das etapas desce com a rolagem, e cada etapa acende quando chega */
+    .at-etapas::after { animation: at-fio linear both; animation-timeline: view(); animation-range: entry 25% exit 55%; }
+    .at-etapa { animation: at-chega linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+    .at-etapa__n { animation: at-acende linear both; animation-timeline: view(); animation-range: entry 40% cover 35%; }
+    /* o meandro das bordas da faixa corre de lado */
+    .at-borda { animation: at-corre linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+    /* prazos, fatos e áreas sobem um a um */
+    .at-prazo, .at-fato, .at-sec--areas .at-area, .at-maos li, .at-liga li { animation: at-sobe linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    /* a cena do contato entra andando, como a procissão do friso */
+    .at-contato__cena .figura { animation: at-anda linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+  @keyframes at-fio { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes at-chega { from { opacity: .25; transform: translateY(26px); } }
+  @keyframes at-acende { from { background: var(--verniz); color: var(--argila-clara); } to { background: var(--argila); color: var(--verniz); } }
+  @keyframes at-corre { from { -webkit-mask-position: 0 0; mask-position: 0 0; } to { -webkit-mask-position: -14rem 0; mask-position: -14rem 0; } }
+  @keyframes at-sobe { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes at-anda { from { opacity: .2; transform: translateX(-14%); } }
+}
+
+@media print {
+  .at-rascunho, .at-outras, .at-contato__cena, .at-borda { display: none !important; }
+  .at-sec--etapas, .at-contato, .at-sec--areas, .at-sec--base { background: none !important; color: #111 !important; }
+  .at-etapa h3, .at-etapa p { color: #111 !important; }
+  .at-grade { grid-template-columns: 1fr; padding-block: 14px; }
+  .at-lado { position: static; }
+}

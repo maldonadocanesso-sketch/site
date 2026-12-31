@@ -1,15 +1,26 @@
 ---
-layout: default
+layout: ferramenta
 title: "Simulador da dívida ativa da União: desconto e parcelas"
 description: "Simule a negociação da dívida ativa na PGFN: desconto máximo, entrada e parcelas do Edital 6/2026, com adesão até 29/01/2027. Sem cadastro."
 nav: ferramentas
 ferramenta: "Dívida ativa da União"
+h1: "Simulador da <em>dívida ativa da União</em>"
+lede: "A cobrança da PGFN chegou e você quer saber se dá para negociar. Informe o total da dívida, e a conta mostra a entrada, o número de parcelas e o limite de desconto do Edital PGDAU 6/2026, que aceita adesão até 29/01/2027. Os números você tira do Regularize, o portal da PGFN."
+figura: cena-acordo
+recursos: ["Regra geral, ME e EPP e recuperação judicial", "Entrada, parcelas e limite de desconto", "Resumo para o contador"]
+base_legal_url: "https://www.gov.br/pgfn/pt-br/servicos/orientacoes-contribuintes/acordo-de-transacao/edital-no-6-2026"
+revisado_em: 2026-12-26
+estilos: [painel, ferramentas]
 image: "/assets/img/og-padrao.jpg"
 ---
 {%- comment -%}
 Números do Edital PGDAU 6/2026 (DOU 01/06/2026) com a prorrogação do Edital PGDAU 10/2026 (DOU 01/10/2026), conferidos em 26/12/2026.
 Se a PGFN prorrogar de novo: mudar data-ate em #prazo, as datas do texto e a description. Se sair edital novo: rever REGRAS no script e a tabela.
+Depois de 29/01/2027, mudar também: lede e description desta página, e os campos numero, numero_rotulo, rever e encerra desta conta em _data/ferramentas.yml.
+O cabeçalho vem do layout ferramenta; a disposição em duas colunas, o sumário e a base legal são de assets/css/ferramentas.css (prefixo ft-).
+O texto foi reescrito na repaginação de 31/12/2026 sem mudar regra, número nem artigo. O Seu João é inventado, e os números dele saem da própria conta (R$ 100 mil, regra geral).
 {%- endcomment -%}
+{%- assign ft_f = site.data.ferramentas | where: "url", page.url | first -%}
 <style>
   .pares { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
   .letras label { flex: 1 1 44px; padding-inline: 8px; }
@@ -35,19 +46,18 @@ Se a PGFN prorrogar de novo: mudar data-ate em #prazo, as datas do texto e a des
   }
 </style>
 
-<header class="cabeca wrap">
-  <div class="inner">
-    <div class="cabeca-texto">
-      <nav class="crumbs placa" aria-label="Você está em"><a href="{{ '/' | relative_url }}">Início</a> <span aria-hidden="true">/</span> <a href="{{ '/ferramentas/' | relative_url }}">Ferramentas</a></nav>
-      <h1>A conta da <em>dívida ativa</em></h1>
-      <p class="lede">Quanto a dívida com a União pode cair, qual é a entrada e em quantas parcelas cabe o resto, pelo edital de negociação da PGFN. Os números saem do Regularize, o portal da PGFN.</p>
-    </div>
-    {% include prancha.html arte="sisifo" %}
-  </div>
-</header>
+<div class="list-wrap ft-palco wrap"><div class="inner">
 
-<div class="list-wrap wrap"><div class="inner">
+  <dl class="ft-fatos">
+    <div><dt>Base</dt><dd>{{ ft_f.base }}</dd></div>
+    <div><dt>Conferida em</dt><dd><time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time>, por mim</dd></div>
+    {%- if ft_f.exporta.size > 0 %}
+    <div><dt>Você leva</dt><dd>{{ ft_f.exporta | join: ", " }}</dd></div>
+    {%- endif %}
+    <div><dt>Volto a conferir</dt><dd>{{ ft_f.rever }}</dd></div>
+  </dl>
 
+  <!-- CONFERIR: o prazo de adesão ao Edital PGDAU 6/2026 termina em 29/01/2027, às 19h. Em 31/12/2026 a página da PGFN mantinha essa data. Depois dela, ver se houve nova prorrogação ou edital novo e trocar data-ate, as datas do texto, a description e os campos da conta em _data/ferramentas.yml. -->
   <div id="prazo" data-ate="2027-01-29T19:00:00-03:00">
     <div data-aberto>
       <p class="placa">Adesão até 29/01/2027, às 19h</p>
@@ -59,7 +69,8 @@ Se a PGFN prorrogar de novo: mudar data-ate em #prazo, as datas do texto e a des
     </div>
   </div>
 
-  <form class="conta" id="conta" novalidate>
+  <form class="conta ft-conta" id="conta" novalidate>
+    <div class="ft-campos">
     <h2>Seus números</h2>
 
     <div class="campos">
@@ -111,6 +122,8 @@ Se a PGFN prorrogar de novo: mudar data-ate em #prazo, as datas do texto e a des
       </div>
     </div>
 
+    </div>
+
     <div class="resultado" aria-live="polite">
       <p class="nota inteira" id="aviso">Preencha o total da dívida e a conta aparece aqui.</p>
       <div class="inteira" data-conta hidden><span class="placa" id="r-rotulo"></span><b class="numero" id="r-abate"></b><span class="nota" id="r-abate-nota"></span></div>
@@ -132,9 +145,22 @@ Se a PGFN prorrogar de novo: mudar data-ate em #prazo, as datas do texto e a des
 
 </div></div>
 
-<div class="prose">
-  <h2 id="tabela">O que o edital permite</h2>
-  <p>O desconto atinge a multa, os juros e o encargo legal. Nessas modalidades o principal não cai, e o corte ainda tem um limite sobre o valor de cada inscrição.</p>
+<div class="ft-leitura wrap"><div class="inner">
+  <nav class="ft-sumario" aria-labelledby="h-sumario">
+    <p class="placa" id="h-sumario">As perguntas desta página</p>
+    <ol>
+      <li><a href="#tabela">O que o edital da PGFN permite?</a></li>
+      <li><a href="#classificacao">O que é a classificação A, B, C ou D?</a></li>
+      <li><a href="#quarenta">De onde vêm os 40% que a conta sugere?</a></li>
+      <li><a href="#fora">Que dívida esta conta não alcança?</a></li>
+      <li><a href="#antes">O que conferir antes de aderir?</a></li>
+      <li><a href="#base">Base legal</a></li>
+      <li><a href="#citar">Como citar esta conta</a></li>
+    </ol>
+  </nav>
+  <div class="prose">
+  <h2 id="tabela">O que o edital da PGFN permite?</h2>
+  <p>Você deve ter ouvido que a PGFN dá desconto de 65% ou de 70% na dívida. O número existe, só que ele é um teto. O desconto atinge a multa, os juros e o encargo legal. Nessas modalidades o principal não cai, e o corte ainda tem um limite sobre o valor de cada inscrição.</p>
   <table class="tabela">
     <thead><tr><th scope="col">Empresa</th><th scope="col">Entrada</th><th scope="col">Restante</th><th scope="col">Limite do desconto</th></tr></thead>
     <tbody>
@@ -145,16 +171,17 @@ Se a PGFN prorrogar de novo: mudar data-ate em #prazo, as datas do texto e a des
     </tbody>
   </table>
   <p>O prazo cai para 60 meses no total, contando a entrada, em dois casos: contribuição previdenciária e dívida negociada sem desconto. A entrada é calculada sobre a dívida cheia, e quem paga à vista não tem entrada. As parcelas são corrigidas pela Selic, e a menor é de R$&nbsp;100.</p>
+  <p>Vamos supor que a empresa do Seu João deve R$&nbsp;100 mil, está na regra geral e tem classificação C. Desse total, R$&nbsp;40 mil são multa, juros e encargo. O corte máximo é esse R$&nbsp;40 mil, que fica abaixo do teto de 65%, e com o corte inteiro a dívida iria a R$&nbsp;60 mil. A entrada é de 6% da dívida cheia, ou R$&nbsp;6 mil, em até 6 parcelas de R$&nbsp;1.000. Os R$&nbsp;54 mil que sobrariam cabem em até 114 parcelas de R$&nbsp;474, mais a Selic. O desconto de verdade sai na simulação do Regularize e pode ser menor.</p>
   <p>Esta conta aplica o limite ao total que você digitou. A PGFN aplica em cada inscrição, então o resultado pode mudar quando há várias.</p>
 
-  <h2 id="classificacao">Classificação A, B, C ou D</h2>
+  <h2 id="classificacao">O que é a classificação A, B, C ou D?</h2>
   <p>A PGFN estima quanto a empresa consegue pagar em cinco anos e compara com o que ela deve. Quando a estimativa cobre a dívida, a classificação é A ou B, sem desconto. Quando não cobre, é C ou D, com desconto e prazo maior. O percentual de cada empresa aparece na simulação do Regularize e pode ficar abaixo do limite.</p>
-  <p>Quem discorda da classificação pode <a href="https://www.gov.br/pgfn/pt-br/servicos/orientacoes-contribuintes/pedir-revisao-de-capacidade-de-pagamento-para-fins-de-negociacao-perante-a-fazenda-nacional" target="_blank" rel="noopener">pedir a revisão da capacidade de pagamento</a>.</p>
+  <p>Se você discorda da classificação, dá para <a href="https://www.gov.br/pgfn/pt-br/servicos/orientacoes-contribuintes/pedir-revisao-de-capacidade-de-pagamento-para-fins-de-negociacao-perante-a-fazenda-nacional" target="_blank" rel="noopener">pedir a revisão da capacidade de pagamento</a>.</p>
 
-  <h2 id="quarenta">De onde vêm os 40%</h2>
-  <p>É uma aproximação para quem não tem o relatório em mãos. Imagine um imposto de R$&nbsp;100 declarado e não pago, com multa de 20%, juros de 19% e encargo legal de 20% sobre a soma. A dívida vai a R$&nbsp;166,80, e R$&nbsp;66,80 disso, ou 40%, são acréscimos. Dívida antiga ou de auto de infração costuma ter uma parte maior de multa e juros.</p>
+  <h2 id="quarenta">De onde vêm os 40% que a conta sugere?</h2>
+  <p>É uma aproximação para quem não tem o relatório em mãos. Imagine um imposto de R$&nbsp;100 declarado e não pago, com multa de 20%, juros de 19% e encargo legal de 20% sobre a soma. A dívida vai a R$&nbsp;166,80, e R$&nbsp;66,80 disso, ou 40%, são acréscimos. Dívida antiga ou de auto de infração costuma ter uma parte maior de multa e juros, então troque os 40% pelo valor do Regularize assim que tiver o relatório.</p>
 
-  <h2 id="fora">O que esta conta não alcança</h2>
+  <h2 id="fora">Que dívida esta conta não alcança?</h2>
   <ul>
     <li>Dívida com o Estado, como ICMS e IPVA, e com o Município, como ISS e IPTU. Cada um tem a sua regra.</li>
     <li>FGTS, que tem o Edital PGDAU 12/2026. O MEI, além deste, tem o Edital PGDAU 9/2026.</li>
@@ -164,7 +191,7 @@ Se a PGFN prorrogar de novo: mudar data-ate em #prazo, as datas do texto e a des
     <li>Dívida acima de R$&nbsp;45 milhões. O caminho é a <a href="https://www.gov.br/pgfn/pt-br/servicos/orientacoes-contribuintes/acordo-de-transacao/transacao-individual/acordo-de-transacao-individual-proposto-pelo-devedor" target="_blank" rel="noopener">proposta de transação individual</a>.</li>
   </ul>
 
-  <h2 id="antes">Antes de aderir</h2>
+  <h2 id="antes">O que conferir antes de aderir?</h2>
   <ul>
     <li>Confira se parte da dívida prescreveu ou foi cobrada a mais. A adesão exige renunciar a essa discussão (art.&nbsp;17).</li>
     <li>Entram todas as inscrições elegíveis. Só ficam fora as garantidas, as que já estão em parcelamento ou em outra transação e as suspensas por decisão judicial (art.&nbsp;13).</li>
@@ -172,9 +199,53 @@ Se a PGFN prorrogar de novo: mudar data-ate em #prazo, as datas do texto e a des
     <li>A primeira parcela vence no último dia útil do mês da adesão (art.&nbsp;18).</li>
     <li>Três parcelas em atraso derrubam o acordo. Se a entrada já foi paga, a empresa também fica dois anos sem poder negociar de novo (arts.&nbsp;19 a 21).</li>
   </ul>
+  <p>Se você é contador e está simulando a dívida de um cliente, veja como funciona o <a href="{{ '/contadores/' | relative_url }}">apoio jurídico tributário ao escritório contábil</a>.</p>
+  </div>
+</div></div>
 
-  <p class="nota">Fontes: <a href="https://www.gov.br/pgfn/pt-br/servicos/orientacoes-contribuintes/acordo-de-transacao/edital-no-6-2026" target="_blank" rel="noopener">Edital PGDAU 6/2026</a>, com o prazo do <a href="https://www.gov.br/pgfn/pt-br/servicos/orientacoes-contribuintes/acordo-de-transacao/edital-no-6-2026/edital-de-transacao-por-adesao-pgdau-no-10-de-30-de-setembro-de-2026.pdf" target="_blank" rel="noopener">Edital PGDAU 10/2026</a>, e as <a href="https://www.gov.br/pgfn/pt-br/servicos/perguntas-frequentes/sobre-a-capacidade-de-pagamento" target="_blank" rel="noopener">perguntas da PGFN sobre capacidade de pagamento</a>, conferidos em 26/12/2026. A conta roda no seu aparelho e o que você digita não é enviado a ninguém. O resultado é uma estimativa informativa.</p>
-</div>
+<section class="ft-base wrap" aria-labelledby="base">
+  <div class="inner">
+    <div>
+      <h2 id="base">Base legal</h2>
+      <ul class="ft-base__lista">
+        <li><b><a href="https://www.gov.br/pgfn/pt-br/servicos/orientacoes-contribuintes/acordo-de-transacao/edital-no-6-2026" target="_blank" rel="noopener">Edital PGDAU 6/2026</a></b> As quatro modalidades, a entrada, o prazo e o limite de desconto. Os artigos citados nesta página são os do edital.</li>
+        <li><b><a href="https://www.gov.br/pgfn/pt-br/servicos/orientacoes-contribuintes/acordo-de-transacao/edital-no-6-2026/edital-de-transacao-por-adesao-pgdau-no-10-de-30-de-setembro-de-2026.pdf" target="_blank" rel="noopener">Edital PGDAU 10/2026</a></b> A prorrogação da adesão até 29/01/2027, às 19h.</li>
+        <li><b><a href="https://www.gov.br/pgfn/pt-br/servicos/orientacoes-contribuintes/acordo-de-transacao/edital-no-6-2026/transacao-conforme-a-capacidade-de-pagamento-edital-ndeg-06-2026" target="_blank" rel="noopener">Transação conforme a capacidade de pagamento</a></b> A página da PGFN com a entrada de 6%, as 114 ou 133 parcelas e os tetos de 65% e de 70%.</li>
+        <li><b><a href="https://www.gov.br/pgfn/pt-br/servicos/perguntas-frequentes/sobre-a-capacidade-de-pagamento" target="_blank" rel="noopener">Perguntas da PGFN sobre capacidade de pagamento</a></b> Como a classificação A, B, C ou D é calculada.</li>
+      </ul>
+      <!-- CONFERIR: os números de artigo do edital (arts. 6º a 9º, 11, 13 e 16 a 21) e os Editais PGDAU 9/2026 (MEI) e 12/2026 (FGTS) foram mantidos como estavam na página. Em 31/12/2026 foram relidas as páginas da PGFN de cada modalidade, que confirmam os percentuais, os prazos e a data, mas não o PDF do edital artigo por artigo. -->
+    </div>
+    <div class="ft-base__lado">
+      <div class="ft-conferido">
+        <span class="placa">Conferido em</span>
+        <b><time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time></b>
+        <span class="nota">Por Rafael Maldonado Canesso, advogado, OAB/SP 462.853. Volto a conferir {{ ft_f.rever }}.</span>
+      </div>
+      <div>
+        <h2 id="citar">Como citar esta conta</h2>
+        <p>Se o resultado for para um e-mail ao cliente, um parecer ou uma peça, a referência pronta é esta:</p>
+        <p class="ft-citar" id="citacao">CANESSO, Rafael Maldonado. <strong>{{ page.title }}</strong>. 2026. Disponível em: {{ page.url | absolute_url }}. Acesso em: <span id="acesso">dia, mês e ano da consulta</span>.</p>
+        <p class="ft-citar-linha"><button class="botao" type="button" id="citar-copiar">Copiar a referência</button> <span class="nota" id="citar-aviso" role="status"></span></p>
+      </div>
+      <p class="nota">A conta roda no seu aparelho e o que você digita não é enviado a ninguém. O resultado é uma estimativa informativa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ft-outras wrap" aria-labelledby="h-outras">
+  <div class="inner">
+    <h2 id="h-outras">Outras contas da oficina</h2>
+    <ul>
+      {%- for f in site.data.ferramentas %}
+      {%- if f.url != page.url %}
+      <li><a class="ft-outra" href="{{ f.url | relative_url }}"><b>{{ f.numero }}</b><h3>{{ f.nome }}</h3><span class="ft-outra__p">{{ f.pergunta }}</span><span class="seta">Fazer a conta</span></a></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+    <p><a class="seta" href="{{ '/ferramentas/' | relative_url }}">Ver todas as calculadoras</a></p>
+  </div>
+</section>
+
 
 <script>
 (function () {
@@ -316,5 +387,18 @@ Se a PGFN prorrogar de novo: mudar data-ate em #prazo, as datas do texto e a des
   window.addEventListener('pageshow', function () { prazo(); calcular(); });
   setInterval(prazo, 30000);
   prazo(); calcular();
+})();
+</script>
+<script>
+/* como citar: põe a data de hoje na referência e copia o texto */
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, d = new Date();
+  var ABREV = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+  $('acesso').textContent = d.getDate() + ' ' + ABREV[d.getMonth()] + ' ' + d.getFullYear();
+  $('citar-copiar').addEventListener('click', function () {
+    var t = $('citacao').textContent.replace(/\s+/g, ' ').trim(), ok = function () { $('citar-aviso').textContent = 'Referência copiada.'; };
+    var aMao = function () { var r = document.createRange(); r.selectNodeContents($('citacao')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); $('citar-aviso').textContent = 'Selecionei a referência. Copie com Ctrl+C.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, aMao); else aMao();
+  });
 })();
 </script>

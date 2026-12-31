@@ -1,0 +1,56 @@
+---
+layout: default
+estilos: [guias]
+title: "Guias tributários: dívida fiscal, acordo, sócio e holding"
+description: "Guias de direito tributário para quem tem empresa: execução fiscal, responsabilidade do sócio, acordo com a PGFN, holding familiar e reforma tributária."
+published: false
+rascunho: true
+---
+{%- comment -%}
+Índice dos guias. Lê a coleção _guias/ na ordem do campo ordem, de 1 a 30 (sem o filtro sort, que a prévia sem Ruby não tem) e acrescenta o pilar /reforma-tributaria/.
+Guia com published: false não é montado pelo Jekyll e some daqui sozinho.
+{%- endcomment -%}
+{%- assign gi_lista = site.guias -%}
+{%- assign gi_ordens = "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30" | split: "," -%}
+{%- assign gi_n = 0 -%}
+{%- if page.rascunho %}
+<aside class="guia-rascunho wrap" aria-label="Aviso de rascunho">
+  <p class="inner"><b>Rascunho.</b> Esta página espera a leitura do autor e não está publicada. Ela só aparece na prévia.</p>
+</aside>
+{%- endif %}
+<header class="cabeca wrap">
+  <div class="inner">
+    <div class="cabeca-texto">
+      <nav class="crumbs placa" aria-label="Você está em"><a href="{{ '/' | relative_url }}">Início</a></nav>
+      <h1>Guias, <em>com a conta feita</em></h1>
+      <p class="lede">Cada guia responde a uma pergunta de quem tem empresa, dívida fiscal ou patrimônio para organizar. A resposta vem no começo, depois a regra com o artigo da lei, um exemplo com número e o que ainda não está decidido.</p>
+    </div>
+    {% include prancha.html figura="leitor" %}
+  </div>
+</header>
+
+<section class="guia-indice wrap" aria-label="Lista de guias">
+  <div class="inner">
+    {%- if gi_lista and gi_lista.size > 0 %}
+    <ol class="guia-indice__lista">
+      {%- for gi_o in gi_ordens %}
+      {%- for gi in gi_lista %}
+      {%- assign gi_esta = gi.ordem | append: "" -%}
+      {%- if gi_esta == gi_o %}
+      {%- assign gi_n = gi_n | plus: 1 -%}
+      <li><a href="{{ gi.url | relative_url }}"><i aria-hidden="true">{{ gi_n }}</i><div><b>{{ gi.title }}</b><span>{{ gi.description }}</span></div><em>Conferido em {{ gi.revisado_em | date: "%d/%m/%Y" }}</em></a></li>
+      {%- endif %}
+      {%- endfor %}
+      {%- endfor %}
+      <li><a href="{{ '/reforma-tributaria/' | relative_url }}"><i aria-hidden="true">{{ gi_n | plus: 1 }}</i><div><b>Reforma tributária em 2027: o que muda para a sua empresa</b><span>O calendário de 2026 a 2033, o que vale em janeiro e fevereiro de 2027 e o caminho por tipo de empresa, com as calculadoras.</span></div><em>Guia pilar</em></a></li>
+    </ol>
+    {%- else %}
+    <div class="vazio">
+      {% include figura.html chave="coruja" decorativa=true %}
+      <b>Os guias estão em revisão</b>
+      <p>Enquanto isso, as <a href="{{ '/ferramentas/' | relative_url }}">calculadoras</a> e o <a href="{{ '/diario/' | relative_url }}">diário</a> estão no ar.</p>
+    </div>
+    {%- endif %}
+    <p class="nota">Informação geral, escrita por advogado (OAB/SP 462.853). Não substitui a leitura do seu processo ou dos seus documentos.</p>
+  </div>
+</section>

@@ -5,9 +5,10 @@ date: 2026-08-15
 categoria: ideias
 categoria_label: "Ideias"
 resumo: "Decidi estudar em público. No post de estreia, explico por que um advogado com rotina cheia mantém um diário aberto de doutorado, prática e ideias, e o que prometo a quem acompanhar."
-description: "Decidi estudar em público. No post de estreia, explico por que um advogado com rotina cheia mantém um diário aberto de doutorado, prática e ideias, e o que prometo a quem acompanhar."
+description: "Decidi estudar em público. Por que um advogado com rotina cheia mantém um diário aberto de doutorado, prática e ideias, e o que prometo a quem lê."
 image: "/assets/img/og/por-que-este-diario-existe.jpg"
 arte: escriba
+estilos: [posts]
 ---
 
 Este é o primeiro post de um experimento. Sou advogado tributarista. Lidero a área de tributos de um escritório de advocacia, depois de anos dedicados ao contencioso, e faço doutorado em Direito Tributário na PUC-SP, sob orientação da Professora Luiza Nagib. Antes disso, passei pelo mestrado profissional do IBDT, onde escrevi, com a orientação da Professora Martha Toribio Leão, uma dissertação sobre a tributação de lucros e dividendos, comparando os métodos de integração do Chile e do Brasil. A dissertação foi publicada em 2025, poucos meses antes de a Lei 15.270/2025 transformar boa parte daquele debate em direito positivo vigente, o que ainda estou terminando de digerir.
@@ -32,7 +33,7 @@ O que me interessa é o efeito de correção mútua entre elas. O advogado que s
 
 Por trás de tudo corre uma pergunta que me acompanha desde o mestrado, que agora estrutura a tese de doutorado e que vai aparecer aqui, sob vários ângulos, nos próximos anos:
 
-> Quando o sistema tributa a forma do rendimento em vez da situação real de quem o recebe, ele ainda está medindo capacidade contributiva — ou apenas preservando, sob aparência de neutralidade, as barreiras que diz combater?
+> Quando o sistema tributa a forma do rendimento em vez da situação real de quem o recebe, ele ainda está medindo capacidade contributiva, ou apenas preservando, sob aparência de neutralidade, as barreiras que diz combater?
 
 ## O que você vai encontrar
 
@@ -54,3 +55,5 @@ Também não espere periodicidade heroica. A rotina é a que descrevi, e haverá
 ***
 
 No próximo post, começo pelo começo. Pretendo retomar a tese que defendi no mestrado, a de que a tributação da pessoa jurídica só se justifica como meio de alcançar as pessoas físicas, e mostrar por que a Lei 15.270/2025 tornou essa discussão mais urgente do que nunca.
+
+<p class="pt-irmas"><span class="placa">Do mesmo assunto</span> <a href="{{ '/diario/radar-de-leituras-da-tese/' | relative_url }}">Radar de leituras da tese</a> <a href="{{ '/diario/catorze-colunas-migalhas/' | relative_url }}">Catorze colunas no Migalhas</a></p>

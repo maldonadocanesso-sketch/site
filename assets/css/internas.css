@@ -1,0 +1,191 @@
+/* Páginas internas: /sobre/, /comece/, /contadores/, /publicacoes/, /diario/, /doutorado/, /pratica/ e /ideias/.
+   Entra pelo front matter "estilos: [internas]", depois do main.css, e fica fora das camadas: por isso vence o que
+   o layout "pagina" traz (.prose) sem precisar de seletor pesado. Classes novas com o prefixo "in-".
+   Usa só as variáveis do main.css. Documentação do desenho em design/sistema.md. */
+
+/* ── O layout "pagina" põe tudo dentro de .prose, com coluna de 68 caracteres. Aqui a página toma a largura inteira
+      e devolve a coluna só ao texto corrido. ── */
+.prose { padding-bottom: 0; }
+.prose > .in { max-width: none; display: grid; gap: 0; padding-bottom: clamp(64px, 9vw, 130px); }
+.prose > .in:has(> .in-fecho:last-child), .prose > .in:has(> .in-banda:last-child) { padding-bottom: 0; }
+.in p, .in h2, .in h3, .in ul, .in ol, .in li, .in dl, .in figure { margin: 0; padding: 0; }
+.in ul, .in ol { list-style: none; }
+.in p { max-width: var(--coluna); }
+.in a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.in-texto { display: grid; gap: 1.05em; align-content: start; }
+.in-texto a, .in-nota a, .in-ficha a { color: var(--brasa-funda); transition: color .25s; }
+.in-texto a:hover, .in-nota a:hover, .in-ficha a:hover { color: var(--tinta); }
+.in-nota { font: 400 1rem/1.55 var(--texto); color: var(--tinta-2); max-width: 46em; }
+.in .seta { justify-self: start; }
+/* o .prose pinta e sublinha todo link de lista; nas linhas de índice e nas listas de título, não */
+.in .row, .in .pub-list a, .in .pub-book h3 a, .in-perfis a { color: inherit; text-decoration: none; }
+.in .row:hover h3, .in .pub-list a:hover, .in .pub-book h3 a:hover, .in-perfis a:hover { color: var(--brasa-funda); }
+.in .botao { text-decoration: none; }
+.in .botao.cheio { color: var(--osso); }
+.in a.seta { color: var(--brasa-funda); text-decoration: none; }
+
+/* ── Seção: o título fica na coluna da esquerda e acompanha a leitura; o conteúdo ocupa o resto ── */
+.in-sec { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 28px clamp(32px, 5vw, 96px); padding-block: clamp(40px, 5.2vw, 84px); border-top: 1px solid var(--tinta); scroll-margin-top: calc(var(--topo) + 24px); }
+.in-sec:first-child, .in-aqui + .in-sec { border-top: 0; padding-top: 0; }
+.in-sec__cab { display: grid; gap: 16px; align-content: start; align-self: start; position: sticky; top: calc(var(--topo) + 36px); }
+.in-sec__cab h2 { font-size: clamp(2.2rem, 3.7vw, 3.7rem); line-height: .98; }
+.in-sec__cab h2 em { color: var(--brasa-funda); }
+.in-sec__cab p { font-size: 1.0625rem; line-height: 1.5; color: var(--tinta-2); max-width: 24em; text-wrap: pretty; }
+.in-sec__cab .capitulo b { font-size: clamp(30px, 2.6vw, 42px); }
+.in-sec__corpo { display: grid; gap: clamp(24px, 2.6vw, 38px); align-content: start; min-width: 0; }
+.in-sec--cheia { grid-template-columns: 1fr; }
+.in-sec--cheia .in-sec__cab { position: static; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 16px clamp(32px, 5vw, 96px); align-items: end; }
+.in-sec--cheia .in-sec__cab > :first-child { grid-column: 1 / -1; }
+.in-sec--cheia .in-sec__cab p { max-width: 34em; }
+
+/* faixa de fundo mais escuro, de borda a borda, sem sair do .prose */
+.in-banda { background: var(--osso-2); box-shadow: 0 0 0 100vmax var(--osso-2); clip-path: inset(0 -100vmax); border-top: 0; }
+.in-banda + .in-sec { border-top: 0; }
+
+/* ── "Nesta página" e o filtro do diário ── */
+.in-aqui { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(18px, 2.6vw, 38px); padding-bottom: clamp(20px, 2.6vw, 34px); margin-bottom: clamp(28px, 4vw, 56px); border-bottom: 1px solid var(--tinta); }
+.in-aqui > span, .in-filtro__diz { font: 600 .875rem/1 var(--rotulo); letter-spacing: .2em; text-transform: uppercase; color: var(--tinta-3); }
+.in-aqui a { display: inline-flex; align-items: center; min-height: 46px; font: 600 1rem/1 var(--rotulo); letter-spacing: .18em; text-transform: uppercase; color: var(--tinta-2); text-decoration: none; }
+.in-aqui a:hover { color: var(--brasa-funda); }
+.temario.in-filtro { align-items: center; padding-bottom: clamp(18px, 2.4vw, 30px); margin-bottom: clamp(28px, 4vw, 56px); border-bottom: 1px solid var(--tinta); }
+.temario.in-filtro a { min-height: 48px; padding: 0 2px; }
+.temario.in-filtro b { font: 600 .875rem/1 var(--rotulo); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+
+/* ── Linhas do índice dentro do .prose ── */
+.in .rows { border-top: 1px solid var(--tinta); }
+.in .row h3 { font-size: clamp(1.6rem, 2.5vw, 2.5rem); line-height: 1.03; margin: 0; }
+.in .row .row-main { display: grid; gap: 10px; }
+.in .row-sum { display: block; }
+.in .maco h2 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); line-height: 1; }
+.in .maco h2 { position: sticky; top: calc(var(--topo) + 36px); align-self: start; }
+
+/* índice de uma frente: à esquerda, o número de entradas e para quem é; à direita, as linhas */
+.in-indice { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 28px clamp(32px, 5vw, 96px); align-items: start; }
+.in-indice__lado { display: grid; gap: 18px; position: sticky; top: calc(var(--topo) + 36px); }
+.in-indice__lado p { font-size: 1.0625rem; line-height: 1.52; color: var(--tinta-2); max-width: 24em; text-wrap: pretty; }
+.in-numero { display: flex; align-items: baseline; gap: 14px; font: 600 .875rem/1.2 var(--rotulo); letter-spacing: .2em; text-transform: uppercase; color: var(--tinta-2); }
+.in-numero b { font: italic 400 clamp(4.6rem, 8.4vw, 8.5rem)/.8 var(--serifa); letter-spacing: -.03em; color: var(--brasa-funda); font-variant-numeric: lining-nums; }
+.in .vazio { border-top: 1px solid var(--tinta); }
+
+/* ── /sobre/: o retrato e a ficha ── */
+.in-perfil { align-items: start; }
+.in-retrato { display: grid; gap: 10px; max-width: 420px; position: sticky; top: calc(var(--topo) + 36px); }
+.in-retrato__quadro { position: relative; display: grid; align-items: end; justify-items: center; aspect-ratio: 4 / 5; padding: 9% 12% 0; background: var(--argila); color: var(--verniz); overflow: hidden; }
+.in-retrato__quadro::after { content: ""; position: absolute; inset: 0; background: var(--grao-escuro); mix-blend-mode: multiply; opacity: .5; pointer-events: none; }
+.in-retrato__quadro .figura { width: auto; height: 100%; max-width: 100%; -webkit-mask-position: center bottom; mask-position: center bottom; }
+.in-retrato__quadro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.in-retrato .meandro { --h: 10px; color: var(--verniz); }
+.in-retrato figcaption { font: 600 .8125rem/1.35 var(--rotulo); letter-spacing: .18em; text-transform: uppercase; color: var(--tinta-2); }
+.in-abre { font: 400 clamp(1.7rem, 2.6vw, 2.7rem)/1.12 var(--serifa); letter-spacing: -.008em; max-width: 24em !important; text-wrap: pretty; }
+.in-abre em { color: var(--brasa-funda); }
+
+.in-ficha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); }
+.in-ficha > div { display: grid; gap: 8px; align-content: start; padding: 18px 0 20px; border-top: 1px solid var(--tinta); }
+.in-ficha dt { font: 600 .9375rem/1.25 var(--rotulo); letter-spacing: .2em; text-transform: uppercase; color: var(--brasa-funda); }
+.in-ficha dd { font: 400 clamp(1.4rem, 1.9vw, 1.8rem)/1.08 var(--serifa); }
+.in-ficha dd small { display: block; margin-top: 8px; font: 400 1rem/1.5 var(--texto); color: var(--tinta-2); }
+
+.in .cred-grid { margin: 0; }
+.in .cred p { max-width: none; }
+
+/* blocos em duas colunas: áreas, método, divisão de trabalho */
+.in-pares { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); }
+.in-pares > li, .in-pares > div { display: grid; gap: 10px; align-content: start; padding: 20px 0 24px; border-top: 1px solid var(--fio-escuro); }
+.in-pares > :nth-child(-n+2) { border-top-color: var(--tinta); }
+.in-pares h3 { font-size: clamp(1.5rem, 2vw, 1.9rem); line-height: 1.05; }
+.in-pares p { font-size: 1.0625rem; line-height: 1.52; color: var(--tinta-2); text-wrap: pretty; }
+.in-pares .rotulo { color: var(--brasa-funda); }
+.in-pares--num { counter-reset: par; }
+.in-pares--num > li { counter-increment: par; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 6px 10px; }
+.in-pares--num > li::before { content: counter(par, upper-roman); grid-row: 1 / span 2; font: italic 400 1.5rem/1.2 var(--serifa); color: var(--brasa-funda); }
+.in-pares--num > li > * { grid-column: 2; }
+
+/* quem faz o quê, lado a lado (contadores) */
+.in-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 56px); }
+.in-duo > div { display: grid; gap: 16px; align-content: start; padding: clamp(22px, 2.6vw, 36px); background: var(--osso-3); border: 1px solid var(--tinta); }
+.in-duo > div + div { background: var(--engobe); }
+.in-duo h3 { font-size: clamp(1.8rem, 2.6vw, 2.5rem); line-height: 1; }
+.in-duo ul { display: grid; gap: 0; }
+.in-duo li { padding: 12px 0; border-top: 1px solid var(--fio-escuro); font-size: 1.0625rem; line-height: 1.45; }
+.in-duo li:first-child { border-top-color: var(--tinta); }
+
+/* perfis e registro */
+.in-perfis { border-top: 1px solid var(--tinta); }
+.in-perfis li { display: grid; grid-template-columns: minmax(7em, 1fr) minmax(0, 3fr); gap: 4px 24px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--fio-escuro); }
+.in-perfis span { font: 600 .9375rem/1.3 var(--rotulo); letter-spacing: .18em; text-transform: uppercase; color: var(--tinta-2); }
+.in-perfis a, .in-perfis b { font: 400 clamp(1.3rem, 1.8vw, 1.65rem)/1.1 var(--serifa); text-decoration: none; overflow-wrap: anywhere; }
+
+/* publicações */
+.in .pub-book { padding: 0; border: 0; align-items: start; }
+.in .pub-book.so-texto + .pub-book.so-texto { padding-top: clamp(22px, 3vw, 40px); margin-top: clamp(22px, 3vw, 40px); border-top: 1px solid var(--fio-escuro); }
+.in .pub-list li { padding: 14px 0; }
+.in .pub-book h3 { font-size: clamp(1.6rem, 2.5vw, 2.5rem); line-height: 1.04; }
+.in .pub-book-cover { width: 150px; }
+.in .pub-abstract { max-width: 42em; }
+.in .pub-list a { display: inline-block; padding: 4px 0; }
+.in-colunas { columns: 2; column-gap: clamp(24px, 4vw, 56px); border-top: 1px solid var(--tinta); }
+.in-colunas li { break-inside: avoid; }
+.in-conta-pub { display: flex; flex-wrap: wrap; gap: 14px clamp(28px, 4vw, 64px); }
+.in-conta-pub .in-numero b { font-size: clamp(3.4rem, 5.4vw, 5.6rem); }
+
+/* portas de /comece/ */
+.in .portas { gap: 36px clamp(24px, 3.4vw, 60px); }
+.in .porta h3 { font-size: clamp(1.9rem, 2.7vw, 2.8rem); line-height: 1; }
+.in .porta p { max-width: 30em; }
+.in .porta .in-mais { font: 600 .9375rem/1.3 var(--rotulo); letter-spacing: .16em; text-transform: uppercase; color: var(--brasa-funda); text-decoration: none; border-bottom: 1px solid currentColor; padding: 8px 0 3px; }
+.in .porta .in-mais:hover { color: var(--tinta); }
+.in .porta { grid-template-rows: auto 1fr auto auto; }
+
+/* ── Fecho: o contato em engobe, com a figura do mensageiro, encostado no rodapé ── */
+.in-fecho { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px clamp(32px, 6vw, 110px); align-items: center; margin-top: clamp(8px, 2vw, 24px); padding-block: clamp(44px, 6vw, 92px); background: var(--engobe); color: var(--verniz); box-shadow: 0 0 0 100vmax var(--engobe); clip-path: inset(0 -100vmax); scroll-margin-top: calc(var(--topo) + 24px); --fundo: var(--engobe); --frente: var(--verniz); --frente-2: var(--terra); --frente-3: var(--terra); --acento: var(--argila-funda); }
+.in-fecho__texto { display: grid; gap: clamp(16px, 2vw, 26px); justify-items: start; }
+.in-fecho h2 { font-size: clamp(2.6rem, 5.6vw, 5.6rem); line-height: .92; letter-spacing: -.018em; }
+.in-fecho h2 em { color: var(--argila-funda); }
+.in-fecho p { font-size: clamp(1.125rem, 1.4vw, 1.25rem); line-height: 1.52; color: var(--terra); max-width: 34em; text-wrap: pretty; }
+.in-fecho .in-nota { font-size: 1rem; color: var(--terra); }
+.in-fecho .in-nota a { color: var(--argila-funda); }
+.in-fecho .in-nota a:hover { color: var(--verniz); }
+.in-fecho__figura { width: clamp(200px, 24vw, 400px); color: var(--verniz); }
+.in-fecho .botao.cheio { background: var(--verniz); border-color: var(--verniz); color: var(--engobe); }
+.in-fecho .botao.cheio:hover { background: var(--argila-funda); border-color: var(--argila-funda); }
+
+/* só para as capturas de página inteira (design/capturas-base/captura.mjs põe .sem-topo no html) */
+.sem-topo .in-sec__cab, .sem-topo .in-indice__lado, .sem-topo .in-retrato, .sem-topo .in .maco h2 { position: static; }
+
+@media (max-width: 1000px) {
+  .in-sec, .in-indice { grid-template-columns: 1fr; }
+  .in-sec__cab, .in-indice__lado, .in-retrato, .in .maco h2 { position: static; }
+  .in-sec--cheia .in-sec__cab { grid-template-columns: 1fr; }
+  .in-perfil .in-retrato { max-width: none; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); align-items: end; gap: 16px; }
+  .in-perfil .in-retrato .meandro { display: none; }
+  .in-indice__lado { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 24px; }
+  .in-indice__lado .in-numero { flex-direction: column; gap: 6px; }
+  .in-indice__lado .in-numero b { font-size: clamp(3.6rem, 16vw, 5rem); }
+}
+@media (max-width: 760px) {
+  .in-ficha, .in-pares, .in-duo, .in .portas { grid-template-columns: 1fr; }
+  .in-pares > :nth-child(2) { border-top-color: var(--fio-escuro); }
+  .in-colunas { columns: 1; }
+  .in-perfis li { grid-template-columns: 1fr; }
+  .in-perfis a, .in-perfis b { padding: 4px 0; }
+  .in-fecho { grid-template-columns: 1fr; }
+  .in-fecho__figura { width: min(56%, 230px); order: -1; }
+  .in-fecho .botao { width: 100%; min-height: 52px; }
+  .in .pub-book-cover { width: 124px; }
+  .in-aqui a { min-height: 48px; }
+  .in-aqui > span { flex-basis: 100%; padding-bottom: 6px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .in-pares > *, .in-ficha > div, .in-duo > div, .in-perfis li { animation: surge linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
+}
+@media print {
+  .in-retrato, .in-fecho__figura, .in-aqui { display: none !important; }
+  .in-sec, .in-indice { grid-template-columns: 1fr; }
+  .in-sec__cab, .in-indice__lado { position: static; }
+  .in-fecho, .in-banda { background: none; box-shadow: none; clip-path: none; }
+  .in-pares > *, .in-ficha > div, .in-duo > div, .in-perfis li { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+.in .porta > .botao { grid-row: 4; align-self: end; }

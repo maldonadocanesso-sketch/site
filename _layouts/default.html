@@ -3,7 +3,14 @@ O esqueleto de todas as páginas. O <head> é montado aqui, sem a etiqueta do je
 Open Graph e um twitter:card só. Front matter que o layout lê:
   title, seo_title (troca o <title>), description, image, nav (aba aberta), body_class, sitemap: false (tira da busca),
   css: home (carrega assets/css/home.css), js: home (carrega o movimento da página inicial),
-  estilos: [nome, ...] (carrega assets/css/<nome>.css de cada um, depois do main.css).
+  estilos: [nome, ...] (carrega assets/css/<nome>.css de cada um, depois do main.css),
+  revisado_em (data da última conferência: vira article:modified_time e o dateModified dos dados estruturados),
+  noindex: true (tira da busca sem tirar do site).
+Cache: o GitHub Pages serve tudo com Cache-Control: max-age=600 (conferido em 31/12/2026), página e arquivo. O ?v= de
+cada montagem só garante que CSS e JS novos cheguem junto com o HTML novo; o que não leva ?v= (fontes, imagens,
+anfora.css, a biblioteca da página inicial) é revalidado sozinho depois de dez minutos. Não trocar por nome com hash.
+Especulação: prefetch em todo link interno; pré-renderização só em página de leitura. Calculadora, página inicial
+(que marca a abertura como vista na sessão), /comece/ e /videos/ nunca são pré-renderizadas.
 {%- endcomment -%}
 {%- assign eh_home = false -%}
 {%- if page.body_class contains 'is-home' -%}{%- assign eh_home = true -%}{%- endif -%}
@@ -42,6 +49,9 @@ Open Graph e um twitter:card só. Front matter que o layout lê:
   <meta property="og:image:height" content="630">
   {%- if page.layout == 'post' %}
   <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+  {%- if page.revisado_em %}
+  <meta property="article:modified_time" content="{{ page.revisado_em | date: '%Y-%m-%dT00:00:00-03:00' }}">
+  {%- endif %}
   <meta property="article:author" content="{{ '/sobre/' | absolute_url }}">
   {%- endif %}
   <meta name="twitter:card" content="summary_large_image">
@@ -67,12 +77,15 @@ Open Graph e um twitter:card só. Front matter que o layout lê:
   {%- for e in page.estilos %}
   <link rel="stylesheet" href="{{ '/assets/css/' | append: e | append: '.css' | relative_url }}?v={{ v }}">
   {%- endfor %}
-  <link rel="alternate" type="application/rss+xml" title="Diário Tributário, de Rafael Maldonado Canesso" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="alternate" type="application/atom+xml" title="Diário Tributário, de Rafael Maldonado Canesso" href="{{ '/feed.xml' | relative_url }}">
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/img/favicon.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
   <script type="speculationrules">
-  { "prefetch": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": "/assets/*" } }, { "not": { "href_matches": "/*.xml" } }] }, "eagerness": "moderate" }] }
+  {
+    "prefetch": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": "/assets/*" } }, { "not": { "href_matches": "/*.xml" } }, { "not": { "href_matches": "/*.txt" } }, { "not": { "selector_matches": "[download], [data-sem-previa]" } }] }, "eagerness": "moderate" }],
+    "prerender": [{ "where": { "and": [{ "href_matches": ["/diario/*", "/guias/*", "/atuacao/*", "/reforma-tributaria/*", "/contadores/", "/sobre/", "/publicacoes/", "/doutorado/", "/pratica/", "/ideias/"] }, { "not": { "selector_matches": "[download], [target=_blank], [data-sem-previa]" } }] }, "eagerness": "moderate" }]
+  }
   </script>
 </head>
 <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
@@ -101,6 +114,7 @@ Open Graph e um twitter:card só. Front matter que o layout lê:
   {% include rodape.html %}
 
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ v }}" defer></script>
+  {% include medicao.html %}
   {%- if page.js == 'home' %}
   <script src="{{ '/ferramentas/selic/taxas.js' | relative_url }}?v={{ v }}" defer></script>
   <script src="{{ '/ferramentas/selic/conta.js' | relative_url }}?v={{ v }}" defer></script>

@@ -1,0 +1,12 @@
+{%- comment -%}
+Contagem de visitas pelo GoatCounter, sem cookie. Só sai quando o _config.yml tem medicao.ligada: true e o código da
+conta em medicao.goatcounter. O contador é um arquivo do próprio site (assets/js/medicao.js): nada de terceiro entra
+na carga da página, e o único pedido a outro servidor é a contagem, feita depois que a página aparece.
+O caminho contado é o endereço fixo da página (page.url), escrito aqui na montagem: o que vem depois de ? ou de #,
+onde as calculadoras guardam os números digitados, nunca é lido nem enviado.
+O clique em qualquer botão de contato (a[data-contato]) vira o evento "contato-whatsapp<endereço>" ou "contato-email<endereço>".
+A frase que conta isso ao visitante está em _includes/privacidade-medicao.html.
+{%- endcomment -%}
+{%- if site.medicao.ligada and site.medicao.goatcounter and site.medicao.goatcounter != "" %}
+  <script src="{{ '/assets/js/medicao.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-conta="{{ site.medicao.goatcounter | escape }}" data-caminho="{{ page.url | replace: 'index.html', '' | escape }}" data-titulo="{{ page.title | default: site.title | escape }}" defer></script>
+{%- endif %}

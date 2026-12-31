@@ -1,0 +1,12 @@
+{%- comment -%}
+A frase de privacidade que acompanha a medição. Com a medição desligada sai a frase de hoje (nenhuma contagem);
+ligada, sai a que descreve o GoatCounter. Uso: {% include privacidade-medicao.html %} dentro de um parágrafo ou sozinha
+(com etiqueta="p" ela já vem em <p class="nota">). O que a frase afirma foi lido em goatcounter.com/help/privacy em 31/12/2026.
+{%- endcomment -%}
+{%- if include.etiqueta == "p" %}<p class="nota">{% endif -%}
+{%- if site.medicao.ligada and site.medicao.goatcounter and site.medicao.goatcounter != "" -%}
+Este site conta as visitas com o GoatCounter, sem cookie e sem guardar o seu endereço IP. A contagem registra a página aberta, o site de onde você veio, o navegador, a largura da tela, o país e o clique no botão de contato. O que você digita nas calculadoras continua só no seu aparelho.
+{%- else -%}
+Este site não usa cookie nem contador de visitas. O que você digita nas calculadoras continua só no seu aparelho.
+{%- endif -%}
+{%- if include.etiqueta == "p" %}</p>{% endif -%}

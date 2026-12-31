@@ -9,6 +9,8 @@
     pula      quantos deixar de fora no começo da grade (padrão 0)
     cabeca    "nao" tira o cabeçalho (capítulo, título e frase) e o link do catálogo
     capitulo  o algarismo do capítulo na página, por exemplo "V" (opcional)
+    arte      no cartaz, a escultura que acompanha o cabeçalho: chave de _data/arte.yml com recorte em
+              assets/img/forja/<chave>.avif e .webp (919 x 1024). Hoje só "mascara" tem esse recorte. Opcional
     id        o id da seção (padrão "videos")
 {%- endcomment -%}
 {%- if painel_css != true -%}
@@ -28,10 +30,20 @@
 {%- if pn_cabem < pn_ao_lado -%}{%- assign pn_ao_lado = pn_cabem -%}{%- endif -%}
 <section class="pn pn-cartaz" id="{{ pn_id }}" aria-labelledby="{{ pn_id }}-t">
   {%- if include.cabeca != "nao" %}
-  <header class="pn-cabeca">
+  {%- assign pn_obra = site.data.arte.obras[include.arte] -%}
+  <header class="pn-cabeca{% if pn_obra %} pn-cabeca--arte{% endif %}">
     <p class="pn-capitulo">{% if include.capitulo %}<b>{{ include.capitulo }}</b>{% endif %}<span>Em cartaz</span></p>
     <h2 id="{{ pn_id }}-t">Os últimos vídeos <em>do canal</em></h2>
     <p class="pn-texto">O título é de vídeo, feito para você parar e ouvir. A explicação com o artigo da lei eu deixo no texto e na calculadora ligados a cada um.</p>
+    {%- if pn_obra %}
+    <figure class="pn-arte">
+      <picture>
+        <source type="image/avif" srcset="{{ '/assets/img/forja/' | append: include.arte | append: '.avif' | relative_url }}">
+        <img src="{{ '/assets/img/forja/' | append: include.arte | append: '.webp' | relative_url }}" width="919" height="1024" alt="{{ pn_obra.alt | escape }}" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>{{ pn_obra.nome }}. {{ pn_obra.nota }}</figcaption>
+    </figure>
+    {%- endif %}
   </header>
   {%- else %}
   <h2 class="pn-so-leitor" id="{{ pn_id }}-t">Os últimos vídeos do canal</h2>
@@ -40,7 +52,7 @@
     {%- assign pn_v = pn_longos.first -%}
     {%- if pn_v %}
     <li class="pn-sessao pn-sessao--larga">
-      {% include yt-fachada.html v=pn_v porte="grande" %}
+      {% include yt-fachada.html v=pn_v porte="grande" adia="sim" larga=46 %}
     </li>
     {%- endif -%}
     {%- for pn_v in pn_lista -%}
@@ -73,6 +85,7 @@
 </ul>
 {%- endif -%}
 {%- if painel_js != true %}
-<script src="{{ '/assets/js/yt.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- comment -%} O yt.js (a sala do reprodutor) só baixa quando o primeiro cartão chega perto da tela. Sem ele o cartão é um link comum. {%- endcomment %}
+<script>(function(d,w){var f=function(){if(w.__pnPede)return;w.__pnPede=1;var s=d.createElement('script');s.src='{{ '/assets/js/yt.js' | relative_url }}?v={{ site.time | date: '%s' }}';d.head.appendChild(s)},a=d.querySelector('a[data-yt]');if(!a||!('IntersectionObserver' in w))return f();var o=new IntersectionObserver(function(e){for(var i=0;i<e.length;i++)if(e[i].isIntersecting){o.disconnect();f();break}},{rootMargin:'1000px 0px'});o.observe(a)})(document,window)</script>
 {%- assign painel_js = true -%}
 {%- endif -%}

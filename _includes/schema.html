@@ -1,12 +1,59 @@
 {%- comment -%}
-Dados estruturados, em um bloco só por página (relatório 15 da pesquisa):
-  WebSite e Person em todas as páginas, com os mesmos @id; a versão longa do Person e o ProfilePage em /sobre/;
-  WebPage na página inicial; BlogPosting e trilha nos posts; trilha nas ferramentas (front matter ferramenta: "Nome")
-  e nas outras páginas internas. Sem LegalService e sem FAQPage, de propósito.
+Dados estruturados, em um bloco só por página, com os mesmos @id no site inteiro:
+  .../#site (WebSite) e .../sobre/#rafael (Person) saem em todas as páginas. O Person longo (credenciais) só em /sobre/.
+
+O tipo da página vem, nesta ordem, de:
+  página inicial            WebPage
+  /sobre/                   ProfilePage, com o Person como mainEntity
+  layout: post              BlogPosting, com autor por @id
+  ferramenta: "Nome"        WebApplication (a calculadora). Opcionais: recursos: ["...", "..."] (featureList) e
+                            base_legal_url: "https://..." (isBasedOn). Sem nota nem avaliação: o Google só mostra o
+                            resultado rico de aplicativo com nota verdadeira, e este site não inventa nota.
+                            A página da calculadora não escreve outro bloco WebApplication por conta própria.
+  schema: artigo            Article (guias e pilares; vale sozinho para a coleção guias)
+  schema: servico           WebPage e Service (página de atuação; vale sozinho para a coleção atuacao)
+  schema: colecao           CollectionPage (índices; vale sozinho para /diario/, /doutorado/, /pratica/, /ideias/,
+                            /ferramentas/, /videos/, /publicacoes/, /guias/ e /atuacao/)
+  as demais com nav e title WebPage simples
+Toda página interna leva a trilha (BreadcrumbList). O degrau do meio sai sozinho para post, ferramenta, guias e atuacao;
+nas outras, o front matter pode dar trilha_pai: "Nome" e trilha_pai_url: "/endereco/". trilha_nome troca o último nome.
+
+Campos de data que o bloco lê: date (publicação), revisado_em (última conferência de verdade; vira dateModified).
+Sem LegalService, sem FAQPage, sem nota ou avaliação, sem image no Person enquanto não houver foto real, sem endereço.
+O Liquid daqui fica no que a prévia sem Ruby entende (design/ferramentas/previa.py): if, for, assign e filtros simples.
 {%- endcomment -%}
 {%- assign sc_raiz = '/' | absolute_url -%}
 {%- assign sc_sobre = '/sobre/' | absolute_url -%}
 {%- assign sc_url = page.url | replace: "index.html", "" | absolute_url -%}
+{%- assign sc_desc = page.description | default: page.resumo | default: site.description -%}
+{%- assign sc_cartao = page.image | default: '/assets/img/og-padrao.jpg' | absolute_url -%}
+{%- assign sc_chave = "|" | append: page.url | append: "|" -%}
+{%- assign sc_indices = "|/diario/|/doutorado/|/pratica/|/ideias/|/ferramentas/|/videos/|/publicacoes/|/guias/|/atuacao/|" -%}
+{%- assign sc_tipo = page.schema | default: "" -%}
+{%- if page.url == '/' -%}{%- assign sc_tipo = "inicio" -%}
+{%- elsif page.url == '/sobre/' -%}{%- assign sc_tipo = "perfil" -%}
+{%- elsif page.layout == 'post' -%}{%- assign sc_tipo = "post" -%}
+{%- elsif page.ferramenta -%}{%- assign sc_tipo = "ferramenta" -%}
+{%- elsif sc_tipo == "" -%}
+  {%- if page.collection == 'guias' -%}{%- assign sc_tipo = "artigo" -%}
+  {%- elsif page.collection == 'atuacao' -%}{%- assign sc_tipo = "servico" -%}
+  {%- elsif sc_indices contains sc_chave -%}{%- assign sc_tipo = "colecao" -%}
+  {%- elsif page.nav and page.title -%}{%- assign sc_tipo = "pagina" -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign sc_pai = page.trilha_pai | default: "" -%}
+{%- assign sc_pai_url = page.trilha_pai_url | default: "" -%}
+{%- if sc_pai == "" -%}
+  {%- if sc_tipo == "ferramenta" -%}{%- assign sc_pai = "Ferramentas" -%}{%- assign sc_pai_url = "/ferramentas/" -%}
+  {%- elsif page.collection == 'guias' -%}{%- assign sc_pai = "Guias" -%}{%- assign sc_pai_url = "/guias/" -%}
+  {%- elsif page.collection == 'atuacao' -%}{%- assign sc_pai = "Atuação" -%}{%- assign sc_pai_url = "/atuacao/" -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign sc_nome = page.trilha_nome | default: page.ferramenta | default: page.title -%}
+{%- assign sc_publicado = "" -%}
+{%- if page.date -%}{%- assign sc_publicado = page.date | date: "%Y-%m-%dT%H:%M:%S-03:00" -%}{%- endif -%}
+{%- assign sc_revisto = sc_publicado -%}
+{%- if page.revisado_em -%}{%- assign sc_revisto = page.revisado_em | date: "%Y-%m-%dT%H:%M:%S-03:00" -%}{%- endif -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,90 +82,209 @@ Dados estruturados, em um bloco só por página (relatório 15 da pesquisa):
         { "@type": "CollegeOrUniversity", "name": "Pontifícia Universidade Católica de São Paulo (PUC-SP)" },
         { "@type": "EducationalOrganization", "name": "Instituto Brasileiro de Direito Tributário (IBDT)" }
       ],
-      {%- if page.nav == 'sobre' %}
+      {%- if sc_tipo == "perfil" %}
       "hasCredential": [
         { "@type": "EducationalOccupationalCredential", "name": "Mestrado em Direito Tributário Internacional e Comparado", "credentialCategory": "degree", "educationalLevel": "Mestrado", "recognizedBy": { "@type": "EducationalOrganization", "name": "Instituto Brasileiro de Direito Tributário (IBDT)" } },
         { "@type": "EducationalOccupationalCredential", "name": "Inscrição na Ordem dos Advogados do Brasil, Seção de São Paulo, nº 462.853", "credentialCategory": "license", "recognizedBy": { "@type": "Organization", "name": "Ordem dos Advogados do Brasil, Seção de São Paulo" } }
       ],
       "knowsLanguage": "pt-BR",
       {%- endif %}
-      "knowsAbout": ["Direito tributário", "Reforma tributária do consumo", "Tributação da renda e dos dividendos", "Contencioso tributário", "Direito empresarial"],
+      "knowsAbout": ["Direito tributário", "Reforma tributária do consumo", "Tributação da renda e dos dividendos", "Contencioso tributário", "Execução fiscal", "Direito empresarial"],
       "sameAs": [
-        "{{ site.youtube_channel }}",
-        "{{ site.migalhas_author }}",
-        "https://www.linkedin.com/in/rafael-maldonado-canesso-8198a0201/",
-        "https://www.instagram.com/canesso.tributario/",
-        "https://www.tiktok.com/@canesso.tributario",
-        "https://revistas.apet.org.br/index.php/rdta/article/view/825"
+        {%- for sc_perfil in site.perfis %}
+        "{{ sc_perfil }}"{% if forloop.last %}{% else %},{% endif %}
+        {%- endfor %}
       ]
     }
-    {%- if page.url == '/' %},
+    {%- if sc_tipo == "inicio" %},
     {
       "@type": "WebPage",
       "@id": "{{ sc_raiz }}#pagina",
       "url": "{{ sc_raiz }}",
       "name": {{ page.title | jsonify }},
+      "description": {{ sc_desc | jsonify }},
       "inLanguage": "pt-BR",
       "isPartOf": { "@id": "{{ sc_raiz }}#site" },
       "about": { "@id": "{{ sc_sobre }}#rafael" },
-      "primaryImageOfPage": { "@type": "ImageObject", "url": "{{ page.image | default: '/assets/img/og-padrao.jpg' | absolute_url }}", "width": 1200, "height": 630 }
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "{{ sc_cartao }}", "width": 1200, "height": 630 }
     }
-    {%- elsif page.nav == 'sobre' %},
+    {%- elsif sc_tipo == "perfil" %},
     {
       "@type": "ProfilePage",
       "@id": "{{ sc_sobre }}#perfil",
       "url": "{{ sc_sobre }}",
-      "name": "Rafael Maldonado Canesso, advogado tributarista",
+      "name": {{ page.title | jsonify }},
+      "description": {{ sc_desc | jsonify }},
       "inLanguage": "pt-BR",
+      {%- if page.revisado_em %}
+      "dateModified": "{{ sc_revisto }}",
+      {%- endif %}
       "isPartOf": { "@id": "{{ sc_raiz }}#site" },
       "mainEntity": { "@id": "{{ sc_sobre }}#rafael" }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Início", "item": "{{ sc_raiz }}" },
-        { "@type": "ListItem", "position": 2, "name": "Sobre" }
-      ]
     }
-    {%- elsif page.layout == 'post' %},
+    {%- elsif sc_tipo == "post" %},
     {
       "@type": "BlogPosting",
       "@id": "{{ sc_url }}#artigo",
       "mainEntityOfPage": "{{ sc_url }}",
+      "url": "{{ sc_url }}",
       "headline": {{ page.title | jsonify }},
-      "description": {{ page.description | default: page.resumo | jsonify }},
+      "description": {{ sc_desc | jsonify }},
       "inLanguage": "pt-BR",
-      "image": "{{ page.image | default: '/assets/img/og-padrao.jpg' | absolute_url }}",
+      "image": "{{ sc_cartao }}",
       "datePublished": "{{ page.date | date_to_xmlschema }}",
-      "dateModified": "{{ page.revisado_em | default: page.date | date_to_xmlschema }}",
+      "dateModified": "{% if page.revisado_em %}{{ sc_revisto }}{% else %}{{ page.date | date_to_xmlschema }}{% endif %}",
+      {%- if page.categoria_label %}
+      "articleSection": {{ page.categoria_label | jsonify }},
+      {%- endif %}
       "author": { "@type": "Person", "@id": "{{ sc_sobre }}#rafael", "name": "Rafael Maldonado Canesso", "url": "{{ sc_sobre }}" },
       "publisher": { "@id": "{{ sc_sobre }}#rafael" },
       "isPartOf": { "@id": "{{ sc_raiz }}#site" }
+    }
+    {%- elsif sc_tipo == "ferramenta" %},
+    {
+      "@type": "WebApplication",
+      "@id": "{{ sc_url }}#app",
+      "url": "{{ sc_url }}",
+      "name": {{ page.ferramenta | jsonify }},
+      "description": {{ sc_desc | jsonify }},
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requer JavaScript",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+      {%- if page.recursos %}
+      "featureList": {{ page.recursos | jsonify }},
+      {%- endif %}
+      {%- if page.base_legal_url %}
+      "isBasedOn": {{ page.base_legal_url | jsonify }},
+      {%- endif %}
+      {%- if sc_publicado != "" %}
+      "datePublished": "{{ sc_publicado }}",
+      {%- endif %}
+      {%- if sc_revisto != "" %}
+      "dateModified": "{{ sc_revisto }}",
+      {%- endif %}
+      "image": "{{ sc_cartao }}",
+      "author": { "@type": "Person", "@id": "{{ sc_sobre }}#rafael", "name": "Rafael Maldonado Canesso", "url": "{{ sc_sobre }}" },
+      "publisher": { "@id": "{{ sc_sobre }}#rafael" },
+      "isPartOf": { "@id": "{{ sc_raiz }}#site" }
+    }
+    {%- elsif sc_tipo == "artigo" %},
+    {
+      "@type": "Article",
+      "@id": "{{ sc_url }}#artigo",
+      "mainEntityOfPage": "{{ sc_url }}",
+      "url": "{{ sc_url }}",
+      "headline": {{ page.title | jsonify }},
+      "description": {{ sc_desc | jsonify }},
+      "inLanguage": "pt-BR",
+      "image": "{{ sc_cartao }}",
+      {%- if sc_publicado != "" %}
+      "datePublished": "{{ sc_publicado }}",
+      {%- endif %}
+      {%- if sc_revisto != "" %}
+      "dateModified": "{{ sc_revisto }}",
+      {%- endif %}
+      "author": { "@type": "Person", "@id": "{{ sc_sobre }}#rafael", "name": "Rafael Maldonado Canesso", "url": "{{ sc_sobre }}" },
+      "publisher": { "@id": "{{ sc_sobre }}#rafael" },
+      "isPartOf": { "@id": "{{ sc_raiz }}#site" }
+    }
+    {%- elsif sc_tipo == "servico" %},
+    {
+      "@type": "WebPage",
+      "@id": "{{ sc_url }}#pagina",
+      "url": "{{ sc_url }}",
+      "name": {{ page.title | jsonify }},
+      "description": {{ sc_desc | jsonify }},
+      "inLanguage": "pt-BR",
+      {%- if sc_revisto != "" %}
+      "dateModified": "{{ sc_revisto }}",
+      {%- endif %}
+      "isPartOf": { "@id": "{{ sc_raiz }}#site" },
+      "author": { "@id": "{{ sc_sobre }}#rafael" },
+      "about": { "@id": "{{ sc_url }}#servico" }
     },
     {
+      "@type": "Service",
+      "@id": "{{ sc_url }}#servico",
+      "url": "{{ sc_url }}",
+      "name": {{ page.servico | default: sc_nome | jsonify }},
+      "serviceType": "Advocacia tributária",
+      "description": {{ sc_desc | jsonify }},
+      "provider": { "@id": "{{ sc_sobre }}#rafael" },
+      "areaServed": { "@type": "Country", "name": "Brasil" }
+    }
+    {%- elsif sc_tipo == "colecao" %},
+    {
+      "@type": "CollectionPage",
+      "@id": "{{ sc_url }}#colecao",
+      "url": "{{ sc_url }}",
+      "name": {{ page.title | jsonify }},
+      "description": {{ sc_desc | jsonify }},
+      "inLanguage": "pt-BR",
+      "isPartOf": { "@id": "{{ sc_raiz }}#site" },
+      "author": { "@id": "{{ sc_sobre }}#rafael" }
+      {%- if page.url == '/ferramentas/' %},
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {%- for sc_item in site.data.ferramentas %}
+          { "@type": "ListItem", "position": {{ forloop.index }}, "name": {{ sc_item.nome | jsonify }}, "url": "{{ sc_item.url | absolute_url }}" }{% if forloop.last %}{% else %},{% endif %}
+          {%- endfor %}
+        ]
+      }
+      {%- elsif page.url == '/diario/' or page.url == '/doutorado/' or page.url == '/pratica/' or page.url == '/ideias/' %}
+      {%- assign sc_posts = site.posts -%}
+      {%- if page.url != '/diario/' -%}{%- assign sc_posts = site.posts | where: "categoria", page.nav -%}{%- endif -%}
+      {%- if sc_posts.size > 0 %},
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {%- for sc_item in sc_posts %}
+          { "@type": "ListItem", "position": {{ forloop.index }}, "name": {{ sc_item.title | jsonify }}, "url": "{{ sc_item.url | absolute_url }}" }{% if forloop.last %}{% else %},{% endif %}
+          {%- endfor %}
+        ]
+      }
+      {%- endif %}
+      {%- endif %}
+    }
+    {%- elsif sc_tipo == "pagina" %},
+    {
+      "@type": "WebPage",
+      "@id": "{{ sc_url }}#pagina",
+      "url": "{{ sc_url }}",
+      "name": {{ page.title | jsonify }},
+      "description": {{ sc_desc | jsonify }},
+      "inLanguage": "pt-BR",
+      "isPartOf": { "@id": "{{ sc_raiz }}#site" },
+      "author": { "@id": "{{ sc_sobre }}#rafael" }
+    }
+    {%- endif %}
+    {%- if sc_tipo == "post" %},
+    {
       "@type": "BreadcrumbList",
+      "@id": "{{ sc_url }}#trilha",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Início", "item": "{{ sc_raiz }}" },
         { "@type": "ListItem", "position": 2, "name": "Diário", "item": "{{ '/diario/' | absolute_url }}" },
-        { "@type": "ListItem", "position": 3, "name": "{{ page.categoria_label | default: 'Diário' }}", "item": "{{ '/' | append: page.categoria | append: '/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": {{ page.categoria_label | default: "Diário" | jsonify }}, "item": "{{ '/' | append: page.categoria | append: '/' | absolute_url }}" },
         { "@type": "ListItem", "position": 4, "name": {{ page.title | jsonify }} }
       ]
     }
-    {%- elsif page.ferramenta %},
+    {%- elsif sc_tipo != "" and sc_tipo != "inicio" %},
     {
       "@type": "BreadcrumbList",
+      "@id": "{{ sc_url }}#trilha",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Início", "item": "{{ sc_raiz }}" },
-        { "@type": "ListItem", "position": 2, "name": "Ferramentas", "item": "{{ '/ferramentas/' | absolute_url }}" },
-        { "@type": "ListItem", "position": 3, "name": {{ page.ferramenta | jsonify }} }
-      ]
-    }
-    {%- elsif page.nav and page.title %},
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Início", "item": "{{ sc_raiz }}" },
-        { "@type": "ListItem", "position": 2, "name": {{ page.trilha_nome | default: page.title | jsonify }} }
+        {%- if sc_pai != "" and sc_pai_url != "" %}
+        { "@type": "ListItem", "position": 2, "name": {{ sc_pai | jsonify }}, "item": "{{ sc_pai_url | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": {{ sc_nome | jsonify }} }
+        {%- else %}
+        { "@type": "ListItem", "position": 2, "name": {{ sc_nome | jsonify }} }
+        {%- endif %}
       ]
     }
     {%- endif %}

@@ -119,7 +119,7 @@ function reparte(n) {
 
 function pinta(imgs, rep) {
   const cv = document.createElement('canvas'); cv.width = TW; cv.height = TH;
-  const c = cv.getContext('2d');
+  const c = cv.getContext('2d', { willReadFrequently: true }); // canvas em memória comum: sobe para a textura sem leitura de volta da placa
   const Y = t => (1 - t) * TH;
   const faixa = (t0, t1, cor, u0 = 0, u1 = 1) => { c.fillStyle = cor; c.fillRect(u0 * TW, Y(t1), (u1 - u0) * TW, Y(t0) - Y(t1)); };
   faixa(0, 1, VERNIZ);
@@ -212,32 +212,34 @@ function carrega(src) {
   return new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
 }
 
+/* A montagem é fatiada para não segurar a rolagem: cada passo devolve a vez ao navegador antes do seguinte. */
+const folga = () => new Promise(ok => { if (window.scheduler && scheduler.yield) scheduler.yield().then(ok); else setTimeout(ok, 0); });
+
 async function criaVaso(canvas, fontes, rep, perdeu) {
   const gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
   if (!gl) return null;
+  /* os shaders compilam na placa enquanto as figuras chegam; só depois de prontos se pergunta o resultado
+     (perguntar antes faria a página esperar parada pela compilação) */
+  const paralelo = gl.getExtension('KHR_parallel_shader_compile');
+  const compila = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const prog = gl.createProgram(), vs = compila(gl.VERTEX_SHADER, VS), fs = compila(gl.FRAGMENT_SHADER, FS);
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs);
+  gl.linkProgram(prog); gl.flush();
   const imgs = await Promise.all(fontes.map(carrega));
-  const compila = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
-  const prog = gl.createProgram();
-  gl.attachShader(prog, compila(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, compila(gl.FRAGMENT_SHADER, FS));
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-  gl.useProgram(prog);
+  await folga();
   const m = malha();
+  await folga();
+  const pintura = pinta(imgs, rep);
+  await folga();
+  if (paralelo) for (let i = 0; i < 240 && !gl.getProgramParameter(prog, paralelo.COMPLETION_STATUS_KHR); i++) await new Promise(ok => setTimeout(ok, 16));
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || gl.getShaderInfoLog(vs) || gl.getShaderInfoLog(fs));
+  gl.useProgram(prog);
   const liga = (nome, dados, n) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, dados, gl.STATIC_DRAW); const l = gl.getAttribLocation(prog, nome); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 0, 0); };
   liga('aPos', m.pos, 3); liga('aNor', m.nor, 3); liga('aUv', m.uv, 2);
   const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
-  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pinta(imgs, rep));
-  gl.generateMipmap(gl.TEXTURE_2D);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  const an = gl.getExtension('EXT_texture_filter_anisotropic');
-  if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
   const U = n => gl.getUniformLocation(prog, n);
   const uProj = U('uProj'), uGiro = U('uGiro'), uInclina = U('uInclina'), uBalanco = U('uBalanco');
+  const an = gl.getExtension('EXT_texture_filter_anisotropic');
   gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
 
   const est = { u: rep.centros[0], dx: 0, dy: 0, pedido: 0, perdido: false };
@@ -261,7 +263,20 @@ async function criaVaso(canvas, fontes, rep, perdeu) {
   }
   const pede = () => { if (!est.pedido) est.pedido = requestAnimationFrame(desenha); };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); est.perdido = true; perdeu(); });
-  tamanho(); desenha();
+  /* a tela toma o seu tamanho antes (isso pergunta à placa) e a textura sobe por último, sem nenhuma pergunta depois dela:
+     toda pergunta espera a fila inteira, e a fila com a textura é a mais longa */
+  tamanho();
+  await folga();
+  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pintura);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4); // todo aparelho com a extensão aceita pelo menos 2; acima do teto dele, o valor é cortado
+  desenha();
   return {
     gira(u) { est.u = u; if (est.pedido) { cancelAnimationFrame(est.pedido); } desenha(); },   // já dentro de um quadro: desenha na hora
     olha(dx, dy) { est.dx = dx; est.dy = dy; pede(); },

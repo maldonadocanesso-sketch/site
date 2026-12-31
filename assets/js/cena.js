@@ -5,6 +5,8 @@
 
 const VERT = `attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
 
+/* Em ordem: paralaxe, normal (forma do mapa de profundidade, grão da foto), mármore sem a luz da foto, luz da forja
+   dando a volta, contraluz com fio de brasa, brasa do cursor, forja respirando. */
 const FRAG = `precision highp float;
 varying vec2 v;
 uniform sampler2D uFoto, uProf;
@@ -13,7 +15,6 @@ uniform float uT, uAsp, uCurF, uTempo, uZoom;
 
 float prof(vec2 u){ return texture2D(uProf, u).r; }
 float lum(vec3 c){ return dot(c, vec3(.299, .587, .114)); }
-/* o recorte da estátua tirado da própria foto, para o fio de contraluz sair nítido */
 float vulto(vec2 u){ return smoothstep(.03, .12, lum(texture2D(uFoto, u).rgb)) * smoothstep(.15, .30, prof(u)); }
 vec2 beira(vec2 u, vec2 r){ return vec2(vulto(u + vec2(r.x, 0.)) - vulto(u - vec2(r.x, 0.)), vulto(u + vec2(0., r.y)) - vulto(u - vec2(0., r.y))); }
 
@@ -21,14 +22,11 @@ void main(){
   vec2 uv = (v - .5) / uZoom + .5;
   uv = uv * uEsc + uDes;
   float d0 = prof(uv);
-  /* paralaxe: o que está perto anda mais que o fundo */
   vec2 mov = (uCur - vec2(.5)) * vec2(-.016, -.011) * uCurF + vec2(0., (uT - .3) * .018);
   uv += mov * (d0 - .30);
   vec3 c = texture2D(uFoto, uv).rgb;
   float d = prof(uv);
-  float m = smoothstep(.20, .40, d);            /* a estátua, separada do fundo */
-
-  /* normal: a forma grande vem da profundidade, o grão do cinzel vem da própria foto */
+  float m = smoothstep(.20, .40, d);
   vec2 e = uTexel * 3.5, f = uTexel * 1.3;
   float dx = prof(uv + vec2(e.x, 0.)) - prof(uv - vec2(e.x, 0.));
   float dy = prof(uv + vec2(0., e.y)) - prof(uv - vec2(0., e.y));
@@ -40,11 +38,9 @@ void main(){
 
   vec3 P = vec3(uv.x * uAsp, uv.y, d * .5);
   float l = lum(c);
-  /* o mármore sem a luz que veio na foto, para poder ser iluminado de outro lado */
   vec3 liso = mix(vec3(.42), c / max(l, .07) * .42, .42) * vec3(1., .94, .84);
   vec3 alb = mix(c, liso, .52 * m);
 
-  /* a luz da forja dá a volta: esquerda baixa, alto, direita, atrás */
   float t = smoothstep(0., 1., uT);
   float a = mix(-.35, 3.45, t);
   vec3 C = vec3(.735 * uAsp, .52, .0);
@@ -59,7 +55,6 @@ void main(){
   vec3 relit = alb * (frio + quente * dif * at * I1);
   vec3 Hh = normalize(Ld + vec3(0., 0., 1.));
   relit += quente * pow(max(dot(n, Hh), 0.), 26.) * .09 * m * at * I1;
-  /* contraluz: a luz passa para trás, o corpo cai na penumbra e sobra o fio de brasa no contorno */
   float fase = smoothstep(.56, .84, uT);
   float ang = mix(2.55, 1.15, smoothstep(.56, 1., uT));
   vec2 dirL = vec2(cos(ang), sin(ang));
@@ -73,20 +68,19 @@ void main(){
   relit = mix(relit, penumbra, fase);
   relit += (brasaFio * f1 * lado1 * .95 + vec3(1., .58, .28) * f1 * f1 * lado1 * .22 + brasaFio * f2 * lado2 * .2) * fase * tremor;
 
-  /* a brasa do cursor */
   vec3 Lc = vec3(uCur.x * uAsp, uCur.y, d * .5 + .14) - P; float dc = length(Lc); Lc /= dc;
   float tor = max(dot(n, Lc), 0.) / (1. + dc * dc * 46.);
   vec3 brasa = alb * vec3(1., .52, .22) * tor * 2.6 * uCurF * (.92 + .08 * sin(uTempo * 9.));
 
   float k = smoothstep(.015, .15, uT);
   vec3 cor = mix(c, relit, k) + brasa * mix(.5, 1., k);
-  /* a forja, no canto, respira */
   cor += c * (1. - m) * (.18 * sin(uTempo * 2.3) + .12 * sin(uTempo * 5.1)) * smoothstep(.25, .0, uv.x) * step(.02, l);
   gl_FragColor = vec4(cor, 1.);
 }`;
 
 function carrega(src) {
-  return new Promise((ok, erro) => { const i = new Image(); i.decoding = 'async'; i.onload = () => ok(i); i.onerror = erro; i.src = src; });
+  /* decode(): a imagem abre fora da linha principal */
+  return new Promise((ok, erro) => { const i = new Image(); i.decoding = 'async'; i.onload = () => (i.decode ? i.decode().then(() => ok(i), () => ok(i)) : ok(i)); i.onerror = erro; i.src = src; });
 }
 
 export default async function inicia({ palco, foto, mapa, parado }) {
@@ -95,13 +89,16 @@ export default async function inicia({ palco, foto, mapa, parado }) {
   const gl = tela.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
   if (!gl) return null;
 
+  /* o shader compila enquanto as imagens chegam; só se pergunta o resultado quando está pronto */
+  const paralelo = gl.getExtension('KHR_parallel_shader_compile');
+  const faz = (tipo, txt) => { const s = gl.createShader(tipo); gl.shaderSource(s, txt); gl.compileShader(s); return s; };
+  const prog = gl.createProgram(), sv = faz(gl.VERTEX_SHADER, VERT), sf = faz(gl.FRAGMENT_SHADER, FRAG);
+  gl.attachShader(prog, sv); gl.attachShader(prog, sf); gl.linkProgram(prog); gl.flush();
+
   if (!foto.complete) await new Promise(r => foto.addEventListener('load', r, { once: true }));
   const [imgFoto, imgProf] = await Promise.all([carrega(foto.currentSrc || foto.src), carrega(mapa)]);
-
-  const faz = (tipo, txt) => { const s = gl.createShader(tipo); gl.shaderSource(s, txt); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
-  const prog = gl.createProgram();
-  gl.attachShader(prog, faz(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, faz(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  if (paralelo) for (let i = 0; i < 240 && !gl.getProgramParameter(prog, paralelo.COMPLETION_STATUS_KHR); i++) await new Promise(r => setTimeout(r, 16));
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || gl.getShaderInfoLog(sf) || gl.getShaderInfoLog(sv));
   gl.useProgram(prog);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -114,8 +111,9 @@ export default async function inicia({ palco, foto, mapa, parado }) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return t;
   };
-  textura(imgFoto, 0); textura(imgProf, 1);
   const U = {}; ['uFoto', 'uProf', 'uEsc', 'uDes', 'uTexel', 'uCur', 'uT', 'uAsp', 'uCurF', 'uTempo', 'uZoom'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+  await new Promise(r => setTimeout(r, 0));
+  textura(imgFoto, 0); textura(imgProf, 1);
   gl.uniform1i(U.uFoto, 0); gl.uniform1i(U.uProf, 1);
   const iw = imgFoto.naturalWidth, ih = imgFoto.naturalHeight;
   gl.uniform1f(U.uAsp, iw / ih); gl.uniform2f(U.uTexel, 1 / iw, 1 / ih);

@@ -7,8 +7,14 @@
 
   Uso: include yt-fachada.html v=video
     v       um item de site.data.ultimos.videos (obrigatório)
-    porte   "grande" usa a capa maior e não adia a imagem (para o destaque); padrão: cartão comum
+    porte   "grande" usa a capa maior e não adia a imagem (para o destaque no alto da página); padrão: cartão comum
+    adia    "sim" adia a imagem mesmo no porte grande (na página inicial o cartaz fica longe da primeira tela)
+    larga   a largura do cartão grande na tela, em vw, quando não é a de /videos/ (padrão 56)
     nivel   "h2", "h3" (padrão) ou "h4", o nível do título dentro da página
+
+  Imagem: o robô guarda a capa em WebP (v-<id>-<largura>.webp). Se houver o arquivo gêmeo em AVIF na mesma pasta,
+  ele entra na frente, dentro de <picture>; sem ele, vale o WebP. Os AVIF de hoje foram feitos à mão (Pillow,
+  qualidade 47 na capa maior e 42 na menor); o robô ainda não os gera nem os apaga.
 {%- endcomment -%}
 {%- assign yt_v = include.v -%}
 {%- assign yt_nivel = include.nivel | default: "h3" -%}
@@ -16,7 +22,17 @@
 <a class="pn-fachada pn-fachada--{{ yt_v.tipo }}" href="{{ yt_v.link }}" target="_blank" rel="noopener" data-yt="{{ yt_v.id }}" data-yt-forma="{{ yt_v.tipo }}" data-yt-titulo="{{ yt_v.titulo | escape }}">
   <span class="pn-tela">
     {%- if yt_v.miniatura %}
-    <img src="{{ yt_v.miniatura_menor | relative_url }}" srcset="{{ yt_v.miniatura_menor | relative_url }} {{ yt_v.largura_menor }}w, {{ yt_v.miniatura | relative_url }} {{ yt_v.largura }}w" sizes="{% if include.porte == 'grande' %}(max-width: 900px) 100vw, 60vw{% elsif yt_v.tipo == 'short' %}(max-width: 900px) 46vw, 20vw{% else %}(max-width: 900px) 100vw, 30vw{% endif %}" width="{{ yt_v.largura }}" height="{{ yt_v.altura }}" alt="" decoding="async"{% if include.porte == 'grande' %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+    {%- if include.porte == 'grande' %}{%- assign yt_larga = include.larga | default: 56 -%}{%- assign yt_medidas = "(max-width: 900px) 100vw, " | append: yt_larga | append: "vw" -%}{%- elsif yt_v.tipo == 'short' %}{%- assign yt_medidas = "(max-width: 900px) 30vw, 15vw" -%}{%- else %}{%- assign yt_medidas = "(max-width: 900px) 100vw, 29vw" -%}{%- endif -%}
+    {%- assign yt_avif = yt_v.miniatura | replace: ".webp", ".avif" -%}
+    {%- assign yt_avif_menor = yt_v.miniatura_menor | replace: ".webp", ".avif" -%}
+    {%- assign yt_tem = site.static_files | where: "path", yt_avif | size -%}
+    {%- assign yt_tem_menor = site.static_files | where: "path", yt_avif_menor | size -%}
+    <picture>
+      {%- if yt_tem > 0 and yt_tem_menor > 0 %}
+      <source type="image/avif" srcset="{{ yt_avif_menor | relative_url }} {{ yt_v.largura_menor }}w, {{ yt_avif | relative_url }} {{ yt_v.largura }}w" sizes="{{ yt_medidas }}">
+      {%- endif %}
+      <img src="{{ yt_v.miniatura_menor | relative_url }}" srcset="{{ yt_v.miniatura_menor | relative_url }} {{ yt_v.largura_menor }}w, {{ yt_v.miniatura | relative_url }} {{ yt_v.largura }}w" sizes="{{ yt_medidas }}" width="{{ yt_v.largura }}" height="{{ yt_v.altura }}" alt="" decoding="async"{% if include.porte == 'grande' and include.adia != 'sim' %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+    </picture>
     {%- endif %}
     <span class="pn-ver" aria-hidden="true">Assistir</span>
   </span>

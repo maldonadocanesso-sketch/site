@@ -1,7 +1,5 @@
-/* Página inicial · camada 1 (GSAP) e portão da camada 2 (o Hefesto reiluminado em WebGL).
-   A página já está completa e legível antes deste arquivo: aqui só entra o movimento.
-   A ânfora da seção de atuação tem script próprio (assets/js/anfora.js), carregado pelo include dela.
-   Para conferência: ?y=1234 rola a página ao carregar, ?inteira=1 salta as animações de tempo, ?cena=0 desliga o WebGL. */
+/* Página inicial: o movimento (GSAP) e o portão do Hefesto em WebGL. A página já está completa sem este arquivo.
+   ?y=1234 rola ao carregar, ?inteira=1 salta as animações de tempo, ?cena=0 desliga o WebGL (design/sistema.md, seção 7). */
 (function () {
   'use strict';
   var d = document, raiz = d.documentElement, w = window;
@@ -21,7 +19,7 @@
     rola(); w.addEventListener('load', function () { rola(); setTimeout(rola, 60); setTimeout(rola, 400); });
   }
 
-  /* ── Cabeçalho: muda de tom conforme a seção e some ao descer. Trilho: marca o capítulo em que a pessoa está ── */
+  /* Cabeçalho (tom da seção, some ao descer) e trilho (capítulo atual) */
   var tons = [].slice.call(d.querySelectorAll('main [data-tom]'));
   var gaveta = topo.querySelector('.gaveta');
   var yAnt = w.scrollY, marcado = false;
@@ -50,13 +48,13 @@
   topo.addEventListener('focusin', function () { topo.classList.remove('some'); });
   cabecalho();
 
-  /* ── Selic ao vivo: a mesma série e a mesma conta de /ferramentas/selic/ (taxas.js e conta.js) ── */
+  /* Selic ao vivo, com a série e a conta de /ferramentas/selic/ */
   var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   var PRINCIPAL = 1000000; /* R$ 10.000,00, em centavos */
   var selic = (function () {
     var regua = d.getElementById('selic-mes'), svg = d.getElementById('selic-barras'), bloco = d.getElementById('selic');
     if (!regua || !svg) return null;
-    if (!w.Selic || !w.SELIC_TAXAS) { if (bloco) bloco.classList.add('selic--parada'); return null; } /* sem a série, fica a conta de exemplo que já está no HTML */
+    if (!w.Selic || !w.SELIC_TAXAS) { if (bloco) bloco.classList.add('selic--parada'); return null; } /* sem a série, fica o exemplo do HTML */
     var S = w.Selic, taxas = S.abrir(w.SELIC_TAXAS), ultimo = S.ultimo(taxas), pagamento = S.soma(ultimo, 1);
     var meses = [], m;
     for (m = '2012-01'; m <= ultimo; m = S.soma(m, 1)) meses.push(m);
@@ -93,7 +91,7 @@
     return { mostrado: mostrado, barras: barras, pct: pct, fmt: fmt };
   })();
 
-  /* ── As faíscas da forja: sobem do martelo enquanto a abertura está na tela, e rolar a página é a martelada ── */
+  /* Faíscas: sobem do martelo enquanto a abertura está na tela; rolar é a martelada */
   function naFoto(img, u, v) {
     var r = img.getBoundingClientRect(), iw = img.naturalWidth || 1672, ih = img.naturalHeight || 941;
     var e = Math.max(r.width / iw, r.height / ih), op = getComputedStyle(img).objectPosition.split(' ');
@@ -106,7 +104,6 @@
     var naTela = true, sopro = 0, topoAnt = palco.getBoundingClientRect().top, yF = w.scrollY;
     if ('IntersectionObserver' in w) new IntersectionObserver(function (es) { naTela = es[0].isIntersecting; if (naTela) w.Faiscas.acorda(); }).observe(palco);
     w.Faiscas.fonte(function (dt, nova) {
-      /* as faíscas pertencem ao palco: sobem com ele quando a página segue */
       var topoP = palco.getBoundingClientRect().top, anda = topoP - topoAnt; topoAnt = topoP;
       passoAnda = anda;
       if (!naTela) return false;
@@ -127,7 +124,6 @@
   }
   var passoAnda = 0;
 
-  /* ── GSAP ── */
   var gsap = w.gsap, ST = w.ScrollTrigger, Split = w.SplitText;
   function leProgresso() {
     var r = abertura.getBoundingClientRect(), curso = r.height - w.innerHeight;
@@ -141,7 +137,7 @@
     var mm = gsap.matchMedia();
 
     mm.add('(prefers-reduced-motion: no-preference)', function () {
-      /* Título linha a linha, por trás de uma máscara. O SplitText guarda o texto inteiro em aria-label. */
+      /* Título linha a linha; o SplitText guarda o texto inteiro em aria-label */
       var prontos = d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve();
       prontos.then(function () {
         d.querySelectorAll('[data-linhas]').forEach(function (el) {
@@ -152,10 +148,9 @@
         ST.refresh();
       });
 
-      /* Blocos que surgem */
-      ST.batch('[data-surge]', { start: 'top 90%', once: true, onEnter: function (els) { gsap.from(els, { autoAlpha: 0, y: 36, duration: 1.1, ease: 'expo.out', stagger: 0.09, overwrite: true }); } });
+      ST.batch('[data-surge]', { start: 'top 90%', once: true, onEnter: function (els) { gsap.from(els, { opacity: 0, y: 36, duration: 1.1, ease: 'expo.out', stagger: 0.09, overwrite: true }); } });
 
-      /* A Selic conta de zero quando chega à tela e as barras se erguem */
+      /* A Selic conta de zero e as barras se erguem */
       if (selic) {
         ST.create({ trigger: '.selic__numero', start: 'top 82%', once: true, onEnter: function () {
           var alvo = selic.mostrado.v; selic.mostrado.v = 0;
@@ -165,12 +160,21 @@
         } });
       }
 
-      var entra = function (alvo, gatilho, de) { if (d.querySelector(alvo) && d.querySelector(gatilho)) gsap.from(alvo, Object.assign({ autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: gatilho, start: 'top 82%', once: true } }, de)); };
+      /* só opacidade, sem visibility: o que ainda não apareceu continua alcançável pelo Tab */
+      var entra = function (alvo, gatilho, de) { if (d.querySelector(alvo) && d.querySelector(gatilho)) gsap.from(alvo, Object.assign({ opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: gatilho, start: 'top 82%', once: true } }, de)); };
       entra('.h-porta > *', '.h-portas__grade', { y: 44, stagger: 0.05, scrollTrigger: { trigger: '.h-portas__grade', start: 'top 55%', once: true } });
       entra('.sessao', '.sessoes', { y: 70, stagger: 0.1 });
       entra('.pn-sessao', '.pn-sessoes', { y: 70, stagger: 0.1 });
       entra('.pn-redes > li', '.pn-redes', { y: 40, stagger: 0.08 });
       entra('.chamada span', '.chamada', { yPercent: 60, stagger: 0.12, duration: 1.4, scrollTrigger: { trigger: '.chamada', start: 'top 92%', once: true } });
+
+      /* Teclado: o foco num bloco ainda por revelar traz o bloco para o meio da tela */
+      d.addEventListener('focusin', function (e) {
+        var el = e.target;
+        if (!el.closest || !el.closest('main') || !el.matches(':focus-visible') || el.closest('.abertura, .anfora, .trilho')) return;
+        var r = el.getBoundingClientRect();
+        if (r.top > w.innerHeight * 0.6) w.scrollBy({ top: r.top - w.innerHeight * 0.4, behavior: 'auto' });
+      });
 
       /* Sem animation-timeline no navegador, a luz da abertura é conduzida daqui */
       if (!(w.CSS && CSS.supports && CSS.supports('animation-timeline: view()'))) {
@@ -184,7 +188,7 @@
     });
   }
 
-  /* ── Camada 2: a cena. Só tela larga, ponteiro fino, máquina e conexão capazes, depois do load ── */
+  /* A cena: só tela larga, ponteiro fino, máquina e conexão capazes, depois do load */
   var c = navigator.connection || {};
   var pode = !calmo && palco && foto &&
     matchMedia('(min-width: 1024px) and (min-aspect-ratio: 5/4)').matches && (fino || busca.has('cena')) &&

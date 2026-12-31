@@ -1,0 +1,27 @@
+{%- comment -%}Um endereço do sitemap.xml. Recebe p (a página ou o documento) e data (o lastmod já escolhido, ou nada).{%- endcomment -%}
+{%- assign su_p = include.p -%}
+{%- assign su_arte = false -%}
+{%- if su_p.layout == 'post' and su_p.arte -%}{%- assign su_arte = "/assets/img/arte/" | append: su_p.arte | append: ".webp" -%}{%- endif %}
+<url>
+  <loc>{{ su_p.url | absolute_url | escape }}</loc>
+  {%- if include.data %}
+  <lastmod>{{ include.data | date: "%Y-%m-%d" }}</lastmod>
+  {%- endif %}
+  {%- if su_p.image and su_p.image != "/assets/img/og-padrao.jpg" %}
+  <image:image><image:loc>{{ su_p.image | absolute_url | escape }}</image:loc></image:image>
+  {%- endif %}
+  {%- if su_arte %}
+  <image:image><image:loc>{{ su_arte | absolute_url | escape }}</image:loc></image:image>
+  {%- endif %}
+  {%- for su_i in su_p.imagens %}
+  <image:image><image:loc>{{ su_i | absolute_url | escape }}</image:loc></image:image>
+  {%- endfor %}
+  {%- if su_p.video %}
+  <video:video>
+    <video:thumbnail_loc>https://i.ytimg.com/vi/{{ su_p.video }}/hqdefault.jpg</video:thumbnail_loc>
+    <video:title>{{ su_p.video_titulo | default: su_p.title | escape }}</video:title>
+    <video:description>{{ su_p.video_descricao | default: su_p.description | escape }}</video:description>
+    <video:player_loc>https://www.youtube.com/embed/{{ su_p.video }}</video:player_loc>
+  </video:video>
+  {%- endif %}
+</url>

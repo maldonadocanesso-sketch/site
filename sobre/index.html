@@ -1,61 +1,217 @@
 ---
-layout: default
-title: "Rafael Maldonado Canesso, advogado tributarista"
-description: "Quem é Rafael Maldonado Canesso: advogado tributarista, Head of Tax da Veiga Partners, mestre pelo IBDT e doutorando em Direito Tributário na PUC-SP."
+layout: pagina
+title: "Quem é Rafael Maldonado Canesso, advogado tributarista"
+description: "Quem é Rafael Maldonado Canesso: advogado tributarista (OAB/SP 462.853), mestre pelo IBDT, doutorando na PUC-SP e Head of Tax da Veiga Partners."
 nav: sobre
+trilha_nome: "Sobre"
+estilos: [internas]
+rotulo: "Quem escreve"
+h1: "Rafael <em>Maldonado Canesso</em>"
+lede: "Rafael Maldonado Canesso é advogado tributarista e empresarial, inscrito na OAB/SP sob o número 462.853. É mestre em Direito Tributário Internacional e Comparado pelo IBDT, doutorando em Direito Tributário na PUC-SP e Head of Tax da Veiga Partners."
+figura: coruja
+revisado_em: 2026-12-31
 ---
-<header class="cabeca wrap">
-  <div class="inner">
-    <div class="cabeca-texto">
-      <p class="placa">Quem escreve</p>
-      <h1>Rafael <em>Maldonado Canesso</em></h1>
-      <p class="lede">Rafael Maldonado Canesso. Advogado tributarista, mestre pelo IBDT, doutorando na PUC-SP.</p>
+{%- comment -%}
+Página de autor (modelo 6 do relatório 15). O ProfilePage e o Person saem de _includes/schema.html, porque nav é "sobre".
+Só entram aqui fatos que estão no CLAUDE.md, em _data ou na versão anterior desta página.
+{%- endcomment -%}
+{%- assign n_colunas = site.data.publicacoes.migalhas.size -%}
+{%- assign n_conjur = site.data.publicacoes.conjur.size -%}
+<div class="in">
+
+  <section class="in-sec in-perfil" aria-labelledby="h-quem">
+    <!-- FOTO: a foto real do Rafael entra aqui, no lugar da figura. Salvar em assets/img/rafael-canesso-960x1200.jpg (4:5)
+         e trocar a linha do include figura.html por:
+         <img src="{{ '/assets/img/rafael-canesso-960x1200.jpg' | relative_url }}" alt="Rafael Maldonado Canesso" width="960" height="1200" decoding="async">
+         Depois, trocar a legenda por "Rafael Maldonado Canesso" e acrescentar "image" ao Person em _includes/schema.html. -->
+    <figure class="in-retrato">
+      <div class="in-retrato__quadro">{% include figura.html chave="atena" %}</div>
+      <span class="meandro" aria-hidden="true"></span>
+      <figcaption>Atena e a coruja</figcaption>
+    </figure>
+    <div class="in-sec__corpo">
+      <h2 id="h-quem" class="so-leitor">Quem eu sou</h2>
+      <p class="in-abre">Sou advogado tributarista e empresarial. O meu trabalho é ler a lei inteira e fazer a conta <em>na sua frente</em>, com o artigo ao lado do número.</p>
+      <div class="in-texto">
+        <p>Antes eu trabalhei no contencioso do Braga &amp; Garbelotti, e hoje cuido da área tributária da Veiga Partners, onde o meu dia se divide entre o processo e a consulta de quem tem empresa.</p>
+        <p>Em paralelo faço o doutorado em Direito Tributário na PUC-SP, depois de um mestrado no IBDT que virou livro em 2025. Desde 2019 eu também gravo e escrevo sobre o que vou aprendendo. Começou no YouTube, passou pelo Migalhas e hoje mora neste site, ao lado das calculadoras.</p>
+      </div>
+      <dl class="in-ficha">
+        <div><dt>Registro</dt><dd>OAB/SP 462.853</dd></div>
+        <div><dt>Hoje</dt><dd>Head of Tax, Veiga Partners</dd></div>
+        <div><dt>Formação</dt><dd>Mestre pelo IBDT, doutorando na PUC-SP</dd></div>
+        <div><dt>Onde</dt><dd>ABC paulista, com atendimento no país inteiro</dd></div>
+      </dl>
     </div>
-    {% include prancha.html arte="inacabado" %}
-  </div>
-</header>
+  </section>
 
-<div class="prose">
-  <p>Sou advogado tributarista e vivo o direito tributário em três frentes ao mesmo tempo. Na prática, como Head of Tax da Veiga Partners, conduzo contencioso e consultoria. Na academia, sou doutorando em Direito Tributário na PUC-SP. E desde 2019 escrevo e gravo sobre o que vou aprendendo pelo caminho, primeiro no YouTube, depois no Migalhas, agora aqui.</p>
-
-  <p>Este diário é o ponto de encontro dessas frentes. Acredito que o jurista se forma no atrito entre a teoria e a prática: a aula ilumina o caso, o caso desmente a aula, e é nesse vaivém que alguma coisa de verdade se aprende. Aqui, esse processo fica registrado em público, com as dúvidas incluídas.</p>
-
-  <div class="cred-grid">
-    <div class="cred">
-      <p class="k">Doutorado</p>
-      <p class="v">PUC-SP · Direito Tributário</p>
-      <p class="s">Núcleo III, orientação da Profa. Dra. Luiza Nagib. Pesquisa sobre a tributação da renda do capital.</p>
+  <section class="in-sec" id="formacao" aria-labelledby="h-formacao">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>I</b><span>Formação</span></p>
+      <h2 id="h-formacao">Onde eu <em>estudei</em> e o que eu pesquiso</h2>
+    </header>
+    <div class="in-sec__corpo">
+      <div class="cred-grid">
+        <div class="cred">
+          <p class="k">Doutorado, em curso</p>
+          <p class="v">PUC-SP, Direito Tributário</p>
+          <p class="s">Núcleo III, com orientação da Profa. Dra. Luiza Nagib. A tese trata da tributação da renda do capital.</p>
+        </div>
+        <div class="cred">
+          <p class="k">Mestrado</p>
+          <p class="v">IBDT, Direito Tributário Internacional e Comparado</p>
+          <p class="s">Mestrado profissional, com orientação da Profa. Dra. Martha Toribio Leão. A dissertação saiu em livro pelo IBDT em 2025.</p>
+        </div>
+      </div>
+      <!-- CONFERIR: a graduação (faculdade e ano) não está no repositório. Quando o Rafael informar, entra aqui como terceiro cartão. -->
+      <div class="in-texto">
+        <p>A pergunta da minha tese cabe em uma linha: faz sentido o Brasil cobrar imposto pelo tipo de rendimento, sem olhar para quem está recebendo? Pense em duas pessoas que recebem dividendos. A Dona Marta tem uma carteira pequena na bolsa e recebe R$ 300 por mês. O Seu João recebe R$ 300 mil por mês da empresa dele. De 1996 a 2025 a lei deu aos dois a mesma isenção, e só em 2026 passou a existir uma retenção de 10% quando a mesma empresa paga à mesma pessoa mais de R$ 50 mil no mês.</p>
+        <p>É esse tipo de regra que eu estudo, a que olha para o nome do rendimento e deixa de lado o tamanho de quem recebe. Dei a esse problema o nome de neo-estratificação fiscal, e a seção <a href="{{ '/doutorado/' | relative_url }}">Doutorado</a> do diário acompanha a tese enquanto ela é escrita.</p>
+        <p class="in-nota">Base legal do exemplo, lida em 31/12/2026: <a href="https://www.planalto.gov.br/ccivil_03/leis/l9249.htm" target="_blank" rel="noopener">art. 10 da Lei 9.249/1995</a> (a isenção dos lucros e dividendos apurados desde janeiro de 1996) e art. 6º-A da Lei 9.250/1995, incluído pela <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15270.htm" target="_blank" rel="noopener">Lei 15.270/2025</a> (a retenção de 10% acima de R$ 50 mil no mês, desde janeiro de 2026). A Dona Marta e o Seu João são personagens inventados.</p>
+      </div>
     </div>
-    <div class="cred">
-      <p class="k">Mestrado</p>
-      <p class="v">IBDT · Direito Tributário Internacional e Comparado</p>
-      <p class="s">Orientação da Profa. Dra. Martha Toribio Leão. Dissertação publicada em 2025.</p>
-    </div>
-    <div class="cred">
-      <p class="k">Prática</p>
-      <p class="v">Head of Tax · Veiga Partners</p>
-      <p class="s">Contencioso e consultoria tributária. Antes, contencioso no Braga &amp; Garbelotti.</p>
-    </div>
-    <div class="cred">
-      <p class="k">Divulgação</p>
-      <p class="v">Canal no YouTube e catorze colunas no Migalhas</p>
-      <p class="s">52 vídeos de estudos em direito tributário desde 2019.</p>
-    </div>
-  </div>
+  </section>
 
-  <h2>A pesquisa de agora</h2>
-  <p>Minha pesquisa de doutorado investiga a <strong>tributação cedular da renda do capital</strong>. O Brasil tributa dividendos, aplicações, fundos e ganhos conforme a forma do rendimento, sem olhar para a posição material de quem o recebe. Num país em que os instrumentos de investimento se democratizaram, com milhões de pequenos investidores pessoa física na B3, pergunto se essa gramática fiscal ainda é compatível com a capacidade contributiva, com a igualdade material e com a progressividade que a Constituição exige. Desse problema nasceu a categoria em que venho trabalhando, a da <strong>neo-estratificação fiscal</strong>.</p>
+  <section class="in-sec" id="atuacao" aria-labelledby="h-atuacao">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>II</b><span>Atuação</span></p>
+      <h2 id="h-atuacao">O que eu <em>faço</em></h2>
+      <p>As seis áreas em que eu atendo, cada uma com a situação em que a conversa costuma começar.</p>
+    </header>
+    <div class="in-sec__corpo">
+      <div class="in-texto">
+        <p>Quem me procura quase sempre já tem um papel na mão: uma citação, um auto de infração, um edital de acordo ou uma distribuição de lucro para decidir. Eu começo lendo esse papel com você, e só depois a gente fala de caminho.</p>
+      </div>
+      <ol class="in-pares in-pares--num">
+        {%- for a in site.data.atuacao %}
+        <li>
+          <h3>{{ a.nome }}</h3>
+          <p>{{ a.frase }}</p>
+        </li>
+        {%- endfor %}
+      </ol>
+      {%- comment -%} O índice /atuacao/ nasce como rascunho; o link só aparece quando ele for publicado. {%- endcomment -%}
+      {%- assign pg_atuacao = site.pages | where: "url", "/atuacao/" | first -%}
+      {% if pg_atuacao %}<a class="seta" href="{{ '/atuacao/' | relative_url }}">Ver as áreas de atuação</a>{% endif %}
+    </div>
+  </section>
 
-  <h2>O que você encontra aqui</h2>
-  <ul>
-    <li><strong><a href="{{ '/doutorado/' | relative_url }}">Doutorado</a></strong>: aulas, fichamentos e o desenvolvimento da tese, em tempo real;</li>
-    <li><strong><a href="{{ '/pratica/' | relative_url }}">Prática</a></strong>: o que os casos reais vêm me ensinando;</li>
-    <li><strong><a href="{{ '/ideias/' | relative_url }}">Ideias</a></strong>: hipóteses, métodos de estudo e indagações em aberto;</li>
-    <li><strong><a href="{{ '/videos/' | relative_url }}">Vídeos</a></strong>: o acervo completo do canal, organizado em séries;</li>
-    <li><strong><a href="{{ '/publicacoes/' | relative_url }}">Publicações</a></strong>: livro, artigos acadêmicos e colunas.</li>
-  </ul>
+  <section class="in-sec" id="onde" aria-labelledby="h-onde">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>III</b><span>Onde</span></p>
+      <h2 id="h-onde">Onde eu <em>atendo</em></h2>
+    </header>
+    <div class="in-sec__corpo">
+      <div class="in-texto">
+        <p>Fico no ABC paulista e atendo empresas e contadores do país inteiro. O primeiro contato é por mensagem: você me conta em duas linhas o que a empresa faz e qual é a dúvida, sem mandar documento, e eu respondo dizendo se o assunto pede uma conversa.</p>
+        <p>Se você é contador e o caso é de um cliente seu, a página <a href="{{ '/contadores/' | relative_url }}">Para contadores</a> explica como a gente divide o trabalho.</p>
+      </div>
+    </div>
+  </section>
 
-  <h2>Contato</h2>
-  <p>Se a conversa é sobre a sua <a href="{{ '/comece/' | relative_url }}#empresa">empresa</a>, sobre um cliente do seu <a href="{{ '/comece/' | relative_url }}#contador">escritório de contabilidade</a> ou sobre uma <a href="{{ '/comece/' | relative_url }}#aula">aula ou palestra</a>, cada link leva ao botão certo.</p>
-  <p>Para trocar ideias sobre pesquisa ou parcerias acadêmicas, ou para discordar de algo que escrevi, o e-mail é <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>. Discordância fundamentada é o melhor presente que um pesquisador pode receber.</p>
+  <section class="in-sec" id="publicacoes" aria-labelledby="h-pubs">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>IV</b><span>Publicações</span></p>
+      <h2 id="h-pubs">O livro e o que eu já <em>publiquei</em></h2>
+    </header>
+    <div class="in-sec__corpo">
+      <div class="pub-book">
+        <div class="pub-book-cover" aria-hidden="true"><span>Tributação sobre lucros e dividendos</span><small>IBDT · 2025</small></div>
+        <div>
+          <p class="placa">Livro, IBDT, 2025</p>
+          <h3>{{ site.data.publicacoes.livro.titulo }}</h3>
+          <p class="pub-abstract">É a minha dissertação de mestrado. Eu comparo o jeito como o Chile e o Brasil juntam o imposto da empresa com o imposto do sócio, tema que voltou ao debate com a Lei 15.270/2025.</p>
+        </div>
+      </div>
+      <div class="in-conta-pub">
+        <p class="in-numero"><b>{{ site.data.publicacoes.academicos.size }}</b> artigo em revista acadêmica</p>
+        <p class="in-numero"><b>{{ n_conjur }}</b> textos no ConJur</p>
+        <p class="in-numero"><b>{{ n_colunas }}</b> colunas no Migalhas</p>
+      </div>
+      <div class="in-texto">
+        <p>O artigo acadêmico saiu em 2026, na Revista de Direito Tributário da APET, n. 53, em coautoria com a Profa. Dra. Martha Toribio Leão. Os textos do ConJur são de 2022 e as colunas do Migalhas, de 2022 e 2023.</p>
+      </div>
+      <a class="seta" href="{{ '/publicacoes/' | relative_url }}">Abrir a lista inteira, com os links</a>
+    </div>
+  </section>
+
+  <section class="in-sec" id="videos" aria-labelledby="h-videos">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>V</b><span>Vídeos e aulas</span></p>
+      <h2 id="h-videos">O canal e a <em>sala de aula</em></h2>
+    </header>
+    <div class="in-sec__corpo">
+      <div class="in-texto">
+        <p>O canal no YouTube existe desde 2019 e tem 52 vídeos, organizados em {{ site.data.videos.series.size }} séries. Tem aula longa quando o assunto pede e vídeo curto quando dá para dizer em um minuto. O texto completo dos vídeos mais recentes fica no <a href="{{ '/diario/' | relative_url }}">diário</a>, com o artigo da lei.</p>
+        <p>Também dou aula e palestra sobre a reforma tributária, a tributação de dividendos e o contencioso. Para combinar uma, <a href="{{ '/comece/' | relative_url }}#aula">me diga o tema, a data e quem vai assistir</a>.</p>
+      </div>
+      <a class="seta" href="{{ '/videos/' | relative_url }}">Ver os vídeos por série</a>
+    </div>
+  </section>
+
+  <section class="in-sec" id="como-escrevo" aria-labelledby="h-como">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>VI</b><span>Método</span></p>
+      <h2 id="h-como">Como este site é <em>escrito e conferido</em></h2>
+      <p>Cada página deixa o caminho para você conferir sozinho, sem depender da minha palavra.</p>
+    </header>
+    <div class="in-sec__corpo">
+      <!-- CONFERIR (Rafael): este bloco descreve o seu método. Leia item por item. Falta decidir se a página diz
+           que há apoio de inteligência artificial na redação e na revisão dos textos; hoje ela só fala das imagens. -->
+      <div class="in-pares">
+        <div>
+          <p class="rotulo">Quem assina</p>
+          <p>Os textos saem com o meu nome e o meu número de OAB, e a opinião que está neles é minha, pessoal. O conteúdo é informativo e não substitui a leitura do seu caso por um advogado.</p>
+        </div>
+        <div>
+          <p class="rotulo">A lei na fonte</p>
+          <p>Quando eu afirmo uma regra, um prazo ou uma alíquota, o texto traz o artigo e o link da publicação oficial. Página que eu reli mostra no alto a data da conferência.</p>
+        </div>
+        <div>
+          <p class="rotulo">As contas</p>
+          <p>As calculadoras rodam no seu aparelho, e o que você digita não é enviado a ninguém. A da Selic usa a série do Banco Central, que eu atualizo uma vez por mês, e mostra a taxa de cada mês para você refazer a soma.</p>
+        </div>
+        <div>
+          <p class="rotulo">Os exemplos</p>
+          <p>Eu não cito cliente nem caso. A Dona Marta, o Seu João e os outros personagens são inventados, e os números deles servem só para mostrar a conta.</p>
+        </div>
+        <div>
+          <p class="rotulo">As imagens</p>
+          <p>As esculturas e as figuras de cerâmica foram criadas com inteligência artificial, e o rodapé de todas as páginas repete esse aviso.</p>
+        </div>
+        <div>
+          <p class="rotulo">Quando eu erro</p>
+          <p>Se você achar um erro, me escreva pelo e-mail <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>. Eu corrijo o texto e troco a data da conferência.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="in-sec" id="perfis" aria-labelledby="h-perfis">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>VII</b><span>Registro e perfis</span></p>
+      <h2 id="h-perfis">Onde mais você me <em>encontra</em></h2>
+    </header>
+    <div class="in-sec__corpo">
+      <ul class="in-perfis">
+        <li><span>Ordem dos Advogados</span><b>OAB/SP 462.853</b></li>
+        {%- for r in site.data.redes %}
+        <li><span>{{ r.nome }}</span><a href="{{ r.url }}" target="_blank" rel="noopener me">{{ r.arroba }}<span class="so-leitor"> (abre em outra aba)</span></a></li>
+        {%- endfor %}
+      </ul>
+      <!-- CONFERIR: Lattes, ORCID e Google Acadêmico entram nesta lista (e no sameAs do schema.html) quando o Rafael confirmar os endereços. -->
+    </div>
+  </section>
+
+  <section class="in-fecho" id="contato" aria-labelledby="h-contato">
+    <div class="in-fecho__texto">
+      <p class="placa">Contato</p>
+      <h2 id="h-contato">Escreva <em>para mim</em></h2>
+      <p>Para falar de um assunto tributário da sua empresa ou do seu patrimônio, me conte em duas linhas o que acontece. Não precisa mandar documento agora.</p>
+      {% include contato-botao.html assunto="um assunto tributário" origem="sobre" botao="Escrever para o Rafael" campos="O que a empresa faz|Minha dúvida" %}
+      <p class="in-nota">Para aula ou palestra, use a porta <a href="{{ '/comece/' | relative_url }}#aula">Quero uma aula ou palestra</a>. Se você é contador e tem um caso de cliente, a página é a <a href="{{ '/contadores/' | relative_url }}">Para contadores</a>. Para conversar sobre pesquisa ou discordar de algo que eu escrevi, o e-mail é <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>.</p>
+    </div>
+    <div class="in-fecho__figura">{% include figura.html chave="hermes" decorativa=true %}</div>
+  </section>
+
 </div>

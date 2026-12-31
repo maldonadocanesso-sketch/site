@@ -1,0 +1,1475 @@
+# A malha de links internos (plano de busca, design/seo.md, seção "Malha de links").
+# Quem lê: as frentes que escrevem páginas (para saber que links pôr no corpo do texto), a revisão final e a auditoria
+# (python design/ferramentas/seo.py auditar <pasta> lista, sem falhar, os links daqui que a página ainda não tem).
+# Não é include: nenhuma página monta link a partir deste arquivo. O link é escrito à mão, dentro de uma frase.
+#
+# As regras (o número aparece no campo "regra" de cada link):
+#   1  toda ferramenta aponta para o guia pilar do grupo, para o guia do mesmo assunto e para a página de atuação
+#   2  todo guia aponta para a ferramenta, para os guias irmãos do grupo e para a página de atuação
+#   3  toda página de atuação aponta para /atuacao/, para /sobre/ e para o contato
+#   4  toda entrada do diário com tema aponta para o pilar do grupo e, quando há conta do mesmo assunto, para ela
+#   5  toda página nova fica a um clique da página inicial ou do índice da seção
+#   8  /contadores/ recebe link de toda ferramenta
+# Regras sem linha própria: (6) o texto do link é a pergunta ou o nome da página de destino, e varia de uma página
+# para outra; (7) cada página de atuação recebe pelo menos três links vindos de texto corrido, fora o menu.
+#
+# "texto" é sugestão de redação. Pode mudar para caber na frase, desde que continue dizendo para onde o link leva,
+# sem "saiba mais" nem "clique aqui", sem promessa e sem as palavras que o Provimento 205/2021 da OAB veda.
+# Quem escreve a página de destino é quem confere a lei que o nome dela cita.
+# Link para página que ainda é rascunho só entra quando a página de destino for publicada.
+
+grupos:
+  - chave: divida-fiscal
+    nome: "Dívida fiscal"
+    pilar: "/guias/execucao-fiscal-o-que-fazer/"
+    respostas: ["/guias/socio-responde-por-divida-da-empresa/", "/guias/bloqueio-sisbajud/", "/guias/divida-ativa/", "/guias/excecao-de-pre-executividade/"]
+    ferramentas: ["/ferramentas/prescricao-intercorrente/", "/ferramentas/divida-ativa/"]
+    atuacao: ["/atuacao/execucao-fiscal/"]
+  - chave: acordo
+    nome: "Acordo com o Fisco"
+    pilar: "/guias/acordo-pgfn/"
+    respostas: ["/guias/divida-ativa/", "/guias/distribuicao-de-lucros-com-debito-fiscal/"]
+    ferramentas: ["/ferramentas/divida-ativa/"]
+    atuacao: ["/atuacao/acordo-pgfn/"]
+  - chave: patrimonio
+    nome: "Patrimônio e sucessão"
+    pilar: "/guias/holding-familiar-vale-a-pena/"
+    respostas: ["/guias/itcmd-sao-paulo/", "/guias/doacao-em-vida-ou-inventario/", "/guias/ganho-de-capital-venda-de-empresa/"]
+    ferramentas: ["/ferramentas/itcmd-sp/", "/ferramentas/ganho-de-capital-imovel/"]
+    atuacao: ["/atuacao/holding-e-sucessao/"]
+  - chave: lucros
+    nome: "Lucros e dividendos"
+    pilar: "/guias/tributacao-de-dividendos/"
+    respostas: ["/guias/lucros-acumulados-ate-2025/", "/guias/distribuicao-de-lucros-com-debito-fiscal/", "/guias/planejamento-tributario-abusivo/"]
+    ferramentas: ["/ferramentas/dividendos/"]
+    atuacao: ["/atuacao/lucros-dividendos/"]
+  - chave: autuacao
+    nome: "Autuação e regime"
+    pilar: "/guias/auto-de-infracao-receita-federal/"
+    respostas: ["/guias/auto-de-infracao-icms-sp/", "/guias/exclusao-do-simples-nacional-por-debitos/", "/guias/lucro-presumido-ou-lucro-real/", "/guias/simples-nacional-2027-puro-ou-hibrido/"]
+    ferramentas: ["/ferramentas/regime-tributario/", "/ferramentas/lucro-presumido-2027/", "/ferramentas/darf-em-atraso/", "/ferramentas/selic/"]
+    atuacao: ["/atuacao/autuacao-processo-administrativo/"]
+  - chave: reforma
+    nome: "Reforma tributária"
+    pilar: "/reforma-tributaria/"
+    respostas: ["/reforma-tributaria/cronograma/", "/reforma-tributaria/nota-fiscal/", "/reforma-tributaria/aluguel/", "/diario/pix-taxado-2027-split-payment/", "/guias/icms-na-base-do-ibs-e-da-cbs/"]
+    ferramentas: ["/ferramentas/aluguel/", "/ferramentas/estoque/"]
+    atuacao: ["/atuacao/reforma-tributaria/", "/contadores/"]
+
+# O tema de cada entrada do diário (regra 4). Entrada sem tema não entra na malha.
+temas_do_diario:
+  pix-taxado-2027-split-payment: reforma
+  pis-cofins-janeiro-fevereiro-2027-adiamento-cbs: reforma
+  noventena-cbs-2027-anterioridade-nonagesimal: reforma
+  agencias-de-turismo-ibs-cbs-comissao-repasse: reforma
+  ibs-cbs-base-lucro-presumido: reforma
+  lei-15270-na-pratica: lucros
+  irpfm-e-o-conceito-de-renda: lucros
+  o-que-o-chile-me-ensinou: lucros
+
+links:
+  - de: "/"
+    para: "/atuacao/"
+    texto: "áreas de atuação"
+    regra: 5
+    grupo: inicio
+  - de: "/"
+    para: "/contadores/"
+    texto: "apoio jurídico tributário ao escritório contábil"
+    regra: 5
+    grupo: inicio
+  - de: "/"
+    para: "/ferramentas/"
+    texto: "calculadoras tributárias sem cadastro"
+    regra: 5
+    grupo: inicio
+  - de: "/"
+    para: "/guias/"
+    texto: "todos os guias"
+    regra: 5
+    grupo: inicio
+  - de: "/"
+    para: "/reforma-tributaria/"
+    texto: "reforma tributária: o que muda para a sua empresa"
+    regra: 5
+    grupo: inicio
+  - de: "/atuacao/"
+    para: "/atuacao/acordo-pgfn/"
+    texto: "negociação de dívida com a PGFN e com o Estado"
+    regra: 5
+    grupo: inicio
+  - de: "/atuacao/"
+    para: "/atuacao/autuacao-processo-administrativo/"
+    texto: "defesa em auto de infração e processo administrativo"
+    regra: 5
+    grupo: inicio
+  - de: "/atuacao/"
+    para: "/atuacao/execucao-fiscal/"
+    texto: "como eu atuo em execução fiscal"
+    regra: 5
+    grupo: inicio
+  - de: "/atuacao/"
+    para: "/atuacao/holding-e-sucessao/"
+    texto: "como eu atuo em holding e sucessão"
+    regra: 5
+    grupo: inicio
+  - de: "/atuacao/"
+    para: "/atuacao/lucros-dividendos/"
+    texto: "como eu atuo em lucros e dividendos"
+    regra: 5
+    grupo: inicio
+  - de: "/atuacao/"
+    para: "/atuacao/reforma-tributaria/"
+    texto: "atuação em reforma tributária"
+    regra: 5
+    grupo: inicio
+  - de: "/atuacao/acordo-pgfn/"
+    para: "/atuacao/"
+    texto: "em que frentes eu atuo"
+    regra: 3
+    grupo: acordo
+  - de: "/atuacao/acordo-pgfn/"
+    para: "/comece/#empresa"
+    texto: "falar comigo sobre o caso da empresa"
+    regra: 3
+    grupo: acordo
+  - de: "/atuacao/acordo-pgfn/"
+    para: "/sobre/"
+    texto: "formação e trajetória de quem escreve"
+    regra: 3
+    grupo: acordo
+  - de: "/atuacao/autuacao-processo-administrativo/"
+    para: "/atuacao/"
+    texto: "áreas de atuação"
+    regra: 3
+    grupo: autuacao
+  - de: "/atuacao/autuacao-processo-administrativo/"
+    para: "/comece/#empresa"
+    texto: "escrever para mim"
+    regra: 3
+    grupo: autuacao
+  - de: "/atuacao/autuacao-processo-administrativo/"
+    para: "/sobre/"
+    texto: "quem é Rafael Maldonado Canesso"
+    regra: 3
+    grupo: autuacao
+  - de: "/atuacao/execucao-fiscal/"
+    para: "/atuacao/"
+    texto: "áreas de atuação"
+    regra: 3
+    grupo: divida-fiscal
+  - de: "/atuacao/execucao-fiscal/"
+    para: "/comece/#empresa"
+    texto: "escrever para mim"
+    regra: 3
+    grupo: divida-fiscal
+  - de: "/atuacao/execucao-fiscal/"
+    para: "/sobre/"
+    texto: "quem é Rafael Maldonado Canesso"
+    regra: 3
+    grupo: divida-fiscal
+  - de: "/atuacao/holding-e-sucessao/"
+    para: "/atuacao/"
+    texto: "em que frentes eu atuo"
+    regra: 3
+    grupo: patrimonio
+  - de: "/atuacao/holding-e-sucessao/"
+    para: "/comece/#empresa"
+    texto: "falar comigo sobre o caso da empresa"
+    regra: 3
+    grupo: patrimonio
+  - de: "/atuacao/holding-e-sucessao/"
+    para: "/sobre/"
+    texto: "formação e trajetória de quem escreve"
+    regra: 3
+    grupo: patrimonio
+  - de: "/atuacao/lucros-dividendos/"
+    para: "/atuacao/"
+    texto: "áreas de atuação"
+    regra: 3
+    grupo: lucros
+  - de: "/atuacao/lucros-dividendos/"
+    para: "/comece/#empresa"
+    texto: "escrever para mim"
+    regra: 3
+    grupo: lucros
+  - de: "/atuacao/lucros-dividendos/"
+    para: "/sobre/"
+    texto: "quem é Rafael Maldonado Canesso"
+    regra: 3
+    grupo: lucros
+  - de: "/atuacao/reforma-tributaria/"
+    para: "/atuacao/"
+    texto: "em que frentes eu atuo"
+    regra: 3
+    grupo: reforma
+  - de: "/atuacao/reforma-tributaria/"
+    para: "/comece/#empresa"
+    texto: "falar comigo sobre o caso da empresa"
+    regra: 3
+    grupo: reforma
+  - de: "/atuacao/reforma-tributaria/"
+    para: "/sobre/"
+    texto: "formação e trajetória de quem escreve"
+    regra: 3
+    grupo: reforma
+  - de: "/contadores/"
+    para: "/atuacao/reforma-tributaria/"
+    texto: "atuação em reforma tributária"
+    regra: 8
+    grupo: reforma
+  - de: "/contadores/"
+    para: "/ferramentas/"
+    texto: "todas as calculadoras"
+    regra: 8
+    grupo: reforma
+  - de: "/contadores/"
+    para: "/reforma-tributaria/nota-fiscal/"
+    texto: "os campos de IBS e CBS na nota fiscal"
+    regra: 8
+    grupo: reforma
+  - de: "/diario/agencias-de-turismo-ibs-cbs-comissao-repasse/"
+    para: "/reforma-tributaria/"
+    texto: "guia da reforma tributária por tipo de empresa"
+    regra: 4
+    grupo: reforma
+  - de: "/diario/ibs-cbs-base-lucro-presumido/"
+    para: "/ferramentas/lucro-presumido-2027/"
+    texto: "conta de IRPJ e CSLL no lucro presumido"
+    regra: 4
+    grupo: reforma
+  - de: "/diario/ibs-cbs-base-lucro-presumido/"
+    para: "/reforma-tributaria/"
+    texto: "guia da reforma tributária por tipo de empresa"
+    regra: 4
+    grupo: reforma
+  - de: "/diario/irpfm-e-o-conceito-de-renda/"
+    para: "/ferramentas/dividendos/"
+    texto: "calculadora de dividendos e do imposto mínimo"
+    regra: 4
+    grupo: lucros
+  - de: "/diario/irpfm-e-o-conceito-de-renda/"
+    para: "/guias/tributacao-de-dividendos/"
+    texto: "tributação de dividendos: regras, conta e limites"
+    regra: 4
+    grupo: lucros
+  - de: "/diario/lei-15270-na-pratica/"
+    para: "/ferramentas/dividendos/"
+    texto: "conta da retenção sobre dividendos"
+    regra: 4
+    grupo: lucros
+  - de: "/diario/lei-15270-na-pratica/"
+    para: "/guias/tributacao-de-dividendos/"
+    texto: "como funciona a retenção sobre dividendos"
+    regra: 4
+    grupo: lucros
+  - de: "/diario/noventena-cbs-2027-anterioridade-nonagesimal/"
+    para: "/reforma-tributaria/"
+    texto: "guia da reforma tributária por tipo de empresa"
+    regra: 4
+    grupo: reforma
+  - de: "/diario/o-que-o-chile-me-ensinou/"
+    para: "/ferramentas/dividendos/"
+    texto: "calculadora de dividendos e do imposto mínimo"
+    regra: 4
+    grupo: lucros
+  - de: "/diario/o-que-o-chile-me-ensinou/"
+    para: "/guias/tributacao-de-dividendos/"
+    texto: "tributação de dividendos: regras, conta e limites"
+    regra: 4
+    grupo: lucros
+  - de: "/diario/pis-cofins-janeiro-fevereiro-2027-adiamento-cbs/"
+    para: "/ferramentas/estoque/"
+    texto: "calculadora do crédito de CBS sobre o estoque"
+    regra: 4
+    grupo: reforma
+  - de: "/diario/pis-cofins-janeiro-fevereiro-2027-adiamento-cbs/"
+    para: "/reforma-tributaria/"
+    texto: "reforma tributária: o que muda para a sua empresa"
+    regra: 4
+    grupo: reforma
+  - de: "/diario/pix-taxado-2027-split-payment/"
+    para: "/guias/icms-na-base-do-ibs-e-da-cbs/"
+    texto: "ICMS e ISS na base do IBS e da CBS"
+    regra: 2
+    grupo: reforma
+  - de: "/diario/pix-taxado-2027-split-payment/"
+    para: "/reforma-tributaria/"
+    texto: "reforma tributária: o que muda para a sua empresa"
+    regra: 2
+    grupo: reforma
+  - de: "/diario/pix-taxado-2027-split-payment/"
+    para: "/reforma-tributaria/aluguel/"
+    texto: "aluguel na reforma tributária: quando a pessoa física paga"
+    regra: 2
+    grupo: reforma
+  - de: "/diario/pix-taxado-2027-split-payment/"
+    para: "/reforma-tributaria/cronograma/"
+    texto: "quando a reforma tributária entra em vigor, ano a ano"
+    regra: 2
+    grupo: reforma
+  - de: "/diario/pix-taxado-2027-split-payment/"
+    para: "/reforma-tributaria/nota-fiscal/"
+    texto: "IBS e CBS na nota fiscal: o que preencher"
+    regra: 2
+    grupo: reforma
+  - de: "/ferramentas/aluguel/"
+    para: "/atuacao/reforma-tributaria/"
+    texto: "atuação em reforma tributária"
+    regra: 1
+    grupo: reforma
+  - de: "/ferramentas/aluguel/"
+    para: "/guias/holding-familiar-vale-a-pena/"
+    texto: "quanto custa abrir e manter uma holding familiar"
+    regra: 1
+    grupo: reforma
+  - de: "/ferramentas/aluguel/"
+    para: "/reforma-tributaria/"
+    texto: "guia da reforma tributária por tipo de empresa"
+    regra: 1
+    grupo: reforma
+  - de: "/ferramentas/aluguel/"
+    para: "/reforma-tributaria/aluguel/"
+    texto: "quem aluga imóvel como pessoa física paga IBS e CBS?"
+    regra: 1
+    grupo: reforma
+  - de: "/ferramentas/aluguel/"
+    para: "/contadores/"
+    texto: "para contadores: como funciona o trabalho em conjunto"
+    regra: 8
+    grupo: reforma
+  - de: "/ferramentas/darf-em-atraso/"
+    para: "/atuacao/autuacao-processo-administrativo/"
+    texto: "autuação e processo administrativo"
+    regra: 1
+    grupo: autuacao
+  - de: "/ferramentas/darf-em-atraso/"
+    para: "/ferramentas/selic/"
+    texto: "calculadora Selic para tributo federal"
+    regra: 1
+    grupo: autuacao
+  - de: "/ferramentas/darf-em-atraso/"
+    para: "/guias/auto-de-infracao-receita-federal/"
+    texto: "auto de infração da Receita Federal: prazo e defesa"
+    regra: 1
+    grupo: autuacao
+  - de: "/ferramentas/darf-em-atraso/"
+    para: "/contadores/"
+    texto: "apoio jurídico tributário ao escritório contábil"
+    regra: 8
+    grupo: autuacao
+  - de: "/ferramentas/divida-ativa/"
+    para: "/atuacao/acordo-pgfn/"
+    texto: "acordo com a PGFN e com o Estado: como eu atuo"
+    regra: 1
+    grupo: acordo
+  - de: "/ferramentas/divida-ativa/"
+    para: "/atuacao/execucao-fiscal/"
+    texto: "defesa em execução fiscal e dívida ativa"
+    regra: 1
+    grupo: divida-fiscal
+  - de: "/ferramentas/divida-ativa/"
+    para: "/guias/acordo-pgfn/"
+    texto: "acordo com a PGFN: editais, descontos e prazos"
+    regra: 1
+    grupo: acordo
+  - de: "/ferramentas/divida-ativa/"
+    para: "/guias/divida-ativa/"
+    texto: "dívida ativa: o que acontece se não pagar e como parcelar"
+    regra: 1
+    grupo: divida-fiscal
+  - de: "/ferramentas/divida-ativa/"
+    para: "/guias/execucao-fiscal-o-que-fazer/"
+    texto: "recebi uma execução fiscal: o que fazer e em que prazo"
+    regra: 1
+    grupo: divida-fiscal
+  - de: "/ferramentas/divida-ativa/"
+    para: "/contadores/"
+    texto: "apoio jurídico tributário ao escritório contábil"
+    regra: 8
+    grupo: divida-fiscal
+  - de: "/ferramentas/dividendos/"
+    para: "/atuacao/lucros-dividendos/"
+    texto: "lucros, dividendos e reorganização societária"
+    regra: 1
+    grupo: lucros
+  - de: "/ferramentas/dividendos/"
+    para: "/guias/lucros-acumulados-ate-2025/"
+    texto: "lucros apurados até 2025 e distribuídos depois"
+    regra: 1
+    grupo: lucros
+  - de: "/ferramentas/dividendos/"
+    para: "/guias/tributacao-de-dividendos/"
+    texto: "tributação de dividendos: regras, conta e limites"
+    regra: 1
+    grupo: lucros
+  - de: "/ferramentas/dividendos/"
+    para: "/contadores/"
+    texto: "apoio jurídico tributário ao escritório contábil"
+    regra: 8
+    grupo: lucros
+  - de: "/ferramentas/estoque/"
+    para: "/atuacao/reforma-tributaria/"
+    texto: "reforma tributária para a empresa: como eu atuo"
+    regra: 1
+    grupo: reforma
+  - de: "/ferramentas/estoque/"
+    para: "/reforma-tributaria/"
+    texto: "reforma tributária: o que muda para a sua empresa"
+    regra: 1
+    grupo: reforma
+  - de: "/ferramentas/estoque/"
+    para: "/reforma-tributaria/cronograma/"
+    texto: "quando a reforma tributária entra em vigor, ano a ano"
+    regra: 1
+    grupo: reforma
+  - de: "/ferramentas/estoque/"
+    para: "/contadores/"
+    texto: "apoio jurídico tributário ao escritório contábil"
+    regra: 8
+    grupo: reforma
+  - de: "/ferramentas/ganho-de-capital-imovel/"
+    para: "/atuacao/holding-e-sucessao/"
+    texto: "como eu atuo em holding e sucessão"
+    regra: 1
+    grupo: patrimonio
+  - de: "/ferramentas/ganho-de-capital-imovel/"
+    para: "/guias/ganho-de-capital-venda-de-empresa/"
+    texto: "venda de quotas ou de ações paga imposto?"
+    regra: 1
+    grupo: patrimonio
+  - de: "/ferramentas/ganho-de-capital-imovel/"
+    para: "/guias/holding-familiar-vale-a-pena/"
+    texto: "quanto custa abrir e manter uma holding familiar"
+    regra: 1
+    grupo: patrimonio
+  - de: "/ferramentas/ganho-de-capital-imovel/"
+    para: "/contadores/"
+    texto: "para contadores: como funciona o trabalho em conjunto"
+    regra: 8
+    grupo: patrimonio
+  - de: "/ferramentas/itcmd-sp/"
+    para: "/atuacao/holding-e-sucessao/"
+    texto: "como eu atuo em holding e sucessão"
+    regra: 1
+    grupo: patrimonio
+  - de: "/ferramentas/itcmd-sp/"
+    para: "/guias/doacao-em-vida-ou-inventario/"
+    texto: "doação com reserva de usufruto ou inventário"
+    regra: 1
+    grupo: patrimonio
+  - de: "/ferramentas/itcmd-sp/"
+    para: "/guias/holding-familiar-vale-a-pena/"
+    texto: "quanto custa abrir e manter uma holding familiar"
+    regra: 1
+    grupo: patrimonio
+  - de: "/ferramentas/itcmd-sp/"
+    para: "/guias/itcmd-sao-paulo/"
+    texto: "o que é o ITCMD e como ele é calculado em São Paulo"
+    regra: 1
+    grupo: patrimonio
+  - de: "/ferramentas/itcmd-sp/"
+    para: "/contadores/"
+    texto: "para contadores: como funciona o trabalho em conjunto"
+    regra: 8
+    grupo: patrimonio
+  - de: "/ferramentas/lucro-presumido-2027/"
+    para: "/atuacao/autuacao-processo-administrativo/"
+    texto: "defesa em auto de infração e processo administrativo"
+    regra: 1
+    grupo: autuacao
+  - de: "/ferramentas/lucro-presumido-2027/"
+    para: "/diario/ibs-cbs-base-lucro-presumido/"
+    texto: "por que IBS e CBS ficam fora da receita bruta do lucro presumido"
+    regra: 1
+    grupo: autuacao
+  - de: "/ferramentas/lucro-presumido-2027/"
+    para: "/guias/auto-de-infracao-receita-federal/"
+    texto: "o que fazer ao receber um auto de infração da Receita Federal"
+    regra: 1
+    grupo: autuacao
+  - de: "/ferramentas/lucro-presumido-2027/"
+    para: "/guias/lucro-presumido-ou-lucro-real/"
+    texto: "a conta entre lucro presumido e lucro real"
+    regra: 1
+    grupo: autuacao
+  - de: "/ferramentas/lucro-presumido-2027/"
+    para: "/contadores/"
+    texto: "para contadores: como funciona o trabalho em conjunto"
+    regra: 8
+    grupo: autuacao
+  - de: "/ferramentas/prescricao-intercorrente/"
+    para: "/atuacao/execucao-fiscal/"
+    texto: "como eu atuo em execução fiscal"
+    regra: 1
+    grupo: divida-fiscal
+  - de: "/ferramentas/prescricao-intercorrente/"
+    para: "/guias/excecao-de-pre-executividade/"
+    texto: "exceção de pré-executividade na execução fiscal"
+    regra: 1
+    grupo: divida-fiscal
+  - de: "/ferramentas/prescricao-intercorrente/"
+    para: "/guias/execucao-fiscal-o-que-fazer/"
+    texto: "o que fazer quando chega a citação da execução fiscal"
+    regra: 1
+    grupo: divida-fiscal
+  - de: "/ferramentas/prescricao-intercorrente/"
+    para: "/contadores/"
+    texto: "para contadores: como funciona o trabalho em conjunto"
+    regra: 8
+    grupo: divida-fiscal
+  - de: "/ferramentas/regime-tributario/"
+    para: "/atuacao/autuacao-processo-administrativo/"
+    texto: "defesa em auto de infração e processo administrativo"
+    regra: 1
+    grupo: autuacao
+  - de: "/ferramentas/regime-tributario/"
+    para: "/guias/auto-de-infracao-receita-federal/"
+    texto: "o que fazer ao receber um auto de infração da Receita Federal"
+    regra: 1
+    grupo: autuacao
+  - de: "/ferramentas/regime-tributario/"
+    para: "/guias/lucro-presumido-ou-lucro-real/"
+    texto: "a conta entre lucro presumido e lucro real"
+    regra: 1
+    grupo: autuacao
+  - de: "/ferramentas/regime-tributario/"
+    para: "/guias/simples-nacional-2027-puro-ou-hibrido/"
+    texto: "a escolha entre o Simples puro e o híbrido"
+    regra: 1
+    grupo: autuacao
+  - de: "/ferramentas/regime-tributario/"
+    para: "/contadores/"
+    texto: "para contadores: como funciona o trabalho em conjunto"
+    regra: 8
+    grupo: autuacao
+  - de: "/ferramentas/selic/"
+    para: "/atuacao/autuacao-processo-administrativo/"
+    texto: "autuação e processo administrativo"
+    regra: 1
+    grupo: autuacao
+  - de: "/ferramentas/selic/"
+    para: "/ferramentas/darf-em-atraso/"
+    texto: "calcular Darf em atraso: multa e juros"
+    regra: 1
+    grupo: autuacao
+  - de: "/ferramentas/selic/"
+    para: "/guias/auto-de-infracao-receita-federal/"
+    texto: "auto de infração da Receita Federal: prazo e defesa"
+    regra: 1
+    grupo: autuacao
+  - de: "/ferramentas/selic/"
+    para: "/guias/divida-ativa/"
+    texto: "dívida ativa: o que acontece se não pagar e como parcelar"
+    regra: 1
+    grupo: autuacao
+  - de: "/ferramentas/selic/"
+    para: "/contadores/"
+    texto: "apoio jurídico tributário ao escritório contábil"
+    regra: 8
+    grupo: autuacao
+  - de: "/guias/"
+    para: "/guias/acordo-pgfn/"
+    texto: "acordo com a PGFN: editais, descontos e prazos"
+    regra: 5
+    grupo: inicio
+  - de: "/guias/"
+    para: "/guias/auto-de-infracao-receita-federal/"
+    texto: "auto de infração da Receita Federal: prazo e defesa"
+    regra: 5
+    grupo: inicio
+  - de: "/guias/"
+    para: "/guias/execucao-fiscal-o-que-fazer/"
+    texto: "recebi uma execução fiscal: o que fazer e em que prazo"
+    regra: 5
+    grupo: inicio
+  - de: "/guias/"
+    para: "/guias/holding-familiar-vale-a-pena/"
+    texto: "holding familiar: a partir de quanto vale a pena"
+    regra: 5
+    grupo: inicio
+  - de: "/guias/"
+    para: "/guias/tributacao-de-dividendos/"
+    texto: "tributação de dividendos: regras, conta e limites"
+    regra: 5
+    grupo: inicio
+  - de: "/guias/"
+    para: "/reforma-tributaria/"
+    texto: "reforma tributária: o que muda para a sua empresa"
+    regra: 5
+    grupo: inicio
+  - de: "/guias/acordo-pgfn/"
+    para: "/atuacao/acordo-pgfn/"
+    texto: "acordo com a PGFN e com o Estado: como eu atuo"
+    regra: 2
+    grupo: acordo
+  - de: "/guias/acordo-pgfn/"
+    para: "/ferramentas/divida-ativa/"
+    texto: "simulador de desconto e parcelas da dívida ativa da União"
+    regra: 2
+    grupo: acordo
+  - de: "/guias/acordo-pgfn/"
+    para: "/guias/distribuicao-de-lucros-com-debito-fiscal/"
+    texto: "empresa com débito fiscal pode distribuir lucros?"
+    regra: 2
+    grupo: acordo
+  - de: "/guias/acordo-pgfn/"
+    para: "/guias/divida-ativa/"
+    texto: "dívida ativa: o que acontece se não pagar e como parcelar"
+    regra: 2
+    grupo: acordo
+  - de: "/guias/auto-de-infracao-icms-sp/"
+    para: "/atuacao/autuacao-processo-administrativo/"
+    texto: "autuação e processo administrativo"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-icms-sp/"
+    para: "/ferramentas/darf-em-atraso/"
+    texto: "calcular Darf em atraso: multa e juros"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-icms-sp/"
+    para: "/ferramentas/lucro-presumido-2027/"
+    texto: "calculadora do lucro presumido em 2027"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-icms-sp/"
+    para: "/ferramentas/regime-tributario/"
+    texto: "simulador de regime: Simples, presumido ou real"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-icms-sp/"
+    para: "/ferramentas/selic/"
+    texto: "calculadora Selic para tributo federal"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-icms-sp/"
+    para: "/guias/auto-de-infracao-receita-federal/"
+    texto: "auto de infração da Receita Federal: prazo e defesa"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-icms-sp/"
+    para: "/guias/exclusao-do-simples-nacional-por-debitos/"
+    texto: "exclusão do Simples Nacional por débitos: como resolver"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-icms-sp/"
+    para: "/guias/lucro-presumido-ou-lucro-real/"
+    texto: "lucro presumido ou lucro real: quando migrar"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-icms-sp/"
+    para: "/guias/simples-nacional-2027-puro-ou-hibrido/"
+    texto: "Simples Nacional puro ou híbrido: como decidir"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-receita-federal/"
+    para: "/atuacao/autuacao-processo-administrativo/"
+    texto: "defesa em auto de infração e processo administrativo"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-receita-federal/"
+    para: "/ferramentas/darf-em-atraso/"
+    texto: "calculadora de multa e juros do Darf em atraso"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-receita-federal/"
+    para: "/ferramentas/lucro-presumido-2027/"
+    texto: "conta de IRPJ e CSLL no lucro presumido"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-receita-federal/"
+    para: "/ferramentas/regime-tributario/"
+    texto: "comparação entre Simples, lucro presumido e lucro real"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-receita-federal/"
+    para: "/ferramentas/selic/"
+    texto: "atualização de tributo federal pela Selic"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-receita-federal/"
+    para: "/guias/auto-de-infracao-icms-sp/"
+    texto: "AIIM da Fazenda paulista: o que avaliar antes de pagar ou discutir"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-receita-federal/"
+    para: "/guias/exclusao-do-simples-nacional-por-debitos/"
+    texto: "recebi o termo de exclusão do Simples Nacional"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-receita-federal/"
+    para: "/guias/lucro-presumido-ou-lucro-real/"
+    texto: "a conta entre lucro presumido e lucro real"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/auto-de-infracao-receita-federal/"
+    para: "/guias/simples-nacional-2027-puro-ou-hibrido/"
+    texto: "a escolha entre o Simples puro e o híbrido"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/bloqueio-sisbajud/"
+    para: "/atuacao/execucao-fiscal/"
+    texto: "como eu atuo em execução fiscal"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/bloqueio-sisbajud/"
+    para: "/ferramentas/divida-ativa/"
+    texto: "simulador da negociação da dívida ativa na PGFN"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/bloqueio-sisbajud/"
+    para: "/ferramentas/prescricao-intercorrente/"
+    texto: "linha do tempo da prescrição intercorrente"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/bloqueio-sisbajud/"
+    para: "/guias/divida-ativa/"
+    texto: "o que vem depois da inscrição em dívida ativa"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/bloqueio-sisbajud/"
+    para: "/guias/excecao-de-pre-executividade/"
+    texto: "exceção de pré-executividade na execução fiscal"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/bloqueio-sisbajud/"
+    para: "/guias/execucao-fiscal-o-que-fazer/"
+    texto: "o que fazer quando chega a citação da execução fiscal"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/bloqueio-sisbajud/"
+    para: "/guias/socio-responde-por-divida-da-empresa/"
+    texto: "sócio responde por dívida fiscal da empresa?"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/distribuicao-de-lucros-com-debito-fiscal/"
+    para: "/atuacao/acordo-pgfn/"
+    texto: "negociação de dívida com a PGFN e com o Estado"
+    regra: 2
+    grupo: acordo
+  - de: "/guias/distribuicao-de-lucros-com-debito-fiscal/"
+    para: "/atuacao/lucros-dividendos/"
+    texto: "como eu atuo em lucros e dividendos"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/distribuicao-de-lucros-com-debito-fiscal/"
+    para: "/ferramentas/divida-ativa/"
+    texto: "simulador da negociação da dívida ativa na PGFN"
+    regra: 2
+    grupo: acordo
+  - de: "/guias/distribuicao-de-lucros-com-debito-fiscal/"
+    para: "/ferramentas/dividendos/"
+    texto: "conta da retenção sobre dividendos"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/distribuicao-de-lucros-com-debito-fiscal/"
+    para: "/guias/acordo-pgfn/"
+    texto: "como funciona o acordo com a PGFN"
+    regra: 2
+    grupo: acordo
+  - de: "/guias/distribuicao-de-lucros-com-debito-fiscal/"
+    para: "/guias/divida-ativa/"
+    texto: "o que vem depois da inscrição em dívida ativa"
+    regra: 2
+    grupo: acordo
+  - de: "/guias/distribuicao-de-lucros-com-debito-fiscal/"
+    para: "/guias/lucros-acumulados-ate-2025/"
+    texto: "lucros acumulados até 2025: o que a lei exige"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/distribuicao-de-lucros-com-debito-fiscal/"
+    para: "/guias/planejamento-tributario-abusivo/"
+    texto: "os limites do planejamento tributário"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/distribuicao-de-lucros-com-debito-fiscal/"
+    para: "/guias/tributacao-de-dividendos/"
+    texto: "como funciona a retenção sobre dividendos"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/divida-ativa/"
+    para: "/atuacao/acordo-pgfn/"
+    texto: "negociação de dívida com a PGFN e com o Estado"
+    regra: 2
+    grupo: acordo
+  - de: "/guias/divida-ativa/"
+    para: "/atuacao/execucao-fiscal/"
+    texto: "como eu atuo em execução fiscal"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/divida-ativa/"
+    para: "/ferramentas/divida-ativa/"
+    texto: "simulador da negociação da dívida ativa na PGFN"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/divida-ativa/"
+    para: "/ferramentas/prescricao-intercorrente/"
+    texto: "linha do tempo da prescrição intercorrente"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/divida-ativa/"
+    para: "/guias/acordo-pgfn/"
+    texto: "como funciona o acordo com a PGFN"
+    regra: 2
+    grupo: acordo
+  - de: "/guias/divida-ativa/"
+    para: "/guias/bloqueio-sisbajud/"
+    texto: "o que fazer quando a conta da empresa é bloqueada"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/divida-ativa/"
+    para: "/guias/distribuicao-de-lucros-com-debito-fiscal/"
+    texto: "distribuição de lucros com débito fiscal em aberto"
+    regra: 2
+    grupo: acordo
+  - de: "/guias/divida-ativa/"
+    para: "/guias/excecao-de-pre-executividade/"
+    texto: "exceção de pré-executividade na execução fiscal"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/divida-ativa/"
+    para: "/guias/execucao-fiscal-o-que-fazer/"
+    texto: "o que fazer quando chega a citação da execução fiscal"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/divida-ativa/"
+    para: "/guias/socio-responde-por-divida-da-empresa/"
+    texto: "sócio responde por dívida fiscal da empresa?"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/doacao-em-vida-ou-inventario/"
+    para: "/atuacao/holding-e-sucessao/"
+    texto: "holding familiar e sucessão: o que cabe ao advogado"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/doacao-em-vida-ou-inventario/"
+    para: "/ferramentas/ganho-de-capital-imovel/"
+    texto: "calculadora de ganho de capital na venda de imóvel"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/doacao-em-vida-ou-inventario/"
+    para: "/ferramentas/itcmd-sp/"
+    texto: "calculadora do ITCMD em São Paulo"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/doacao-em-vida-ou-inventario/"
+    para: "/guias/ganho-de-capital-venda-de-empresa/"
+    texto: "imposto sobre o ganho de capital na venda de empresa"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/doacao-em-vida-ou-inventario/"
+    para: "/guias/holding-familiar-vale-a-pena/"
+    texto: "holding familiar: a partir de quanto vale a pena"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/doacao-em-vida-ou-inventario/"
+    para: "/guias/itcmd-sao-paulo/"
+    texto: "ITCMD em São Paulo: quanto se paga em herança e doação"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/excecao-de-pre-executividade/"
+    para: "/atuacao/execucao-fiscal/"
+    texto: "como eu atuo em execução fiscal"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/excecao-de-pre-executividade/"
+    para: "/ferramentas/divida-ativa/"
+    texto: "simulador da negociação da dívida ativa na PGFN"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/excecao-de-pre-executividade/"
+    para: "/ferramentas/prescricao-intercorrente/"
+    texto: "linha do tempo da prescrição intercorrente"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/excecao-de-pre-executividade/"
+    para: "/guias/bloqueio-sisbajud/"
+    texto: "o que fazer quando a conta da empresa é bloqueada"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/excecao-de-pre-executividade/"
+    para: "/guias/divida-ativa/"
+    texto: "o que vem depois da inscrição em dívida ativa"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/excecao-de-pre-executividade/"
+    para: "/guias/execucao-fiscal-o-que-fazer/"
+    texto: "o que fazer quando chega a citação da execução fiscal"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/excecao-de-pre-executividade/"
+    para: "/guias/socio-responde-por-divida-da-empresa/"
+    texto: "sócio responde por dívida fiscal da empresa?"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/exclusao-do-simples-nacional-por-debitos/"
+    para: "/atuacao/autuacao-processo-administrativo/"
+    texto: "autuação e processo administrativo"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/exclusao-do-simples-nacional-por-debitos/"
+    para: "/ferramentas/darf-em-atraso/"
+    texto: "calcular Darf em atraso: multa e juros"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/exclusao-do-simples-nacional-por-debitos/"
+    para: "/ferramentas/lucro-presumido-2027/"
+    texto: "calculadora do lucro presumido em 2027"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/exclusao-do-simples-nacional-por-debitos/"
+    para: "/ferramentas/regime-tributario/"
+    texto: "simulador de regime: Simples, presumido ou real"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/exclusao-do-simples-nacional-por-debitos/"
+    para: "/ferramentas/selic/"
+    texto: "calculadora Selic para tributo federal"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/exclusao-do-simples-nacional-por-debitos/"
+    para: "/guias/auto-de-infracao-icms-sp/"
+    texto: "auto de infração de ICMS em São Paulo (AIIM): prazo e defesa"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/exclusao-do-simples-nacional-por-debitos/"
+    para: "/guias/auto-de-infracao-receita-federal/"
+    texto: "auto de infração da Receita Federal: prazo e defesa"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/exclusao-do-simples-nacional-por-debitos/"
+    para: "/guias/lucro-presumido-ou-lucro-real/"
+    texto: "lucro presumido ou lucro real: quando migrar"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/exclusao-do-simples-nacional-por-debitos/"
+    para: "/guias/simples-nacional-2027-puro-ou-hibrido/"
+    texto: "Simples Nacional puro ou híbrido: como decidir"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/execucao-fiscal-o-que-fazer/"
+    para: "/atuacao/execucao-fiscal/"
+    texto: "defesa em execução fiscal e dívida ativa"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/execucao-fiscal-o-que-fazer/"
+    para: "/ferramentas/divida-ativa/"
+    texto: "simulador de desconto e parcelas da dívida ativa da União"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/execucao-fiscal-o-que-fazer/"
+    para: "/ferramentas/prescricao-intercorrente/"
+    texto: "calculadora da prescrição intercorrente na execução fiscal"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/execucao-fiscal-o-que-fazer/"
+    para: "/guias/bloqueio-sisbajud/"
+    texto: "bloqueio Sisbajud na conta da empresa: como resolver"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/execucao-fiscal-o-que-fazer/"
+    para: "/guias/divida-ativa/"
+    texto: "dívida ativa: o que acontece se não pagar e como parcelar"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/execucao-fiscal-o-que-fazer/"
+    para: "/guias/excecao-de-pre-executividade/"
+    texto: "quando cabe exceção de pré-executividade"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/execucao-fiscal-o-que-fazer/"
+    para: "/guias/socio-responde-por-divida-da-empresa/"
+    texto: "quando o sócio responde por dívida fiscal da empresa"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/ganho-de-capital-venda-de-empresa/"
+    para: "/atuacao/holding-e-sucessao/"
+    texto: "como eu atuo em holding e sucessão"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/ganho-de-capital-venda-de-empresa/"
+    para: "/ferramentas/ganho-de-capital-imovel/"
+    texto: "conta do imposto de renda na venda de imóvel"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/ganho-de-capital-venda-de-empresa/"
+    para: "/ferramentas/itcmd-sp/"
+    texto: "conta do ITCMD paulista em herança e doação"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/ganho-de-capital-venda-de-empresa/"
+    para: "/guias/doacao-em-vida-ou-inventario/"
+    texto: "doação com reserva de usufruto ou inventário"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/ganho-de-capital-venda-de-empresa/"
+    para: "/guias/holding-familiar-vale-a-pena/"
+    texto: "quanto custa abrir e manter uma holding familiar"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/ganho-de-capital-venda-de-empresa/"
+    para: "/guias/itcmd-sao-paulo/"
+    texto: "o que é o ITCMD e como ele é calculado em São Paulo"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/holding-familiar-vale-a-pena/"
+    para: "/atuacao/holding-e-sucessao/"
+    texto: "como eu atuo em holding e sucessão"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/holding-familiar-vale-a-pena/"
+    para: "/ferramentas/ganho-de-capital-imovel/"
+    texto: "conta do imposto de renda na venda de imóvel"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/holding-familiar-vale-a-pena/"
+    para: "/ferramentas/itcmd-sp/"
+    texto: "conta do ITCMD paulista em herança e doação"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/holding-familiar-vale-a-pena/"
+    para: "/guias/doacao-em-vida-ou-inventario/"
+    texto: "doação com reserva de usufruto ou inventário"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/holding-familiar-vale-a-pena/"
+    para: "/guias/ganho-de-capital-venda-de-empresa/"
+    texto: "venda de quotas ou de ações paga imposto?"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/holding-familiar-vale-a-pena/"
+    para: "/guias/itcmd-sao-paulo/"
+    texto: "o que é o ITCMD e como ele é calculado em São Paulo"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/icms-na-base-do-ibs-e-da-cbs/"
+    para: "/atuacao/reforma-tributaria/"
+    texto: "reforma tributária para a empresa: como eu atuo"
+    regra: 2
+    grupo: reforma
+  - de: "/guias/icms-na-base-do-ibs-e-da-cbs/"
+    para: "/diario/pix-taxado-2027-split-payment/"
+    texto: "split payment: como funciona e quando começa"
+    regra: 2
+    grupo: reforma
+  - de: "/guias/icms-na-base-do-ibs-e-da-cbs/"
+    para: "/ferramentas/aluguel/"
+    texto: "calculadora do aluguel na reforma tributária"
+    regra: 2
+    grupo: reforma
+  - de: "/guias/icms-na-base-do-ibs-e-da-cbs/"
+    para: "/ferramentas/estoque/"
+    texto: "calculadora do crédito de CBS sobre o estoque"
+    regra: 2
+    grupo: reforma
+  - de: "/guias/icms-na-base-do-ibs-e-da-cbs/"
+    para: "/reforma-tributaria/"
+    texto: "reforma tributária: o que muda para a sua empresa"
+    regra: 2
+    grupo: reforma
+  - de: "/guias/icms-na-base-do-ibs-e-da-cbs/"
+    para: "/reforma-tributaria/aluguel/"
+    texto: "aluguel na reforma tributária: quando a pessoa física paga"
+    regra: 2
+    grupo: reforma
+  - de: "/guias/icms-na-base-do-ibs-e-da-cbs/"
+    para: "/reforma-tributaria/cronograma/"
+    texto: "quando a reforma tributária entra em vigor, ano a ano"
+    regra: 2
+    grupo: reforma
+  - de: "/guias/icms-na-base-do-ibs-e-da-cbs/"
+    para: "/reforma-tributaria/nota-fiscal/"
+    texto: "IBS e CBS na nota fiscal: o que preencher"
+    regra: 2
+    grupo: reforma
+  - de: "/guias/itcmd-sao-paulo/"
+    para: "/atuacao/holding-e-sucessao/"
+    texto: "como eu atuo em holding e sucessão"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/itcmd-sao-paulo/"
+    para: "/ferramentas/ganho-de-capital-imovel/"
+    texto: "conta do imposto de renda na venda de imóvel"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/itcmd-sao-paulo/"
+    para: "/ferramentas/itcmd-sp/"
+    texto: "conta do ITCMD paulista em herança e doação"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/itcmd-sao-paulo/"
+    para: "/guias/doacao-em-vida-ou-inventario/"
+    texto: "doação com reserva de usufruto ou inventário"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/itcmd-sao-paulo/"
+    para: "/guias/ganho-de-capital-venda-de-empresa/"
+    texto: "venda de quotas ou de ações paga imposto?"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/itcmd-sao-paulo/"
+    para: "/guias/holding-familiar-vale-a-pena/"
+    texto: "quanto custa abrir e manter uma holding familiar"
+    regra: 2
+    grupo: patrimonio
+  - de: "/guias/lucro-presumido-ou-lucro-real/"
+    para: "/atuacao/autuacao-processo-administrativo/"
+    texto: "defesa em auto de infração e processo administrativo"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/lucro-presumido-ou-lucro-real/"
+    para: "/ferramentas/darf-em-atraso/"
+    texto: "calculadora de multa e juros do Darf em atraso"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/lucro-presumido-ou-lucro-real/"
+    para: "/ferramentas/lucro-presumido-2027/"
+    texto: "conta de IRPJ e CSLL no lucro presumido"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/lucro-presumido-ou-lucro-real/"
+    para: "/ferramentas/regime-tributario/"
+    texto: "comparação entre Simples, lucro presumido e lucro real"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/lucro-presumido-ou-lucro-real/"
+    para: "/ferramentas/selic/"
+    texto: "atualização de tributo federal pela Selic"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/lucro-presumido-ou-lucro-real/"
+    para: "/guias/auto-de-infracao-icms-sp/"
+    texto: "AIIM da Fazenda paulista: o que avaliar antes de pagar ou discutir"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/lucro-presumido-ou-lucro-real/"
+    para: "/guias/auto-de-infracao-receita-federal/"
+    texto: "o que fazer ao receber um auto de infração da Receita Federal"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/lucro-presumido-ou-lucro-real/"
+    para: "/guias/exclusao-do-simples-nacional-por-debitos/"
+    texto: "recebi o termo de exclusão do Simples Nacional"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/lucro-presumido-ou-lucro-real/"
+    para: "/guias/simples-nacional-2027-puro-ou-hibrido/"
+    texto: "a escolha entre o Simples puro e o híbrido"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/lucros-acumulados-ate-2025/"
+    para: "/atuacao/lucros-dividendos/"
+    texto: "como eu atuo em lucros e dividendos"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/lucros-acumulados-ate-2025/"
+    para: "/ferramentas/dividendos/"
+    texto: "conta da retenção sobre dividendos"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/lucros-acumulados-ate-2025/"
+    para: "/guias/distribuicao-de-lucros-com-debito-fiscal/"
+    texto: "distribuição de lucros com débito fiscal em aberto"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/lucros-acumulados-ate-2025/"
+    para: "/guias/planejamento-tributario-abusivo/"
+    texto: "os limites do planejamento tributário"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/lucros-acumulados-ate-2025/"
+    para: "/guias/tributacao-de-dividendos/"
+    texto: "como funciona a retenção sobre dividendos"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/planejamento-tributario-abusivo/"
+    para: "/atuacao/lucros-dividendos/"
+    texto: "lucros, dividendos e reorganização societária"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/planejamento-tributario-abusivo/"
+    para: "/ferramentas/dividendos/"
+    texto: "calculadora de dividendos e do imposto mínimo"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/planejamento-tributario-abusivo/"
+    para: "/guias/distribuicao-de-lucros-com-debito-fiscal/"
+    texto: "empresa com débito fiscal pode distribuir lucros?"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/planejamento-tributario-abusivo/"
+    para: "/guias/lucros-acumulados-ate-2025/"
+    texto: "lucros apurados até 2025 e distribuídos depois"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/planejamento-tributario-abusivo/"
+    para: "/guias/tributacao-de-dividendos/"
+    texto: "tributação de dividendos: regras, conta e limites"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/simples-nacional-2027-puro-ou-hibrido/"
+    para: "/atuacao/autuacao-processo-administrativo/"
+    texto: "defesa em auto de infração e processo administrativo"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/simples-nacional-2027-puro-ou-hibrido/"
+    para: "/ferramentas/darf-em-atraso/"
+    texto: "calculadora de multa e juros do Darf em atraso"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/simples-nacional-2027-puro-ou-hibrido/"
+    para: "/ferramentas/lucro-presumido-2027/"
+    texto: "conta de IRPJ e CSLL no lucro presumido"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/simples-nacional-2027-puro-ou-hibrido/"
+    para: "/ferramentas/regime-tributario/"
+    texto: "comparação entre Simples, lucro presumido e lucro real"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/simples-nacional-2027-puro-ou-hibrido/"
+    para: "/ferramentas/selic/"
+    texto: "atualização de tributo federal pela Selic"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/simples-nacional-2027-puro-ou-hibrido/"
+    para: "/guias/auto-de-infracao-icms-sp/"
+    texto: "AIIM da Fazenda paulista: o que avaliar antes de pagar ou discutir"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/simples-nacional-2027-puro-ou-hibrido/"
+    para: "/guias/auto-de-infracao-receita-federal/"
+    texto: "o que fazer ao receber um auto de infração da Receita Federal"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/simples-nacional-2027-puro-ou-hibrido/"
+    para: "/guias/exclusao-do-simples-nacional-por-debitos/"
+    texto: "recebi o termo de exclusão do Simples Nacional"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/simples-nacional-2027-puro-ou-hibrido/"
+    para: "/guias/lucro-presumido-ou-lucro-real/"
+    texto: "a conta entre lucro presumido e lucro real"
+    regra: 2
+    grupo: autuacao
+  - de: "/guias/socio-responde-por-divida-da-empresa/"
+    para: "/atuacao/execucao-fiscal/"
+    texto: "como eu atuo em execução fiscal"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/socio-responde-por-divida-da-empresa/"
+    para: "/ferramentas/divida-ativa/"
+    texto: "simulador da negociação da dívida ativa na PGFN"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/socio-responde-por-divida-da-empresa/"
+    para: "/ferramentas/prescricao-intercorrente/"
+    texto: "linha do tempo da prescrição intercorrente"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/socio-responde-por-divida-da-empresa/"
+    para: "/guias/bloqueio-sisbajud/"
+    texto: "o que fazer quando a conta da empresa é bloqueada"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/socio-responde-por-divida-da-empresa/"
+    para: "/guias/divida-ativa/"
+    texto: "o que vem depois da inscrição em dívida ativa"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/socio-responde-por-divida-da-empresa/"
+    para: "/guias/excecao-de-pre-executividade/"
+    texto: "exceção de pré-executividade na execução fiscal"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/socio-responde-por-divida-da-empresa/"
+    para: "/guias/execucao-fiscal-o-que-fazer/"
+    texto: "o que fazer quando chega a citação da execução fiscal"
+    regra: 2
+    grupo: divida-fiscal
+  - de: "/guias/tributacao-de-dividendos/"
+    para: "/atuacao/lucros-dividendos/"
+    texto: "lucros, dividendos e reorganização societária"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/tributacao-de-dividendos/"
+    para: "/ferramentas/dividendos/"
+    texto: "calculadora de dividendos e do imposto mínimo"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/tributacao-de-dividendos/"
+    para: "/guias/distribuicao-de-lucros-com-debito-fiscal/"
+    texto: "empresa com débito fiscal pode distribuir lucros?"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/tributacao-de-dividendos/"
+    para: "/guias/lucros-acumulados-ate-2025/"
+    texto: "lucros apurados até 2025 e distribuídos depois"
+    regra: 2
+    grupo: lucros
+  - de: "/guias/tributacao-de-dividendos/"
+    para: "/guias/planejamento-tributario-abusivo/"
+    texto: "o que é planejamento tributário abusivo"
+    regra: 2
+    grupo: lucros
+  - de: "/reforma-tributaria/"
+    para: "/atuacao/reforma-tributaria/"
+    texto: "reforma tributária para a empresa: como eu atuo"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/"
+    para: "/diario/pix-taxado-2027-split-payment/"
+    texto: "split payment: como funciona e quando começa"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/"
+    para: "/ferramentas/aluguel/"
+    texto: "calculadora do aluguel na reforma tributária"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/"
+    para: "/ferramentas/estoque/"
+    texto: "calculadora do crédito de CBS sobre o estoque"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/"
+    para: "/guias/icms-na-base-do-ibs-e-da-cbs/"
+    texto: "ICMS e ISS na base do IBS e da CBS"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/"
+    para: "/reforma-tributaria/aluguel/"
+    texto: "aluguel na reforma tributária: quando a pessoa física paga"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/"
+    para: "/reforma-tributaria/cronograma/"
+    texto: "quando a reforma tributária entra em vigor, ano a ano"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/"
+    para: "/reforma-tributaria/nota-fiscal/"
+    texto: "IBS e CBS na nota fiscal: o que preencher"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/aluguel/"
+    para: "/atuacao/reforma-tributaria/"
+    texto: "reforma tributária para a empresa: como eu atuo"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/aluguel/"
+    para: "/diario/pix-taxado-2027-split-payment/"
+    texto: "split payment: como funciona e quando começa"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/aluguel/"
+    para: "/ferramentas/aluguel/"
+    texto: "calculadora do aluguel na reforma tributária"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/aluguel/"
+    para: "/ferramentas/estoque/"
+    texto: "calculadora do crédito de CBS sobre o estoque"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/aluguel/"
+    para: "/guias/icms-na-base-do-ibs-e-da-cbs/"
+    texto: "ICMS e ISS na base do IBS e da CBS"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/aluguel/"
+    para: "/reforma-tributaria/"
+    texto: "reforma tributária: o que muda para a sua empresa"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/aluguel/"
+    para: "/reforma-tributaria/cronograma/"
+    texto: "quando a reforma tributária entra em vigor, ano a ano"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/aluguel/"
+    para: "/reforma-tributaria/nota-fiscal/"
+    texto: "IBS e CBS na nota fiscal: o que preencher"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/cronograma/"
+    para: "/atuacao/reforma-tributaria/"
+    texto: "atuação em reforma tributária"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/cronograma/"
+    para: "/diario/pix-taxado-2027-split-payment/"
+    texto: "o que é o split payment"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/cronograma/"
+    para: "/ferramentas/aluguel/"
+    texto: "conta do IBS e da CBS sobre o aluguel"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/cronograma/"
+    para: "/ferramentas/estoque/"
+    texto: "crédito presumido de CBS sobre o estoque"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/cronograma/"
+    para: "/guias/icms-na-base-do-ibs-e-da-cbs/"
+    texto: "ICMS e ISS entram na base do IBS e da CBS?"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/cronograma/"
+    para: "/reforma-tributaria/"
+    texto: "guia da reforma tributária por tipo de empresa"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/cronograma/"
+    para: "/reforma-tributaria/aluguel/"
+    texto: "quem aluga imóvel como pessoa física paga IBS e CBS?"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/cronograma/"
+    para: "/reforma-tributaria/nota-fiscal/"
+    texto: "os campos de IBS e CBS na nota fiscal"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/nota-fiscal/"
+    para: "/atuacao/reforma-tributaria/"
+    texto: "reforma tributária para a empresa: como eu atuo"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/nota-fiscal/"
+    para: "/diario/pix-taxado-2027-split-payment/"
+    texto: "split payment: como funciona e quando começa"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/nota-fiscal/"
+    para: "/ferramentas/aluguel/"
+    texto: "calculadora do aluguel na reforma tributária"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/nota-fiscal/"
+    para: "/ferramentas/estoque/"
+    texto: "calculadora do crédito de CBS sobre o estoque"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/nota-fiscal/"
+    para: "/guias/icms-na-base-do-ibs-e-da-cbs/"
+    texto: "ICMS e ISS na base do IBS e da CBS"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/nota-fiscal/"
+    para: "/reforma-tributaria/"
+    texto: "reforma tributária: o que muda para a sua empresa"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/nota-fiscal/"
+    para: "/reforma-tributaria/aluguel/"
+    texto: "aluguel na reforma tributária: quando a pessoa física paga"
+    regra: 2
+    grupo: reforma
+  - de: "/reforma-tributaria/nota-fiscal/"
+    para: "/reforma-tributaria/cronograma/"
+    texto: "quando a reforma tributária entra em vigor, ano a ano"
+    regra: 2
+    grupo: reforma

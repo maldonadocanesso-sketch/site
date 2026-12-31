@@ -1,24 +1,115 @@
 ---
 layout: default
-title: "Calculadoras tributárias: Selic, aluguel e estoque"
-description: "Calculadoras tributárias sem cadastro: Selic para tributo federal, aluguel na reforma, crédito de CBS sobre o estoque e negociação da dívida ativa da União."
+title: "Calculadoras tributárias sem cadastro"
+description: "Calculadoras tributárias sem cadastro: Selic para tributo federal, aluguel na reforma, crédito de CBS sobre o estoque e negociação da dívida ativa."
 nav: ferramentas
+estilos: [ferramentas]
+# As quatro prateleiras, na ordem em que aparecem. A chave é o campo `prateleira` de _data/ferramentas.yml.
+prateleiras:
+  - chave: pagar
+    num: "I"
+    nome: "Atualizar e pagar"
+    texto: "Para quando o valor já existe e você precisa saber quanto ele virou: tributo em atraso, valor a restituir, dívida inscrita."
+  - chave: prazos
+    num: "II"
+    nome: "Prazos"
+    texto: "Para contar prazo de processo e de cobrança com a regra na frente, sem depender de memória."
+  - chave: reforma
+    num: "III"
+    nome: "Reforma tributária"
+    texto: "Para pôr o IBS e a CBS nos números da sua empresa, do seu estoque e dos seus imóveis."
+  - chave: empresa
+    num: "IV"
+    nome: "Empresa e sócios"
+    texto: "Para a conversa entre a empresa, os sócios e o contador sobre regime, lucro e distribuição."
+# O que ainda não está pronto. Aparece sem link e sem data. Quando a conta for publicada, ela entra em
+# _data/ferramentas.yml com a prateleira dela e sai desta lista. CONFERIR com o Rafael antes de publicar: são as contas da onda 1 do plano (relatório 16).
+bancada:
+  - prateleira: pagar
+    nome: "Darf em atraso"
+    texto: "a multa de mora e a Selic na mesma conta"
+  - prateleira: prazos
+    nome: "Prescrição intercorrente"
+    texto: "a linha do tempo da execução fiscal parada"
+  - prateleira: empresa
+    nome: "Dividendos"
+    texto: "a retenção sobre o que passa de R$ 50 mil no mês e o imposto mínimo do ano"
+  - prateleira: empresa
+    nome: "Lucro presumido em 2027"
+    texto: "o IRPJ e a CSLL do trimestre"
 ---
-<header class="cabeca wrap">
-  <div class="inner">
-    <div class="cabeca-texto">
-      <p class="placa">Contas para fazer sozinho</p>
-      <h1>As <em>ferramentas</em></h1>
-      <p class="lede">Contas que ajudam a chegar à reunião com o contador ou com o advogado já sabendo a ordem de grandeza do assunto.</p>
-    </div>
-    {% include prancha.html arte="hefesto" %}
-  </div>
-</header>
+{%- comment -%}
+O índice das calculadoras. Nada de lista escrita à mão: as contas vêm de _data/ferramentas.yml, as prateleiras e a bancada do front matter.
+O estilo é assets/css/ferramentas.css (prefixo ft-). O número grande de cada cartão precisa estar escrito e conferido na página da conta.
+Os dados estruturados (CollectionPage com a lista das contas) saem do _includes/schema.html.
+{%- endcomment -%}
+{% include cabecalho-pagina.html rotulo="A oficina" titulo="Calculadoras <em>tributárias</em>" lede="Você já chega à reunião com o contador ou com o advogado sabendo o tamanho do assunto. Cada conta daqui mostra a lei que usa, o dia em que eu conferi a regra e o que ela deixa de fora." %}
 
-<section class="index wrap">
+<section class="ft-garantias wrap" aria-label="Como as contas funcionam">
+  <ul>
+    <li><b>Sem cadastro</b> <span>Você abre, preenche e vê o resultado. Não peço nome nem e-mail.</span></li>
+    <li><b>No seu aparelho</b> <span>A conta roda no seu navegador, e o que você digita não é enviado a ninguém.</span></li>
+    <li><b>Com a regra à vista</b> <span>O artigo da lei, um exemplo com número e a data da última conferência estão em cada página.</span></li>
+  </ul>
+</section>
+
+<section class="ft-oficina wrap" aria-labelledby="h-prateleiras">
   <div class="inner">
-    <h2 class="so-leitor">As contas</h2>
-    {% include contas.html %}
-    <p class="nota">As contas funcionam no seu aparelho e os números digitados não são enviados a ninguém. O resultado é uma estimativa informativa.</p>
+    <h2 class="so-leitor" id="h-prateleiras">As calculadoras, por prateleira</h2>
+    {%- for p in page.prateleiras %}
+    {%- assign ft_contas = site.data.ferramentas | where: "prateleira", p.chave -%}
+    {%- assign ft_bancada = page.bancada | where: "prateleira", p.chave %}
+    <section class="ft-prateleira{% if ft_contas.size == 0 %} ft-prateleira--vazia{% endif %}" id="{{ p.chave }}" aria-labelledby="h-{{ p.chave }}">
+      <div class="ft-prateleira__nome">
+        <p class="capitulo"><b>{{ p.num }}</b><span>Prateleira</span></p>
+        <h2 id="h-{{ p.chave }}">{{ p.nome }}</h2>
+        <p>{{ p.texto }}</p>
+      </div>
+      <div class="ft-prateleira__pecas">
+        {%- if ft_contas.size > 0 %}
+        <ul class="ft-cartoes">
+          {%- for f in ft_contas %}
+          <li>
+            <a class="ft-cartao" href="{{ f.url | relative_url }}"{% if f.encerra %} data-ate="{{ f.encerra }}"{% endif %}>
+              <span class="ft-cartao__numero"><b>{{ f.numero }}</b> <span>{{ f.numero_rotulo }}</span></span>
+              <h3>{{ f.nome }}</h3>
+              <span class="ft-cartao__pergunta">{{ f.pergunta }}</span>
+              <span class="ft-cartao__meta"><span>Conferida em <time datetime="{{ f.conferida | date: '%Y-%m-%d' }}">{{ f.conferida | date: "%d/%m/%Y" }}</time></span>{% if f.memoria_excel %} <span class="ft-selo">Memória em Excel</span>{% endif %} <span class="ft-selo" data-encerrou hidden>Prazo encerrado</span></span>
+              <span class="seta">Fazer a conta</span>
+            </a>
+          </li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+        {%- if ft_bancada.size > 0 %}
+        <div class="ft-bancada">
+          <p class="placa">{% if ft_contas.size == 0 %}Ainda na bancada{% else %}Na bancada{% endif %}</p>
+          <ul>
+            {%- for b in ft_bancada %}
+            <li><b>{{ b.nome }}</b>: {{ b.texto }}.</li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endif %}
+        <span class="ft-tabua" aria-hidden="true"></span>
+      </div>
+    </section>
+    {%- endfor %}
+
+    <div class="ft-fecho">
+      <p>O resultado de cada conta é uma estimativa informativa, feita com os números que você digitou. Se encontrar diferença entre uma conta daqui e a do órgão oficial, me avise, que eu confiro e corrijo.</p>
+      {% include contato-botao.html assunto="uma diferença em uma calculadora do site" origem="ferramentas" botao="Avisar de um erro" mensagem="Olá, Rafael. Encontrei uma diferença em uma calculadora do site." campos="Qual calculadora|O que eu digitei|O que eu esperava" classe="botao" %}
+    </div>
   </div>
 </section>
+
+<script>
+/* conta com prazo: depois da data, o cartão avisa que o prazo terminou (o texto da página da conta diz o resto) */
+(function () {
+  document.querySelectorAll('.ft-cartao[data-ate]').forEach(function (c) {
+    if (Date.now() < Date.parse(c.getAttribute('data-ate'))) return;
+    c.setAttribute('data-encerrada', '');
+    var s = c.querySelector('[data-encerrou]'); if (s) s.hidden = false;
+  });
+})();
+</script>

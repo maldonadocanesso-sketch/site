@@ -1,14 +1,17 @@
 ---
 layout: post
 title: "O IRPFM e o conceito constitucional de renda: primeiras indagações"
+seo_title: "IRPFM e o conceito constitucional de renda: indagações"
 date: 2026-08-10
 categoria: doutorado
 categoria_label: "Doutorado"
 resumo: "Anotações em aberto sobre a Lei 15.270/2025, o imposto mínimo e a exigência de renda realizada, a partir do artigo que publiquei com a Profa. Martha Leão na APET."
-description: "Anotações em aberto sobre a Lei 15.270/2025, o imposto mínimo e a exigência de renda realizada, a partir do artigo que publiquei com a Profa. Martha Leão na APET."
+description: "Anotações em aberto sobre a Lei 15.270/2025, o imposto mínimo (IRPFM) e a exigência de renda realizada, a partir de artigo publicado na APET."
+marca: "IRPFM"
 image: "/assets/img/og/irpfm-e-o-conceito-de-renda.jpg"
 arte: cornucopia
 passo: dividendos
+estilos: [posts]
 ---
 
 Passei os últimos dias voltando às minhas anotações sobre a nova lei dos dividendos e percebi que o que tenho, por enquanto, são perguntas. Este post é uma tentativa de organizá-las por escrito, sem nenhuma pretensão de respondê-las agora, até porque suspeito que algumas delas vão me acompanhar pela tese inteira.
@@ -42,3 +45,5 @@ Acontece que um método de integração genuíno, como a imputação chilena, d�
 ***
 
 Por ora fico com este caderno de indagações, que afinal é a razão de ser deste diário, e as eventuais respostas irão aparecendo aqui aos poucos. Quem quiser o argumento organizado, com as devidas referências, encontra o artigo completo na Revista de Direito Tributário da APET, n. 53. Na próxima anotação pretendo enfrentar de frente a primeira dessas perguntas, a de saber o que sobra do conceito constitucional de renda quando o imposto vira mínimo, e antes de escrevê-la quero reler com calma o art. 43 do CTN e a jurisprudência que foi construindo, caso a caso, a exigência de realização da renda.
+
+<p class="pt-irmas"><span class="placa">Do mesmo assunto</span> <a href="{{ '/diario/lei-15270-na-pratica/' | relative_url }}">A Lei 15.270 na prática</a> <a href="{{ '/diario/o-que-o-chile-me-ensinou/' | relative_url }}">O que o Chile me ensinou sobre dividendos</a></p>

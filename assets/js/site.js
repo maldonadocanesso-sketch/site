@@ -89,11 +89,18 @@
     if (de) sessionStorage.setItem('diario-de', de);
     else de = sessionStorage.getItem('diario-de');
   } catch (e) { /* navegador sem armazenamento: vale só nesta página */ }
-  if (canais[de]) {
-    d.querySelectorAll('a[data-contato]').forEach(function (a) {
-      a.href += encodeURIComponent(' (' + canais[de] + ')');
-    });
-  }
+  /* A última linha do texto pronto diz de onde a pessoa escreve. O formato é sempre "frase: origem", no fim do link,
+     e o canal entra depois, entre parênteses: "Cheguei pelo seu site: selic (YouTube)". A frase antiga do include
+     (_includes/contato-botao.html) é trocada aqui, e continua valendo para quem está sem JavaScript. */
+  var FRASE_ANTIGA = encodeURIComponent('Vim do Diário Tributário: '), FRASE = encodeURIComponent('Cheguei pelo seu site: ');
+  var ASSUNTO_ANTIGO = 'subject=' + encodeURIComponent('Diário Tributário: '), ASSUNTO = 'subject=' + encodeURIComponent('Contato pelo site: ');
+  d.querySelectorAll('a[data-contato]').forEach(function (a) {
+    var h = a.getAttribute('href'), i = h.lastIndexOf(FRASE_ANTIGA);
+    if (i > -1) h = h.slice(0, i) + FRASE + h.slice(i + FRASE_ANTIGA.length);
+    h = h.replace(ASSUNTO_ANTIGO, ASSUNTO);
+    if (canais[de]) h += encodeURIComponent(' (' + canais[de] + ')');
+    a.setAttribute('href', h);
+  });
 
   /* ── Copiar link do artigo ── */
   var copy = d.querySelector('.share-copy');

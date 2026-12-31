@@ -1,62 +1,141 @@
 ---
-layout: default
-title: "Publicações de Rafael Maldonado Canesso: livro, artigos e colunas"
+layout: pagina
+title: "Rafael Maldonado Canesso: livro, artigos e colunas"
 description: "Livro, artigos acadêmicos e colunas de Rafael Maldonado Canesso: IBDT, Revista de Direito Tributário da APET, ConJur e Migalhas."
 nav: publicacoes
+trilha_nome: "Publicações"
+estilos: [internas]
+rotulo: "Livro, artigos e colunas"
+h1: "<em>Publicações</em>"
+lede: "O que eu já publiquei fora deste site: o livro que saiu do mestrado, o artigo em revista acadêmica e as colunas no ConJur e no Migalhas. Cada título leva ao texto, onde ele estiver."
 ---
-<header class="cabeca wrap">
-  <div class="inner">
-    <div class="cabeca-texto">
-      <p class="placa">Acervo</p>
-      <h1><em>Publicações</em></h1>
-      <p class="lede">O que já foi publicado ao longo da jornada: o livro, os artigos acadêmicos e as colunas.</p>
+{%- comment -%}
+Tudo vem de _data/publicacoes.yml. Os travessões dos títulos e da linha do livro são trocados na saída (regra da casa: sem travessão).
+O bloco de dados estruturados daqui (Book e ScholarlyArticle) soma ao de _includes/schema.html e usa o mesmo @id do autor.
+{%- endcomment -%}
+{%- assign pb = site.data.publicacoes -%}
+{%- assign sc_autor = '/sobre/' | absolute_url | append: '#rafael' -%}
+<div class="in">
+
+  <section class="in-sec" id="livro" aria-labelledby="h-livro">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>I</b><span>Livro</span></p>
+      <h2 id="h-livro">O <em>livro</em></h2>
+      <p>É a minha dissertação de mestrado, publicada pelo IBDT em 2025.</p>
+    </header>
+    <div class="in-sec__corpo">
+      <div class="pub-book">
+        <div class="pub-book-cover" aria-hidden="true"><span>Tributação sobre lucros e dividendos</span><small>IBDT · 2025</small></div>
+        <div>
+          <p class="placa">{{ pb.livro.meta | replace: " — ", ", " }}</p>
+          <h3>{{ pb.livro.titulo }}</h3>
+          <p class="pub-abstract">Eu escrevi este livro no mestrado profissional do IBDT, com orientação da Profa. Dra. Martha Toribio Leão. Ele conta a história da tributação da renda, organiza os métodos que os países usam para juntar o imposto da empresa com o imposto do sócio e põe o Brasil ao lado do Chile, que tem trinta anos de experiência com um desses métodos.</p>
+          <p class="pub-abstract">O assunto voltou à mesa com a Lei 15.270/2025, e o livro ajuda a entender de onde ela veio.</p>
+          <!-- CONFERIR: ISBN e página do livro no IBDT não estão no repositório. Quando o Rafael tiver os dois, entram aqui o link "Ver no IBDT" e o campo isbn no bloco de dados do fim da página. -->
+        </div>
+      </div>
     </div>
-    {% include prancha.html arte="atlas" %}
-  </div>
-</header>
+  </section>
 
-<div class="list-wrap wrap"><div class="inner">
-  <h2 class="parte">Livro</h2>
-  <div class="pub-book">
-    <div class="pub-book-cover"><span>Tributação sobre lucros e dividendos</span><small>IBDT · 2025</small></div>
-    <div>
-      <p class="placa">{{ site.data.publicacoes.livro.meta }}</p>
-      <h3>{{ site.data.publicacoes.livro.titulo }}</h3>
-      <p class="pub-abstract">{{ site.data.publicacoes.livro.desc }}</p>
+  <section class="in-sec" id="artigos" aria-labelledby="h-artigos">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>II</b><span>Revista acadêmica</span></p>
+      <h2 id="h-artigos">Artigos <em>acadêmicos</em></h2>
+      <p>Para quem quer a discussão inteira, com as notas de rodapé.</p>
+    </header>
+    <div class="in-sec__corpo">
+      {% for a in pb.academicos %}
+      <div class="pub-book so-texto">
+        <div>
+          <p class="placa">{{ a.veiculo }} · {{ a.ano }}</p>
+          <h3><a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.titulo | replace: " — ", " - " }}</a></h3>
+          <p class="pub-abstract"><strong>{{ a.autores }}.</strong> {{ a.desc }}</p>
+          <p><a class="botao" href="{{ a.url }}" target="_blank" rel="noopener">Ler na revista</a></p>
+        </div>
+      </div>
+      {% endfor %}
     </div>
-  </div>
+  </section>
 
-  <h2 class="parte">Artigos acadêmicos</h2>
-  {% for a in site.data.publicacoes.academicos %}
-  <div class="pub-book so-texto">
-    <div>
-      <p class="placa">{{ a.veiculo }} · {{ a.ano }}</p>
-      <h3><a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.titulo }}</a></h3>
-      <p class="pub-abstract"><strong>{{ a.autores }}.</strong> {{ a.desc }}</p>
-      <p><a class="botao" href="{{ a.url }}" target="_blank" rel="noopener">Ler na revista</a></p>
+  <section class="in-sec" id="conjur" aria-labelledby="h-conjur">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>III</b><span>ConJur</span></p>
+      <h2 id="h-conjur">Consultor <em>Jurídico</em></h2>
+      <p>Os dois textos são de 2022 e tratam do trust.</p>
+    </header>
+    <div class="in-sec__corpo">
+      <ul class="pub-list">
+        {% for c in pb.conjur %}
+        <li>
+          <a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.titulo | replace: " — ", " - " }}</a>
+          <span class="pub-date">{{ c.data }}</span>
+        </li>
+        {% endfor %}
+      </ul>
     </div>
-  </div>
-  {% endfor %}
+  </section>
 
-  <h2 class="parte">Consultor Jurídico (ConJur)</h2>
-  <ul class="pub-list">
-    {% for c in site.data.publicacoes.conjur %}
-    <li>
-      <a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.titulo }}</a>
-      <span class="pub-date">{{ c.data }}</span>
-    </li>
-    {% endfor %}
-  </ul>
+  <section class="in-sec" id="migalhas" aria-labelledby="h-migalhas">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>IV</b><span>Migalhas</span></p>
+      <h2 id="h-migalhas">As {{ pb.migalhas.size }} colunas no <em>Migalhas</em></h2>
+      <p>Escrevi lá de 2022 a 2023, sobre a norma ou a decisão da vez.</p>
+    </header>
+    <div class="in-sec__corpo">
+      <ul class="pub-list">
+        {% for m in pb.migalhas %}
+        <li>
+          <a href="{{ m.url }}" target="_blank" rel="noopener">{{ m.titulo | replace: " — ", " - " }}</a>
+          <span class="pub-date">{{ m.data }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      <a class="seta" href="{{ site.migalhas_author }}" target="_blank" rel="noopener me">Abrir a minha página de autor no Migalhas</a>
+    </div>
+  </section>
 
-  <h2 class="parte">Migalhas, colunas publicadas</h2>
-  <ul class="pub-list">
-    {% for m in site.data.publicacoes.migalhas %}
-    <li>
-      <a href="{{ m.url }}" target="_blank" rel="noopener">{{ m.titulo }}</a>
-      <span class="pub-date">{{ m.data }}</span>
-    </li>
-    {% endfor %}
-  </ul>
-  <p class="depois"><a class="botao" href="{{ site.migalhas_author }}" target="_blank" rel="noopener">Página de autor no Migalhas</a></p>
+  <section class="in-sec in-banda" id="depois" aria-labelledby="h-depois">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>V</b><span>Neste site</span></p>
+      <h2 id="h-depois">O que eu escrevo <em>hoje</em></h2>
+    </header>
+    <div class="in-sec__corpo">
+      <div class="in-texto">
+        <p>Desde 2026 os textos novos saem aqui, no <a href="{{ '/diario/' | relative_url }}">diário</a>, e a tese aparece aos poucos na seção <a href="{{ '/doutorado/' | relative_url }}">Doutorado</a>. Se você quer saber quem escreve, a página <a href="{{ '/sobre/' | relative_url }}">Sobre</a> tem a formação e o registro na OAB.</p>
+      </div>
+    </div>
+  </section>
+
 </div>
-</div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Book",
+      "@id": "{{ '/publicacoes/' | absolute_url }}#livro",
+      "name": {{ pb.livro.titulo | jsonify }},
+      "inLanguage": "pt-BR",
+      "datePublished": "2025",
+      "author": { "@id": "{{ sc_autor }}" },
+      "publisher": { "@type": "Organization", "name": "Instituto Brasileiro de Direito Tributário (IBDT)" }
+    }
+    {%- comment -%} Hoje há um artigo só, em coautoria com a Profa. Martha Toribio Leão. Ao acrescentar outro em _data/publicacoes.yml, rever os autores deste bloco. {%- endcomment -%}
+    {%- for a in pb.academicos %},
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "{{ a.url }}",
+      "url": "{{ a.url }}",
+      "headline": {{ a.titulo | jsonify }},
+      "inLanguage": "pt-BR",
+      "datePublished": "{{ a.ano }}",
+      "author": [
+        { "@type": "Person", "name": "Martha Toribio Leão" },
+        { "@id": "{{ sc_autor }}" }
+      ],
+      "isPartOf": { "@type": "Periodical", "name": "Revista de Direito Tributário da APET" }
+    }
+    {%- endfor %}
+  ]
+}
+</script>

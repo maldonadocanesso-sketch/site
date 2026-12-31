@@ -90,6 +90,9 @@
   .h-portas__cena::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 26%; background: linear-gradient(180deg, var(--noite) 0, rgb(11 10 9 / 0) 100%); pointer-events: none; }
   .h-portas__fundo, .h-portas__fundo img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
   .h-portas__fundo img { object-fit: cover; object-position: 50% 86%; }
+  .h-portas .h-portas__mais { max-width: none; padding: 26px var(--margem) 34px; color: var(--cinza); text-align: center; }
+  .h-portas .h-portas__mais a { color: var(--osso); }
+  .h-portas .h-portas__mais a:hover { color: var(--brasa); }
   .h-portas__grade { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); position: absolute; inset: 0; }
   .h-portas__grade li { display: flex; }
   .h-porta { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; gap: 12px; padding: 0 clamp(18px, 3vw, 52px) clamp(30px, 6vh, 64px); text-decoration: none; }
@@ -242,7 +245,8 @@
   .estante__item b { font: 400 25px/1.08 var(--serifa); }
   .estante__item a { transition: color .3s; text-decoration: none; }
   .estante__item a:hover { color: var(--brasa-funda); }
-  .estante__com { font-size: 15.5px; font-style: italic; color: var(--tinta-2); }
+  /* sem itálico: era o único uso do Spectral itálico na página, e a fonte (20 kB) baixava só por esta linha */
+  .estante__com { font-size: 15.5px; color: var(--tinta-2); }
   .estante__item ul { list-style: none; display: grid; gap: 10px; font-size: 16.5px; line-height: 1.35; }
   .estante__item li { padding-left: 16px; position: relative; }
   .estante__item li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 1px; background: var(--brasa-funda); }
@@ -276,7 +280,9 @@
   .trilho { position: fixed; z-index: 58; left: clamp(12px, 1.5vw, 26px); top: 50%; transform: translateY(-50%); display: none; flex-direction: column; align-items: flex-start; gap: 4px; mix-blend-mode: difference; color: #fff; }
   .trilho a { display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 9px; padding: 5px 0; font: 600 13px/1 var(--rotulo); letter-spacing: .18em; text-transform: uppercase; text-decoration: none; opacity: .5; transition: opacity .4s; }
   .trilho b { font-weight: 600; }
-  .trilho span { order: -1; opacity: 0; transform: translateX(-8px); transition: opacity .4s, transform .5s var(--sai); white-space: nowrap; }
+  /* o nome do capítulo fica fora da caixa do link: invisível, ele não pode cobrir (nem roubar o clique de) o que está na margem da página */
+  .trilho a { position: relative; }
+  .trilho span { position: absolute; left: 100%; top: 50%; margin: -.5em 0 0 9px; opacity: 0; transform: translateX(-8px); transition: opacity .4s, transform .5s var(--sai); white-space: nowrap; pointer-events: none; }
   .trilho a::after { content: ""; width: 8px; height: 1px; background: currentColor; transition: width .5s var(--sai); }
   .trilho a:hover, .trilho a:focus-visible, .trilho a.aqui { opacity: 1; }
   .trilho a:hover span, .trilho a:focus-visible span { opacity: 1; transform: none; }
@@ -292,6 +298,8 @@
   /* Peso: as máscaras do Ático (figuras da ânfora e a procissão dos divisores) só baixam quando o bloco chega perto da tela.
      Quem liga .longe é o <head>; quem põe .perto é o script do fim do index.html. Sem script, nada disto vale. */
   .longe .is-home :is(.divisor, .anfora):not(.perto) :is(.figura, .friso--procissao) { -webkit-mask-image: none; mask-image: none; visibility: hidden; }
+  /* no celular cada porta tem a foto como fundo de CSS, que não aceita loading="lazy": espera o mesmo sinal */
+  .longe .is-home .h-portas:not(.perto) .h-porta { background-image: none; }
 }
 
 @layer movimento {
@@ -349,9 +357,10 @@
 
       /* Créditos: entram de baixo com foco e saem por cima */
       [data-credito] { animation: credito linear both, credito-sai linear forwards; animation-timeline: view(), view(); animation-range: entry 0% entry 100%, exit 20% exit 100%; }
+      /* Sem desfoque: borrar o nome inteiro a cada quadro custava 0,3 s de engasgo no começo da rolagem */
       .quadro--titulo > * { animation: credito-sai linear forwards; animation-timeline: view(); animation-range: exit 0% exit 90%; }
-      @keyframes credito { from { opacity: 0; filter: blur(7px); transform: translateY(46px); } 60% { filter: blur(0); } }
-      @keyframes credito-sai { to { opacity: 0; filter: blur(5px); transform: translateY(-34px); } }
+      @keyframes credito { from { opacity: 0; transform: translateY(46px); } }
+      @keyframes credito-sai { to { opacity: 0; transform: translateY(-34px); } }
 
       /* Imagens que andam mais devagar que a página */
       .h-faixa__img { animation: deriva linear both; animation-timeline: view(); animation-range: cover; }

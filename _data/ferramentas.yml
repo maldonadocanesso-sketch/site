@@ -1,13 +1,87 @@
-# As contas do diário. Aparecem em /comece/ e em /ferramentas/ (_includes/contas.html), nesta ordem.
+# As calculadoras do site. Aparecem na página inicial, em /comece/ (_includes/contas.html) e em /ferramentas/, nesta ordem.
+#
+# Campos que a página inicial e o /comece/ leem (não trocar o nome): nome, texto, url.
+# Campos que /ferramentas/ e as páginas de cada conta leem:
+#   prateleira      pagar | prazos | reforma | empresa (as quatro prateleiras do índice; a lista delas está no front matter de ferramentas/index.html)
+#   pergunta        a pergunta que a conta responde, do jeito que a pessoa faria
+#   numero          o número grande do cartão; numero_rotulo diz o que ele é (tem de estar escrito e conferido na página da conta)
+#   conferida       dia em que a regra foi conferida na fonte oficial. Só muda quando alguém conferiu de verdade
+#   rever           quando conferir de novo (uma frase, ou a data)
+#   encerra         data e hora em que a conta perde a validade (opcional); depois dela o cartão avisa sozinho
+#   base            a norma principal, em uma linha
+#   exporta         o que a pessoa leva da página
+#   memoria_excel   true quando a conta baixa a memória de cálculo em Excel
+#   figura          a figura do cabeçalho da página, uma das chaves de _data/figuras.yml
+#   video           o vídeo do canal sobre a conta: id, tipo (longo ou short), titulo, link, dia, data_curta, duracao.
+#                   A capa vem de _data/ultimos.yml enquanto o vídeo estiver entre os mais recentes; depois, a fachada sai sem capa
+# Conta nova entra aqui com a prateleira dela e sai da lista "bancada" de ferramentas/index.html.
+
 - nome: "Selic para tributo federal"
-  texto: "Atualiza tributo em atraso, restituição ou compensação, com a taxa de cada mês e versão para imprimir."
+  texto: "Você informa o valor e os dois meses, e a conta soma a Selic de tributo em atraso, restituição ou compensação. A memória de cálculo sai em Excel."
   url: "/ferramentas/selic/"
+  prateleira: pagar
+  pergunta: "Quanto fica, com a Selic, um tributo federal pago em atraso ou um valor a restituir?"
+  numero: "64,84%"
+  numero_rotulo: "é a Selic somada de um tributo que venceu em março de 2021 e é pago em dezembro de 2026"
+  conferida: 2026-12-31
+  rever: "todo mês, depois do primeiro dia útil, quando o Banco Central fecha a taxa do mês anterior"
+  base: "Lei 9.430/1996, art. 61, § 3º, e Lei 9.250/1995, art. 39, § 4º"
+  exporta: ["memória em Excel", "PDF", "link da conta"]
+  memoria_excel: true
+  figura: cena-execucao
+  video:
+    id: "lZEQBtGzAV8"
+    tipo: "longo"
+    titulo: "Atualizar valores pela Selic, fácil e rápido"
+    link: "https://www.youtube.com/watch?v=lZEQBtGzAV8"
+    dia: "2022-12"
+    data_curta: "dez 2022"
+    duracao: "8:11"
+
 - nome: "Aluguel na reforma tributária"
-  texto: "Quem paga IBS e CBS sobre aluguel em 2027 e quanto daria por mês, no residencial, no comercial e na temporada."
+  texto: "Você informa os imóveis e o aluguel, e a conta diz se a locação entra no IBS e na CBS em 2027 e quanto daria por mês."
   url: "/ferramentas/aluguel/"
+  prateleira: reforma
+  pergunta: "O meu aluguel vai pagar IBS e CBS em 2027? Quanto por mês?"
+  numero: "3,15%"
+  numero_rotulo: "é a alíquota de 2027 na locação comum, já com a redução de 70%"
+  conferida: 2026-12-31
+  rever: "quando o Plenário do STF decidir sobre 1º de março de 2027 e quando saírem os valores oficiais corrigidos pelo IPCA"
+  base: "LC 214/2025, arts. 251 a 261 e 487"
+  exporta: []
+  figura: cena-reforma
+  video:
+    id: "mumMeTfwNuE"
+    tipo: "longo"
+    titulo: "Vão taxar seu aluguel em 2027"
+    link: "https://www.youtube.com/watch?v=mumMeTfwNuE"
+    dia: "2026-12-30"
+    data_curta: "30 dez 2026"
+    duracao: "14:32"
+
 - nome: "Crédito de CBS sobre o estoque"
-  texto: "Uma estimativa do crédito que a lei dá sobre a mercadoria comprada antes da CBS e ainda guardada na empresa. A mesma página faz a conta do ICMS-ST de São Paulo."
+  texto: "Você informa o custo do estoque, e a conta estima o crédito que a lei dá sobre a mercadoria comprada antes da CBS. A mesma página faz a conta do ICMS-ST de São Paulo."
   url: "/ferramentas/estoque/"
+  prateleira: reforma
+  pergunta: "Quanto o estoque que a empresa já tinha vira de crédito de CBS? E de ICMS-ST em São Paulo?"
+  numero: "9,25%"
+  numero_rotulo: "do custo do estoque com direito é o crédito presumido de CBS"
+  conferida: 2026-12-26
+  rever: "quando o Plenário do STF decidir sobre o adiamento da CBS; no ICMS-ST, depois de 1º de fevereiro e de 1º de abril de 2027"
+  base: "LC 214/2025, arts. 381 a 383, e Portaria CAT 28/2020 (SP)"
+  exporta: ["resumo para o contador"]
+  figura: cena-lucros
+
 - nome: "Dívida ativa da União"
-  texto: "Entrada, número de parcelas e limite de desconto no edital de negociação da PGFN."
+  texto: "Você informa o total da dívida, e a conta mostra a entrada, o número de parcelas e o limite de desconto do edital de negociação da PGFN."
   url: "/ferramentas/divida-ativa/"
+  prateleira: pagar
+  pergunta: "Quanto a dívida com a União pode cair, qual é a entrada e em quantas parcelas cabe o resto?"
+  numero: "29/01"
+  numero_rotulo: "de 2027, às 19h, é o fim do prazo de adesão ao Edital PGDAU 6/2026"
+  conferida: 2026-12-26
+  rever: "depois de 29/01/2027, quando termina o prazo de adesão ao edital"
+  encerra: "2027-01-29T19:00:00-03:00"
+  base: "Edital PGDAU 6/2026, prorrogado pelo Edital PGDAU 10/2026"
+  exporta: ["resumo para o contador"]
+  figura: cena-acordo

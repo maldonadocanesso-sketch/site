@@ -1,0 +1,132 @@
+---
+layout: default
+---
+{%- comment -%}
+O guia: página de resposta longa (modelos 5 e 7 do relatório 15 da pesquisa). Serve à coleção _guias/ e ao pilar
+/reforma-tributaria/. Cabeçalho no registro do Ático, com a resposta direta logo abaixo do título; leitura em osso,
+com o sumário escrito no HTML (funciona sem JavaScript); base legal com link; fecho de forja com um botão de contato.
+Os dados estruturados (Article com autor por @id e trilha) saem do _includes/schema.html: sozinho na coleção guias,
+e com `schema: artigo` no pilar. Front matter que este layout lê:
+  title, description, date, revisado_em      como nas outras páginas
+  h1          o título com <em> na parte em itálico (sem ele vale o title)
+  resposta    a resposta direta, de 40 a 60 palavras, sem link
+  sumario     lista de {id, t}: as seções do texto, na ordem (o id é o do <h2> no corpo)
+  fontes      lista de {nome, url, nota}: a base legal, cada item com link para o texto oficial
+  mudancas    lista de {data, texto}: o registro "O que mudou nesta página" (opcional)
+  contato     {titulo, texto, botao, assunto, mensagem, origem}: o fecho, com um botão só
+  figura      chave de _data/figuras.yml, para o cabeçalho; arte: escultura de _data/arte.yml, para o fecho
+  trilha_pai e trilha_pai_url   o degrau do meio da trilha (na coleção, "Guias"; o pilar não tem)
+  rascunho: true   mostra a faixa de rascunho. Página nova nasce com published: false e rascunho: true;
+                   para publicar, trocar published para true e apagar a linha rascunho.
+{%- endcomment -%}
+{%- assign g_arte = page.arte | default: "hefesto" -%}
+{%- assign g_obra = site.data.arte.obras[g_arte] -%}
+{%- assign g_min = content | number_of_words | divided_by: 190 | at_least: 1 -%}
+{%- assign g_pai = page.trilha_pai | default: "" -%}
+{%- assign g_pai_url = page.trilha_pai_url | default: "" -%}
+{%- if page.collection == 'guias' and g_pai == "" -%}{%- assign g_pai = "Guias" -%}{%- assign g_pai_url = "/guias/" -%}{%- endif -%}
+{%- if page.rascunho %}
+<aside class="guia-rascunho wrap" aria-label="Aviso de rascunho">
+  <p class="inner"><b>Rascunho.</b> Esta página espera a leitura do autor e não está publicada. Ela só aparece na prévia.</p>
+</aside>
+{%- endif %}
+<article class="post guia">
+  <header class="cabeca post-head guia-cabeca wrap">
+    <div class="inner">
+      <div class="cabeca-texto">
+        <nav class="crumbs placa" aria-label="Você está em">
+          <a href="{{ '/' | relative_url }}">Início</a>
+          {%- if g_pai != "" %}
+          <span aria-hidden="true">/</span>
+          <a href="{{ g_pai_url | relative_url }}">{{ g_pai }}</a>
+          {%- endif %}
+        </nav>
+        <h1>{{ page.h1 | default: page.title }}</h1>
+        {%- if page.resposta %}
+        <div class="guia-resposta">
+          <p class="placa">Resposta curta</p>
+          <p>{{ page.resposta }}</p>
+        </div>
+        {%- endif %}
+        <p class="byline">
+          <span>Por <a href="{{ '/sobre/' | relative_url }}" rel="author">Rafael Maldonado Canesso</a>, OAB/SP 462.853</span>
+          {%- if page.revisado_em %}
+          <span>Conferido em <time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time></span>
+          {%- endif %}
+          <span>{{ g_min }} min de leitura</span>
+        </p>
+      </div>
+      {% include prancha.html figura=page.figura arte=page.arte %}
+    </div>
+  </header>
+
+  <div class="post-body guia-corpo wrap">
+    <div class="inner">
+      {%- if page.sumario %}
+      <nav class="guia-toc" aria-labelledby="h-sumario">
+        <p class="placa" id="h-sumario">Nesta página</p>
+        <ol>
+          {%- for g_s in page.sumario %}
+          <li><a href="#{{ g_s.id }}">{{ g_s.t }}</a></li>
+          {%- endfor %}
+          {%- if page.fontes %}
+          <li class="guia-toc__fim"><a href="#base-legal">Base legal</a></li>
+          {%- endif %}
+        </ol>
+      </nav>
+      {%- endif %}
+      <div class="post-content guia-texto">
+        {{ content }}
+
+        {%- if page.fontes %}
+        <section class="guia-fontes" aria-labelledby="base-legal">
+          <h2 id="base-legal">Base legal</h2>
+          <p>Li cada um destes textos na fonte oficial em {{ page.revisado_em | date: "%d/%m/%Y" }}. Lei muda e tribunal também: confira a data antes de usar.</p>
+          <ul>
+            {%- for g_f in page.fontes %}
+            <li><a href="{{ g_f.url | escape }}" rel="noopener">{{ g_f.nome }}</a>{% if g_f.nota %}<span>{{ g_f.nota }}</span>{% endif %}</li>
+            {%- endfor %}
+          </ul>
+        </section>
+        {%- endif %}
+
+        {%- if page.mudancas %}
+        <section class="guia-mudancas" aria-labelledby="o-que-mudou">
+          <h2 id="o-que-mudou">O que mudou nesta página</h2>
+          <ul>
+            {%- for g_m in page.mudancas %}
+            <li><time datetime="{{ g_m.data | date: '%Y-%m-%d' }}">{{ g_m.data | date: "%d/%m/%Y" }}</time><span>{{ g_m.texto }}</span></li>
+            {%- endfor %}
+          </ul>
+        </section>
+        {%- endif %}
+
+        <p class="nota guia-aviso">Este texto é informação geral, escrita por advogado, e não substitui a leitura do seu processo ou dos seus documentos. Os personagens e os números dos exemplos são inventados.</p>
+      </div>
+    </div>
+  </div>
+
+  {%- if page.contato %}
+  <section class="post-fecho guia-fecho" data-tom="escuro" aria-label="Próximo passo">
+    <picture class="post-fecho__obra">
+      <img src="{{ '/assets/img/arte/' | append: g_arte | append: '-ret.webp' | relative_url }}" alt="{{ g_obra.alt }}" width="900" height="1125" loading="lazy" decoding="async">
+    </picture>
+    <aside class="passo" aria-labelledby="h-passo">
+      <div class="passo-texto">
+        <h2 id="h-passo">{{ page.contato.titulo }}</h2>
+        <p>{{ page.contato.texto }}</p>
+      </div>
+      <div class="passo-acao">
+        {% include contato-botao.html assunto=page.contato.assunto botao=page.contato.botao mensagem=page.contato.mensagem origem=page.contato.origem %}
+      </div>
+    </aside>
+    <p class="legenda"><b>{{ g_obra.nome }}.</b> {{ g_obra.nota }}</p>
+  </section>
+  {%- endif %}
+
+  <footer class="post-footer wrap">
+    <div class="inner">
+      {% include author-box.html %}
+    </div>
+  </footer>
+</article>

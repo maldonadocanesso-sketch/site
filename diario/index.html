@@ -1,37 +1,29 @@
 ---
-layout: default
+layout: pagina
 title: "Todas as entradas do Diário Tributário"
-description: "Todas as entradas do Diário Tributário, de Rafael Maldonado Canesso: estudos do doutorado, aprendizados da prática tributária, leituras e indagações."
+description: "Todas as entradas do Diário Tributário, de Rafael Maldonado Canesso: textos dos vídeos, prática tributária, o doutorado na PUC-SP e ideias em aberto."
 nav: diario
+trilha_nome: "Diário"
+estilos: [internas]
+rotulo: "Diário Tributário"
+h1: "O <em>diário</em>"
+lede: "Aqui fica tudo o que eu escrevo, do mais novo para o mais antigo. Uma parte nasceu de vídeo e outra das aulas do doutorado, e algumas entradas trazem dúvida que eu ainda não resolvi. Use o filtro para ver uma frente só."
 ---
-<header class="cabeca wrap">
-  <div class="inner">
-    <div class="cabeca-texto">
-      <p class="placa">Todas as entradas</p>
-      <h1>O <em>diário</em></h1>
-      <p class="lede">Todas as entradas em ordem cronológica inversa: os estudos do doutorado, os aprendizados da prática, as leituras e as indagações, na forma bruta em que aparecem.</p>
-    </div>
-    {% include prancha.html arte="escriba" %}
-  </div>
-</header>
-
-<section class="index wrap">
-  <div class="inner">
-    {% include temario.html %}
-    {% assign meses = "Janeiro,Fevereiro,Março,Abril,Maio,Junho,Julho,Agosto,Setembro,Outubro,Novembro,Dezembro" | split: "," %}
-    {% assign n = site.posts.size %}
-    {% assign macos = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
-    {% for g in macos %}
-    {% assign m = g.name | slice: 5, 2 | plus: 0 | minus: 1 %}
-    <section class="maco">
-      <h2>{{ meses[m] }} <span>{{ g.name | slice: 0, 4 }}</span></h2>
-      <ol class="rows">
-        {% for post in g.items %}
-          {% include row.html post=post n=n %}
-          {% assign n = n | minus: 1 %}
-        {% endfor %}
-      </ol>
-    </section>
-    {% endfor %}
-  </div>
-</section>
+<div class="in">
+  {% include temario.html %}
+  {% assign meses = "Janeiro,Fevereiro,Março,Abril,Maio,Junho,Julho,Agosto,Setembro,Outubro,Novembro,Dezembro" | split: "," %}
+  {% assign n = site.posts.size %}
+  {% assign macos = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
+  {% for g in macos %}
+  {% assign m = g.name | slice: 5, 2 | plus: 0 | minus: 1 %}
+  <section class="maco">
+    <h2>{{ meses[m] }} <span>{{ g.name | slice: 0, 4 }}</span></h2>
+    <ol class="rows">
+      {% for post in g.items %}
+        {% include row.html post=post n=n %}
+        {% assign n = n | minus: 1 %}
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+</div>
