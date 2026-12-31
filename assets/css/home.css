@@ -268,6 +268,8 @@
   .fecho { position: relative; isolation: isolate; background: var(--noite); color: var(--osso); min-height: 100svh; padding: clamp(96px, 12vw, 170px) var(--margem) clamp(56px, 7vw, 110px); display: grid; gap: clamp(56px, 9vw, 150px); align-content: space-between; overflow: hidden; }
   .fecho__fundo, .fecho__fundo img, .fecho__fundo video { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
   .fecho__fundo img, .fecho__fundo video { object-fit: cover; object-position: 100% 50%; }
+  .fecho__hermes { position: absolute; z-index: -1; right: clamp(70px, 9vw, 190px); top: 15%; width: clamp(170px, 15vw, 250px); color: var(--argila); opacity: .92; filter: drop-shadow(0 0 26px rgb(226 88 30 / .28)); }
+  @media (max-width: 1280px) { .fecho__hermes { right: var(--margem); top: clamp(48px, 7vw, 104px); width: clamp(84px, 10vw, 118px); opacity: .88; } }
   .fecho__sobre { display: grid; gap: 26px; max-width: 880px; justify-items: start; }
   .sobre__texto { font: 400 clamp(25px, 2.7vw, 41px)/1.14 var(--serifa); letter-spacing: -.005em; }
   .fecho__contato { display: grid; gap: 20px; justify-items: start; }

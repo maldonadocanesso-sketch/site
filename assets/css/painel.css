@@ -165,8 +165,15 @@
 .pn-programa a { align-items: center !important; }
 .pn-programa__m { width: 76px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid var(--pn-verniz); }
 .pn-serie__capa { position: relative; display: block; overflow: hidden; border: 2px solid var(--pn-verniz); background: var(--pn-verniz); box-shadow: 6px 6px 0 var(--pn-argila-funda); margin-bottom: 8px; }
-.pn-serie__capa img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .9s var(--pn-sai), filter .5s; filter: saturate(.85); }
-.pn-serie__capa:hover img, .pn-serie__capa:focus-visible img { transform: scale(1.045); filter: none; }
+.pn-serie__capa { background: #D8A878; }
+.pn-serie__capa img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .9s var(--pn-sai), filter .6s, opacity .6s; filter: grayscale(1) contrast(1.12) brightness(1.04); mix-blend-mode: multiply; opacity: .92; }
+.pn-serie__capa::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgb(207 95 56 / .22), rgb(154 58 28 / .34)); mix-blend-mode: multiply; transition: opacity .6s; }
+.pn-serie__capa:hover::before, .pn-serie__capa:focus-visible::before { opacity: 0; }
+.pn-serie__toca { z-index: 2; }
+.pn-programa a { position: relative; }
+.pn-programa__m { filter: grayscale(1) sepia(.75) saturate(1.5) hue-rotate(-12deg) contrast(1.05) brightness(.96); transition: filter .5s; }
+.pn-programa a:hover .pn-programa__m, .pn-programa a:focus-visible .pn-programa__m { filter: none; }
+.pn-serie__capa:hover img, .pn-serie__capa:focus-visible img { transform: scale(1.045); filter: none; mix-blend-mode: normal; opacity: 1; }
 .pn-serie__toca { position: absolute; left: 14px; bottom: 14px; width: 46px; height: 46px; border-radius: 50%; background: var(--pn-argila-funda); border: 2px solid var(--pn-verniz); }
 .pn-serie__toca::after { content: ""; position: absolute; left: 54%; top: 50%; translate: -50% -50%; border-left: 13px solid var(--pn-verniz); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
 .pn-serie__lista summary { cursor: pointer; width: fit-content; list-style: none; font: 600 14px/1 var(--pn-estreita); letter-spacing: .2em; text-transform: uppercase; color: var(--pn-verniz); padding: 10px 0; border-bottom: 2px solid var(--pn-argila-funda); }

@@ -254,6 +254,9 @@
   .prancha__painel { display: grid; align-items: end; justify-items: center; aspect-ratio: 1 / 1.06; padding: 9% 8% 0; background: var(--argila); color: var(--verniz); overflow: hidden; }
   .prancha__painel .figura { width: auto; height: 100%; max-width: 100%; -webkit-mask-position: center bottom; mask-position: center bottom; }
   .prancha__painel--larga .figura { width: 100%; height: auto; }
+  .prancha--retrato { width: clamp(200px, 23vw, 360px); }
+  .prancha__foto { background: var(--verniz); border: 1px solid var(--verniz); box-shadow: 8px 8px 0 var(--argila); overflow: hidden; }
+  .prancha__foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
   .prancha .meandro { --h: 10px; color: var(--verniz); }
   .prancha figcaption { font: 600 .8125rem/1.35 var(--rotulo); letter-spacing: .18em; text-transform: uppercase; color: var(--terra); }
   /* sem figura de seção, vale a escultura da página, em nicho de verniz */

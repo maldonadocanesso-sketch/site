@@ -10,7 +10,13 @@ passada por quem chama), sai a figura de cerâmica em painel de argila. Sem figu
 {%- for pr_f in site.data.figuras -%}{%- if pr_f[1].secao == pr_secao -%}{%- assign pr_chave = pr_f[0] -%}{%- endif -%}{%- endfor -%}
 {%- endif -%}
 {%- assign pr_fig = site.data.figuras[pr_chave] -%}
-{%- if pr_fig -%}
+{%- if page.retrato -%}
+<figure class="prancha prancha--retrato">
+  <div class="prancha__foto"><picture><source type="image/webp" srcset="{{ '/assets/img/rafael-canesso-640x800.webp' | relative_url }}"><img src="{{ '/assets/img/rafael-canesso-640x800.jpg' | relative_url }}" alt="Retrato de Rafael Maldonado Canesso, de terno escuro e camisa branca" width="640" height="800" decoding="async" fetchpriority="high"></picture></div>
+  <span class="meandro" aria-hidden="true"></span>
+  <figcaption>Rafael Maldonado Canesso</figcaption>
+</figure>
+{%- elsif pr_fig -%}
 <figure class="prancha">
   <div class="prancha__painel{% if pr_fig.largura > pr_fig.altura %} prancha__painel--larga{% endif %}">{% include figura.html chave=pr_chave %}</div>
   <span class="meandro" aria-hidden="true"></span>

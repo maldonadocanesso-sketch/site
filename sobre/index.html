@@ -9,6 +9,7 @@ rotulo: "Quem escreve"
 h1: "Rafael <em>Maldonado Canesso</em>"
 lede: "Rafael Maldonado Canesso é advogado tributarista e empresarial, inscrito na OAB/SP sob o número 462.853. É mestre em Direito Tributário Internacional e Comparado pelo IBDT, doutorando em Direito Tributário na PUC-SP e Head of Tax da Veiga Partners."
 figura: coruja
+retrato: true
 revisado_em: 2026-12-31
 ---
 {%- comment -%}
@@ -21,9 +22,9 @@ Só entram aqui fatos que estão no CLAUDE.md, em _data ou na versão anterior d
 
   <section class="in-sec in-perfil" aria-labelledby="h-quem">
     <figure class="in-retrato">
-      <div class="in-retrato__quadro"><picture><source type="image/webp" srcset="{{ '/assets/img/rafael-canesso-640x800.webp' | relative_url }}"><img src="{{ '/assets/img/rafael-canesso-640x800.jpg' | relative_url }}" alt="Retrato de Rafael Maldonado Canesso, de terno escuro e camisa branca" width="640" height="800" decoding="async"></picture></div>
+      <div class="in-retrato__quadro">{% include figura.html chave="atena" %}</div>
       <span class="meandro" aria-hidden="true"></span>
-      <figcaption>Rafael Maldonado Canesso</figcaption>
+      <figcaption>Atena e a coruja</figcaption>
     </figure>
     <div class="in-sec__corpo">
       <h2 id="h-quem" class="so-leitor">Quem eu sou</h2>
@@ -112,7 +113,7 @@ Só entram aqui fatos que estão no CLAUDE.md, em _data ou na versão anterior d
     </header>
     <div class="in-sec__corpo">
       <div class="pub-book">
-        <div class="pub-book-cover" aria-hidden="true"><span>Tributação sobre lucros e dividendos</span><small>IBDT · 2025</small></div>
+        <img class="pub-book-foto" src="{{ '/assets/img/livro-capa-1200.webp' | relative_url }}" width="1200" height="800" alt="Livro de capa preta: Tributação sobre Lucros e Dividendos, de Rafael Maldonado Canesso, Série Tributação Aplicada, volume 10, do IBDT" loading="lazy" decoding="async">
         <div>
           <p class="placa">Livro, IBDT, 2025</p>
           <h3>{{ site.data.publicacoes.livro.titulo }}</h3>
