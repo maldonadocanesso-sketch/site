@@ -8,7 +8,7 @@
 
 /* A segunda voz (figuras, frisos e ânfora) mora em anfora.css, de outra frente. Entra aqui em camada própria,
    para valer em todas as páginas sem passar por cima do que as páginas de conteúdo já usam (.faixa). */
-@import url("anfora.css") layer(voz);
+@import url("anfora.css?v=2") layer(voz); /* ao mudar o anfora.css, suba este número: o navegador guarda a folha importada por 10 minutos */
 
 @view-transition { navigation: auto; }
 
