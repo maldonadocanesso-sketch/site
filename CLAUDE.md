@@ -2,7 +2,7 @@
 
 Blog pessoal do Rafael Maldonado Canesso (Jekyll + GitHub Pages).
 
-- **URL pública:** https://veigalaw.github.io/diario-tributario/
+- **URL pública:** https://rafaelcanesso.com/ (o endereço antigo, `veigalaw.github.io/diario-tributario/`, só redireciona; gerado por `design/ferramentas/redireciona.py`)
 - **Repo:** https://github.com/VEIGALAW/diario-tributario (branch `main`)
 - **Deploy:** automático — todo push na `main` reconstrói o site em ~1–2 min (GitHub Pages/Jekyll). Não há build local; verificar o resultado na URL pública.
 
@@ -66,8 +66,8 @@ Todo post tem uma escultura. Escolher em `_data/arte.yml` a que conversa com o t
 - Auditoria e fila de páginas em `design/seo.md`; mudança para domínio próprio em `design/migracao.md`; o método mensal está na skill `diretor-seo`.
 - Página de ferramenta leva `ferramenta: "Nome"` no front matter, que gera a trilha estruturada.
 - Título da home vem de `title` + `tagline` do `_config.yml`; cada seção tem `title` e `description` próprios no front matter.
-- O `robots.txt` só vale na raiz do domínio, que pertence ao repositório `VEIGALAW/veigalaw.github.io`, e não a este.
-- O sitemap fica em `/diario-tributario/sitemap.xml`; enviado no Search Console em 22/11/2026 pela conta pessoal do Rafael (verificação: `googled03c1e71b6cf69a9.html`, não apagar). O `google2573b1e52d4b4e53.html` é de outra conta; também fica.
+- O `robots.txt` da raiz vale para o domínio inteiro. `CNAME` guarda o domínio: não apagar.
+- O sitemap fica em `/sitemap.xml`; propriedade antiga no Search Console desde 22/11/2026, na conta pessoal do Rafael (verificação: `googled03c1e71b6cf69a9.html`, não apagar). O `google2573b1e52d4b4e53.html` é de outra conta; também fica.
 - Páginas de seção: `diario/`, `doutorado/`, `pratica/`, `ideias/`, `videos/`, `publicacoes/`, `sobre/` — filtram posts por `categoria`
 
 ## Fatos fixos (não alterar sem pedido do Rafael)

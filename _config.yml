@@ -4,7 +4,7 @@ description: "O diário de Rafael Maldonado Canesso na jornada do direito tribut
 author:
   name: "Rafael Maldonado Canesso"
   email: "maldonadocanesso@gmail.com"
-  url: "https://veigalaw.github.io/diario-tributario/sobre/"
+  url: "https://rafaelcanesso.com/sobre/"
 
 # Para onde vão os botões de contato (_includes/contato-botao.html).
 # whatsapp_empresa: só números, com 55 e DDD. Preenchido, os botões abrem o WhatsApp; vazio, abrem o e-mail.
@@ -22,8 +22,8 @@ social:
   links:
     - "https://www.youtube.com/@rafaelmaldonadocanesso"
     - "https://www.migalhas.com.br/autor/rafael-maldonado-canesso"
-url: "https://veigalaw.github.io"
-baseurl: "/diario-tributario"
+url: "https://rafaelcanesso.com"
+baseurl: ""
 lang: "pt-BR"
 timezone: "America/Sao_Paulo"
 
