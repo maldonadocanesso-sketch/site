@@ -95,3 +95,9 @@ textos:
     botao: "Escrever sobre a atualização"
     assunto: "a atualização de um tributo federal"
     campos: "Tributo e período|Minha dúvida"
+  conversa-aluguel:
+    titulo: "Se a conta deixou dúvida"
+    texto: "O número é uma estimativa. O resultado depende da contagem dos imóveis, do contrato e do que o inquilino paga à parte."
+    botao: "Escrever sobre o aluguel"
+    assunto: "o aluguel na reforma tributária"
+    campos: "Quantos imóveis e de que tipo|Minha dúvida"

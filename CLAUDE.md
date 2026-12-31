@@ -58,10 +58,13 @@ Todo post tem uma escultura. Escolher em `_data/arte.yml` a que conversa com o t
 - **Contato:** todo botão sai de `_includes/contato-botao.html` (`assunto` e `origem`). Com `contato.whatsapp_empresa` preenchido no `_config.yml`, abre o WhatsApp; vazio, abre o e-mail. Nunca pôr ali o telefone pessoal do Rafael.
 - **Ferramentas:** cada conta é um `ferramentas/<nome>/index.html`, listado em `_data/ferramentas.yml`, com as classes da seção Ferramentas do `main.css`. O cálculo roda no aparelho da pessoa e nada do que ela digita pode ser enviado, porque as páginas prometem isso. Conta com prazo vencido é atualizada ou sai da lista. Rever `estoque` quando o Plenário do STF decidir sobre o adiamento da CBS e `divida-ativa` depois de 29/01/2027.
 - **Selic:** `ferramentas/selic/` lê `taxas.js` (série 4390 do Banco Central) e, quando falta mês, busca o resto na API pelo navegador. Uma vez por mês, depois do primeiro dia útil: `node design/ferramentas/atualizar-selic.mjs && node --test design/ferramentas/selic.test.mjs`. A série mostra o mês corrente com valor parcial, e por isso o último mês é sempre descartado.
+- **Aluguel:** `ferramentas/aluguel/conta.js` guarda no bloco `P` o limite de receita, o redutor social e as alíquotas. Os valores do IPCA são os de referência de outubro de 2026; trocar quando a Receita e o Comitê Gestor publicarem os oficiais, junto com o texto da página, e rodar `node --test design/ferramentas/aluguel.test.mjs`. Rever quando o Plenário do STF decidir sobre 1º/03/2027.
 - **Prévia sem Ruby:** `python design/ferramentas/previa.py <pasta>` monta o site inteiro com um Liquid mínimo; servir a pasta com `python -m http.server`. É aproximação: a conferência final continua sendo a página no ar.
 
 ## SEO (o que já está montado)
 
+- Auditoria e fila de páginas em `design/seo.md`; mudança para domínio próprio em `design/migracao.md`; o método mensal está na skill `diretor-seo`.
+- Página de ferramenta leva `ferramenta: "Nome"` no front matter, que gera a trilha estruturada.
 - Título da home vem de `title` + `tagline` do `_config.yml`; cada seção tem `title` e `description` próprios no front matter.
 - O `robots.txt` só vale na raiz do domínio, que pertence ao repositório `VEIGALAW/veigalaw.github.io`, e não a este.
 - O sitemap fica em `/diario-tributario/sitemap.xml`; enviado no Search Console em 22/11/2026 pela conta pessoal do Rafael (verificação: `googled03c1e71b6cf69a9.html`, não apagar). O `google2573b1e52d4b4e53.html` é de outra conta; também fica.

@@ -1,0 +1,216 @@
+---
+layout: default
+title: "Calculadora do aluguel na reforma tributária em 2027"
+description: "Veja se o aluguel paga IBS e CBS em 2027 e estime o valor por mês: residencial, comercial ou temporada, em nome da pessoa física ou da empresa."
+nav: ferramentas
+ferramenta: "Calculadora do aluguel"
+image: "/assets/img/og-padrao.jpg"
+---
+{%- comment -%}
+Regra conferida em 31/12/2026 na LC 214/2025 (arts. 251, 253, 255, 260, 261, 281, 475 e 487, com a LC 227/2026) e no Decreto 12.955/2026
+(arts. 364, 377, 378, 382, 383 e 463). A conta está em conta.js, testada por design/ferramentas/aluguel.test.mjs.
+Rever: valores oficiais do IPCA, decisão do Plenário do STF sobre 1º/03/2027 e, em 2028, as alíquotas do ano seguinte.
+{%- endcomment -%}
+<style>
+  .conta [hidden] { display: none; }
+  .tipo { border: 0; padding: 0; margin: 0; }
+  .tipo legend { padding: 0; font: 600 1.25rem/1.2 var(--titulo); color: var(--tinta); }
+  .tipo .campos { margin-top: 10px; }
+  .do-video { margin-block: clamp(36px, 5vw, 60px); }
+  .do-video h2 { font-size: 1.7rem; margin-bottom: 16px; }
+  .detalhe { overflow-x: auto; border-block: 1px solid var(--linha); }
+  .detalhe table { width: 100%; border-collapse: collapse; font: 400 .92rem/1.4 var(--sistema); font-variant-numeric: tabular-nums lining-nums; }
+  .detalhe th, .detalhe td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--linha); text-align: right; white-space: nowrap; }
+  .detalhe :is(th, td):first-child { text-align: left; white-space: normal; }
+  .detalhe th { font-weight: 600; color: var(--tinta); }
+  .conta .resultado .nota { max-width: 68ch; }
+  .veredito { font: 600 1.7rem/1.2 var(--titulo); color: var(--tinta); }
+</style>
+
+<header class="cabeca wrap">
+  <div class="inner">
+    <div class="cabeca-texto">
+      <nav class="crumbs placa" aria-label="Você está em"><a href="{{ '/' | relative_url }}">Início</a> <span aria-hidden="true">/</span> <a href="{{ '/ferramentas/' | relative_url }}">Ferramentas</a></nav>
+      <h1>O aluguel <em>na reforma tributária</em></h1>
+      <p class="lede">Veja se a sua locação entra no IBS e na CBS em 2027 e quanto isso daria por mês.</p>
+    </div>
+    {% include prancha.html arte="jano" %}
+  </div>
+</header>
+
+<div class="list-wrap wrap"><div class="inner">
+
+  <form class="conta" id="conta" novalidate>
+    <h2>Seus números</h2>
+
+    <fieldset class="campo">
+      <legend>De quem são os imóveis</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="dono" value="pessoa" checked> Pessoa física</label>
+        <label><input type="radio" name="dono" value="empresa"> Empresa ou holding</label>
+      </div>
+      <p class="nota">Empresa no lucro presumido ou no lucro real. O Simples Nacional tem regra própria e fica fora desta conta.</p>
+    </fieldset>
+
+    <fieldset class="tipo">
+      <legend>Residencial, por mais de 90 dias</legend>
+      <div class="campos">
+        <div class="campo"><label for="n-residencial">Imóveis alugados</label><input id="n-residencial" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+        <div class="campo"><label for="v-residencial">Aluguel por mês, somado</label><span class="em-reais"><input id="v-residencial" data-reais type="text" inputmode="numeric" autocomplete="off" placeholder="0"></span></div>
+      </div>
+    </fieldset>
+    <fieldset class="tipo">
+      <legend>Comercial</legend>
+      <div class="campos">
+        <div class="campo"><label for="n-comercial">Imóveis alugados</label><input id="n-comercial" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+        <div class="campo"><label for="v-comercial">Aluguel por mês, somado</label><span class="em-reais"><input id="v-comercial" data-reais type="text" inputmode="numeric" autocomplete="off" placeholder="0"></span></div>
+      </div>
+    </fieldset>
+    <fieldset class="tipo">
+      <legend>Temporada, até 90 dias seguidos em imóvel residencial</legend>
+      <div class="campos">
+        <div class="campo"><label for="n-temporada">Imóveis alugados</label><input id="n-temporada" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+        <div class="campo"><label for="v-temporada">Diárias por mês, em média</label><span class="em-reais"><input id="v-temporada" data-reais type="text" inputmode="numeric" autocomplete="off" placeholder="0"></span></div>
+      </div>
+    </fieldset>
+    <p class="nota">Em reais, sem centavos. Deixe fora o IPTU e o condomínio que o inquilino paga à parte. Cada unidade alugada conta como um imóvel, mesmo sem matrícula própria. De imóvel em comum, conte um imóvel e só a sua parte do aluguel.</p>
+
+    <div class="campo" id="c-anterior">
+      <label for="anterior">Total de aluguéis que recebeu em 2026</label>
+      <span class="em-reais"><input id="anterior" data-reais type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="anterior-nota"></span>
+      <p class="nota" id="anterior-nota">Se ficar em branco, a conta usa doze vezes o aluguel de cima. O número de imóveis de 2026 é considerado o mesmo.</p>
+    </div>
+
+    <fieldset class="campo">
+      <legend>Contrato antigo</legend>
+      <div class="opcoes"><label><input type="checkbox" id="antigo"> Com prazo determinado e assinado até 16/01/2025</label></div>
+    </fieldset>
+
+    <div class="resultado" aria-live="polite">
+      <p class="nota inteira" id="r-aviso"></p>
+      <div class="inteira" data-conta hidden><span class="placa">Em 2027</span><b class="veredito" id="r-veredito"></b><span class="nota" id="r-motivo"></span></div>
+      <div data-dentro hidden><span class="placa">Por mês em 2027</span><b class="numero" id="r-mes"></b><span class="nota" id="r-mes-nota"></span></div>
+      <div data-dentro hidden><span class="placa">Por mês em 2033, estimativa</span><b class="numero menor" id="r-2033"></b><span class="nota">Em valores de hoje, se a alíquota cheia ficar em 26,5%.</span></div>
+      <div class="inteira" data-dentro hidden>
+        <div class="detalhe" tabindex="0" role="region" aria-label="A conta de 2027, por tipo de locação">
+          <table>
+            <caption class="so-leitor">A conta de 2027, por tipo de locação</caption>
+            <thead><tr><th scope="col">Locação</th><th scope="col">Aluguel</th><th scope="col">Redutor</th><th scope="col">Alíquota</th><th scope="col">Por mês</th></tr></thead>
+            <tbody id="linhas"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="inteira" id="b-antiga" hidden><span class="placa">Opção do contrato antigo</span><b class="numero menor" id="r-antiga"></b><span class="nota" id="r-antiga-nota"></span></div>
+    </div>
+  </form>
+  <noscript><p class="nota">A conta precisa de JavaScript para funcionar. A regra e um exemplo feito à mão estão logo abaixo.</p></noscript>
+
+  <section class="do-video" aria-labelledby="h-video">
+    <h2 id="h-video">A explicação em vídeo</h2>
+    <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/mumMeTfwNuE" title="O imposto novo no aluguel em 2027" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  </section>
+
+  {% include proximo-passo.html passo="conversa-aluguel" origem="aluguel" %}
+
+</div></div>
+
+<div class="prose">
+  <h2 id="quem">Quem paga IBS e CBS sobre aluguel</h2>
+  <p>A pessoa física entra quando, no ano anterior, alugou mais de três imóveis distintos e recebeu mais de R$&nbsp;240 mil com isso. As duas condições precisam aparecer juntas (LC 214/2025, art. 251, § 1º, I). O valor é corrigido pelo IPCA desde janeiro de 2025 e estava perto de R$&nbsp;260,5 mil em outubro de 2026.</p>
+  <p>Há uma entrada no próprio ano, para quem tem mais de três imóveis alugados e passa do limite em mais de 20%, algo perto de R$&nbsp;312,6 mil (art. 251, § 2º, II, e Decreto 12.955/2026, art. 382).</p>
+  <p>Para a empresa no regime regular não existe piso. Um imóvel alugado já basta.</p>
+
+  <h2 id="quanto">Como a conta é feita</h2>
+  <p>Em 2027, a CBS é de 10,4% e o IBS, de 0,1%. Somam 10,5%. A locação tem redução de 70% (art. 261, parágrafo único), e a alíquota cai para 3,15%.</p>
+  <p>No aluguel residencial, a lei ainda desconta da base um redutor social de R$&nbsp;600 por mês e por imóvel, também corrigido pelo IPCA (art. 260). Esta página usa R$&nbsp;651, a referência de outubro de 2026.</p>
+  <p>Exemplo: cinco apartamentos de R$&nbsp;6.000 somam R$&nbsp;30.000 por mês. O redutor tira R$&nbsp;3.255 e sobra uma base de R$&nbsp;26.745. Com 3,15%, o valor é de R$&nbsp;842,47 por mês. Cinco salas comerciais pelo mesmo preço pagariam R$&nbsp;945, porque o redutor vale só para uso residencial.</p>
+
+  <h2 id="temporada">Temporada e Airbnb</h2>
+  <p>Imóvel residencial alugado por até 90 dias seguidos segue as regras da hotelaria (art. 253). A redução é de 40%, e a alíquota de 2027 fica em 6,3%, sem redutor. Os dois testes da pessoa física continuam valendo, e as diárias somam com os outros aluguéis.</p>
+
+  <h2 id="iptu">IPTU e condomínio</h2>
+  <p>Os tributos sobre o imóvel e as despesas de condomínio ficam fora da base (art. 255, § 2º). O regulamento pede duas coisas: que o inquilino suporte esses valores e que exista prova inequívoca do pagamento (Decreto 12.955/2026, art. 364). Um aluguel fechado, com tudo dentro e sem separação, corre o risco de ser tributado inteiro.</p>
+
+  <h2 id="antigo-regra">Contrato assinado até 16 de janeiro de 2025</h2>
+  <p>Quem tem contrato com prazo determinado assinado até essa data, e consegue prová-la, pode escolher 3,65% sobre toda a receita da locação (art. 487). A escolha não tem volta e dispensa o redutor e os créditos. No residencial, dura até o fim do prazo original ou até 31/12/2028, o que vier antes. No não residencial, vai até o fim do prazo original, e a lei e o regulamento trazem exigências próprias de prova e de registro.</p>
+
+  <h2 id="depois">De 2027 a 2033</h2>
+  <p>O IBS fica em 0,1% em 2027 e 2028 e sobe por etapas a partir de 2029, até a troca completa em 2033. A alíquota final ainda não existe. A estimativa desta página usa 26,5%, o patamar que a lei manda perseguir (art. 475, § 11), o que daria 7,95% na locação comum e 15,9% na temporada.</p>
+
+  <h2 id="fora">O que esta conta não cobre</h2>
+  <ul>
+    <li>Imposto de Renda, que continua sendo devido à parte.</li>
+    <li>Créditos do imposto pago em obra, manutenção e administração, que podem reduzir o valor.</li>
+    <li>PIS e Cofins que a empresa deixa de pagar.</li>
+    <li>Simples Nacional, venda de imóvel, locação entre partes relacionadas e uso misto do mesmo imóvel.</li>
+    <li>Imóvel residencial com aluguel menor que o redutor. A conta usa a soma, e a lei limita o desconto imóvel por imóvel.</li>
+  </ul>
+
+  <h2 id="data">A partir de quando</h2>
+  <p>A cobrança começa em 1º de março de 2027, pela data fixada no acordo homologado no Supremo, que ainda depende do Plenário. Se a data mudar, esta página muda junto.</p>
+
+  <p class="nota">Fontes: <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025</a>, com a redação da LC 227/2026, Decreto 12.955/2026 e <a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/cartilhas/cartilha_receita_federal_locacao_imoveis.pdf/" target="_blank" rel="noopener">cartilha da Receita Federal sobre locação</a>, conferidas em 31/12/2026. Os valores corrigidos pelo IPCA são aproximados: confira o número oficial do mês antes de decidir. O que você digita fica no seu aparelho. O resultado é uma estimativa informativa.</p>
+</div>
+
+<script src="{{ '/ferramentas/aluguel/conta.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script>
+(function () {
+  var A = window.Aluguel, $ = function (id) { return document.getElementById(id); }, form = $('conta');
+  var TIPOS = ['residencial', 'comercial', 'temporada'];
+  var NOMES = { residencial: 'Residencial', comercial: 'Comercial', temporada: 'Temporada' };
+  var reais = function (c, casas) { return 'R$\u00a0' + (c / 100).toLocaleString('pt-BR', { minimumFractionDigits: casas === 0 ? 0 : 2, maximumFractionDigits: casas === 0 ? 0 : 2 }); };
+  var pct = function (a) { return (a / 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%'; };
+  /* os centavos colados (",50" ou ".50") são descartados, para não virarem milhar */
+  var inteiro = function (t) { return t.trim().replace(/[.,]\d{1,2}$/, '').replace(/\D/g, '').slice(0, 10); };
+  var valor = function (id) { return +inteiro($(id).value) * 100; };
+  function formatar(c) {
+    var novo = c.hasAttribute('data-reais') ? inteiro(c.value) : c.value.replace(/\D/g, '').slice(0, 4);
+    if (novo && c.hasAttribute('data-reais')) novo = (+novo).toLocaleString('pt-BR');
+    if (novo === c.value) return;
+    var fim = c.value.length - (c.selectionStart || 0); c.value = novo;
+    if (document.activeElement === c) { var p = Math.max(0, novo.length - fim); c.setSelectionRange(p, p); }
+  }
+  function ver(sel, sim) { form.querySelectorAll(sel).forEach(function (e) { e.hidden = !sim; }); }
+
+  function mostrar() {
+    var e = { dono: form.querySelector('[name=dono]:checked').value };
+    TIPOS.forEach(function (t) { e[t] = { n: +$('n-' + t).value.replace(/\D/g, ''), valor: valor('v-' + t) }; });
+    $('c-anterior').hidden = e.dono === 'empresa';
+    if (e.dono === 'pessoa') e.anterior = valor('anterior');
+    var r = A.calcular(e), aviso = r.erro === 'vazio' ? 'Preencha uma das locações e a conta aparece aqui.' : r.erro ? NOMES[r.tipo] + ': falta o número de imóveis ou o aluguel por mês.' : '';
+    $('r-aviso').textContent = aviso; $('r-aviso').hidden = !aviso;
+    ver('[data-conta]', !r.erro); ver('[data-dentro]', !r.erro && r.dentro);
+    $('b-antiga').hidden = !(!r.erro && r.dentro && r.antiga && $('antigo').checked);
+    if (r.erro) return;
+    var lim = reais(A.P.limiteAnterior, 0), lim2 = reais(A.P.limiteNoAno, 0);
+    $('r-veredito').textContent = !r.dentro ? 'Em regra, fora do IBS e da CBS' : r.motivo === 'no-ano' ? 'Entra durante o ano' : 'Dentro do IBS e da CBS';
+    $('r-motivo').textContent = {
+      empresa: 'A empresa no regime regular paga a partir do primeiro imóvel alugado.',
+      imoveis: 'São ' + r.imoveis + ' ' + (r.imoveis === 1 ? 'imóvel alugado' : 'imóveis alugados') + ', e a pessoa física só entra com mais de três. O Imposto de Renda continua.',
+      receita: 'A receita de ' + reais(r.anterior, 0) + ' em 2026 não passa do limite aproximado de ' + lim + '. O Imposto de Renda continua.',
+      anterior: 'São ' + r.imoveis + ' imóveis e ' + reais(r.anterior, 0) + ' em 2026, acima do limite aproximado de ' + lim + '.',
+      'no-ano': 'A receita de 2026 fica dentro do limite, mas ' + reais(r.ano, 0) + ' em 2027 passaria de ' + lim2 + ', o limite aproximado para entrar no mesmo ano.'
+    }[r.motivo] + (r.perto ? ' O número está perto do limite: confira o valor oficial corrigido.' : '');
+    if (!r.dentro) return;
+    $('r-mes').textContent = reais(r.imposto);
+    $('r-mes-nota').textContent = r.motivo === 'no-ano' ? 'Depois da entrada no regime, sem contar créditos.' : 'De março a dezembro, ' + reais(r.imposto * 10) + '. Sem contar créditos.';
+    $('r-2033').textContent = reais(r.imposto2033);
+    var corpo = $('linhas'); corpo.textContent = '';
+    r.linhas.forEach(function (l) {
+      var tr = document.createElement('tr');
+      [NOMES[l.tipo] + ' (' + l.n + ')', reais(l.valor, 0), l.redutor ? '− ' + reais(l.redutor, 0) : 'não tem', pct(l.aliquota), reais(l.imposto)].forEach(function (t, i) {
+        var c = document.createElement(i ? 'td' : 'th'); if (!i) c.scope = 'row'; c.textContent = t; tr.appendChild(c);
+      });
+      corpo.appendChild(tr);
+    });
+    if (r.antiga) {
+      $('r-antiga').textContent = reais(r.antiga.opcao) + ' por mês';
+      $('r-antiga-nota').textContent = 'São 3,65% sobre todo o aluguel residencial e comercial, supondo que todos os contratos sejam antigos. Pela regra normal de 2027, os mesmos imóveis pagariam ' + reais(r.antiga.regra) + '. A escolha não tem volta, e a regra normal sobe a partir de 2029.';
+    }
+  }
+  form.addEventListener('input', function (e) { if (e.target.type === 'text') formatar(e.target); mostrar(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  window.addEventListener('pageshow', mostrar);
+  mostrar();
+})();
+</script>
