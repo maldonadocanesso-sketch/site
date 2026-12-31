@@ -5,7 +5,7 @@ date: 2026-11-21 20:00:00 -0300
 categoria: pratica
 categoria_label: "Da prática"
 resumo: "A partir de 2027, o IBS e a CBS destacados na nota não integram a receita bruta sobre a qual o lucro presumido calcula IRPJ e CSLL. A regra está no art. 12, § 4º, do Decreto-Lei 1.598/77."
-description: "IBS e CBS entram na base do lucro presumido? Não: o art. 12, § 4º, do DL 1.598/77 exclui da receita bruta os tributos não cumulativos cobrados por fora. Veja os números e os riscos."
+description: "IBS e CBS entram na base do lucro presumido? O art. 12, § 4º, do DL 1.598/77 exclui da receita bruta os tributos cobrados por fora. Veja os números e os riscos."
 marca: "§ 4º"
 image: "/assets/img/og/ibs-cbs-base-lucro-presumido.jpg"
 arte: cratera
