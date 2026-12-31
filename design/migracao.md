@@ -2,7 +2,16 @@
 
 Escrito em 31/12/2026. Nada daqui foi executado: nenhum domínio comprado, nenhuma conta alterada.
 
-## A recomendação
+## Decisão pendente: ficar 12 meses ou sair já
+
+O Rafael pediu para tirar o site do GitHub da Veiga. Há dois caminhos:
+
+- **Sair já (recomendado depois da revisão).** O repositório novo nasce na conta pessoal dele, com o domínio próprio. Em `VEIGALAW/diario-tributario` ficam só páginas de redirecionamento imediato, uma por endereço antigo, com a canonical nova. O Google lê esse redirecionamento como permanente, embora prefira o 301. O site tem poucas páginas e pouco histórico de busca, então o risco é pequeno, e o conteúdo deixa de depender da conta do escritório.
+- **Ficar 12 meses.** É o plano detalhado abaixo. Dá o 301 automático e mantém o site numa conta que não é dele.
+
+No caminho "sair já", valem as mesmas seções de DNS, Search Console e IndexNow, com o `www` apontado para `<conta-pessoal>.github.io` e a verificação do domínio feita na conta pessoal. O redirecionamento só entra no repositório antigo depois que o domínio novo responder em HTTPS.
+
+## O caminho de ficar 12 meses
 
 Pôr `rafaelcanesso.com.br` no repositório atual, `VEIGALAW/diario-tributario`, e **deixar o repositório nessa conta por pelo menos 12 meses**. O público passa a ver só o domínio próprio desde o primeiro dia. A transferência para uma conta pessoal do GitHub fica para depois de janeiro de 2028.
 
