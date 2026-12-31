@@ -57,6 +57,8 @@ Todo post tem uma escultura. Escolher em `_data/arte.yml` a que conversa com o t
 - **Passo:** todo artigo termina em `_includes/proximo-passo.html`. O `passo` do front matter escolhe o texto em `_data/passos.yml` (`estoque`, `divida`, `precos`, `contratos`, `dividendos`, `regime`, `creditos`, `turismo`, `empresa`, `contador`, `aula`); sem ele, vale `empresa` na prática e `aula` no doutorado e nas ideias. Uma frase útil e um botão, sem promessa de resultado.
 - **Contato:** todo botão sai de `_includes/contato-botao.html` (`assunto` e `origem`). Com `contato.whatsapp_empresa` preenchido no `_config.yml`, abre o WhatsApp; vazio, abre o e-mail. Nunca pôr ali o telefone pessoal do Rafael.
 - **Ferramentas:** cada conta é um `ferramentas/<nome>/index.html`, listado em `_data/ferramentas.yml`, com as classes da seção Ferramentas do `main.css`. O cálculo roda no aparelho da pessoa e nada do que ela digita pode ser enviado, porque as páginas prometem isso. Conta com prazo vencido é atualizada ou sai da lista. Rever `estoque` quando o Plenário do STF decidir sobre o adiamento da CBS e `divida-ativa` depois de 29/01/2027.
+- **Selic:** `ferramentas/selic/` lê `taxas.js` (série 4390 do Banco Central) e, quando falta mês, busca o resto na API pelo navegador. Uma vez por mês, depois do primeiro dia útil: `node design/ferramentas/atualizar-selic.mjs && node --test design/ferramentas/selic.test.mjs`. A série mostra o mês corrente com valor parcial, e por isso o último mês é sempre descartado.
+- **Prévia sem Ruby:** `python design/ferramentas/previa.py <pasta>` monta o site inteiro com um Liquid mínimo; servir a pasta com `python -m http.server`. É aproximação: a conferência final continua sendo a página no ar.
 
 ## SEO (o que já está montado)
 

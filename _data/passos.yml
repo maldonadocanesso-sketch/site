@@ -89,3 +89,9 @@ textos:
     botao: "Escrever sobre a dívida"
     assunto: "a dívida ativa da minha empresa"
     campos: "Tipo de dívida|Minha dúvida"
+  conversa-selic:
+    titulo: "Se a conta deixou dúvida"
+    texto: "O número é uma estimativa. O mês em que a contagem começa depende do tipo de débito ou de crédito."
+    botao: "Escrever sobre a atualização"
+    assunto: "a atualização de um tributo federal"
+    campos: "Tributo e período|Minha dúvida"
