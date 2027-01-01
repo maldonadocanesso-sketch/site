@@ -1,9 +1,9 @@
 {%- comment -%}
-O e-mail de contato, escrito por extenso e clicável. Vem de contato.email no _config.yml (ou, vazio, de author.email).
+O e-mail de contato, escrito por extenso e clicável, sempre com a carta desenhada antes do endereço (a cor é a do acento da seção). Vem de contato.email no _config.yml (ou, vazio, de author.email).
   classe   classes do link (opcional)
   rotulo   texto antes do endereço (opcional), por exemplo "Prefere e-mail?"
 {%- endcomment -%}
 {%- assign ce_email = site.contato.email | default: site.author.email -%}
 {%- if ce_email and ce_email != "" -%}
-{%- if include.rotulo %}{{ include.rotulo }} {% endif %}<a{% if include.classe %} class="{{ include.classe }}"{% endif %} data-contato="email" href="mailto:{{ ce_email }}">{{ ce_email }}</a>
+{%- if include.rotulo %}{{ include.rotulo }} {% endif %}<a class="email{% if include.classe %} {{ include.classe }}{% endif %}" data-contato="email" href="mailto:{{ ce_email }}"><svg class="carta" viewBox="0 0 24 18" width="20" height="15" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="16" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M1.6 1.6 12 10.2 22.4 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>{{ ce_email }}</a>
 {%- endif -%}

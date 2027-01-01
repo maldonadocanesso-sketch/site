@@ -139,6 +139,9 @@
   .botao--brasa:hover, [data-tom="escuro"] .botao.cheio:hover { background: var(--osso); border-color: var(--osso); color: var(--noite); }
   [data-tom="argila"] .botao.cheio:hover, [data-tom="engobe"] .botao.cheio:hover { background: var(--argila-funda); border-color: var(--argila-funda); }
   .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+  /* a carta que acompanha o e-mail, em todo lugar onde ele aparece */
+  .email { white-space: nowrap; }
+  .carta { display: inline-block; width: 1.22em; height: auto; margin-right: .5em; vertical-align: -.13em; color: var(--acento, var(--brasa)); overflow: visible; }
   [data-magnetico] { translate: var(--mx, 0) var(--my, 0); }
 
   /* ── Seta: traço e ponta desenhados, para não depender de glifo ── */
