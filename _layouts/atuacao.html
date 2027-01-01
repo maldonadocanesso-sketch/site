@@ -9,7 +9,7 @@ Tudo o que aparece vem do front matter da página, para o texto ser lido e corri
   h1            o título com <em>; rotulo, a linha pequena acima dele
   figura        chave de _data/figuras.yml (a cena da área)
   resposta      a resposta direta, de 40 a 60 palavras, logo abaixo do H1
-  revisado_em   data da conferência (linha "Por Rafael Maldonado Canesso, OAB/SP 462.853. Conferido em")
+  revisado_em   data da conferência (linha "Por Rafael Maldonado Canesso, OAB/SP 462.853. Atualização em")
   rascunho      true mostra a tarja de rascunho no alto
   servico       o nome do serviço, em uma linha (o _includes/schema.html usa no Service)
   para_quem     lista de parágrafos
@@ -47,7 +47,7 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
       {%- endif %}
       <h1>{{ page.h1 | default: page.title }}</h1>
       {%- if page.resposta %}<p class="lede at-resposta">{{ page.resposta }}</p>{% endif %}
-      {%- if page.revisado_em %}<p class="byline"><span>Por <a href="{{ '/sobre/' | relative_url }}" rel="author">Rafael Maldonado Canesso</a>, OAB/SP 462.853</span><span>Conferido em <time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time></span></p>{% endif %}
+      {%- if page.revisado_em %}<p class="byline"><span><a href="{{ '/sobre/' | relative_url }}" rel="author">Rafael Maldonado Canesso</a>, OAB/SP 462.853</span><span>Atualização em <time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time></span></p>{% endif %}
     </div>
     {% include prancha.html figura=page.figura %}
   </div>
@@ -63,7 +63,7 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
       <li class="at-area{% if forloop.index > 3 %} at-area--b{% endif %}">
         <a href="{{ at_a.url | relative_url }}">
           <span class="at-area__n" aria-hidden="true">{{ at_rom[forloop.index0] }}</span>
-          <span class="at-area__texto"><b>{{ at_a.nome }}</b><span>{{ at_a.frase }}</span><i class="seta">Ler sobre esta área</i></span>
+          <span class="at-area__texto"><b>{{ at_a.nome }}</b><span>{{ at_a.frase }}</span><i class="seta">Conhecer a atuação</i></span>
           <span class="at-janela">{% include figura.html chave=at_a.figura decorativa=true %}</span>
         </a>
       </li>
@@ -105,6 +105,7 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
 </section>
 {%- endif %}
 
+{% if page.blocos.size > 2 %}<nav class="at-indice wrap" aria-label="Nesta página"><div class="inner"><span class="placa">Nesta página</span><ul>{% for b in page.blocos %}<li><a href="#{{ b.id }}">{{ b.titulo }}</a></li>{% endfor %}</ul></div></nav>{% endif %}
 {%- if page.maos %}
 <section class="at-sec wrap" aria-labelledby="h-maos">
   <div class="inner at-grade">
@@ -219,14 +220,14 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
 {%- if page.fontes %}
 <section class="at-sec at-sec--base wrap" aria-labelledby="h-base">
   <div class="inner at-grade">
-    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-base">Base legal</h2></div>
+    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-base">Fontes oficiais</h2></div>
     <div class="at-miolo at-miolo--largo">
       <ul class="at-base">
         {%- for at_f in page.fontes %}
         <li><a href="{{ at_f.url }}" target="_blank" rel="noopener">{{ at_f.nome }}</a></li>
         {%- endfor %}
       </ul>
-      <p class="at-conferido">Por <a href="{{ '/sobre/' | relative_url }}" rel="author">Rafael Maldonado Canesso</a>, OAB/SP 462.853. Conferido em <time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time>. Esta página descreve o trabalho e repete o que a lei diz. Ela não substitui a leitura do seu caso nem promete resultado.</p>
+      <p class="at-conferido"><a href="{{ '/sobre/' | relative_url }}" rel="author">Rafael Maldonado Canesso</a>, OAB/SP 462.853. Atualização em <time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time>. As informações são gerais. A orientação para uma situação concreta exige o exame dos fatos e da documentação.</p>
     </div>
   </div>
 </section>

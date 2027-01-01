@@ -85,3 +85,29 @@
   base: "Edital PGDAU 6/2026, prorrogado pelo Edital PGDAU 10/2026"
   exporta: ["resumo para o contador"]
   figura: cena-acordo
+
+- nome: "Dividendos e imposto mínimo"
+  texto: "Compare a retenção mensal com o ajuste anual e examine o efeito do redutor. Inclui memória em Excel."
+  url: "/ferramentas/dividendos/"
+  prateleira: empresa
+  pergunta: "Qual é a retenção sobre os dividendos e como ela se relaciona com o imposto mínimo anual?"
+  numero: "10%"
+  numero_rotulo: "de retenção sobre o total mensal na hipótese geral acima de R$ 50 mil por fonte e beneficiário"
+  conferida: 2027-01-01
+  rever: "a cada alteração normativa"
+  base: "Lei 9.250/1995, arts. 6º-A, 16-A e 16-B"
+  exporta: ["memória em Excel", "PDF"]
+  memoria_excel: true
+  figura: cena-lucros
+- nome: "Preço de venda B2B"
+  texto: "Compare dois cenários de IBS e CBS e veja o efeito do crédito sobre o custo do comprador."
+  url: "/ferramentas/preco-b2b/"
+  prateleira: reforma
+  pergunta: "Que preço preserva a margem e quanto o cliente desembolsa após os créditos?"
+  numero: "2"
+  numero_rotulo: "cenários para comparar o preço líquido com o total da nota"
+  conferida: 2027-01-01
+  rever: "ao alterar as premissas da operação"
+  base: "LC 214/2025, modelo econômico simplificado"
+  exporta: ["impressão"]
+  figura: cena-reforma

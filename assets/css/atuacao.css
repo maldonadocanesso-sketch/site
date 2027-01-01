@@ -187,10 +187,10 @@
     .at-contato__cena .figura { animation: at-anda linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
   }
   @keyframes at-fio { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-  @keyframes at-chega { from { opacity: .25; transform: translateY(26px); } }
+  @keyframes at-chega { from { transform: translateY(16px); } }
   @keyframes at-acende { from { background: var(--verniz); color: var(--argila-clara); } to { background: var(--argila); color: var(--verniz); } }
   @keyframes at-corre { from { -webkit-mask-position: 0 0; mask-position: 0 0; } to { -webkit-mask-position: -14rem 0; mask-position: -14rem 0; } }
-  @keyframes at-sobe { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes at-sobe { from { transform: translateY(16px); } }
   @keyframes at-anda { from { opacity: .2; transform: translateX(-14%); } }
 }
 
@@ -201,3 +201,8 @@
   .at-grade { grid-template-columns: 1fr; padding-block: 14px; }
   .at-lado { position: static; }
 }
+
+.at-indice .inner{padding-block:clamp(1.25rem,3vw,2.75rem);border-top:1px solid currentColor}
+.at-indice ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem 1.8rem;list-style:none;margin:.9rem 0 0;padding:0}
+.at-indice a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;line-height:1.5}
+.at-sec[id]{scroll-margin-top:7rem}

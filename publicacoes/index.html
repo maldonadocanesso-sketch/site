@@ -7,7 +7,7 @@ trilha_nome: "Publicações"
 estilos: [internas]
 rotulo: "Livro, artigos e colunas"
 h1: "<em>Publicações</em>"
-lede: "O que eu já publiquei fora deste site: o livro que saiu do mestrado, o artigo em revista acadêmica e as colunas no ConJur e no Migalhas. Cada título leva ao texto, onde ele estiver."
+lede: "Reuni nesta página meu livro sobre a tributação dos dividendos, a produção acadêmica e as colunas publicadas no ConJur e no Migalhas."
 ---
 {%- comment -%}
 Tudo vem de _data/publicacoes.yml. Os travessões dos títulos e da linha do livro são trocados na saída (regra da casa: sem travessão).
@@ -21,7 +21,7 @@ O bloco de dados estruturados daqui (Book e ScholarlyArticle) soma ao de _includ
     <header class="in-sec__cab">
       <p class="capitulo"><b>I</b><span>Livro</span></p>
       <h2 id="h-livro">O <em>livro</em></h2>
-      <p>É a minha dissertação de mestrado, publicada pelo IBDT em 2025.</p>
+      <p>A obra desenvolve a pesquisa de mestrado que realizei no IBDT e foi publicada em 2025.</p>
     </header>
     <div class="in-sec__corpo">
       <div class="pub-book">
@@ -41,7 +41,7 @@ O bloco de dados estruturados daqui (Book e ScholarlyArticle) soma ao de _includ
     <header class="in-sec__cab">
       <p class="capitulo"><b>II</b><span>Revista acadêmica</span></p>
       <h2 id="h-artigos">Artigos <em>acadêmicos</em></h2>
-      <p>Para quem quer a discussão inteira, com as notas de rodapé.</p>
+      <p>Os trabalhos a seguir apresentam a argumentação completa e as referências bibliográficas.</p>
     </header>
     <div class="in-sec__corpo">
       {% for a in pb.academicos %}
@@ -61,7 +61,7 @@ O bloco de dados estruturados daqui (Book e ScholarlyArticle) soma ao de _includ
     <header class="in-sec__cab">
       <p class="capitulo"><b>III</b><span>ConJur</span></p>
       <h2 id="h-conjur">Consultor <em>Jurídico</em></h2>
-      <p>Os dois textos são de 2022 e tratam do trust.</p>
+      <p>Os dois estudos, publicados em 2022, examinam o instituto do trust.</p>
     </header>
     <div class="in-sec__corpo">
       <ul class="pub-list">
@@ -79,7 +79,7 @@ O bloco de dados estruturados daqui (Book e ScholarlyArticle) soma ao de _includ
     <header class="in-sec__cab">
       <p class="capitulo"><b>IV</b><span>Migalhas</span></p>
       <h2 id="h-migalhas">As {{ pb.migalhas.size }} colunas no <em>Migalhas</em></h2>
-      <p>Escrevi lá de 2022 a 2023, sobre a norma ou a decisão da vez.</p>
+      <p>Entre 2022 e 2023, acompanhei nesta coluna os debates legislativos e jurisprudenciais da época.</p>
     </header>
     <div class="in-sec__corpo">
       <ul class="pub-list">
@@ -97,7 +97,7 @@ O bloco de dados estruturados daqui (Book e ScholarlyArticle) soma ao de _includ
   <section class="in-sec in-banda" id="depois" aria-labelledby="h-depois">
     <header class="in-sec__cab">
       <p class="capitulo"><b>V</b><span>Neste site</span></p>
-      <h2 id="h-depois">O que eu escrevo <em>hoje</em></h2>
+      <h2 id="h-depois">Produção <em>recente</em></h2>
     </header>
     <div class="in-sec__corpo">
       <div class="in-texto">

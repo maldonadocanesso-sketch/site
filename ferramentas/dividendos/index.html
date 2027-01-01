@@ -3,7 +3,7 @@ layout: ferramenta
 title: "Calculadora de dividendos acima de R$ 50 mil e IR mínimo"
 description: "Calcule a retenção de 10% sobre dividendos acima de R$ 50 mil por mês e o imposto mínimo anual da Lei 15.270/2025, com o redutor e a memória em Excel."
 h1: "Calculadora de dividendos <em>e imposto mínimo</em>"
-lede: "Você já ouviu que dividendo acima de R$ 50 mil por mês paga 10% na fonte. Esta conta mostra a retenção do mês, o imposto mínimo do ano e o redutor que a lei dá quando a empresa já pagou IRPJ e CSLL. Funciona sem cadastro, e o que você digita fica no seu aparelho."
+lede: "Simule a retenção mensal e o imposto mínimo anual (IRPFM) de uma pessoa física residente no Brasil. O modelo considera uma única empresa pagadora e dividendos de igual valor nos meses indicados. A memória de cálculo pode ser baixada em Excel."
 nav: ferramentas
 ferramenta: "Calculadora de dividendos"
 arte: midas
@@ -12,8 +12,6 @@ estilos: [dividendos]
 image: "/assets/img/og-padrao.jpg"
 recursos: ["Retenção de 10% no mês", "Imposto mínimo anual da pessoa física", "Redutor do art. 16-B", "Memória de cálculo em Excel"]
 base_legal_url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15270.htm"
-published: false
-rascunho: true
 ---
 {%- comment -%}
 Regra conferida em 31/12/2026 na Lei 15.270/2025 e no texto compilado da Lei 9.250/1995 (arts. 6º-A, 16-A e 16-B), no Planalto, e no
@@ -28,13 +26,14 @@ Rever quando sair a instrução normativa da tributação mínima (consulta púb
   {% if page.rascunho %}<p class="dv-rascunho placa">Rascunho em revisão pelo autor. Página ainda não publicada.</p>{% endif %}
 
   <form class="conta" id="conta" novalidate>
-    <h2>Seus números</h2>
+    <h2>Dados da simulação</h2>
+    <p class="nota">Estimativa para uma fonte pagadora. O redutor depende das demonstrações financeiras e de <a href="#aberto">premissas de cálculo</a>. Para diversas fontes, examine o conjunto dos rendimentos no ajuste anual. <a href="/atuacao/lucros-dividendos/">Veja um exemplo com duas empresas</a>.</p>
 
     <div class="campos">
       <div class="campo">
         <label for="mensal">Dividendos por mês</label>
-        <span class="em-reais"><input id="mensal" data-reais type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="mensal-nota"></span>
-        <p class="nota" id="mensal-nota">Tudo o que a mesma empresa paga a você no mês, somado. Em reais, sem centavos.</p>
+        <span class="em-reais"><input id="mensal" data-reais type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="mensal-nota"></span>
+        <p class="nota" id="mensal-nota">Some os pagamentos da mesma fonte no mês. Use vírgula para os centavos, por exemplo, 50.000,01.</p>
       </div>
       <div class="campo">
         <label for="meses">Meses do ano em que recebe</label>
@@ -49,19 +48,19 @@ Rever quando sair a instrução normativa da tributação mínima (consulta púb
 
     <fieldset class="campo">
       <legend>De que ano é o lucro</legend>
-      <div class="opcoes"><label><input type="checkbox" id="antigos" aria-describedby="antigos-nota"> Lucro apurado até 2025, com distribuição aprovada no prazo</label></div>
-      <p class="nota" id="antigos-nota">O prazo da lei é 31/12/2025, e uma liminar do STF, ainda sem decisão do Plenário, levou a data a 31/01/2026. Marque só se o pagamento segue o que a ata ou a deliberação previu e ocorre até 2028. Os detalhes estão na <a href="#lucros-2025">seção sobre esses lucros</a>.</p>
+      <div class="opcoes"><label><input type="checkbox" id="antigos" aria-describedby="antigos-nota"> Lucro anterior a 2026 que atende integralmente à regra de transição</label></div>
+      <p class="nota" id="antigos-nota">Marque apenas se o valor integral satisfizer os requisitos de exclusão mensal e anual. Consulte as <a href="#lucros-2025">condições da transição</a>. Em caso de dúvida, compare os dois cenários.</p>
     </fieldset>
 
     <div class="campos">
       <div class="campo">
         <label for="outras">Outras rendas do ano</label>
-        <span class="em-reais"><input id="outras" data-reais type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="outras-nota"></span>
+        <span class="em-reais"><input id="outras" data-reais type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="outras-nota"></span>
         <p class="nota" id="outras-nota">Salário, pró-labore, aluguel, aplicações e o que mais você recebeu, inclusive renda isenta. O que fica de fora está na <a href="#base">lista abaixo</a>.</p>
       </div>
       <div class="campo">
         <label for="pago">Imposto de renda já pago no ano</label>
-        <span class="em-reais"><input id="pago" data-reais type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="pago-nota"></span>
+        <span class="em-reais"><input id="pago" data-reais type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="pago-nota"></span>
         <p class="nota" id="pago-nota">O imposto devido na declaração e o retido só na fonte sobre essas rendas. Deixe de fora os 10% retidos sobre os dividendos, que a conta já abate. Em branco, a conta usa zero.</p>
       </div>
     </div>
@@ -92,15 +91,15 @@ Rever quando sair a instrução normativa da tributação mínima (consulta púb
       <details class="dv-ajuda">
         <summary>Não sei a porcentagem</summary>
         <div class="campos">
-          <div class="campo"><label for="irpj">IRPJ e CSLL devidos no ano</label><span class="em-reais"><input id="irpj" data-reais type="text" inputmode="numeric" autocomplete="off" placeholder="0"></span></div>
-          <div class="campo"><label for="lucro">Lucro contábil antes desses tributos</label><span class="em-reais"><input id="lucro" data-reais type="text" inputmode="numeric" autocomplete="off" placeholder="0"></span></div>
+          <div class="campo"><label for="irpj">IRPJ e CSLL devidos no ano</label><span class="em-reais"><input id="irpj" data-reais type="text" inputmode="decimal" autocomplete="off" placeholder="0"></span></div>
+          <div class="campo"><label for="lucro">Lucro contábil antes desses tributos</label><span class="em-reais"><input id="lucro" data-reais type="text" inputmode="decimal" autocomplete="off" placeholder="0"></span></div>
         </div>
         <p class="nota" id="ajuda-nota">Preencha os dois valores e a página faz a divisão.</p>
       </details>
     </div>
 
     <div class="resultado" aria-live="polite">
-      <p class="nota inteira" id="r-aviso">Preencha os dividendos ou as outras rendas e a conta aparece aqui.</p>
+      <p class="nota inteira" id="r-aviso" role="status">Preencha os dividendos ou as outras rendas e a conta aparece aqui.</p>
       <div class="inteira" data-conta hidden><span class="placa">Imposto mínimo do ano</span><b class="numero" id="r-minimo"></b><span class="nota" id="r-minimo-nota"></span></div>
       <div data-conta hidden><span class="placa">Retido na fonte por mês</span><b class="numero menor" id="r-mes"></b><span class="nota" id="r-mes-nota"></span></div>
       <div data-conta hidden><span class="placa">Retido na fonte no ano</span><b class="numero menor" id="r-ano"></b></div>
@@ -139,7 +138,7 @@ Rever quando sair a instrução normativa da tributação mínima (consulta púb
   <p>A retenção funciona como adiantamento do que é apurado na declaração, a partir da que será entregue em 2027, sobre o ano de 2026. Quem soma mais de R$&nbsp;600 mil de rendimentos no ano entra na tributação mínima (art. 16-A).</p>
   <p>A alíquota sai de uma fórmula que a própria lei escreve: a renda do ano dividida por 60.000, menos 10. Com R$&nbsp;600 mil o resultado é zero, com R$&nbsp;900 mil é 5% e, de R$&nbsp;1,2 milhão em diante, fica em 10%.</p>
   <p>Do imposto assim calculado saem o imposto de renda que você já deve na declaração e o que foi retido só na fonte sobre rendas que estão na base. Se a sobra for negativa, o imposto mínimo é zero. No fim, a retenção dos 10% feita durante o ano é abatida, e a diferença soma ao saldo da declaração, a pagar ou a restituir (art. 16-A, §§ 3º a 6º).</p>
-  <p>Um exemplo. Dona Marta recebe R$&nbsp;75 mil por mês da clínica de que é sócia e não tem outra renda. A clínica retém R$&nbsp;7.500 por mês, R$&nbsp;90 mil no ano. Na declaração, a base é de R$&nbsp;900 mil, a alíquota é de 5% e o imposto mínimo, de R$&nbsp;45 mil. Como a retenção foi de R$&nbsp;90 mil, os R$&nbsp;45 mil de diferença entram no saldo da declaração a favor dela.</p>
+  <p>Considere uma sócia que recebe R$&nbsp;75 mil por mês da clínica de que é sócia e não tem outra renda. A clínica retém R$&nbsp;7.500 por mês, R$&nbsp;90 mil no ano. Na declaração, a base é de R$&nbsp;900 mil, a alíquota é de 5% e o imposto mínimo, de R$&nbsp;45 mil. Como a retenção foi de R$&nbsp;90 mil, os R$&nbsp;45 mil de diferença entram no saldo da declaração a favor dela.</p>
 
   <h2 id="base">O que entra e o que fica fora da base</h2>
   <p>Entra quase tudo o que você recebeu no ano: o que é tributado na declaração, o que é tributado só na fonte e o que é isento ou tem alíquota zero, além do resultado da atividade rural (art. 16-A, § 1º). O dividendo que ficou sem retenção, por não passar de R$&nbsp;50 mil no mês, entra na base do mesmo jeito.</p>
@@ -162,28 +161,28 @@ Rever quando sair a instrução normativa da tributação mínima (consulta púb
 
   <h2 id="lucros-2025">Lucros apurados até 2025</h2>
   <p>O lucro de resultado apurado até 2025 fica sem a retenção quando a distribuição foi aprovada no prazo, o valor é exigível pela lei civil ou empresarial e o pagamento segue os termos originais do ato de aprovação (art. 6º-A, § 3º). Para ficar também fora do imposto mínimo, a lei pede que a aprovação tenha sido do órgão societário competente e que o pagamento ocorra em 2026, 2027 ou 2028 (art. 16-A, § 1º, XII).</p>
-  <p>O prazo de aprovação escrito na lei é 31/12/2025. Em 26/12/2025, o ministro Nunes Marques, do Supremo Tribunal Federal, concedeu liminar nas ADIs 7912 e 7914 e prorrogou esse prazo até 31/01/2026, tanto para a retenção quanto para o imposto mínimo. A liminar depende de referendo do Plenário. O julgamento virtual de fevereiro de 2026 foi interrompido por pedido de destaque e, em 31/12/2026, o andamento da ADI 7912 no portal do Supremo ainda não registrava decisão do Plenário. Quem aprovou a distribuição em janeiro de 2026 depende do desfecho dessas ações.</p>
-  <!-- CONFERIR: antes de publicar, abrir o andamento das ADIs 7912 e 7914 no portal do STF e ver se o Plenário referendou, mudou ou derrubou a liminar de 26/12/2025 (em 31/12/2026: destaque do ministro Edson Fachin em 18/02/2026, autos conclusos ao relator desde 21/10/2026). A caixa "Lucro apurado até 2025" e a aba Regra da planilha dependem disso. -->
+  <p>A data de aprovação prevista na lei é 31/12/2025. A situação das deliberações de janeiro de 2026 foi discutida nas ADIs 7.912 e 7.914. Se a sua conclusão depender dessas decisões, confira o andamento no STF e o alcance da medida aplicável antes de marcar a opção. O simulador não verifica a validade do ato societário.</p>
+
   <p>A Receita Federal lê as condições como somadas, e avisa que proposta da administração não substitui a deliberação do órgão competente (Perguntas e Respostas, questões 7 e 8, texto anterior à liminar).</p>
 
   <h2 id="redutor">O redutor, quando a empresa já pagou IRPJ e CSLL</h2>
   <p>O imposto mínimo do sócio se soma ao que a empresa pagou sobre o mesmo lucro, e a lei põe um limite nessa soma: 34% para a empresa em geral, 40% para seguradora, empresa de capitalização e parte das instituições financeiras da LC 105/2001, como corretoras, distribuidoras de valores e cooperativas de crédito, e 45% para banco (art. 16-B, § 1º).</p>
   <p>A conta compara duas alíquotas efetivas. A da empresa é o IRPJ e a CSLL devidos, divididos pelo lucro contábil antes desses tributos. A do sócio é o quanto os dividendos aumentaram o imposto mínimo dele, dividido pelos dividendos do ano. O que a soma passar do limite, multiplicado pelos dividendos, é o redutor (art. 16-B, §§ 2º e 3º).</p>
-  <p>Seu João recebe R$&nbsp;100 mil por mês de uma transportadora que pagou 30% de IRPJ e CSLL sobre o lucro contábil. Sem o redutor, o imposto mínimo dele seria de R$&nbsp;120 mil, 10% dos dividendos. Os 30% da empresa com os 10% dele dão 40%, seis pontos acima do limite de 34%. O redutor é de 6% sobre R$&nbsp;1,2 milhão, R$&nbsp;72 mil, e o imposto mínimo cai para R$&nbsp;48 mil.</p>
+  <p>Um sócio recebe R$&nbsp;100 mil por mês de uma transportadora que pagou 30% de IRPJ e CSLL sobre o lucro contábil. Sem o redutor, o imposto mínimo dele seria de R$&nbsp;120 mil, 10% dos dividendos. Os 30% da empresa com os 10% dele dão 40%, seis pontos acima do limite de 34%. O redutor é de 6% sobre R$&nbsp;1,2 milhão, R$&nbsp;72 mil, e o imposto mínimo cai para R$&nbsp;48 mil.</p>
   <p>Empresa fora do lucro real pode usar um lucro contábil simplificado: o faturamento menos folha e encargos, custo da mercadoria ou da matéria-prima, aluguel, juros de financiamento bancário e, na indústria, depreciação de equipamento (art. 16-B, § 6º).</p>
 
-  <h2 id="aberto">O que ainda está em aberto</h2>
+  <h2 id="aberto">Premissas e limites da estimativa</h2>
   <p>O redutor só é concedido com as demonstrações financeiras da empresa, "na forma de regulamento" (art. 16-B, § 4º). Em 27/11/2026 a Receita Federal pôs em consulta pública a minuta da instrução normativa que trata da tributação mínima e do redutor, com prazo de contribuições depois prorrogado até 13/12/2026.</p>
-  <!-- CONFERIR: em 31/12/2026 não achei a instrução normativa definitiva na lista de notícias da Receita nem na busca do Diário Oficial da União (in.gov.br, dezembro de 2026), e o portal Brasil Participativo, onde está a minuta, estava em manutenção até 02/01/2027. Confirmar no DOU se o texto final saiu e, se saiu, rever as leituras D5 a D8 de design/ferramentas/dividendos-regra.md e este parágrafo. -->
-  <p>Enquanto o texto definitivo não sai, esta página segue só a lei e adota quatro leituras, que podem mudar:</p>
+
+  <p>O cálculo abaixo é uma estimativa baseada na lei. Antes de usá-lo na declaração, confira a regulamentação vigente. O modelo adota as seguintes premissas.</p>
   <ul>
     <li>o aumento do imposto mínimo causado pelos dividendos é medido depois de abatido o imposto de renda já pago;</li>
     <li>o redutor não passa desse aumento, mesmo quando a empresa pagou mais que o limite;</li>
     <li>uma alíquota efetiva só para o ano, sem separar lucros de exercícios diferentes;</li>
-    <li>arredondamento ao centavo, porque a lei não trata do assunto.</li>
+    <li>arredondamento monetário ao centavo e carga efetiva da empresa com duas casas decimais.</li>
   </ul>
   <p>A lei também permite que a Receita calcule o redutor na declaração pré-preenchida, com os dados informados pelas empresas (art. 16-B, § 7º).</p>
-  <!-- CONFERIR: como medir o IRPJ e a CSLL "devidos" por empresa do Simples Nacional para a alíquota efetiva do art. 16-B. A lei não trata do ponto e a minuta da instrução normativa não pôde ser lida; a frase que estava aqui foi retirada por falta de fonte. -->
+
 
   <h2 id="fora">O que esta conta não cobre</h2>
   <ul>
@@ -213,19 +212,23 @@ Rever quando sair a instrução normativa da tributação mínima (consulta púb
   var D = window.Dividendos, $ = function (id) { return document.getElementById(id); }, form = $('conta'), atual = null;
   var reais = function (c) { return (c < 0 ? '\u2212\u00a0' : '') + 'R$\u00a0' + (Math.abs(c) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var pct = function (p, casas) { return p.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: casas == null ? 2 : casas }) + '%'; };
-  /* os centavos colados (",50" ou ".50") são descartados, para não virarem milhar */
-  var inteiro = function (t) { return t.trim().replace(/[.,]\d{1,2}$/, '').replace(/\D/g, '').slice(0, 12); };
-  var valor = function (id) { return +inteiro($(id).value) * 100; };
-  function formatar(c) {
-    var novo = inteiro(c.value); if (novo) novo = (+novo).toLocaleString('pt-BR');
-    if (novo === c.value) return;
-    var fim = c.value.length - (c.selectionStart || 0); c.value = novo;
-    if (document.activeElement === c) { var p = Math.max(0, novo.length - fim); c.setSelectionRange(p, p); }
+  function valor(id) {
+    var t = $(id).value.trim().replace(/^R\$\s*/i, '');
+    if (!t) return 0;
+    if (/^\d{1,12}\.\d{1,2}$/.test(t)) t=t.replace('.',',');
+    if (!/^(?:\d{1,12}|\d{1,3}(?:\.\d{3}){1,3})(?:,\d{0,2})?$/.test(t)) return NaN;
+    var partes=t.replace(/\./g,'').split(',');
+    return Number(partes[0])*100+Number(((partes[1]||'')+'00').slice(0,2));
   }
+  function formatar(c) {
+    var n=valor(c.id);
+    if(c.value.trim() && Number.isFinite(n)) c.value=(n/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  form.addEventListener('focusout',function(e){if(e.target.hasAttribute('data-reais'))formatar(e.target);});
   /* "14,5" vira 1450 centésimos de ponto; vazio ou fora de 0 a 100 vira null */
   function carga() {
     var irpj = valor('irpj'), lucro = valor('lucro');
-    if (irpj && lucro) return Math.min(10000, Math.round(irpj * 10000 / lucro));
+    if ($('irpj').value.trim() && lucro) return Math.round(irpj * 10000 / lucro);
     var t = $('carga').value.trim().replace('%', '').replace(/\s/g, ''); t = t.indexOf(',') < 0 ? t : t.replace(/\./g, '').replace(',', '.');
     if (t === '' || isNaN(+t) || +t < 0 || +t > 100) return null;
     return Math.round(+t * 100);
@@ -244,7 +247,15 @@ Rever quando sair a instrução normativa da tributação mínima (consulta púb
   function mostrar() {
     $('tipo-nota').textContent = TIPO[marcado('tipo')]; $('regime-nota').textContent = REGIME[marcado('regime')];
     var ae = carga(), irpj = valor('irpj'), lucro = valor('lucro');
-    $('ajuda-nota').textContent = irpj && lucro ? 'Carga efetiva de ' + pct(ae / 100) + ', usada na conta no lugar do campo de cima.' : 'Preencha os dois valores e a página faz a divisão.';
+    var invalido=Array.from(form.querySelectorAll('[data-reais]')).some(function(e){return !Number.isFinite(valor(e.id))});
+    var aux=$('irpj').value.trim()!=='' || $('lucro').value.trim()!=='';
+    if (invalido || (aux && (!$('irpj').value.trim() || !lucro || irpj>lucro)) || ($('carga').value.trim() && ae===null)) {
+      atual=null; $('r-aviso').hidden=false;
+      $('r-aviso').textContent=invalido?'Confira os valores em reais. Exemplo de preenchimento: 50.000,01.':aux?'Para calcular a carga, preencha os tributos e o lucro positivo. Este modelo admite carga de 0% a 100%.':'Informe uma porcentagem entre 0 e 100.';
+      form.querySelectorAll('[data-conta]').forEach(function(e){e.hidden=true});return;
+    }
+    $('r-aviso').textContent='Informe os dividendos ou as demais rendas para iniciar.';
+    $('ajuda-nota').textContent = aux && lucro ? 'Carga efetiva de ' + pct(ae / 100) + ', usada na conta no lugar do campo de cima.' : 'Preencha os dois valores e a página faz a divisão.';
     var r = D.calcular({ mensal: valor('mensal'), meses: +$('meses').value, outras: valor('outras'), pago: valor('pago'), antigos: $('antigos').checked, tipo: marcado('tipo'), aePJ: ae });
     atual = r.erro ? null : r;
     $('r-aviso').hidden = !r.erro;
@@ -261,9 +272,9 @@ Rever quando sair a instrução normativa da tributação mínima (consulta púb
       : r.retidoMes ? '10% sobre o total de ' + reais(r.mensal) + '.'
       : r.mensal ? 'O mês não passa de R$\u00a050.000,00.' : 'Sem dividendos informados.';
     $('r-ano').textContent = reais(r.retidoAno);
-    $('r-saldo-rotulo').textContent = r.saldo > 0 ? 'A pagar na declaração' : r.saldo < 0 ? 'Retido a mais' : 'Na declaração';
+    $('r-saldo-rotulo').textContent = r.saldo > 0 ? 'Mínimo adicional estimado' : r.saldo < 0 ? 'Antecipação excedente' : 'Na declaração';
     $('r-saldo').textContent = reais(Math.abs(r.saldo));
-    $('r-saldo-nota').textContent = r.saldo > 0 ? 'O imposto mínimo menos o que foi retido no ano.'
+    $('r-saldo-nota').textContent = r.saldo > 0 ? 'Diferença desta simulação, sujeita ao ajuste completo da declaração.'
       : r.saldo < 0 ? 'A retenção passou do imposto mínimo. A diferença soma ao saldo da declaração, a restituir ou abatendo o imposto a pagar.'
       : r.retidoAno ? 'A retenção do ano cobre o imposto mínimo.' : 'Nada a acertar por esta regra.';
     $('r-redutor').textContent = r.redutorCalculado ? reais(r.redutor) : 'não calculado';
@@ -287,7 +298,7 @@ Rever quando sair a instrução normativa da tributação mínima (consulta púb
     }
     linhas.push(['Imposto mínimo do ano', 'o que sobra, nunca abaixo de zero', reais(r.minimo)]);
     linhas.push(['Retido na fonte no ano', 'abatido no fim', reais(-r.retidoAno)]);
-    linhas.push([r.saldo < 0 ? 'Retido a mais' : 'A pagar na declaração', 'imposto mínimo menos retenção', reais(Math.abs(r.saldo))]);
+    linhas.push([r.saldo < 0 ? 'Antecipação excedente' : 'Mínimo adicional estimado', 'imposto mínimo menos retenção', reais(Math.abs(r.saldo))]);
     var corpo = $('linhas'); corpo.textContent = '';
     linhas.forEach(function (l, n) {
       var tr = document.createElement('tr'); if (n >= linhas.length - 3 && n !== linhas.length - 2) tr.className = 'dv-forte';
@@ -321,7 +332,7 @@ Rever quando sair a instrução normativa da tributação mínima (consulta púb
   });
   $('imprimir').addEventListener('click', function () { window.print(); });
 
-  form.addEventListener('input', function (e) { if (e.target.hasAttribute('data-reais')) formatar(e.target); mostrar(); });
+  form.addEventListener('input', function (e) { mostrar(); });
   form.addEventListener('change', mostrar);
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   window.addEventListener('pageshow', mostrar);

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Calculadoras tributárias sem cadastro"
-description: "Calculadoras tributárias sem cadastro: Selic para tributo federal, aluguel na reforma, crédito de CBS sobre o estoque e negociação da dívida ativa."
+description: "Calculadoras tributárias de dividendos e IRPFM, preço B2B, aluguel, estoque, Selic e negociação de dívida ativa. Acesso sem cadastro."
 nav: ferramentas
 estilos: [ferramentas]
 # As quatro prateleiras, na ordem em que aparecem. A chave é o campo `prateleira` de _data/ferramentas.yml.
@@ -9,19 +9,19 @@ prateleiras:
   - chave: pagar
     num: "I"
     nome: "Atualizar e pagar"
-    texto: "Para quando o valor já existe e você precisa saber quanto ele virou: tributo em atraso, valor a restituir, dívida inscrita."
+    texto: "Atualize tributos e valores a restituir ou examine uma proposta de negociação."
   - chave: prazos
     num: "II"
     nome: "Prazos"
-    texto: "Para contar prazo de processo e de cobrança com a regra na frente, sem depender de memória."
+    texto: "Consulte as premissas para a contagem de prazos fiscais."
   - chave: reforma
     num: "III"
     nome: "Reforma tributária"
-    texto: "Para pôr o IBS e a CBS nos números da sua empresa, do seu estoque e dos seus imóveis."
+    texto: "Estime os efeitos da transição sobre preços, estoques e aluguéis."
   - chave: empresa
     num: "IV"
     nome: "Empresa e sócios"
-    texto: "Para a conversa entre a empresa, os sócios e o contador sobre regime, lucro e distribuição."
+    texto: "Examine a relação entre as decisões da sociedade e a tributação dos sócios."
 # O que ainda não está pronto. Aparece sem link e sem data. Quando a conta for publicada, ela entra em
 # _data/ferramentas.yml com a prateleira dela e sai desta lista. CONFERIR com o Rafael antes de publicar: são as contas da onda 1 do plano (relatório 16).
 bancada:
@@ -32,9 +32,6 @@ bancada:
     nome: "Prescrição intercorrente"
     texto: "a linha do tempo da execução fiscal parada"
   - prateleira: empresa
-    nome: "Dividendos"
-    texto: "a retenção sobre o que passa de R$ 50 mil no mês e o imposto mínimo do ano"
-  - prateleira: empresa
     nome: "Lucro presumido em 2027"
     texto: "o IRPJ e a CSLL do trimestre"
 ---
@@ -43,7 +40,7 @@ O índice das calculadoras. Nada de lista escrita à mão: as contas vêm de _da
 O estilo é assets/css/ferramentas.css (prefixo ft-). O número grande de cada cartão precisa estar escrito e conferido na página da conta.
 Os dados estruturados (CollectionPage com a lista das contas) saem do _includes/schema.html.
 {%- endcomment -%}
-{% include cabecalho-pagina.html rotulo="A oficina" titulo="Calculadoras <em>tributárias</em>" lede="Você já chega à reunião com o contador ou com o advogado sabendo o tamanho do assunto. Cada conta daqui mostra a lei que usa, o dia em que eu conferi a regra e o que ela deixa de fora." %}
+{% include cabecalho-pagina.html rotulo="A oficina" titulo="Calculadoras <em>tributárias</em>" lede="Compare cenários antes de tomar uma decisão. Cada ferramenta apresenta o fundamento da conta e os limites da estimativa. Os valores informados permanecem no seu dispositivo." %}
 
 <section class="ft-garantias wrap" aria-label="Como as contas funcionam">
   <ul>
@@ -83,7 +80,7 @@ Os dados estruturados (CollectionPage com a lista das contas) saem do _includes/
         {%- endif %}
         {%- if ft_bancada.size > 0 %}
         <div class="ft-bancada">
-          <p class="placa">{% if ft_contas.size == 0 %}Ainda na bancada{% else %}Na bancada{% endif %}</p>
+          <p class="placa">{% if ft_contas.size == 0 %}Em desenvolvimento{% else %}Em desenvolvimento{% endif %}</p>
           <ul>
             {%- for b in ft_bancada %}
             <li><b>{{ b.nome }}</b>: {{ b.texto }}.</li>
@@ -97,7 +94,7 @@ Os dados estruturados (CollectionPage com a lista das contas) saem do _includes/
     {%- endfor %}
 
     <div class="ft-fecho">
-      <p>O resultado de cada conta é uma estimativa informativa, feita com os números que você digitou. Se encontrar diferença entre uma conta daqui e a do órgão oficial, me avise, que eu confiro e corrijo.</p>
+      <p>Os resultados são estimativas. Se identificar uma divergência em relação ao cálculo oficial, agradeço se puder indicar a ferramenta e o ponto a conferir, preservando os dados pessoais.</p>
       {% include contato-botao.html assunto="uma diferença em uma calculadora do site" origem="ferramentas" botao="Avisar de um erro" mensagem="Olá, Rafael. Encontrei uma diferença em uma calculadora do site." campos="Qual calculadora|O que eu digitei|O que eu esperava" classe="botao" %}
     </div>
   </div>

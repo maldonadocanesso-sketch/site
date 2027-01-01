@@ -255,5 +255,17 @@
       } else if (v.getAttribute('src')) v.pause();
     });
   }, { rootMargin: '300px 0px' });
-  vs.forEach(function (v) { io.observe(v); });
+  // A imagem estática mantém a abertura visível enquanto a página é carregada.
+  function observar() {
+    vs.forEach(function (v) {
+      if (v.dataset.media && c.effectiveType && c.effectiveType !== '4g') return;
+      io.observe(v);
+    });
+  }
+  function aposCarga() {
+    if (window.requestIdleCallback) window.requestIdleCallback(observar, {timeout: 2000});
+    else window.setTimeout(observar, 250);
+  }
+  if (document.readyState === 'complete') aposCarga();
+  else window.addEventListener('load', aposCarga, {once:true});
 })();

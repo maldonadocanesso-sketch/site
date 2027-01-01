@@ -216,7 +216,7 @@ O Liquid daqui fica no que a prévia sem Ruby entende (design/ferramentas/previa
       "serviceType": "Advocacia tributária",
       "description": {{ sc_desc | jsonify }},
       "provider": { "@id": "{{ sc_sobre }}#rafael" },
-      "areaServed": { "@type": "Country", "name": "Brasil" }
+      "areaServed": {% if page.tipo == 'local' %}{ "@type": "AdministrativeArea", "name": "Região Metropolitana de São Paulo" }{% else %}{ "@type": "Country", "name": "Brasil" }{% endif %}
     }
     {%- elsif sc_tipo == "colecao" %},
     {
@@ -228,7 +228,16 @@ O Liquid daqui fica no que a prévia sem Ruby entende (design/ferramentas/previa
       "inLanguage": "pt-BR",
       "isPartOf": { "@id": "{{ sc_raiz }}#site" },
       "author": { "@id": "{{ sc_sobre }}#rafael" }
-      {%- if page.url == '/ferramentas/' %},
+      {%- if page.url == '/atuacao/' %},
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {%- for sc_item in site.data.atuacao %}
+          { "@type": "ListItem", "position": {{ forloop.index }}, "name": {{ sc_item.nome | jsonify }}, "url": "{{ sc_item.url | absolute_url }}" }{% if forloop.last %}{% else %},{% endif %}
+          {%- endfor %}
+        ]
+      }
+      {%- elsif page.url == '/ferramentas/' %},
       "mainEntity": {
         "@type": "ItemList",
         "itemListElement": [

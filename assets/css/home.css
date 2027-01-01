@@ -76,7 +76,7 @@
     .palco picture, .palco__video { top: 7svh; height: 97svh; }
     .palco__img, .palco__video { object-position: 50% 100%; }
     .palco__video { display: block; }
-    .palco__veu { background: linear-gradient(180deg, rgb(11 10 9 / .55) 0, rgb(11 10 9 / 0) 34%), linear-gradient(0deg, rgb(11 10 9 / .97) 0, rgb(11 10 9 / .9) 34%, rgb(11 10 9 / .55) 48%, rgb(11 10 9 / 0) 62%); }
+    .palco__veu { background: linear-gradient(180deg, rgb(11 10 9 / .55) 0, rgb(11 10 9 / 0) 34%), linear-gradient(0deg, rgb(11 10 9 / .97) 0, rgb(11 10 9 / .9) 34%, rgb(11 10 9 / .73) 48%, rgb(11 10 9 / 0) 62%); }
     .quadro { padding: 86px var(--margem) 40px; }
     .quadro > * { max-width: none; }
     .quadro--titulo { justify-content: space-between; }
@@ -85,7 +85,7 @@
     .quadro .acoes { gap: 10px; margin-top: 16px; flex-wrap: nowrap; }
     .quadro .acoes .botao { flex: 1 1 0; padding-inline: 8px; font-size: 15px; letter-spacing: .1em; white-space: nowrap; }
     .role { display: none; }
-    .ficha { position: static; order: 3; margin: -4px 0 0; font-size: 11.5px; letter-spacing: .14em; gap: 4px 0; }
+    .ficha { position: static; padding-right: 64px; order: 3; margin: -4px 0 0; font-size: 11.5px; letter-spacing: .14em; gap: 4px 0; }
     .ficha li + li::before { margin: 0 8px; }
     .quadro .acoes { flex-wrap: wrap; }
     .abertura__email { flex: 1 0 100%; margin: 2px 0 0; font-size: 14px; }
@@ -179,7 +179,7 @@
   .selic__pe { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 22px clamp(28px, 5vw, 96px); margin-top: clamp(26px, 3.4vw, 52px); }
   .selic__pe .nota { max-width: 44em; flex: 1 1 22em; }
 
-  .h-contas { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(24px, 3.4vw, 60px); padding: clamp(72px, 10vw, 150px) var(--margem) 0; }
+  .h-contas { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 42px clamp(24px, 3.4vw, 60px); padding: clamp(72px, 10vw, 150px) var(--margem) 0; }
   .h-contas a { display: grid; gap: 14px; align-content: start; height: 100%; padding-top: 22px; border-top: 1px solid var(--tinta); text-decoration: none; }
   .h-contas__n { font: italic 400 26px/1 var(--serifa); color: var(--brasa-funda); }
   .h-contas h3 { font: 400 clamp(30px, 2.9vw, 46px)/1 var(--serifa); letter-spacing: -.01em; text-wrap: balance; transition: color .3s; }

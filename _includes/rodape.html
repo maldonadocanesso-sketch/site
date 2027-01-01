@@ -21,6 +21,8 @@
         {%- assign rd_l = rd_a.leitura -%}{%- if rd_pg -%}{%- assign rd_l = rd_a.url -%}{%- endif %}
         {% if rd_l %}<a href="{{ rd_l | relative_url }}">{{ rd_a.nome }}</a>{% endif %}
         {%- endfor %}
+        <a href="{{ '/atuacao/abc-paulista/' | relative_url }}">ABC paulista</a>
+        <a href="{{ '/atuacao/grande-sao-paulo/' | relative_url }}">Grande São Paulo</a>
         <a href="{{ '/contadores/' | relative_url }}">Para contadores</a>
       </nav>
       <nav aria-label="Rodapé: calculadoras">
