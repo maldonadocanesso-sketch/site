@@ -7,13 +7,13 @@ trilha_nome: "Ideias"
 estilos: [internas]
 rotulo: "Hipóteses e perguntas"
 h1: "Ideias <em>&amp; indagações</em>"
-lede: "Hipóteses, métodos de estudo e perguntas que eu ainda não sei responder. É a parte menos acabada do diário, e por isso a mais aberta a discordância."
+lede: "Hipóteses, métodos de estudo e perguntas que eu ainda não sei responder. É a parte menos acabada do site, e por isso a mais aberta a discordância."
 ---
 {%- assign n_frente = site.posts | where: "categoria", "ideias" | size -%}
 <div class="in">
   {% include temario.html %}
   <div class="in-indice">
-    <aside class="in-indice__lado" aria-label="Sobre esta frente do diário">
+    <aside class="in-indice__lado" aria-label="Sobre esta frente">
       <p class="in-numero"><b>{% if n_frente < 10 %}0{% endif %}{{ n_frente }}</b> {% if n_frente == 1 %}entrada{% else %}entradas{% endif %}</p>
       <p>Para quem gosta de ver o raciocínio antes da conclusão. Se você discordar de alguma coisa, me escreva, que eu respondo.</p>
     </aside>

@@ -77,7 +77,7 @@ Especulação: prefetch em todo link interno; pré-renderização só em página
   {%- for e in page.estilos %}
   <link rel="stylesheet" href="{{ '/assets/css/' | append: e | append: '.css' | relative_url }}?v={{ v }}">
   {%- endfor %}
-  <link rel="alternate" type="application/atom+xml" title="Diário Tributário, de Rafael Maldonado Canesso" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="alternate" type="application/atom+xml" title="Artigos de Rafael Maldonado Canesso" href="{{ '/feed.xml' | relative_url }}">
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/img/favicon.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/img/favicon.png' | relative_url }}">

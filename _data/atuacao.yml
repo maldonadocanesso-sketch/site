@@ -6,48 +6,48 @@
 - nome: "Execução fiscal e dívida ativa"
   slug: execucao-fiscal
   leitura: "/diario/execucao-fiscal-citacao-prazo-defesa/"
-  frase: "A citação chegou ou a dívida foi inscrita, e eu leio o processo com você antes de qualquer resposta."
+  frase: "Sua empresa recebeu uma citação ou teve a conta bloqueada? Eu leio o processo com você e examino a cobrança e as defesas cabíveis."
   titulo: "Execução fiscal e dívida ativa"
   url: "/atuacao/execucao-fiscal/"
-  texto: "A citação chegou ou a dívida foi inscrita, e eu leio o processo com você antes de qualquer resposta."
+  texto: "Sua empresa recebeu uma citação ou teve a conta bloqueada? Eu leio o processo com você e examino a cobrança e as defesas cabíveis."
   figura: cena-execucao
 - nome: "Acordo com a PGFN e com o Estado"
   slug: acordo-pgfn
   leitura: "/diario/acordo-pgfn-divida-ativa-regularize/"
-  frase: "Antes de aderir a um edital, a gente faz a conta com o seu número e vê se a parcela cabe no caixa da empresa."
+  frase: "Quer negociar a dívida com a União ou com o Estado? Antes de aderir a um edital, a gente faz a conta com o seu número e vê se a parcela cabe no caixa."
   titulo: "Acordo com a PGFN e com o Estado"
   url: "/atuacao/acordo-pgfn/"
-  texto: "Antes de aderir a um edital, a gente faz a conta com o seu número e vê se a parcela cabe no caixa da empresa."
+  texto: "Quer negociar a dívida com a União ou com o Estado? Antes de aderir a um edital, a gente faz a conta com o seu número e vê se a parcela cabe no caixa."
   figura: cena-acordo
 - nome: "Autuação e processo administrativo"
   slug: autuacao-processo-administrativo
   leitura: "/diario/advogado-tributarista-sao-paulo-auto-infracao-iss/"
-  frase: "O auto de infração chegou, e eu cuido da defesa e dos recursos na esfera administrativa."
+  frase: "Chegou um auto de infração? Eu confiro os fundamentos da cobrança e cuido da defesa e dos recursos na esfera administrativa."
   titulo: "Autuação e processo administrativo"
   url: "/atuacao/autuacao-processo-administrativo/"
-  texto: "O auto de infração chegou, e eu cuido da defesa e dos recursos na esfera administrativa."
+  texto: "Chegou um auto de infração? Eu confiro os fundamentos da cobrança e cuido da defesa e dos recursos na esfera administrativa."
   figura: cena-autuacao
 - nome: "Lucros, dividendos e reorganização societária"
   slug: lucros-dividendos
   leitura: "/diario/dividendos-50-mil-mes-irrf-imposto-minimo/"
-  frase: "Foi o tema do meu mestrado, e a conversa começa pela conta de quanto cada sócio recebe da empresa."
+  frase: "Vai distribuir lucros ou reorganizar a sociedade? Eu calculo o imposto de cada sócio antes da decisão. A tributação de lucros e dividendos foi o tema do meu livro, publicado pelo IBDT em 2025."
   titulo: "Lucros, dividendos e reorganização societária"
   url: "/atuacao/lucros-dividendos/"
-  texto: "Foi o tema do meu mestrado, e a conversa começa pela conta de quanto cada sócio recebe da empresa."
+  texto: "Vai distribuir lucros ou reorganizar a sociedade? Eu calculo o imposto de cada sócio antes da decisão. A tributação de lucros e dividendos foi o tema do meu livro, publicado pelo IBDT em 2025."
   figura: cena-lucros
 - nome: "Holding, sucessão e ITCMD"
   slug: holding-e-sucessao
   leitura: "/diario/holding-familiar-imoveis-itbi-custos/"
-  frase: "Eu ponho lado a lado o imposto de cada caminho, para a família decidir com os números na mão."
+  frase: "Pensa em holding, doação ou inventário? Eu ponho lado a lado o imposto de cada caminho, para a família decidir com os números na mão."
   titulo: "Holding, sucessão e ITCMD"
   url: "/atuacao/holding-e-sucessao/"
-  texto: "Eu ponho lado a lado o imposto de cada caminho, para a família decidir com os números na mão."
+  texto: "Pensa em holding, doação ou inventário? Eu ponho lado a lado o imposto de cada caminho, para a família decidir com os números na mão."
   figura: cena-sucessao
 - nome: "Reforma tributária na empresa"
   slug: reforma-tributaria
   leitura: "/diario/simples-nacional-2027-regime-caixa-ibs-cbs/"
-  frase: "O IBS e a CBS mexem no preço e no caixa, e a gente revê contrato por contrato, a começar pelo que vence primeiro."
+  frase: "O IBS e a CBS mexem no seu preço e no seu caixa. A gente revê contrato por contrato, a começar pelo que vence primeiro."
   titulo: "Reforma tributária na empresa"
   url: "/atuacao/reforma-tributaria/"
-  texto: "O IBS e a CBS mexem no preço e no caixa, e a gente revê contrato por contrato, a começar pelo que vence primeiro."
+  texto: "O IBS e a CBS mexem no seu preço e no seu caixa. A gente revê contrato por contrato, a começar pelo que vence primeiro."
   figura: cena-reforma

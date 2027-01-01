@@ -96,6 +96,7 @@
   var ASSUNTO_ANTIGO = 'subject=' + encodeURIComponent('Diário Tributário: '), ASSUNTO = 'subject=' + encodeURIComponent('Contato pelo site: ');
   d.querySelectorAll('a[data-contato]').forEach(function (a) {
     var h = a.getAttribute('href'), i = h.lastIndexOf(FRASE_ANTIGA);
+    if (h.indexOf('text=') < 0 && h.indexOf('body=') < 0) return;   /* e-mail escrito por extenso: o endereço fica como está */
     if (i > -1) h = h.slice(0, i) + FRASE + h.slice(i + FRASE_ANTIGA.length);
     h = h.replace(ASSUNTO_ANTIGO, ASSUNTO);
     if (canais[de]) h += encodeURIComponent(' (' + canais[de] + ')');

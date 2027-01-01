@@ -1,0 +1,9 @@
+{%- comment -%}
+O e-mail de contato, escrito por extenso e clicável. Vem de contato.email no _config.yml (ou, vazio, de author.email).
+  classe   classes do link (opcional)
+  rotulo   texto antes do endereço (opcional), por exemplo "Prefere e-mail?"
+{%- endcomment -%}
+{%- assign ce_email = site.contato.email | default: site.author.email -%}
+{%- if ce_email and ce_email != "" -%}
+{%- if include.rotulo %}{{ include.rotulo }} {% endif %}<a{% if include.classe %} class="{{ include.classe }}"{% endif %} data-contato="email" href="mailto:{{ ce_email }}">{{ ce_email }}</a>
+{%- endif -%}

@@ -8,32 +8,39 @@
       <b>Rafael Maldonado Canesso</b>
       <span>Advogado tributarista e empresarial</span>
       <span>OAB/SP 462.853</span>
+      <span>São Caetano do Sul, no ABC paulista</span>
       {% assign rd_fonte = page.url | split: "/" | last | default: "inicio" | prepend: "rodape-" %}
-      {% include contato-botao.html origem=rd_fonte classe="botao" %}
+      {% include contato-botao.html origem=rd_fonte classe="botao" botao="Falar pelo WhatsApp" %}
+      <span class="rodape__email">{% include contato-email.html %}</span>
     </div>
     <div class="rodape__menus">
-      <nav aria-label="Rodapé: o site">
-        <p class="rotulo">O site</p>
-{%- comment -%} Enquanto /atuacao/ for rascunho, o link leva à seção da página inicial. {%- endcomment -%}
-{%- assign rd_pg = site.pages | where: "url", "/atuacao/" | first -%}
-{%- assign rd_at = '/#atuacao' -%}{%- if rd_pg -%}{%- assign rd_at = '/atuacao/' -%}{%- endif -%}
-        <a href="{{ rd_at | relative_url }}">Atuação</a>
-        <a href="{{ '/ferramentas/' | relative_url }}">Ferramentas</a>
-        <a href="{{ '/videos/' | relative_url }}">Vídeos</a>
-        <a href="{{ '/sobre/' | relative_url }}">Sobre</a>
-        <a href="{{ '/comece/' | relative_url }}">Comece por aqui</a>
-        <a href="/diario/advogado-tributarista-grande-sao-paulo/">Grande São Paulo</a>
+      <nav aria-label="Rodapé: áreas de atuação">
+        <p class="rotulo">Atuação</p>
+        {%- for rd_a in site.data.atuacao %}
+        {%- assign rd_pg = site.pages | where: "url", rd_a.url | first -%}
+        {%- assign rd_l = rd_a.leitura -%}{%- if rd_pg -%}{%- assign rd_l = rd_a.url -%}{%- endif %}
+        {% if rd_l %}<a href="{{ rd_l | relative_url }}">{{ rd_a.nome }}</a>{% endif %}
+        {%- endfor %}
+        <a href="{{ '/contadores/' | relative_url }}">Para contadores</a>
       </nav>
-      <nav aria-label="Rodapé: o diário">
-        <p class="rotulo">O diário</p>
-        <a href="{{ '/diario/' | relative_url }}">Todas as entradas</a>
-        <a href="{{ '/doutorado/' | relative_url }}">Doutorado</a>
+      <nav aria-label="Rodapé: calculadoras">
+        <p class="rotulo">Calculadoras</p>
+        {%- for rd_f in site.data.ferramentas %}
+        <a href="{{ rd_f.url | relative_url }}">{{ rd_f.nome }}</a>
+        {%- endfor %}
+        <a href="{{ '/ferramentas/' | relative_url }}">Todas as calculadoras</a>
+      </nav>
+      <nav aria-label="Rodapé: artigos e autor">
+        <p class="rotulo">Artigos e autor</p>
+        <a href="{{ '/diario/' | relative_url }}">Todos os artigos</a>
         <a href="{{ '/pratica/' | relative_url }}">Da prática</a>
-        <a href="{{ '/ideias/' | relative_url }}">Ideias</a>
-        <a href="{{ '/publicacoes/' | relative_url }}">Publicações</a>
+        <a href="{{ '/doutorado/' | relative_url }}">Doutorado</a>
+        <a href="{{ '/videos/' | relative_url }}">Vídeos</a>
+        <a href="{{ '/publicacoes/' | relative_url }}">Livro e publicações</a>
+        <a href="{{ '/sobre/' | relative_url }}">Sobre o autor</a>
       </nav>
-      <nav aria-label="Rodapé: fora daqui">
-        <p class="rotulo">Fora daqui</p>
+      <nav aria-label="Rodapé: redes">
+        <p class="rotulo">Redes</p>
         <a href="{{ site.youtube_channel }}" target="_blank" rel="noopener me">YouTube</a>
         <a href="https://www.linkedin.com/in/rafael-maldonado-canesso-8198a0201/" target="_blank" rel="noopener me">LinkedIn</a>
         <a href="https://www.instagram.com/canesso.tributario/" target="_blank" rel="noopener me">Instagram</a>
@@ -47,7 +54,7 @@
       <p>O conteúdo é acadêmico e informativo, traz opiniões pessoais do autor e não substitui a análise do caso por um advogado.</p>
     </div>
   </div>
-  <p class="rodape__pe"><span>© {{ site.time | date: "%Y" }} Rafael Maldonado Canesso</span><a href="{{ '/feed.xml' | relative_url }}">RSS do diário</a></p>
+  <p class="rodape__pe"><span>© {{ site.time | date: "%Y" }} Rafael Maldonado Canesso</span><a href="{{ '/feed.xml' | relative_url }}">RSS dos artigos</a></p>
 </footer>
 
 {%- comment -%} O medalhão do WhatsApp: fica ancorado no canto de todas as páginas e abre a mesma conversa do botão de contato. {%- endcomment -%}

@@ -8,8 +8,8 @@ O feed do diário (Atom), escrito à mão no lugar do plugin jekyll-feed. O nome
 {%- endcomment -%}
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="pt-BR">
-  <title>Diário Tributário, de Rafael Maldonado Canesso</title>
-  <subtitle>As entradas do diário de Rafael Maldonado Canesso, advogado tributarista: reforma tributária, prática e doutorado.</subtitle>
+  <title>Artigos de Rafael Maldonado Canesso</title>
+  <subtitle>Os artigos de Rafael Maldonado Canesso, advogado tributarista: dívida fiscal, dividendos, reforma tributária e doutorado.</subtitle>
   <id>{{ '/feed.xml' | absolute_url }}</id>
   <link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/atom+xml"/>
   <link href="{{ '/diario/' | absolute_url }}" rel="alternate" type="text/html" hreflang="pt-BR"/>

@@ -193,3 +193,5 @@
 /* o livro: a fotografia da capa em cima, o texto embaixo */
 .in .pub-book { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 2.4vw, 34px); }
 .in .pub-book-foto { display: block; width: 100%; max-width: 760px; height: auto; border: 1px solid var(--verniz); background: var(--noite); }
+
+.in-acoes { margin-top: 22px; }

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Rafael Maldonado Canesso, advogado tributarista"
-description: "Rafael Maldonado Canesso, advogado tributarista, OAB/SP 462.853. Calculadoras sem cadastro, artigos e vídeos de direito tributário para empresa e contador."
+description: "Rafael Maldonado Canesso, advogado tributarista (OAB/SP 462.853): defesa em execução fiscal e autuação, dividendos, sucessão e reforma tributária."
 image: "/assets/img/forja/og-forja.jpg"
 body_class: is-home
 css: home
@@ -14,17 +14,18 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
 {%- assign romanos = "i,ii,iii,iv,v,vi,vii,viii,ix,x" | split: "," -%}
 {%- assign n_colunas = site.data.publicacoes.migalhas.size -%}
 
-<nav class="trilho" aria-label="Capítulos">
-  <a href="#abertura"><b>I</b><span>Abertura</span></a>
-  <a href="#portas"><b>II</b><span>Três portas</span></a>
-  <a href="#oficina"><b>III</b><span>A oficina</span></a>
-  <a href="#atuacao"><b>IV</b><span>Atuação</span></a>
-  <a href="#videos"><b>V</b><span>Em cartaz</span></a>
-  <a href="#diario"><b>VI</b><span>Diário</span></a>
-  <a href="#sobre"><b>VII</b><span>Quem escreve</span></a>
+<nav class="trilho" aria-label="Seções da página">
+  <a href="#abertura"><b>I</b><span>Início</span></a>
+  <a href="#atuacao"><b>II</b><span>Atuação</span></a>
+  <a href="#sobre"><b>III</b><span>Quem sou</span></a>
+  <a href="#portas"><b>IV</b><span>Empresa ou contador</span></a>
+  <a href="#diario"><b>V</b><span>Artigos</span></a>
+  <a href="#oficina"><b>VI</b><span>Calculadoras</span></a>
+  <a href="#videos"><b>VII</b><span>Vídeos</span></a>
+  <a href="#contato"><b>VIII</b><span>Contato</span></a>
 </nav>
 
-<!-- I. ABERTURA: o Hefesto fica parado e o texto sobe por cima dele, como crédito de filme -->
+<!-- I. ABERTURA: quem é, para quem trabalha e como falar com ele. O Hefesto fica parado e o texto sobe por cima -->
 <section class="abertura" id="abertura" data-tom="escuro" aria-labelledby="h-nome">
   <div class="palco">
     <picture>
@@ -51,10 +52,11 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
         </h1>
       </div>
       <div class="quadro__base">
-        <p class="lede">Atuo em cobranças fiscais, dividendos e reforma tributária. Atendo empresas e contadores no ABC paulista e em todo o Brasil.</p>
+        <p class="lede">Defendo empresas e sócios em autuações e execuções fiscais. Também assessoro empresários na tributação dos lucros e do patrimônio familiar e na adaptação dos contratos à reforma tributária.</p>
         <p class="acoes">
-          <a class="botao botao--brasa" href="#oficina" data-magnetico>Fazer uma conta</a>
-          {% include contato-botao.html origem="inicio-abertura" classe="botao" %}
+          {% include contato-botao.html origem="inicio-abertura" classe="botao botao--brasa" botao="Falar comigo" %}
+          <a class="botao" href="#atuacao" data-magnetico>Áreas de atuação</a>
+          <span class="abertura__email">{% include contato-email.html %}</span>
         </p>
       </div>
       <ul class="ficha" aria-label="Credenciais">
@@ -63,7 +65,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
         <li>Doutorando na PUC-SP</li>
         <li>Head of Tax, Veiga Partners</li>
       </ul>
-      <p class="role" aria-hidden="true">Role e a luz anda</p>
+      <p class="role" aria-hidden="true">Role para ver as áreas</p>
     </div>
 
     <div class="quadro quadro--creditos">
@@ -79,18 +81,77 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
     </div>
 
     <div class="quadro quadro--fala">
-      <h2 class="fala__titulo" data-credito>Você já ouviu que 2027 <em>muda tudo.</em></h2>
-      <p class="fala__texto" data-credito>Calma, não é bem assim. Uma parte muda e outra fica como está, e o Pix que você manda para a sua mãe continua chegando inteiro. O que muda de verdade cabe numa conta, então eu prefiro mostrar a conta com o artigo da lei do lado.</p>
-      <p class="fala__texto" data-credito>Vamos supor um tributo federal de <b>R$&nbsp;10.000</b> que venceu em março de 2021. Pago em dezembro de 2026, ele sai por <b>R$&nbsp;16.484</b>, e mais abaixo você refaz essa soma com o seu número.</p>
+      <h2 class="fala__titulo" data-credito>Como eu <em>trabalho</em></h2>
+      <p class="fala__texto" data-credito>Antes de falar em defesa, eu leio o processo inteiro e comparo o que o Fisco cobra com o que a contabilidade registrou. Uma cobrança pode trazer tributo que a empresa já pagou ou um prazo que já passou.</p>
+      <p class="fala__texto" data-credito>Depois eu faço a conta na sua frente, com o artigo da lei ao lado do número, e só então digo que caminho eu tomaria.</p>
     </div>
     <div class="quadro quadro--respiro" aria-hidden="true"></div>
   </div>
 </section>
 
-<!-- II. TRÊS PORTAS -->
+<!-- II. ATUAÇÃO: a segunda voz. Friso, a ânfora que gira com a rolagem (uma cena por área) e friso -->
+{% include friso.html tom="negra" %}
+<div data-tom="engobe">
+{% include anfora.html cenas=site.data.atuacao id="atuacao" capitulo="II" rotulo="Atuação" titulo="Em que eu <em>posso ajudar</em>" texto="Veja se o seu problema está em uma destas seis frentes. Em todas o primeiro passo é igual: você me conta o caso em duas linhas, e eu respondo dizendo se ele pede uma conversa." %}
+<p class="nota h-ressalva">Nada aqui é promessa de resultado. Cada caso pede a leitura do processo e dos documentos antes de qualquer opinião.</p>
+</div>
+{% include friso.html figuras="nao" %}
+
+<!-- III. QUEM SOU: o advogado, com a foto e as publicações -->
+<section class="h-autor" id="sobre" data-tom="claro" aria-labelledby="h-sobre">
+  <header class="h-cab">
+    <p class="capitulo"><b>III</b><span>Quem sou</span></p>
+    <h2 id="h-sobre" data-linhas>Quem vai <em>ler o seu caso</em></h2>
+  </header>
+  <div class="h-autor__grade">
+    <figure class="h-autor__retrato" data-surge>
+      <picture><source type="image/webp" srcset="{{ '/assets/img/rafael-canesso-640x800.webp' | relative_url }}"><img src="{{ '/assets/img/rafael-canesso-640x800.jpg' | relative_url }}" alt="Retrato de Rafael Maldonado Canesso, de terno escuro e camisa branca" width="640" height="800" loading="lazy" decoding="async"></picture>
+      <span class="meandro" aria-hidden="true"></span>
+      <figcaption>Rafael Maldonado Canesso · OAB/SP 462.853</figcaption>
+    </figure>
+    <div class="h-autor__texto">
+      <p class="h-autor__abre" data-surge>Sou advogado tributarista e empresarial e cuido da área tributária da Veiga Partners, como Head of Tax.</p>
+      <p class="texto" data-surge>No contencioso, defendo empresas e sócios em autuação e em execução fiscal. Na consultoria, trabalho com a tributação de lucros e dividendos, com a sucessão do patrimônio da família e com os efeitos da reforma tributária nos contratos da empresa.</p>
+      <p class="texto" data-surge>Fiz o mestrado no IBDT, e a dissertação sobre lucros e dividendos virou livro em 2025. Hoje faço o doutorado em Direito Tributário na PUC-SP. Publiquei artigo na revista da APET e {{ n_colunas }} colunas no Migalhas, e gravo aulas no YouTube desde 2019.</p>
+      <p class="h-autor__acoes">
+        {% include contato-botao.html origem="inicio-quem-sou" botao="Falar comigo" %}
+        <a class="seta" href="{{ '/sobre/' | relative_url }}">Ver o currículo completo</a>
+      </p>
+    </div>
+    <aside class="estante" aria-labelledby="h-estante">
+      <h3 class="rotulo" id="h-estante">Livro e colunas</h3>
+      <a class="estante__capa" href="{{ '/publicacoes/' | relative_url }}#livro"><img src="{{ '/assets/img/livro-capa-900.webp' | relative_url }}" width="900" height="600" alt="Livro de capa preta: Tributação sobre Lucros e Dividendos, de Rafael Maldonado Canesso, Série Tributação Aplicada, volume 10, do IBDT" loading="lazy" decoding="async"></a>
+      <div class="estante__item" data-surge>
+        <span class="rotulo">Livro · IBDT, 2025</span>
+        <a href="{{ '/publicacoes/' | relative_url }}"><b>{{ site.data.publicacoes.livro.titulo }}</b></a>
+      </div>
+      {%- for a in site.data.publicacoes.academicos limit: 1 %}
+      <div class="estante__item" data-surge>
+        <span class="rotulo">Artigo · {{ a.veiculo }}, {{ a.ano }}</span>
+        <a href="{{ a.url }}" target="_blank" rel="noopener"><b>{{ a.titulo }}</b></a>
+        <span class="estante__com">{{ a.autores }}</span>
+      </div>
+      {%- endfor %}
+      <div class="estante__item" data-surge>
+        <span class="rotulo">{{ n_colunas }} colunas no Migalhas · {{ site.data.publicacoes.conjur.size }} no ConJur</span>
+        <ul>
+          {%- for c in site.data.publicacoes.migalhas limit: 2 %}
+          <li><a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.titulo }}</a></li>
+          {%- endfor %}
+          {%- for c in site.data.publicacoes.conjur limit: 1 %}
+          <li><a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.titulo }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <a class="seta" href="{{ '/publicacoes/' | relative_url }}">Ver todas as publicações</a>
+    </aside>
+  </div>
+</section>
+
+<!-- IV. EMPRESA OU CONTADOR -->
 <section class="h-portas" id="portas" data-tom="escuro" aria-labelledby="h-portas">
   <header class="h-portas__cabeca">
-    <p class="capitulo"><b>II</b><span>Três portas</span></p>
+    <p class="capitulo"><b>IV</b><span>Empresa ou contador</span></p>
     <h2 id="h-portas" data-linhas>Por onde você entra</h2>
   </header>
   <div class="h-portas__cena">
@@ -120,8 +181,8 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
         <a class="h-porta h-porta--3" href="/diario/">
           <span class="h-porta__n" aria-hidden="true">iii</span>
           <h3>Quero estudar</h3>
-          <p>No Diário, reúno as questões da prática tributária, as leituras do doutorado e as contas que explicam a lei.</p>
-          <span class="seta">Abrir o Diário</span>
+          <p>Nos artigos eu reúno as questões da prática tributária, as leituras do doutorado e as contas que explicam a lei.</p>
+          <span class="seta">Ler os artigos</span>
         </a>
       </li>
     </ul>
@@ -129,7 +190,29 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
   <p class="nota h-portas__mais">Para o escritório de contabilidade, escrevi uma página só sobre o <a href="{{ '/contadores/' | relative_url }}">apoio jurídico tributário ao escritório contábil</a>.</p>
 </section>
 
-<!-- III. A OFICINA -->
+<!-- V. ARTIGOS -->
+<section class="h-diario" id="diario" data-tom="claro" aria-labelledby="h-diario">
+  <header class="h-cab">
+    <p class="capitulo"><b>V</b><span>Artigos</span></p>
+    <h2 id="h-diario" data-linhas>O que eu escrevi <em>sobre o seu problema</em></h2>
+  </header>
+  <div class="h-diario__grade h-diario__grade--so">
+    <ol class="entradas">
+      {%- for post in site.posts limit: 6 %}
+      <li data-surge>
+        <a href="{{ post.url | relative_url }}">
+          <span class="rotulo"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time> · {{ post.categoria_label | default: "Artigos" }}</span>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.resumo }}</p>
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+  <p class="adiante"><a class="seta" href="{{ '/diario/' | relative_url }}">Ver todos os {{ site.posts.size }} artigos</a></p>
+</section>
+
+<!-- VI. CALCULADORAS -->
 <section class="oficina" id="oficina" aria-labelledby="h-oficina">
   <div class="h-faixa" data-tom="escuro">
     <picture>
@@ -139,7 +222,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
     </picture>
     <video class="h-faixa__img laco" data-laco data-src="{{ '/assets/video/oficina.mp4' | relative_url }}?v=4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="h-faixa__texto">
-      <p class="capitulo"><b>III</b><span>A oficina</span></p>
+      <p class="capitulo"><b>VI</b><span>Calculadoras</span></p>
       <h2 id="h-oficina" data-linhas>Calculadoras tributárias, <em>sem cadastro</em></h2>
     </div>
     <p class="legenda">Hefesto fazia as ferramentas dos outros deuses.</p>
@@ -186,24 +269,16 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
   </div>
 </section>
 
-<!-- IV. ATUAÇÃO: a segunda voz. Friso, a ânfora que gira com a rolagem (uma cena por área) e friso -->
-{% include friso.html tom="negra" %}
-<div data-tom="engobe">
-{% include anfora.html cenas=site.data.atuacao id="atuacao" capitulo="IV" rotulo="Atuação" titulo="Advogado tributarista <em>para empresas</em>" texto="São seis frentes, e em todas o primeiro passo é igual: você me conta o problema em duas linhas, eu leio e respondo dizendo se o assunto pede uma conversa." %}
-<p class="nota h-ressalva">Nada aqui é promessa de resultado. Cada caso pede a leitura do processo e dos documentos antes de qualquer opinião.</p>
-</div>
-{% include friso.html figuras="nao" %}
-
-<!-- V. EM CARTAZ: os últimos vídeos e as redes -->
+<!-- VII. VÍDEOS: os últimos vídeos e as redes -->
 <div data-tom="escuro" class="h-cartaz">
 {%- if site.data.ultimos.videos %}
-{% include painel-videos.html capitulo="V" id="videos" arte="mascara" %}
+{% include painel-videos.html capitulo="VII" id="videos" arte="mascara" %}
 {%- else %}
 <section class="cartaz" id="videos" aria-labelledby="h-videos">
   <header class="h-cab">
-    <p class="capitulo"><b>V</b><span>Em cartaz</span></p>
+    <p class="capitulo"><b>VII</b><span>Em cartaz</span></p>
     <h2 id="h-videos" data-linhas>Os vídeos mais assistidos <em>do canal</em></h2>
-    <p class="texto" data-surge>Os títulos são de vídeo. A explicação com o artigo da lei fica no texto de cada um, aqui no diário.</p>
+    <p class="texto" data-surge>Os títulos são de vídeo. A explicação com o artigo da lei fica no texto de cada um, nos artigos do site.</p>
   </header>
   <ul class="sessoes sessoes--deitadas">
     {%- for v in site.data.videos.destaques limit: 4 %}
@@ -231,58 +306,10 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
 {% include painel-redes.html %}
 </div>
 
-<!-- VI. DIÁRIO -->
-<section class="h-diario" id="diario" data-tom="claro" aria-labelledby="h-diario">
-  <header class="h-cab">
-    <p class="capitulo"><b>VI</b><span>Diário</span></p>
-    <h2 id="h-diario" data-linhas>Os últimos artigos</h2>
-  </header>
-  <div class="h-diario__grade">
-    <ol class="entradas">
-      {%- for post in site.posts limit: 4 %}
-      <li data-surge>
-        <a href="{{ post.url | relative_url }}">
-          <span class="rotulo"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time> · {{ post.categoria_label | default: "Diário" }}</span>
-          <h3>{{ post.title }}</h3>
-          <p>{{ post.resumo }}</p>
-        </a>
-      </li>
-      {%- endfor %}
-    </ol>
+{% include friso.html figuras="nao" %}
 
-    <aside class="estante" aria-labelledby="h-estante">
-      <h3 class="rotulo" id="h-estante">Livro e colunas</h3>
-      <a class="estante__capa" href="{{ '/publicacoes/' | relative_url }}#livro"><img src="{{ '/assets/img/livro-capa-900.webp' | relative_url }}" width="900" height="600" alt="Livro de capa preta: Tributação sobre Lucros e Dividendos, de Rafael Maldonado Canesso, Série Tributação Aplicada, volume 10, do IBDT" loading="lazy" decoding="async"></a>
-      <div class="estante__item" data-surge>
-        <span class="rotulo">Livro · IBDT, 2025</span>
-        <a href="{{ '/publicacoes/' | relative_url }}"><b>{{ site.data.publicacoes.livro.titulo }}</b></a>
-      </div>
-      {%- for a in site.data.publicacoes.academicos limit: 1 %}
-      <div class="estante__item" data-surge>
-        <span class="rotulo">Artigo · {{ a.veiculo }}, {{ a.ano }}</span>
-        <a href="{{ a.url }}" target="_blank" rel="noopener"><b>{{ a.titulo }}</b></a>
-        <span class="estante__com">{{ a.autores }}</span>
-      </div>
-      {%- endfor %}
-      <div class="estante__item" data-surge>
-        <span class="rotulo">{{ n_colunas }} colunas no Migalhas · {{ site.data.publicacoes.conjur.size }} no ConJur</span>
-        <ul>
-          {%- for c in site.data.publicacoes.migalhas limit: 2 %}
-          <li><a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.titulo }}</a></li>
-          {%- endfor %}
-          {%- for c in site.data.publicacoes.conjur limit: 1 %}
-          <li><a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.titulo }}</a></li>
-          {%- endfor %}
-        </ul>
-      </div>
-      <a class="seta" href="{{ '/publicacoes/' | relative_url }}">Ver todas as publicações</a>
-    </aside>
-  </div>
-  <p class="adiante"><a class="seta" href="{{ '/diario/' | relative_url }}">Abrir o diário inteiro, com {{ site.posts.size }} entradas</a></p>
-</section>
-
-<!-- VII. QUEM ESCREVE E CONTATO -->
-<section class="fecho" id="sobre" data-tom="escuro" aria-labelledby="h-sobre">
+<!-- VIII. CONTATO -->
+<section class="fecho" id="contato" data-tom="escuro" aria-labelledby="h-contato">
   <div class="fecho__fundo">
   <picture>
     <source type="image/avif" srcset="{{ '/assets/img/forja/brasa-900.avif' | relative_url }} 900w, {{ '/assets/img/forja/brasa-1672.avif' | relative_url }} 1672w" sizes="100vw">
@@ -292,16 +319,12 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
   <video class="laco" data-laco data-src="{{ '/assets/video/brasa.mp4' | relative_url }}?v=4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   </div>
   <div class="fecho__hermes" aria-hidden="true">{% include figura.html chave="hermes" decorativa=true %}</div>
-  <div class="fecho__sobre">
-    <p class="capitulo"><b>VII</b><span>Quem escreve</span></p>
-    <h2 id="h-sobre" class="so-leitor">Sobre Rafael Maldonado Canesso</h2>
-    <p class="sobre__texto" data-linhas>Sou advogado tributarista e empresarial, e cuido da área tributária da Veiga Partners. Fiz o mestrado no IBDT, e a dissertação virou livro em 2025. Hoje faço o doutorado em Direito Tributário na PUC-SP. Desde 2019 eu gravo no YouTube o que vou aprendendo. Em 2022 e 2023 escrevi no Migalhas, e hoje o texto mora aqui, ao lado das calculadoras.</p>
-    <a class="seta" href="{{ '/sobre/' | relative_url }}">Ler a página Sobre</a>
-  </div>
-  <div class="fecho__contato" id="contato">
-    <p class="texto" data-surge>Se o assunto for útil para você, me conte em duas linhas o que a empresa faz e qual é a dúvida. Eu leio e respondo dizendo se pede uma conversa.</p>
+  <div class="fecho__contato">
+    <p class="capitulo"><b>VIII</b><span>Contato</span></p>
+    <h2 id="h-contato" class="so-leitor">Falar com Rafael Maldonado Canesso</h2>
+    <p class="texto" data-surge>Me conte em duas linhas o que aconteceu e qual é a sua dúvida. Se houver um prazo em andamento, diga também quando a comunicação chegou. Eu leio e respondo dizendo se o caso pede uma conversa.</p>
     {% include contato-botao.html origem="inicio" classe="chamada" botao="<span>Escrever</span> <span><em>para mim</em></span>" %}
-    <p class="nota">Abre o WhatsApp com a mensagem começada. Não precisa mandar documento agora.</p>
+    <p class="nota">Abre o WhatsApp com a mensagem começada. Não precisa mandar documento agora. {% include contato-email.html rotulo="Se preferir e-mail, escreva para" %}.</p>
   </div>
 </section>
 

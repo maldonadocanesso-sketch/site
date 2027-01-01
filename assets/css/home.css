@@ -54,6 +54,9 @@
   .nome em { color: var(--brasa); }
   .quadro .lede { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; max-width: 27em; color: rgb(237 232 223 / .88); }
   .quadro .acoes { gap: 14px; margin-top: clamp(20px, 2.8vh, 32px); }
+  .abertura__email { align-self: center; margin-left: 10px; font-size: 15.5px; }
+  .abertura__email a { color: rgb(237 232 223 / .86); text-decoration: underline; text-decoration-color: var(--brasa); text-underline-offset: .28em; }
+  .abertura__email a:hover { color: var(--brasa); }
   .ficha { position: absolute; left: var(--margem); right: var(--margem); bottom: 30px; max-width: none; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 0; font: 600 14.5px/1.2 var(--rotulo); letter-spacing: .2em; text-transform: uppercase; color: var(--cinza); }
   .ficha li + li::before { content: "/"; margin: 0 14px; color: var(--brasa); }
   .role { position: absolute; right: var(--margem); bottom: 30px; max-width: none; display: flex; align-items: center; gap: 14px; font: 600 14.5px/1.2 var(--rotulo); letter-spacing: .2em; text-transform: uppercase; color: var(--cinza); }
@@ -73,7 +76,7 @@
     .palco picture, .palco__video { top: 7svh; height: 97svh; }
     .palco__img, .palco__video { object-position: 50% 100%; }
     .palco__video { display: block; }
-    .palco__veu { background: linear-gradient(180deg, rgb(11 10 9 / .55) 0, rgb(11 10 9 / 0) 34%), linear-gradient(0deg, rgb(11 10 9 / .96) 0, rgb(11 10 9 / .82) 17%, rgb(11 10 9 / 0) 36%); }
+    .palco__veu { background: linear-gradient(180deg, rgb(11 10 9 / .55) 0, rgb(11 10 9 / 0) 34%), linear-gradient(0deg, rgb(11 10 9 / .97) 0, rgb(11 10 9 / .9) 34%, rgb(11 10 9 / .55) 48%, rgb(11 10 9 / 0) 62%); }
     .quadro { padding: 86px var(--margem) 40px; }
     .quadro > * { max-width: none; }
     .quadro--titulo { justify-content: space-between; }
@@ -81,7 +84,11 @@
     .quadro .lede { font-size: 16.5px; line-height: 1.45; }
     .quadro .acoes { gap: 10px; margin-top: 16px; flex-wrap: nowrap; }
     .quadro .acoes .botao { flex: 1 1 0; padding-inline: 8px; font-size: 15px; letter-spacing: .1em; white-space: nowrap; }
-    .ficha, .role { display: none; }
+    .role { display: none; }
+    .ficha { position: static; order: 3; margin: -4px 0 0; font-size: 11.5px; letter-spacing: .14em; gap: 4px 0; }
+    .ficha li + li::before { margin: 0 8px; }
+    .quadro .acoes { flex-wrap: wrap; }
+    .abertura__email { flex: 1 0 100%; margin: 2px 0 0; font-size: 14px; }
     .quadro--creditos, .quadro--fala { justify-content: flex-end; background: linear-gradient(0deg, rgb(11 10 9 / .93) 0, rgb(11 10 9 / .84) 62%, rgb(11 10 9 / 0) 100%); padding-top: 34svh; }
     .creditos div { grid-template-columns: 5.6em 1fr; gap: 0 16px; }
     .creditos dt { font-size: 13px; letter-spacing: .18em; }
@@ -235,6 +242,24 @@
 
   /* ═══ VI. Diário ═══ */
   .h-diario { padding: clamp(84px, 11vw, 170px) 0 clamp(80px, 10vw, 150px); }
+  .h-diario__grade--so { grid-template-columns: 1fr !important; }
+  .h-diario__grade--so .entradas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(30px, 5vw, 90px); }
+  .h-diario__grade--so .entradas h3 { font-size: clamp(24px, 2.2vw, 34px); }
+  @media (max-width: 900px) { .h-diario__grade--so .entradas { grid-template-columns: 1fr; } }
+  /* ═══ Quem sou: o retrato, o texto e a estante das publicações ═══ */
+  .h-autor { background: var(--osso); color: var(--tinta); padding: clamp(84px, 11vw, 170px) 0 clamp(80px, 10vw, 150px); }
+  .h-autor__grade { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.35fr) minmax(0, .95fr); gap: clamp(28px, 4.4vw, 84px); align-items: start; padding: clamp(40px, 5.5vw, 84px) var(--margem) 0; }
+  .h-autor__retrato { margin: 0; display: grid; gap: 10px; }
+  .h-autor__retrato img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--tinta); box-shadow: 8px 8px 0 var(--brasa-funda); }
+  .h-autor__retrato .meandro { --h: 10px; margin-top: 8px; color: var(--tinta); }
+  .h-autor__retrato figcaption { font: 600 .8125rem/1.35 var(--rotulo); letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-2); }
+  .h-autor__texto { display: grid; gap: 20px; justify-items: start; }
+  .h-autor__abre { font: 400 clamp(25px, 2.5vw, 38px)/1.12 var(--serifa); letter-spacing: -.005em; text-wrap: pretty; }
+  .h-autor__texto .texto { font-size: clamp(17px, 1.25vw, 19.5px); line-height: 1.55; color: var(--tinta-2); max-width: 34em; }
+  .h-autor__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 8px; }
+  .h-autor .estante { position: static; }
+  @media (max-width: 1100px) { .h-autor__grade { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); } .h-autor .estante { grid-column: 1 / -1; } }
+  @media (max-width: 700px) { .h-autor__grade { grid-template-columns: 1fr; } .h-autor__retrato { max-width: 250px; } }
   .h-diario__grade { display: grid; grid-template-columns: 7fr 4fr; gap: clamp(36px, 7vw, 130px); padding: clamp(40px, 5.5vw, 84px) var(--margem) 0; align-items: start; }
   .entradas { list-style: none; border-top: 1px solid var(--tinta); }
   .entradas a { display: grid; gap: 12px; padding: clamp(22px, 2.6vw, 38px) 0; border-bottom: 1px solid var(--fio-escuro); text-decoration: none; }
@@ -265,7 +290,7 @@
   }
 
   /* ═══ VII. Quem escreve e contato ═══ */
-  .fecho { position: relative; isolation: isolate; background: var(--noite); color: var(--osso); min-height: 100svh; padding: clamp(96px, 12vw, 170px) var(--margem) clamp(56px, 7vw, 110px); display: grid; gap: clamp(56px, 9vw, 150px); align-content: space-between; overflow: hidden; }
+  .fecho { position: relative; isolation: isolate; background: var(--noite); color: var(--osso); min-height: 88svh; padding: clamp(96px, 12vw, 170px) var(--margem) clamp(56px, 7vw, 110px); display: grid; gap: clamp(56px, 9vw, 150px); align-content: end; overflow: hidden; }
   .fecho__fundo, .fecho__fundo img, .fecho__fundo video { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
   .fecho__fundo img, .fecho__fundo video { object-fit: cover; object-position: 100% 50%; }
   .fecho__hermes { position: absolute; z-index: -1; right: clamp(70px, 9vw, 190px); top: 15%; width: clamp(170px, 15vw, 250px); color: var(--argila); opacity: .92; filter: drop-shadow(0 0 26px rgb(226 88 30 / .28)); }

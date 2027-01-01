@@ -7,7 +7,7 @@
       <span class="row-sum">{{ include.post.resumo }}</span>
     </div>
     <span class="row-meta">
-      <span class="tema">{{ include.post.categoria_label | default: "Diário" }}</span>
+      <span class="tema">{{ include.post.categoria_label | default: "Artigos" }}</span>
       <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: "%d.%m.%Y" }}</time>
       <span>{{ include.post.content | number_of_words | divided_by: 190 | at_least: 1 }} min<span class="so-leitor"> de leitura</span></span>
     </span>

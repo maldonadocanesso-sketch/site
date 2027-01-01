@@ -206,7 +206,7 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
         <li><a href="{{ at_k.url | relative_url }}"><span class="placa">{{ at_k.rotulo | default: "Calculadora" }}</span><b>{{ at_k.titulo }}</b><span>{{ at_k.texto }}</span><i class="seta">Fazer a conta</i></a></li>
         {%- endfor %}
         {%- for at_k in page.leituras %}
-        <li><a href="{{ at_k.url | relative_url }}"><span class="placa">{{ at_k.rotulo | default: "Do diário" }}</span><b>{{ at_k.titulo }}</b><span>{{ at_k.nota }}</span><i class="seta">Ler o texto</i></a></li>
+        <li><a href="{{ at_k.url | relative_url }}"><span class="placa">{{ at_k.rotulo | default: "Artigo" }}</span><b>{{ at_k.titulo }}</b><span>{{ at_k.nota }}</span><i class="seta">Ler o texto</i></a></li>
         {%- endfor %}
       </ul>
     </div>

@@ -5,7 +5,7 @@ com endereço próprio (/diario/, /doutorado/, /pratica/, /ideias/), e por isso 
 {%- assign nd = site.posts | where: "categoria", "doutorado" | size -%}
 {%- assign np = site.posts | where: "categoria", "pratica" | size -%}
 {%- assign ni = site.posts | where: "categoria", "ideias" | size -%}
-<nav class="temario in-filtro" aria-label="Filtrar as entradas do diário">
+<nav class="temario in-filtro" aria-label="Filtrar os artigos">
   <span class="in-filtro__diz" aria-hidden="true">Filtrar</span>
   <a href="{{ '/diario/' | relative_url }}"{% if page.nav == 'diario' %} aria-current="page"{% endif %}>Todas <b>{{ site.posts.size }}</b></a>
   <a href="{{ '/doutorado/' | relative_url }}"{% if page.nav == 'doutorado' %} aria-current="page"{% endif %}>Doutorado <b>{{ nd }}</b></a>

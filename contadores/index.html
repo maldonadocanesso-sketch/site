@@ -7,7 +7,7 @@ trilha_nome: "Para contadores"
 estilos: [internas]
 rotulo: "Trabalho em conjunto"
 h1: "Apoio jurídico tributário <em>para contadores</em>"
-lede: "Você já deve ter ouvido que advogado e contador disputam o mesmo cliente. Calma, comigo a divisão é simples: você cuida da apuração e eu entro quando o assunto vira discussão com o Fisco, sempre com você na sala. A análise jurídica é feita em diálogo com a empresa e com o contador."
+lede: "Trabalho em conjunto com escritórios de contabilidade quando uma questão tributária pede análise jurídica. Você continua responsável pela rotina fiscal da empresa e participa comigo das discussões que dependem dos registros contábeis."
 figura: cena-acordo
 revisado_em: 2026-12-31
 ---
@@ -51,51 +51,9 @@ OAB: só "atuação conjunta". Nada sobre honorário, comissão ou indicação.
     </div>
   </section>
 
-  <section class="in-sec" id="exemplo" aria-labelledby="h-exemplo">
-    <header class="in-sec__cab">
-      <p class="capitulo"><b>II</b><span>Na prática</span></p>
-      <h2 id="h-exemplo">Como isso funciona com o <em>Seu João</em></h2>
-    </header>
-    <div class="in-sec__corpo">
-      <div class="in-texto">
-        <p>Vamos supor que o Seu João, dono de uma distribuidora que você atende há dez anos, receba numa terça-feira um auto de infração de R$ 180 mil. A primeira ligação dele é para você, como sempre foi. Você me escreve, manda o auto e a apuração do período, e a gente lê os dois lado a lado.</p>
-        <p>Na conversa com o Seu João você está junto, porque quem conhece os números dele é você. Eu escrevo a defesa e cuido do processo. Você continua fechando o mês dele, e quando o processo acaba a empresa segue na sua carteira, do jeito que estava.</p>
-        <p class="in-nota">O Seu João e a distribuidora são inventados, e o valor serve só de exemplo. Eu não cito cliente nem caso neste site.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="in-sec in-banda" id="contas" aria-labelledby="h-contas">
-    <header class="in-sec__cab">
-      <p class="capitulo"><b>III</b><span>Para o seu dia</span></p>
-      <h2 id="h-contas">As contas que você pode <em>usar</em></h2>
-      <p>São abertas, sem cadastro, e rodam no seu aparelho. Pode usar com o cliente ao lado e pode mandar o link para ele.</p>
-    </header>
-    <div class="in-sec__corpo">
-      <ol class="rows contas-lista">
-        {%- for f in site.data.ferramentas %}
-        <li>
-          <a class="row" href="{{ f.url | relative_url }}">
-            <span class="row-no">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-            <div class="row-main">
-              <h3>{{ f.nome }}</h3>
-              <span class="row-sum">{{ f.texto }}</span>
-            </div>
-            <span class="row-ir"><span class="ler seta">Fazer a conta</span></span>
-          </a>
-        </li>
-        {%- endfor %}
-      </ol>
-      <a class="seta" href="{{ '/ferramentas/' | relative_url }}">Ver todas as calculadoras</a>
-      <div class="in-texto">
-        <p>Cada conta mostra o artigo da lei em que se apoia e avisa o que ela não cobre. Os textos do <a href="{{ '/diario/' | relative_url }}">diário</a> seguem a mesma regra, e você pode repassar qualquer um deles.</p>
-      </div>
-    </div>
-  </section>
-
   <section class="in-sec" id="como" aria-labelledby="h-como">
     <header class="in-sec__cab">
-      <p class="capitulo"><b>IV</b><span>O primeiro contato</span></p>
+      <p class="capitulo"><b>II</b><span>O primeiro contato</span></p>
       <h2 id="h-como">Como a conversa <em>começa</em></h2>
     </header>
     <div class="in-sec__corpo">
@@ -120,12 +78,55 @@ OAB: só "atuação conjunta". Nada sobre honorário, comissão ou indicação.
     </div>
   </section>
 
+  <section class="in-sec" id="exemplo" aria-labelledby="h-exemplo">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>III</b><span>Na prática</span></p>
+      <h2 id="h-exemplo">Como isso funciona com o <em>Seu João</em></h2>
+    </header>
+    <div class="in-sec__corpo">
+      <div class="in-texto">
+        <p>Vamos supor que o Seu João, dono de uma distribuidora que você atende há dez anos, receba numa terça-feira um auto de infração de R$ 180 mil. A primeira ligação dele é para você, como sempre foi. Você me escreve contando o assunto. Depois desse primeiro contato, a gente examina o auto e a apuração do período em canal reservado, lado a lado.</p>
+        <p>Na conversa com o Seu João você está junto, porque quem conhece os números dele é você. Eu cuido da defesa jurídica, e você permanece responsável pela contabilidade da empresa.</p>
+        <p class="in-nota">O Seu João e a distribuidora são inventados, e o valor serve só de exemplo. Eu não cito cliente nem caso neste site.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="in-sec in-banda" id="contas" aria-labelledby="h-contas">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>IV</b><span>Para o seu dia</span></p>
+      <h2 id="h-contas">As contas que você pode <em>usar</em></h2>
+      <p>São abertas, sem cadastro, e rodam no seu aparelho. Pode usar com o cliente ao lado e pode mandar o link para ele.</p>
+    </header>
+    <div class="in-sec__corpo">
+      <ol class="rows contas-lista">
+        {%- for f in site.data.ferramentas %}
+        <li>
+          <a class="row" href="{{ f.url | relative_url }}">
+            <span class="row-no">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+            <div class="row-main">
+              <h3>{{ f.nome }}</h3>
+              <span class="row-sum">{{ f.texto }}</span>
+            </div>
+            <span class="row-ir"><span class="ler seta">Fazer a conta</span></span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ol>
+      <a class="seta" href="{{ '/ferramentas/' | relative_url }}">Ver todas as calculadoras</a>
+      <div class="in-texto">
+        <p>Cada conta mostra o artigo da lei em que se apoia e avisa o que ela não cobre. Os <a href="{{ '/diario/' | relative_url }}">artigos</a> seguem a mesma regra, e você pode repassar qualquer um deles.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="in-fecho" id="escrever" aria-labelledby="h-escrever">
     <div class="in-fecho__texto">
       <p class="placa">Atuação conjunta</p>
       <h2 id="h-escrever">Tem um caso que <em>pede advogado</em></h2>
       <p>Me escreva dizendo o assunto e a dúvida. Eu leio e respondo dizendo se pede uma conversa.</p>
       {% include contato-botao.html assunto="um caso de cliente" mensagem="Olá, Rafael. Sou contador e quero conversar sobre um caso de cliente." origem="contadores" botao="Escrever como contador" campos="O assunto|Minha dúvida" %}
+      <p class="in-nota">{% include contato-email.html rotulo="Se preferir e-mail, escreva para" %}.</p>
       <p class="in-nota">Se quiser saber antes quem eu sou, a página <a href="{{ '/sobre/' | relative_url }}">Sobre</a> tem a formação, as publicações e o registro na OAB.</p>
     </div>
     <div class="in-fecho__figura">{% include figura.html chave="hermes" decorativa=true %}</div>

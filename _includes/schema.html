@@ -270,8 +270,8 @@ O Liquid daqui fica no que a prévia sem Ruby entende (design/ferramentas/previa
       "@id": "{{ sc_url }}#trilha",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Início", "item": "{{ sc_raiz }}" },
-        { "@type": "ListItem", "position": 2, "name": "Diário", "item": "{{ '/diario/' | absolute_url }}" },
-        { "@type": "ListItem", "position": 3, "name": {{ page.categoria_label | default: "Diário" | jsonify }}, "item": "{{ '/' | append: page.categoria | append: '/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 2, "name": "Artigos", "item": "{{ '/diario/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": {{ page.categoria_label | default: "Artigos" | jsonify }}, "item": "{{ '/' | append: page.categoria | append: '/' | absolute_url }}" },
         { "@type": "ListItem", "position": 4, "name": {{ page.title | jsonify }} }
       ]
     }

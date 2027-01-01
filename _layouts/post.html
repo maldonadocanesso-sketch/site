@@ -27,14 +27,21 @@ leitura em osso com coluna de 68 caracteres e, no fim, a escultura do texto (`ar
         <nav class="crumbs placa" aria-label="Você está em">
           <a href="{{ '/' | relative_url }}">Início</a>
           <span aria-hidden="true">/</span>
-          <a href="{{ '/diario/' | relative_url }}">Diário</a>
+          <a href="{{ '/diario/' | relative_url }}">Artigos</a>
           <span aria-hidden="true">/</span>
-          <a href="{{ '/' | append: page.categoria | append: '/' | relative_url }}">{{ page.categoria_label | default: "Diário" }}</a>
+          <a href="{{ '/' | append: page.categoria | append: '/' | relative_url }}">{{ page.categoria_label | default: "Artigos" }}</a>
         </nav>
         <h1>{% if t_b %}{{ t_a }} <em>{{ t_b }}</em>{% else %}{{ page.title }}{% endif %}</h1>
+        {%- comment -%} Quem chega do Google por este texto precisa saber, de saída, que o autor advoga no assunto e como falar com ele. {%- endcomment -%}
+        {%- assign as_padrao = site.data.passos.padrao[page.categoria] | default: "empresa" -%}
+        {%- assign as_chave = page.passo | default: as_padrao -%}
+        {%- assign as_linha = site.data.assina.linhas[as_chave] | default: site.data.assina.padrao -%}
+        <div class="assina">
+          <p class="assina__quem"><a href="{{ '/sobre/' | relative_url }}" rel="author">Rafael Maldonado Canesso</a>, advogado tributarista, OAB/SP 462.853. {{ as_linha }}</p>
+          <p class="assina__links"><a href="{{ '/sobre/' | relative_url }}">Sobre o autor</a>{%- assign as_passo = site.data.passos.textos[as_chave] -%}{% include contato-botao.html assunto=as_passo.assunto origem="artigo-topo" classe="assina__contato" botao="Falar com o autor" %}</p>
+        </div>
         {%- if page.resumo %}<p class="lede">{{ page.resumo }}</p>{% endif %}
         <p class="byline">
-          <span>Por <a href="{{ '/sobre/' | relative_url }}" rel="author">Rafael Maldonado Canesso</a>, OAB/SP 462.853</span>
           <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time>
           {% if page.revisado_em %}<span>Atualizado em <time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d.%m.%Y" }}</time></span>{% endif %}
           <span>{{ minutos }} min de leitura</span>
@@ -79,7 +86,7 @@ leitura em osso com coluna de 68 caracteres e, no fim, a escultura do texto (`ar
         <span class="so-leitor share-aviso" role="status"></span>
       </div>
       {% include author-box.html %}
-      <nav class="post-nav" aria-label="Entradas vizinhas">
+      <nav class="post-nav" aria-label="Artigos vizinhos">
         {%- if page.previous %}
         <a href="{{ page.previous.url | relative_url }}"><span class="placa">Anterior</span>{{ page.previous.title }}</a>
         {%- endif %}
@@ -96,7 +103,7 @@ leitura em osso com coluna de 68 caracteres e, no fim, a escultura do texto (`ar
   <div class="inner">
     <div class="sec-head">
       <h2 id="h-rel">Continue por aqui</h2>
-      <p><a href="{{ '/diario/' | relative_url }}">Todas as entradas</a></p>
+      <p><a href="{{ '/diario/' | relative_url }}">Todos os artigos</a></p>
     </div>
     <ol class="rows">
       {% for post in site.posts %}

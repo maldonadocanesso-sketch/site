@@ -7,7 +7,7 @@ trilha_nome: "Comece por aqui"
 estilos: [internas]
 rotulo: "Rafael Maldonado Canesso, OAB/SP 462.853"
 h1: "Comece <em>por aqui</em>"
-lede: "Se você chegou por um vídeo, seja bem-vindo. Nesta página fica o que não coube em um minuto: a conta feita com o seu número, o texto com o artigo da lei e o caminho para falar comigo."
+lede: "Sou advogado tributarista e atendo empresas e sócios em questões tributárias. Também trabalho em conjunto com escritórios de contabilidade. Nesta página ficam o caminho para falar comigo, as calculadoras e os textos dos vídeos."
 ---
 {%- comment -%}
 Link dos perfis do YouTube, do Instagram e do LinkedIn (/comece/?de=yt, ?de=ig, ?de=li: o site.js guarda o canal e o põe
@@ -17,14 +17,45 @@ no fim da mensagem dos botões). As âncoras #contas, #videos, #falar, #empresa,
 
   <nav class="in-aqui" aria-label="Nesta página">
     <span>Nesta página</span>
+    <a href="#falar">Falar comigo</a>
     <a href="#contas">As contas</a>
     <a href="#videos">Dos vídeos</a>
-    <a href="#falar">Falar comigo</a>
   </nav>
+
+  <section class="in-sec in-sec--cheia" id="falar" aria-labelledby="h-falar">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>I</b><span>Contato</span></p>
+      <h2 id="h-falar">Falar <em>comigo</em></h2>
+      <p>Escolha a porta que combina com você. Cada botão já abre a mensagem começada, e eu leio e respondo dizendo se o assunto pede uma conversa.</p>
+      <p class="in-nota">{% include contato-email.html rotulo="Se preferir e-mail, escreva para" %}.</p>
+    </header>
+    <div class="in-sec__corpo">
+      <div class="portas">
+        <section class="porta" id="empresa">
+          <h3>Tenho uma empresa</h3>
+          <p>Me conte em duas linhas o que a empresa faz e qual é a dúvida, seja o preço com a CBS em 2027, uma dívida com a União ou a hora de distribuir lucro. Não precisa mandar documento agora.</p>
+          {% include contato-botao.html assunto="a minha empresa" origem="comece-empresa" botao="Escrever sobre a minha empresa" campos="O que a empresa faz|Minha dúvida" %}
+        </section>
+        <section class="porta" id="contador">
+          <h3>Sou contador</h3>
+          <p>Pode usar as contas e os textos com os seus clientes, à vontade. Quando aparecer um caso que pede advogado, me chame e a gente conversa com você na sala. A análise jurídica é feita em diálogo com a empresa e com o contador.</p>
+          <a class="in-mais" href="{{ '/contadores/' | relative_url }}">Como eu trabalho com contadores</a>
+          {% include contato-botao.html assunto="um caso de cliente" mensagem="Olá, Rafael. Sou contador e quero conversar sobre um caso de cliente." origem="comece-contador" botao="Escrever como contador" campos="O assunto|Minha dúvida" %}
+        </section>
+        <section class="porta" id="aula">
+          <h3>Quero uma aula ou palestra</h3>
+          <p>Dou aula e palestra sobre a reforma tributária, a tributação de dividendos e o contencioso. Me diga o tema, a data e quem vai assistir, e eu respondo se consigo na data.</p>
+          {% include contato-botao.html assunto="aula ou palestra" mensagem="Olá, Rafael. Quero combinar uma aula ou palestra." origem="comece-aula" botao="Combinar uma aula" campos="Tema|Data|Quem vai assistir" %}
+        </section>
+      </div>
+      {% assign zap = site.contato.whatsapp_empresa | default: "" %}
+      {% if zap == "" %}<p class="in-nota">Os botões abrem o seu e-mail com a mensagem começada. Se preferir, escreva para {{ site.contato.email | default: site.author.email }}.</p>{% else %}<p class="in-nota">Os botões abrem o WhatsApp com a mensagem começada. Se você quer saber antes quem está do outro lado, a página <a href="{{ '/sobre/' | relative_url }}">Sobre</a> conta.</p>{% endif %}
+    </div>
+  </section>
 
   <section class="in-sec" id="contas" aria-labelledby="h-contas">
     <header class="in-sec__cab">
-      <p class="capitulo"><b>I</b><span>Calculadoras</span></p>
+      <p class="capitulo"><b>II</b><span>Calculadoras</span></p>
       <h2 id="h-contas">As <em>contas</em></h2>
       <p>Você digita, o resultado aparece na hora e nada sai do seu aparelho. Eu não vejo o que você digitou, e fiz assim de propósito.</p>
     </header>
@@ -49,7 +80,7 @@ no fim da mensagem dos botões). As âncoras #contas, #videos, #falar, #empresa,
 
   <section class="in-sec in-banda" id="videos" aria-labelledby="h-dos-videos">
     <header class="in-sec__cab">
-      <p class="capitulo"><b>II</b><span>Diário</span></p>
+      <p class="capitulo"><b>III</b><span>Artigos</span></p>
       <h2 id="h-dos-videos">Dos <em>vídeos</em></h2>
       <p>O vídeo tem um minuto. O texto traz o artigo da lei e a conta inteira, para você conferir com calma.</p>
     </header>
@@ -68,37 +99,7 @@ no fim da mensagem dos botões). As âncoras #contas, #videos, #falar, #empresa,
           {% endif %}
         {% endfor %}
       </ol>
-      <a class="seta" href="{{ '/diario/' | relative_url }}">Abrir o diário inteiro</a>
-    </div>
-  </section>
-
-  <section class="in-sec in-sec--cheia" id="falar" aria-labelledby="h-falar">
-    <header class="in-sec__cab">
-      <p class="capitulo"><b>III</b><span>Contato</span></p>
-      <h2 id="h-falar">Falar <em>comigo</em></h2>
-      <p>Escolha a porta que combina com você. Cada botão já abre a mensagem começada, e eu leio e respondo dizendo se o assunto pede uma conversa.</p>
-    </header>
-    <div class="in-sec__corpo">
-      <div class="portas">
-        <section class="porta" id="empresa">
-          <h3>Tenho uma empresa</h3>
-          <p>Me conte em duas linhas o que a empresa faz e qual é a dúvida, seja o preço com a CBS em 2027, uma dívida com a União ou a hora de distribuir lucro. Não precisa mandar documento agora.</p>
-          {% include contato-botao.html assunto="a minha empresa" origem="comece-empresa" botao="Escrever sobre a minha empresa" campos="O que a empresa faz|Minha dúvida" %}
-        </section>
-        <section class="porta" id="contador">
-          <h3>Sou contador</h3>
-          <p>Pode usar as contas e os textos com os seus clientes, à vontade. Quando aparecer um caso que pede advogado, me chame e a gente conversa com você na sala. A análise jurídica é feita em diálogo com a empresa e com o contador.</p>
-          <a class="in-mais" href="{{ '/contadores/' | relative_url }}">Como eu trabalho com contadores</a>
-          {% include contato-botao.html assunto="um caso de cliente" mensagem="Olá, Rafael. Sou contador e quero conversar sobre um caso de cliente." origem="comece-contador" botao="Escrever como contador" campos="O assunto|Minha dúvida" %}
-        </section>
-        <section class="porta" id="aula">
-          <h3>Quero uma aula ou palestra</h3>
-          <p>Dou aula e palestra sobre a reforma tributária, a tributação de dividendos e o contencioso. Me diga o tema, a data e quem vai assistir, e eu respondo se consigo na data.</p>
-          {% include contato-botao.html assunto="aula ou palestra" mensagem="Olá, Rafael. Quero combinar uma aula ou palestra." origem="comece-aula" botao="Combinar uma aula" campos="Tema|Data|Quem vai assistir" %}
-        </section>
-      </div>
-      {% assign zap = site.contato.whatsapp_empresa | default: "" %}
-      {% if zap == "" %}<p class="in-nota">Os botões abrem o seu e-mail com a mensagem começada. Se preferir, escreva para {{ site.contato.email | default: site.author.email }}.</p>{% else %}<p class="in-nota">Os botões abrem o WhatsApp com a mensagem começada. Se você quer saber antes quem está do outro lado, a página <a href="{{ '/sobre/' | relative_url }}">Sobre</a> conta.</p>{% endif %}
+      <a class="seta" href="{{ '/diario/' | relative_url }}">Ver todos os artigos</a>
     </div>
   </section>
 
