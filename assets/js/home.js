@@ -51,7 +51,7 @@
   /* Selic ao vivo, com a série e a conta de /ferramentas/selic/ */
   var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   var PRINCIPAL = 1000000; /* R$ 10.000,00, em centavos */
-  var selic = (function () {
+  function montaSelic() {
     var regua = d.getElementById('selic-mes'), svg = d.getElementById('selic-barras'), bloco = d.getElementById('selic');
     if (!regua || !svg) return null;
     if (!w.Selic || !w.SELIC_TAXAS) { if (bloco) bloco.classList.add('selic--parada'); return null; } /* sem a série, fica o exemplo do HTML */
@@ -89,6 +89,16 @@
     regua.addEventListener('input', function () { pinta(+regua.value, true); });
     pinta(+regua.value, false);
     return { mostrado: mostrado, barras: barras, pct: pct, fmt: fmt };
+  }
+  /* Em tela larga o gráfico nasce já (o GSAP conta com ele). No celular, só quando a seção chega perto:
+     são 180 barras e uma conta que não precisam pesar na abertura da página. */
+  var largo = !calmo && !foto_ && matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches;
+  var selic = null;
+  (function () {
+    var alvo = d.getElementById('selic');
+    if (largo || foto_ || !alvo || !('IntersectionObserver' in w)) { selic = montaSelic(); return; }
+    var o = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); selic = montaSelic(); } }, { rootMargin: '900px 0px' });
+    o.observe(alvo);
   })();
 
   /* Faíscas: sobem do martelo enquanto a abertura está na tela; rolar é a martelada */
@@ -124,24 +134,37 @@
   }
   var passoAnda = 0;
 
-  var gsap = w.gsap, ST = w.ScrollTrigger, Split = w.SplitText;
+  var gsap, ST, Split;
   function leProgresso() {
     var r = abertura.getBoundingClientRect(), curso = r.height - w.innerHeight;
     progresso = curso > 0 ? Math.min(1, Math.max(0, -r.top / curso)) : 0;
     if (cena) cena.progresso(progresso);
   }
 
-  if (gsap && ST && Split && !calmo && !foto_) {
+  /* O GSAP só é pedido em tela larga com ponteiro fino. No celular fica o movimento de CSS (revelação por rolagem,
+     luz da abertura), que não ocupa o processador: medido em 01/01/2027, o GSAP travava 1,6 s de um celular lento. */
+  var pedeGsap = largo;
+  var eu = d.currentScript, pasta = eu && eu.getAttribute('data-vendor');
+  function carrega(nomes, fim) {
+    if (!nomes.length) return fim();
+    var s = d.createElement('script'); s.src = pasta + nomes[0]; s.onload = function () { carrega(nomes.slice(1), fim); };
+    s.onerror = function () { raiz.classList.remove('gs'); }; d.head.appendChild(s);
+  }
+  if (pedeGsap && pasta) raiz.classList.add('gs');   /* já na primeira pintura, para o CSS de reserva não animar junto */
+  if (pedeGsap && pasta) carrega(['gsap.min.js', 'ScrollTrigger.min.js', 'SplitText.min.js'], movimento);
+  function movimento() {
+    gsap = w.gsap; ST = w.ScrollTrigger; Split = w.SplitText;
+    if (!gsap || !ST || !Split) return;
     gsap.registerPlugin(ST, Split);
     raiz.classList.add('gs');
     var mm = gsap.matchMedia();
 
     mm.add('(prefers-reduced-motion: no-preference)', function () {
-      /* Título linha a linha; o SplitText guarda o texto inteiro em aria-label */
+      /* Título linha a linha (sem aria-label: em parágrafo ele é proibido, e as linhas continuam legíveis) */
       var prontos = d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve();
       prontos.then(function () {
         d.querySelectorAll('[data-linhas]').forEach(function (el) {
-          Split.create(el, { type: 'lines', mask: 'lines', linesClass: 'linha', autoSplit: true, onSplit: function (self) {
+          Split.create(el, { type: 'lines', mask: 'lines', linesClass: 'linha', autoSplit: true, aria: 'none', onSplit: function (self) {
             return gsap.from(self.lines, { yPercent: 112, duration: 1.25, ease: 'expo.out', stagger: 0.085, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
           } });
         });

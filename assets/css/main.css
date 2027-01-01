@@ -12,8 +12,10 @@
 
 @view-transition { navigation: auto; }
 
-@font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-italico.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: optional; }
+@font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-italico.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: optional; }
+/* As duas faces de título são "optional" e pré-carregadas: se a fonte não chega a tempo na primeira visita, o título fica na
+   reserva naquela página, sem pular depois. Medido em 01/01/2027: com "swap", o H1 dos artigos saltava (CLS 0,13 no celular). */
 @font-face { font-family: "Spectral"; src: url("../fonts/spectral.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Spectral"; src: url("../fonts/spectral-italico.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Spectral"; src: url("../fonts/spectral-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
