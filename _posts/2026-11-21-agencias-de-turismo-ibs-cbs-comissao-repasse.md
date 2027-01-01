@@ -61,4 +61,4 @@ O terceiro é com a periodicidade. Emitir uma única nota de comissão para um p
 
 <p class="nota">Texto atualizado até 21 de novembro de 2026. A redação foi revista em 31 de dezembro de 2026, sem mudança de conteúdo.</p>
 
-<p class="pt-irmas"><span class="placa">Do mesmo assunto</span> <a href="{{ '/diario/ibs-cbs-base-lucro-presumido/' | relative_url }}">IBS e CBS na base do lucro presumido</a> <a href="{{ '/diario/pix-taxado-2027-split-payment/' | relative_url }}">O que é o split payment e quando começa</a></p>
+<p class="pt-irmas"><span class="placa">Do mesmo assunto</span> <a href="/diario/quando-contratar-advogado-tributarista/">Como o contador e o advogado examinam uma operação</a> <a href="{{ '/diario/ibs-cbs-base-lucro-presumido/' | relative_url }}">IBS e CBS na base do lucro presumido</a> <a href="{{ '/diario/pix-taxado-2027-split-payment/' | relative_url }}">O que é o split payment e quando começa</a></p>

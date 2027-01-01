@@ -57,11 +57,14 @@
           {%- assign anf_f = site.data.figuras[anf_c.figura] %}
           <li class="anfora-cena{% if forloop.index > anf_meio %} anfora-cena--b{% endif %}" data-fig="{{ '/assets/img/atico/' | append: anf_f.arquivo | append: '-' | append: anf_f.largura | append: '.webp' | relative_url }}">
             {%- assign anf_pg = site.pages | where: "url", anf_c.url | first -%}
-            <h3 class="anfora-nome">{% if anf_c.url and anf_pg %}<a href="{{ anf_c.url | relative_url }}">{{ anf_c.titulo }}</a>{% else %}{{ anf_c.titulo }}{% endif %}</h3>
+            {%- if anf_pg == nil and anf_c.leitura -%}
+              {%- assign anf_pg = site.posts | where: "url", anf_c.leitura | first -%}
+            {%- endif -%}
+            <h3 class="anfora-nome">{% if anf_c.url and anf_pg %}<a href="{{ anf_pg.url | relative_url }}">{{ anf_c.titulo }}</a>{% else %}{{ anf_c.titulo }}{% endif %}</h3>
             <span class="anfora-janela">{% include figura.html chave=anf_c.figura %}</span>
             <div class="anfora-miolo"><div>
               {%- if anf_c.texto %}<p>{{ anf_c.texto }}</p>{% endif %}
-              {%- if anf_c.url and anf_pg %}<a class="anfora-seta" href="{{ anf_c.url | relative_url }}">{{ anf_seta }}<span class="anfora-so-leitor">: {{ anf_c.titulo }}</span></a>{% endif -%}
+              {%- if anf_c.url and anf_pg %}<a class="anfora-seta" href="{{ anf_pg.url | relative_url }}">{{ anf_seta }}<span class="anfora-so-leitor">: {{ anf_c.titulo }}</span></a>{% endif -%}
             </div></div>
           </li>
           {%- endfor %}

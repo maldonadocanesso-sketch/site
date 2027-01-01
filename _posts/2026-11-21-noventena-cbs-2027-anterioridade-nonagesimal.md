@@ -1,5 +1,6 @@
 ---
 layout: post
+revisado_em: 2026-12-25
 title: "Noventena da CBS em 2027: a alíquota de referência e os noventa dias do art. 195, § 6º"
 seo_title: "Noventena da CBS em 2027: os 90 dias do art. 195, § 6º"
 date: 2026-11-21 19:00:00 -0300

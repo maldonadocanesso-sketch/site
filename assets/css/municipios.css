@@ -1,0 +1,11 @@
+.post-content .municipios { margin:2rem 0; }
+.municipios [hidden] { display:none !important; }
+.municipios label, .municipios [role=status], .municipios li span { display:block; font:500 .95rem/1.45 system-ui,sans-serif; }
+.municipios input { display:block; margin:.45rem 0; padding:.8rem; background:#fffaf1; color:#241b15; border:1px solid #715945; font:inherit; width:100%; }
+.post-content .municipios h3 { margin:1.4rem 0 .4rem; }
+.post-content .municipios ul { margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); column-gap:1.4rem; list-style:none; }
+.post-content .municipios li { margin:0; padding:.7rem 0; border-top:1px solid #bda990; }
+.post-content .municipios li::before { content:none; }
+.post-content .municipios li a { display:inline-block; padding:.22rem 0; line-height:1.25; }
+.municipios li span { margin-top:.25rem; }
+@media print { .municipios [data-campo] {display:none} .municipios section[hidden], .municipios li[hidden] {display:block!important} }

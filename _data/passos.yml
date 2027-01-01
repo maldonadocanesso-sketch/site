@@ -106,3 +106,63 @@ textos:
     botao: "Escrever sobre o aluguel"
     assunto: "o aluguel na reforma tributária"
     campos: "Quantos imóveis e de que tipo|Minha dúvida"
+  execucao:
+    titulo: "O documento que chegou"
+    texto: "A data de ciência e o tipo de comunicação ajudam a identificar o prazo em curso. Para o primeiro contato, basta indicar o órgão e o assunto, sem enviar o processo."
+    botao: "Contato profissional"
+    assunto: "uma execução fiscal"
+  bloqueio:
+    titulo: "Sobre o bloqueio"
+    texto: "Para situar a questão, basta indicar se há execução fiscal e se a empresa já recebeu intimação. Preserve os extratos e dados bancários para a análise reservada."
+    botao: "Contato profissional"
+    assunto: "um bloqueio na conta da empresa"
+  negociacao:
+    titulo: "A proposta da PGFN"
+    texto: "A composição da dívida e a classificação da empresa ajudam a interpretar o que aparece no Regularize. Não envie senhas nem credenciais de acesso."
+    botao: "Contato profissional"
+    assunto: "uma proposta da PGFN"
+  socio:
+    titulo: "A posição do administrador"
+    texto: "A data da saída e a razão apontada para o redirecionamento orientam a análise. A primeira mensagem pode ser enviada sem dados pessoais do processo."
+    botao: "Contato profissional"
+    assunto: "responsabilidade tributária do sócio"
+  holding:
+    titulo: "A decisão da família"
+    texto: "Os imóveis destinados à venda merecem uma projeção diferente dos que continuarão gerando aluguel. Não é preciso enviar matrículas no primeiro contato."
+    botao: "Contato profissional"
+    assunto: "uma reorganização patrimonial"
+  certidao:
+    titulo: "Regularidade da empresa"
+    texto: "Identifique o órgão emissor e a natureza da pendência. A primeira mensagem dispensa cópias de documentos fiscais."
+    botao: "Contato profissional"
+    assunto: "uma certidão da empresa"
+  simples:
+    titulo: "A mudança de critério"
+    texto: "O regime adotado em 2026 e o prazo médio de recebimento ajudam a entender o efeito da transição para a empresa."
+    botao: "Contato profissional"
+    assunto: "a transição do Simples Nacional"
+  isslocal:
+    titulo: "ISS entre municípios"
+    texto: "O tipo de serviço e as cidades envolvidas são suficientes para apresentar a dúvida inicial."
+    botao: "Contato profissional"
+    assunto: "o ISS de uma prestação entre municípios"
+  itbi:
+    titulo: "A operação imobiliária"
+    texto: "A análise muda conforme a etapa em que a operação parou. Não é preciso enviar escritura ou matrícula na primeira mensagem."
+    botao: "Contato profissional"
+    assunto: "uma questão de ITBI"
+  defesaiss:
+    titulo: "A comunicação da Prefeitura"
+    texto: "O assunto do auto e a data da ciência ajudam a situar a questão. Os documentos podem ser examinados em canal reservado."
+    botao: "Contato profissional"
+    assunto: "um auto municipal de ISS"
+  municipal:
+    titulo: "Tributos municipais"
+    texto: "O nome da cidade e o tributo permitem identificar o contexto da dúvida sem divulgar dados fiscais."
+    botao: "Contato profissional"
+    assunto: "uma questão tributária municipal"
+  triagem:
+    titulo: "Contato profissional"
+    texto: "Na primeira mensagem, basta explicar a atividade da empresa e a decisão em discussão. Documentos confidenciais ficam para um canal apropriado."
+    botao: "Contato profissional"
+    assunto: "uma questão tributária da empresa"

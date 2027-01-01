@@ -36,6 +36,7 @@ leitura em osso com coluna de 68 caracteres e, no fim, a escultura do texto (`ar
         <p class="byline">
           <span>Por <a href="{{ '/sobre/' | relative_url }}" rel="author">Rafael Maldonado Canesso</a>, OAB/SP 462.853</span>
           <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time>
+          {% if page.revisado_em %}<span>Atualizado em <time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d.%m.%Y" }}</time></span>{% endif %}
           <span>{{ minutos }} min de leitura</span>
         </p>
       </div>
@@ -55,6 +56,7 @@ leitura em osso com coluna de 68 caracteres e, no fim, a escultura do texto (`ar
       </nav>
       <div class="post-content">
         {{ content }}
+        {% if page.exemplo_didatico %}<p class="nota">Os exemplos são hipotéticos. O texto considera as fontes disponíveis na data da publicação. A análise de um caso depende dos documentos e da legislação aplicável.</p>{% endif %}
       </div>
     </div>
   </div>

@@ -69,7 +69,7 @@ Especulação: prefetch em todo link interno; pré-renderização só em página
   {%- else %}
   <link rel="preload" href="{{ '/assets/fonts/spectral.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   {%- endif %}
-  <link rel="preload" href="{{ '/assets/css/anfora.css' | relative_url }}" as="style">
+  <link rel="preload" href="{{ '/assets/css/anfora.css?v=2' | relative_url }}" as="style">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ v }}">
   {%- if page.css == 'home' %}
   <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ v }}">
@@ -98,7 +98,7 @@ Especulação: prefetch em todo link interno; pré-renderização só em página
     <div class="topo__barra">
       <a class="marca" href="{{ '/' | relative_url }}" aria-label="Rafael Canesso, página inicial">Rafael <span>Canesso</span></a>
       <nav class="menu" aria-label="Principal">{% include nav.html %}</nav>
-      <a class="topo__contato" href="{{ '/comece/' | relative_url }}#empresa" data-magnetico>Contato</a>
+      <a class="topo__contato" href="{{ '/comece/' | relative_url }}#falar" data-magnetico>Contato</a>
       <details class="gaveta">
         <summary aria-label="Abrir o menu"><span></span></summary>
         <nav aria-label="Menu no celular">{% include nav.html modo="gaveta" %}</nav>

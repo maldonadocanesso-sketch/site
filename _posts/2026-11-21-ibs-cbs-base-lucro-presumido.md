@@ -1,5 +1,6 @@
 ---
 layout: post
+revisado_em: 2026-12-26
 title: "IBS e CBS na base do lucro presumido: por que ficam fora da receita bruta"
 seo_title: "IBS e CBS entram na base do lucro presumido?"
 date: 2026-11-21 20:00:00 -0300
