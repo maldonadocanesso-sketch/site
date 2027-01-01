@@ -1,6 +1,22 @@
 # Gerado por design/ferramentas/ultimos.mjs (robô em .github/workflows/painel.yml). Não editar à mão.
 # Os vídeos mais recentes do canal, do mais novo para o mais antigo. tipo: "longo" ou "short".
 videos:
+  - id: "EGGIuf6n1dk"
+    tipo: "short"
+    titulo: "1 Escritura que vale por 8 imóveis?"
+    titulo_youtube: "1 ESCRITURA QUE VALE POR 8 IMÓVEIS?!"
+    data: "2027-01-01T15:00:20+00:00"
+    dia: "2027-01-01"
+    data_curta: "1 jan 2027"
+    resumo: "Calma: quem aluga até 3 imóveis, em regra, está fora do imposto novo. O detalhe é como a lei conta."
+    link: "https://www.youtube.com/shorts/EGGIuf6n1dk"
+    embed: "https://www.youtube-nocookie.com/embed/EGGIuf6n1dk"
+    miniatura: "/assets/img/videos/v-EGGIuf6n1dk-720.webp"
+    largura: 720
+    altura: 1280
+    miniatura_menor: "/assets/img/videos/v-EGGIuf6n1dk-360.webp"
+    largura_menor: 360
+    altura_menor: 640
   - id: "5fNk-VlUfh8"
     tipo: "short"
     titulo: "Recebe R$ 400 mil de aluguel e não paga?"
