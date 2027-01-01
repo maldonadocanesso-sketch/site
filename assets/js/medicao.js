@@ -38,6 +38,8 @@
     if (!a) return;
     var tipo = a.getAttribute('data-contato') === 'email' ? 'email' : 'whatsapp';
     var pos = a.getAttribute('data-posicao');   /* onde o botão estava: fica só aqui, nunca na mensagem que a pessoa manda */
-    manda('contato-' + tipo + caminho + (pos ? '@' + pos : ''), 'Contato por ' + (tipo === 'email' ? 'e-mail' : 'WhatsApp') + ': ' + titulo, true);
+    var de = ''; try { de = sessionStorage.getItem('diario-de') || ''; } catch (err) {}   /* o canal por onde a pessoa chegou (yt, ig, li), o mesmo que vai no fim da mensagem */
+    if (!/^[a-z]{2,4}$/.test(de)) de = '';
+    manda('contato-' + tipo + caminho + (pos ? '@' + pos : '') + (de ? '~' + de : ''), 'Contato por ' + (tipo === 'email' ? 'e-mail' : 'WhatsApp') + ': ' + titulo, true);
   }, true);
 })();
