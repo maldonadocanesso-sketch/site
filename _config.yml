@@ -21,8 +21,8 @@ contato:
 # (a parte antes de .goatcounter.com) e trocar ligada para true. Quem lê: _includes/medicao.html e
 # _includes/privacidade-medicao.html. O caminho contado é sempre o endereço fixo da página, sem ? nem #.
 medicao:
-  ligada: false
-  goatcounter: ""
+  ligada: true
+  goatcounter: "rafaelcanesso"
 
 # Perfis oficiais do autor: o sameAs dos dados estruturados (_includes/schema.html). Só endereço conferido.
 perfis:
