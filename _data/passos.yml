@@ -3,7 +3,7 @@
 # Com `url`, o botão leva a uma página daqui. Com `assunto`, abre o contato já escrito:
 # o assunto completa a frase "Quero conversar sobre ...". `mensagem` troca essa frase inteira
 # e `campos` são as linhas que a pessoa preenche no e-mail, separadas por |.
-# Texto na voz do Rafael (design/pesquisa-2027/07-voz.md): "você" e "eu", sem promessa de resultado, fecho em providência.
+# Voz de equipe desde 01/01/2027, a pedido do Rafael: "você" e "nós", sem promessa de resultado, fecho em providência.
 # Regra de lei só entra aqui depois de lida na fonte. Conferido em 31/12/2026, em planalto.gov.br:
 #   precos      LC 214/2025, art. 12, § 2º, I (o IBS e a CBS não integram a própria base de cálculo)
 #   dividendos  Lei 9.250/1995, art. 6º-A, incluído pela Lei 15.270/2025 (mais de R$ 50 mil no mês, mesma empresa, mesma pessoa)
@@ -26,25 +26,25 @@ textos:
     url: "/ferramentas/divida-ativa/"
   precos:
     titulo: "O preço da sua empresa com a CBS"
-    texto: "A CBS é cobrada por fora do preço. Se a sua tabela foi montada com PIS e Cofins embutidos, ela precisa ser refeita antes da troca, e eu posso olhar isso com você."
+    texto: "A CBS é cobrada por fora do preço. Se a sua tabela foi montada com PIS e Cofins embutidos, ela precisa ser refeita antes da troca, e podemos olhar isso com você."
     botao: "Escrever sobre preço"
     assunto: "os preços da minha empresa com a CBS"
     campos: "O que a empresa vende|Minha dúvida"
   contratos:
     titulo: "Os contratos que atravessam a mudança"
-    texto: "Em contrato de prazo longo, comece conferindo o que está escrito sobre aumento ou redução de tributo durante a vigência. Se a cláusula não existir ou deixar dúvida, me escreva."
+    texto: "Em contrato de prazo longo, comece conferindo o que está escrito sobre aumento ou redução de tributo durante a vigência. Se a cláusula não existir ou deixar dúvida, escreva para nós."
     botao: "Escrever sobre contratos"
     assunto: "contratos da minha empresa e a reforma tributária"
     campos: "Tipo de contrato|Minha dúvida"
   dividendos:
     titulo: "Os lucros que a sua empresa distribui"
-    texto: "O limite de R$ 50 mil é contado no mês, para cada sócio e em cada empresa que paga. Confira essa conta antes da próxima distribuição e, se ela deixar dúvida, me escreva."
+    texto: "O limite de R$ 50 mil é contado no mês, para cada sócio e em cada empresa que paga. Confira essa conta antes da próxima distribuição e, se ela deixar dúvida, escreva para nós."
     botao: "Escrever sobre dividendos"
     assunto: "a distribuição de lucros da minha empresa"
     campos: "Regime da empresa|Minha dúvida"
   regime:
     titulo: "Presumido ou real, com a CBS na conta"
-    texto: "A comparação entre os dois regimes que você fez antes da reforma precisa ser refeita com a CBS. Me conte o regime de hoje e o que a empresa faz."
+    texto: "A comparação entre os dois regimes que você fez antes da reforma precisa ser refeita com a CBS. Conte o regime de hoje e o que a empresa faz."
     botao: "Escrever sobre o regime"
     assunto: "o regime de tributação da minha empresa"
     campos: "Regime atual|O que a empresa faz|Minha dúvida"
@@ -56,26 +56,26 @@ textos:
     campos: "Tributo e período|Minha dúvida"
   turismo:
     titulo: "A nota da sua agência"
-    texto: "Me conte como a agência recebe, se do viajante ou do fornecedor, e qual é a dúvida. É por aí que a conversa começa."
+    texto: "Conte como a agência recebe, se do viajante ou do fornecedor, e qual é a dúvida. É por aí que a conversa começa."
     botao: "Escrever sobre turismo"
     assunto: "a tributação da minha agência de turismo"
     campos: "Como a agência recebe|Minha dúvida"
   empresa:
     titulo: "Se este assunto está na sua empresa"
-    texto: "Me conte em duas linhas o que a empresa faz e qual é a dúvida. Não precisa mandar documento agora. Eu leio e respondo dizendo se o assunto pede uma conversa."
+    texto: "Conte em duas linhas o que a empresa faz e qual é a dúvida. Não precisa mandar documento agora. Lemos e respondemos dizendo se o assunto pede uma conversa."
     botao: "Escrever sobre a minha empresa"
     assunto: "a minha empresa"
     campos: "O que a empresa faz|Minha dúvida"
   contador:
     titulo: "Para quem é contador"
-    texto: "Pode repassar este texto ao seu cliente, à vontade. Se o caso dele pedir advogado, me chame e a gente conversa com você na sala."
+    texto: "Pode repassar este texto ao seu cliente, à vontade. Se o caso dele pedir advogado, chame a gente, e a conversa acontece com você na sala."
     botao: "Escrever como contador"
     assunto: "um caso de cliente"
     mensagem: "Olá, Rafael. Sou contador e quero conversar sobre um caso de cliente."
     campos: "O assunto|Minha dúvida"
   aula:
     titulo: "Este tema em aula ou palestra"
-    texto: "Se o assunto interessa à sua turma ou à equipe da sua empresa, me diga o tema, a data e quem vai assistir."
+    texto: "Se o assunto interessa à sua turma ou à equipe da sua empresa, diga o tema, a data e quem vai assistir."
     botao: "Combinar uma aula"
     assunto: "aula ou palestra"
     mensagem: "Olá, Rafael. Quero combinar uma aula ou palestra."
@@ -84,7 +84,7 @@ textos:
   # para o fim das páginas de conta: {% include proximo-passo.html passo="conversa-estoque" origem="conta-estoque" %}
   conversa-estoque:
     titulo: "Se a conta deixou dúvida"
-    texto: "O número é uma estimativa. O crédito de verdade depende do regime da empresa, do tipo de mercadoria e do inventário, e isso eu só consigo dizer olhando o seu caso."
+    texto: "O número é uma estimativa. O crédito de verdade depende do regime da empresa, do tipo de mercadoria e do inventário, e isso só dá para dizer olhando o seu caso."
     botao: "Escrever sobre o estoque"
     assunto: "o crédito de CBS sobre o estoque da minha empresa"
     campos: "Regime da empresa|O que há em estoque|Minha dúvida"

@@ -29,22 +29,22 @@ grupos:
     conta: { url: "/ferramentas/divida-ativa/", texto: "Simular a negociação da dívida ativa da União" }
     conta2: { url: "/ferramentas/selic/", texto: "Atualizar o valor pela Selic" }
     atuacao: "/atuacao/execucao-fiscal/"
-    atuacao_texto: "Como eu atuo em execução fiscal"
+    atuacao_texto: "Como conduzimos os casos de execução fiscal"
   lucros:
     nome: "Lucros e dividendos"
     atuacao: "/atuacao/lucros-dividendos/"
-    atuacao_texto: "Como eu atuo em lucros e dividendos"
+    atuacao_texto: "Como atuamos em lucros e dividendos"
   patrimonio:
     nome: "Patrimônio e sucessão"
     conta: { url: "/ferramentas/aluguel/", texto: "Calcular o aluguel na reforma tributária" }
     atuacao: "/atuacao/holding-e-sucessao/"
-    atuacao_texto: "Como eu atuo em holding e sucessão"
+    atuacao_texto: "Como atuamos em holding e sucessão"
   reforma:
     nome: "Reforma tributária"
     conta: { url: "/ferramentas/estoque/", texto: "Calcular o crédito de CBS sobre o estoque" }
     atuacao: "/atuacao/reforma-tributaria/"
-    atuacao_texto: "Como eu atuo na reforma tributária"
+    atuacao_texto: "Como atuamos na reforma tributária"
   municipal:
     nome: "Tributos municipais"
     atuacao: "/atuacao/autuacao-processo-administrativo/"
-    atuacao_texto: "Como eu atuo em autuação e processo administrativo"
+    atuacao_texto: "Como conduzimos os casos de autuação e processo administrativo"

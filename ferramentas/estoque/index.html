@@ -55,11 +55,11 @@ O texto foi reescrito na repaginação de 31/12/2026 sem mudar regra, número ne
 
   <dl class="ft-fatos">
     <div><dt>Base</dt><dd>{{ ft_f.base }}</dd></div>
-    <div><dt>Conferida em</dt><dd><time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time>, por mim</dd></div>
+    <div><dt>Conferida em</dt><dd><time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time>, por Rafael Maldonado Canesso</dd></div>
     {%- if ft_f.exporta.size > 0 %}
     <div><dt>Você leva</dt><dd>{{ ft_f.exporta | join: ", " }}</dd></div>
     {%- endif %}
-    <div><dt>Volto a conferir</dt><dd>{{ ft_f.rever }}</dd></div>
+    <div><dt>Próxima conferência</dt><dd>{{ ft_f.rever }}</dd></div>
   </dl>
 
   <fieldset class="campo escolha">
@@ -359,7 +359,7 @@ O texto foi reescrito na repaginação de 31/12/2026 sem mudar regra, número ne
       <div class="ft-conferido">
         <span class="placa">Conferido em</span>
         <b><time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time></b>
-        <span class="nota">Por Rafael Maldonado Canesso, advogado, OAB/SP 462.853. Volto a conferir {{ ft_f.rever }}.</span>
+        <span class="nota">Por Rafael Maldonado Canesso, advogado, OAB/SP 462.853. Próxima conferência: {{ ft_f.rever }}.</span>
       </div>
       <div>
         <h2 id="citar">Como citar esta conta</h2>

@@ -93,7 +93,7 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
 <section class="at-sec at-sec--etapas wrap" aria-labelledby="h-etapas">
   <span class="meandro at-borda" aria-hidden="true"></span>
   <div class="inner at-grade">
-    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-etapas">{{ page.etapas_titulo | default: "O que eu faço em cada etapa" }}</h2>{% if page.etapas_nota %}<p class="at-lado__nota">{{ page.etapas_nota }}</p>{% endif %}</div>
+    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-etapas">{{ page.etapas_titulo | default: "O que fazemos em cada etapa" }}</h2>{% if page.etapas_nota %}<p class="at-lado__nota">{{ page.etapas_nota }}</p>{% endif %}</div>
     <ol class="at-etapas">
       {%- for at_e in page.etapas %}
       <li class="at-etapa">
@@ -255,7 +255,7 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
 <nav class="at-outras wrap" data-tom="engobe" aria-labelledby="h-outras">
   <div class="inner">
     <div class="at-outras__cab">
-      <h2 id="h-outras">{% if page.tipo == 'local' %}Assuntos em que atuo{% else %}As outras áreas{% endif %}</h2>
+      <h2 id="h-outras">{% if page.tipo == 'local' %}Assuntos em que atuamos{% else %}As outras áreas{% endif %}</h2>
       {%- assign at_idx = site.pages | where: "url", "/atuacao/" | first -%}
       {% if at_idx %}<a class="seta" href="{{ '/atuacao/' | relative_url }}">Todas as áreas de atuação</a>{% else %}<a class="seta" href="{{ '/#atuacao' | relative_url }}">Todas as áreas de atuação</a>{% endif %}
     </div>

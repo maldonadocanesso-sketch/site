@@ -50,11 +50,11 @@ O texto foi reescrito na repaginação de 31/12/2026 sem mudar regra, número ne
 
   <dl class="ft-fatos">
     <div><dt>Base</dt><dd>{{ ft_f.base }}</dd></div>
-    <div><dt>Conferida em</dt><dd><time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time>, por mim</dd></div>
+    <div><dt>Conferida em</dt><dd><time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time>, por Rafael Maldonado Canesso</dd></div>
     {%- if ft_f.exporta.size > 0 %}
     <div><dt>Você leva</dt><dd>{{ ft_f.exporta | join: ", " }}</dd></div>
     {%- endif %}
-    <div><dt>Volto a conferir</dt><dd>{{ ft_f.rever }}</dd></div>
+    <div><dt>Próxima conferência</dt><dd>{{ ft_f.rever }}</dd></div>
   </dl>
 
   {%- comment -%} CONFERIR: o prazo de adesão ao Edital PGDAU 6/2026 termina em 29/01/2027, às 19h. Em 31/12/2026 a página da PGFN mantinha essa data. Depois dela, ver se houve nova prorrogação ou edital novo e trocar data-ate, as datas do texto, a description e os campos da conta em _data/ferramentas.yml. {%- endcomment -%}
@@ -220,7 +220,7 @@ O texto foi reescrito na repaginação de 31/12/2026 sem mudar regra, número ne
       <div class="ft-conferido">
         <span class="placa">Conferido em</span>
         <b><time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time></b>
-        <span class="nota">Por Rafael Maldonado Canesso, advogado, OAB/SP 462.853. Volto a conferir {{ ft_f.rever }}.</span>
+        <span class="nota">Por Rafael Maldonado Canesso, advogado, OAB/SP 462.853. Próxima conferência: {{ ft_f.rever }}.</span>
       </div>
       <div>
         <h2 id="citar">Como citar esta conta</h2>
