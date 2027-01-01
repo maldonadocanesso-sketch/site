@@ -37,6 +37,7 @@
     var a = e.target.closest && e.target.closest('a[data-contato]');
     if (!a) return;
     var tipo = a.getAttribute('data-contato') === 'email' ? 'email' : 'whatsapp';
-    manda('contato-' + tipo + caminho, 'Contato por ' + (tipo === 'email' ? 'e-mail' : 'WhatsApp') + ': ' + titulo, true);
+    var pos = a.getAttribute('data-posicao');   /* onde o botão estava: fica só aqui, nunca na mensagem que a pessoa manda */
+    manda('contato-' + tipo + caminho + (pos ? '@' + pos : ''), 'Contato por ' + (tipo === 'email' ? 'e-mail' : 'WhatsApp') + ': ' + titulo, true);
   }, true);
 })();

@@ -1,0 +1,50 @@
+# O assunto de cada artigo, pelo `passo` do front matter. Serve para os relacionados do fim do texto (_layouts/post.html):
+# primeiro os artigos do mesmo assunto, depois os da mesma frente. Cada grupo diz a calculadora e a página de atuação
+# do tema; a página de atuação só aparece quando estiver publicada. Ao criar `passo` novo, ponha-o em um grupo.
+de_passo:
+  execucao: divida
+  bloqueio: divida
+  socio: divida
+  certidao: divida
+  negociacao: divida
+  divida: divida
+  conversa-divida: divida
+  dividendos: lucros
+  holding: patrimonio
+  itbi: patrimonio
+  simples: reforma
+  precos: reforma
+  contratos: reforma
+  turismo: reforma
+  estoque: reforma
+  conversa-estoque: reforma
+  creditos: reforma
+  regime: reforma
+  isslocal: municipal
+  defesaiss: municipal
+  municipal: municipal
+grupos:
+  divida:
+    nome: "Dívida fiscal"
+    conta: { url: "/ferramentas/divida-ativa/", texto: "Simular a negociação da dívida ativa da União" }
+    conta2: { url: "/ferramentas/selic/", texto: "Atualizar o valor pela Selic" }
+    atuacao: "/atuacao/execucao-fiscal/"
+    atuacao_texto: "Como eu atuo em execução fiscal"
+  lucros:
+    nome: "Lucros e dividendos"
+    atuacao: "/atuacao/lucros-dividendos/"
+    atuacao_texto: "Como eu atuo em lucros e dividendos"
+  patrimonio:
+    nome: "Patrimônio e sucessão"
+    conta: { url: "/ferramentas/aluguel/", texto: "Calcular o aluguel na reforma tributária" }
+    atuacao: "/atuacao/holding-e-sucessao/"
+    atuacao_texto: "Como eu atuo em holding e sucessão"
+  reforma:
+    nome: "Reforma tributária"
+    conta: { url: "/ferramentas/estoque/", texto: "Calcular o crédito de CBS sobre o estoque" }
+    atuacao: "/atuacao/reforma-tributaria/"
+    atuacao_texto: "Como eu atuo na reforma tributária"
+  municipal:
+    nome: "Tributos municipais"
+    atuacao: "/atuacao/autuacao-processo-administrativo/"
+    atuacao_texto: "Como eu atuo em autuação e processo administrativo"

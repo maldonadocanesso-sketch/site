@@ -193,7 +193,7 @@ O id "excel" é só do botão da planilha: o subtítulo da conta na mão passou 
   <p>No exemplo de cima, a soma dá 63,84%, com o 1% vai a 64,84%, e R$&nbsp;10.000 vezes 64,84% são R$&nbsp;6.484 de juros. Só tome cuidado para não multiplicar uma taxa pela outra, como se fosse juro composto, porque em tributo federal a soma é simples.</p>
 
   <h2 id="taxas">Onde fica a tabela da Selic acumulada</h2>
-  <p>As taxas desta página são as da série 4390 do Banco Central, a Selic acumulada no mês. De janeiro de 1998 a novembro de 2026, ela coincide com a <a href="https://sicalc.receita.fazenda.gov.br/sicalc/selic/consulta" target="_blank" rel="noopener">tabela da Receita Federal</a> em todos os meses. A série inteira vai na segunda aba da planilha, um ano por linha, para você conferir sem sair do arquivo.</p>
+  <p>As taxas desta página são as da série 4390 do Banco Central, a Selic acumulada no mês. De janeiro de 1998 a novembro de 2026, ela coincide com a <a href="https://sicalc.receita.fazenda.gov.br/sicalc/selic/consulta" target="_blank" rel="noopener">tabela da Receita Federal</a> em todos os meses. A série inteira vai na segunda aba da planilha, um ano por linha, para você conferir sem sair do arquivo. Se você só quer consultar a taxa de um mês, veja a <a href="{{ '/ferramentas/selic/tabela/' | relative_url }}">tabela Selic acumulada, mês a mês</a>.</p>
   <p>O Banco Central mostra também o mês corrente, com o valor parcial dos dias que já passaram, e esta página espera o mês fechar antes de usar a taxa. Aqui a série começa em janeiro de 1998, e por isso a conta não aceita mês anterior. O arredondamento de um sistema oficial pode variar em centavos.</p>
 
   <h2 id="atraso">Quanto fica um tributo federal pago em atraso</h2>
@@ -235,7 +235,7 @@ O id "excel" é só do botão da planilha: o subtítulo da conta na mão passou 
         <li><b><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025</a>, art. 29, § 2º</b> Os mesmos juros para o IBS e a CBS recolhidos em atraso.</li>
         <li><b>As taxas</b> <span><a href="https://dadosabertos.bcb.gov.br/dataset/4390-taxa-de-juros---selic-acumulada-no-mes" target="_blank" rel="noopener">Série 4390 do Banco Central</a>, conferida com a <a href="https://sicalc.receita.fazenda.gov.br/sicalc/selic/consulta" target="_blank" rel="noopener">tabela da Selic na Receita</a>.</span></li>
       </ul>
-      <!-- CONFERIR: a IN RFB 2.055/2021 (arts. 148 a 151) está sem link porque a página de normas da Receita não abriu sem JavaScript na conferência de 31/12/2026. As quatro leis acima foram relidas no Planalto nesse dia. -->
+      {%- comment -%} CONFERIR: a IN RFB 2.055/2021 (arts. 148 a 151) está sem link porque a página de normas da Receita não abriu sem JavaScript na conferência de 31/12/2026. As quatro leis acima foram relidas no Planalto nesse dia. {%- endcomment -%}
     </div>
     <div class="ft-base__lado">
       <div class="ft-conferido">

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Advogado tributarista na Grande São Paulo. A qual prefeitura recorrer?
-seo_title: 'Advogado tributarista na Grande São Paulo: guia municipal'
+title: Tributos na Grande São Paulo. A qual prefeitura recorrer?
+seo_title: 'Tributos na Grande São Paulo: portais dos 39 municípios'
 date: 2027-01-01 11:00:49 -0300
 categoria: pratica
 categoria_label: Da prática

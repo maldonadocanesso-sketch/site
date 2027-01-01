@@ -16,5 +16,5 @@ numerada e com o Contato no fim. A aba aberta vem de page.nav; Doutorado, Práti
 <a href="{{ '/contadores/' | relative_url }}"{% if nv_aqui == 'contadores' %} aria-current="page"{% endif %}>{% if nv_g %}<i>V</i>{% endif %}Contadores</a>
 <a href="{{ '/videos/' | relative_url }}"{% if nv_aqui == 'videos' %} aria-current="page"{% endif %}>{% if nv_g %}<i>VI</i>{% endif %}Vídeos</a>
 {%- if nv_g %}
-<a href="{{ '/comece/' | relative_url }}#falar"{% if nv_aqui == 'comece' %} aria-current="page"{% endif %}><i>VII</i>Contato</a>
+<a href="{{ '/contato/' | relative_url }}"{% if nv_aqui == 'contato' %} aria-current="page"{% endif %}><i>VII</i>Contato</a>
 {%- endif %}

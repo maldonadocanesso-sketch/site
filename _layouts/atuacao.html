@@ -60,10 +60,13 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
     <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-areas">{{ page.areas_titulo | default: "As seis áreas" }}</h2>{% if page.areas_nota %}<p class="at-lado__nota">{{ page.areas_nota }}</p>{% endif %}</div>
     <ol class="at-areas">
       {%- for at_a in site.data.atuacao %}
+      {%- comment -%} Área ainda em rascunho: o cartão leva ao artigo do tema (campo leitura), para não ligar a página que não existe. {%- endcomment -%}
+      {%- assign at_pg = site.pages | where: "url", at_a.url | first -%}
+      {%- assign at_dest = at_a.url -%}{%- unless at_pg -%}{%- assign at_dest = at_a.leitura | default: "/#atuacao" -%}{%- endunless %}
       <li class="at-area{% if forloop.index > 3 %} at-area--b{% endif %}">
-        <a href="{{ at_a.url | relative_url }}">
+        <a href="{{ at_dest | relative_url }}">
           <span class="at-area__n" aria-hidden="true">{{ at_rom[forloop.index0] }}</span>
-          <span class="at-area__texto"><b>{{ at_a.nome }}</b><span>{{ at_a.frase }}</span><i class="seta">Conhecer a atuação</i></span>
+          <span class="at-area__texto"><b>{{ at_a.nome }}</b><span>{{ at_a.frase }}</span><i class="seta">{% if at_pg %}Conhecer a atuação{% else %}Ler o artigo{% endif %}</i></span>
           <span class="at-janela">{% include figura.html chave=at_a.figura decorativa=true %}</span>
         </a>
       </li>
@@ -253,11 +256,13 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
   <div class="inner">
     <div class="at-outras__cab">
       <h2 id="h-outras">{% if page.tipo == 'local' %}Assuntos em que atuo{% else %}As outras áreas{% endif %}</h2>
-      <a class="seta" href="{{ '/atuacao/' | relative_url }}">Todas as áreas de atuação</a>
+      {%- assign at_idx = site.pages | where: "url", "/atuacao/" | first -%}
+      {% if at_idx %}<a class="seta" href="{{ '/atuacao/' | relative_url }}">Todas as áreas de atuação</a>{% else %}<a class="seta" href="{{ '/#atuacao' | relative_url }}">Todas as áreas de atuação</a>{% endif %}
     </div>
     <ol class="at-areas at-areas--curta">
       {%- for at_a in site.data.atuacao %}
-      {%- if at_a.slug != page.area %}
+      {%- assign at_pg = site.pages | where: "url", at_a.url | first -%}
+      {%- if at_a.slug != page.area and at_pg %}
       <li class="at-area{% if forloop.index > 3 %} at-area--b{% endif %}">
         <a href="{{ at_a.url | relative_url }}">
           <span class="at-area__n" aria-hidden="true">{{ at_rom[forloop.index0] }}</span>

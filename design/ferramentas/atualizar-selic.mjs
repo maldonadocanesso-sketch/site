@@ -17,3 +17,4 @@ ${Object.entries(anos).map(([a, v]) => `  ${a}: [${v.join(', ')}]`).join(',\n')}
 if (typeof module === 'object' && module.exports) module.exports = SELIC_TAXAS;
 `);
 console.log('último mês gravado:', serie.at(-1), '| descartado, em aberto:', aberto);
+await import('./selic-tabela.mjs');   // a tabela estática de /ferramentas/selic/tabela/ sai dos mesmos dados

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Advogado tributarista em Santo André. Quem pode cobrar o ISS da obra?
-seo_title: 'Advogado tributarista em Santo André: ISS da obra'
+title: ISS de obra em Santo André. Qual município pode cobrar?
+seo_title: 'ISS de obra em Santo André: qual município pode cobrar?'
 date: 2027-01-01 11:00:48 -0300
 categoria: pratica
 categoria_label: Da prática

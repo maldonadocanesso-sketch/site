@@ -71,10 +71,10 @@ O texto foi reescrito na repaginação de 31/12/2026 sem mudar regra, número ne
   </fieldset>
   <noscript><p class="nota">As contas desta página precisam do JavaScript ligado. O texto abaixo funciona sem ele.</p></noscript>
 
-  <!-- ============ CBS ============ -->
+  {%- comment -%} ============ CBS ============ {%- endcomment -%}
   <div data-painel="cbs">
 
-    <!-- A página mostra sozinha a etapa que está valendo: data-ate é o último dia de cada uma -->
+    {%- comment -%} A página mostra sozinha a etapa que está valendo: data-ate é o último dia de cada uma {%- endcomment -%}
     <section class="prazo" data-ate="2026-12-31">
       <h2>O que fazer até 31 de dezembro</h2>
       <ol class="tres">
@@ -163,7 +163,7 @@ O texto foi reescrito na repaginação de 31/12/2026 sem mudar regra, número ne
     {% include proximo-passo.html passo="conversa-estoque" origem="estoque-cbs" %}
   </div>
 
-  <!-- ============ ICMS-ST de São Paulo ============ -->
+  {%- comment -%} ============ ICMS-ST de São Paulo ============ {%- endcomment -%}
   <div data-painel="icms" hidden>
 
     <section class="prazo" data-ate="2027-01-31">
@@ -241,7 +241,7 @@ O texto foi reescrito na repaginação de 31/12/2026 sem mudar regra, número ne
 
 </div></div>
 
-<!-- ============ o texto de cada conta ============ -->
+{%- comment -%} ============ o texto de cada conta ============ {%- endcomment -%}
 <div class="ft-leitura wrap" data-painel="cbs"><div class="inner">
   <nav class="ft-sumario" aria-labelledby="h-sumario">
     <p class="placa" id="h-sumario">As perguntas desta página</p>
@@ -276,7 +276,7 @@ O texto foi reescrito na repaginação de 31/12/2026 sem mudar regra, número ne
   <h2 id="distribuidor">E se eu compro de distribuidor?</h2>
   <p>Remédio, perfumaria, autopeça e pneu pagam PIS e Cofins na fábrica e seguem com alíquota zero do distribuidor em diante. A lei exclui a compra feita com alíquota zero. Pelo texto, quem comprou do distribuidor fica sem o crédito.</p>
   <p>Há quem defenda o contrário, porque esse zero faz parte da cobrança concentrada na fábrica. Não encontrei posição da Receita sobre o ponto, e o PLP 274/2026, na Câmara, tenta resolver o caso dos medicamentos. A conta desta página segue a leitura mais restrita. Vale separar essas notas e levar o assunto ao contador.</p>
-  <!-- CONFERIR: ver se a Receita publicou posição sobre a compra de produto monofásico feita de distribuidor e em que pé está o PLP 274/2026. -->
+  {%- comment -%} CONFERIR: ver se a Receita publicou posição sobre a compra de produto monofásico feita de distribuidor e em que pé está o PLP 274/2026. {%- endcomment -%}
 
   <h2 id="uso">Como o crédito é usado?</h2>
   <p>Vamos supor que a loja da Dona Marta está no Lucro Presumido e fechou o dia 31 de dezembro com R$&nbsp;100 mil de mercadoria, pelo custo, tudo comprado no Brasil e com direito. O crédito é de 9,25% disso, ou R$&nbsp;9.250, e ela usa R$&nbsp;771 por mês durante um ano.</p>
@@ -284,7 +284,7 @@ O texto foi reescrito na repaginação de 31/12/2026 sem mudar regra, número ne
   <p>O cálculo de cada item e as notas ficam guardados por cinco anos, contados do primeiro uso. Mercadoria desse estoque que for devolvida tem o crédito estornado.</p>
 
   <h2 id="adiamento">E o adiamento da CBS para março?</h2>
-  <!-- CONFERIR: o adiamento para 1º/03/2027 dependia de referendo do Plenário do STF em 31/12/2026, e a Receita tinha avisado que ajustaria as normas. Rever este trecho, as três etapas "O que fazer até" do começo da página, a data "Lançar até 30/06/2027" e o resumo para o contador quando o Plenário decidir ou quando sair norma nova sobre o crédito de estoque. -->
+  {%- comment -%} CONFERIR: o adiamento para 1º/03/2027 dependia de referendo do Plenário do STF em 31/12/2026, e a Receita tinha avisado que ajustaria as normas. Rever este trecho, as três etapas "O que fazer até" do começo da página, a data "Lançar até 30/06/2027" e o resumo para o contador quando o Plenário decidir ou quando sair norma nova sobre o crédito de estoque. {%- endcomment -%}
   <p>Em 21 de dezembro, o STF adiou a cobrança da CBS para 1º de março de 2027. A decisão já vale e ainda será analisada pelo Plenário. Ela não menciona o crédito de estoque, e a Receita avisou que vai ajustar as normas nos próximos dias. Por isso sugiro guardar duas contagens, a de 31 de dezembro e a de 28 de fevereiro. Escrevi sobre os <a href="{{ '/diario/pis-cofins-janeiro-fevereiro-2027-adiamento-cbs/' | relative_url }}">dois meses de PIS e Cofins</a> no diário.</p>
   <p>Se você é contador e vai lançar este crédito para um cliente, veja como funciona o <a href="{{ '/contadores/' | relative_url }}">apoio jurídico tributário ao escritório contábil</a>.</p>
   </div>
@@ -343,7 +343,7 @@ O texto foi reescrito na repaginação de 31/12/2026 sem mudar regra, número ne
           <li><b>STF, ADIs 8.053 e 8.071</b> Decisão de 21 de dezembro de 2026, que adiou a cobrança da CBS.</li>
           <li><b><a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs" target="_blank" rel="noopener">Comunicado Conjunto RFB/CGIBS</a>, de 24/12/2026</b> O começo da cobrança em 1º de março de 2027 e o aviso de ajuste das normas.</li>
         </ul>
-        <!-- CONFERIR: em 31/12/2026 foram relidos no Planalto a LC 214/2025 (arts. 381 a 383) e o Decreto 12.955/2026 (arts. 605 a 613), e na Receita o Comunicado Conjunto. O ADI RFB 10/2026, o art. 301 do Decreto 9.580/2018 e a decisão do STF nas ADIs 8.053 e 8.071 ficaram como estavam na página, sem link, porque não foram relidos na fonte. -->
+        {%- comment -%} CONFERIR: em 31/12/2026 foram relidos no Planalto a LC 214/2025 (arts. 381 a 383) e o Decreto 12.955/2026 (arts. 605 a 613), e na Receita o Comunicado Conjunto. O ADI RFB 10/2026, o art. 301 do Decreto 9.580/2018 e a decisão do STF nas ADIs 8.053 e 8.071 ficaram como estavam na página, sem link, porque não foram relidos na fonte. {%- endcomment -%}
       </div>
       <div data-painel="icms" hidden>
         <ul class="ft-base__lista">
@@ -352,7 +352,7 @@ O texto foi reescrito na repaginação de 31/12/2026 sem mudar regra, número ne
           <li><b>Tabelas de margem de cada setor</b> A margem oficial (MVA) usada para refazer a base da ST.</li>
           <li><b>Respostas à Consulta 33506, 33914, 33973 e 40007/2026</b> O lançamento do crédito depois da data.</li>
         </ul>
-        <!-- CONFERIR: as portarias e as respostas à consulta de São Paulo ficaram como estavam na página. Em 31/12/2026 o portal da legislação paulista só confirmou que as Portarias SRE 52/2026 e 54/2026 e a Portaria CAT 28/2020 existem, com as datas; o texto delas não abriu sem JavaScript. -->
+        {%- comment -%} CONFERIR: as portarias e as respostas à consulta de São Paulo ficaram como estavam na página. Em 31/12/2026 o portal da legislação paulista só confirmou que as Portarias SRE 52/2026 e 54/2026 e a Portaria CAT 28/2020 existem, com as datas; o texto delas não abriu sem JavaScript. {%- endcomment -%}
       </div>
     </div>
     <div class="ft-base__lado">
@@ -387,7 +387,7 @@ O texto foi reescrito na repaginação de 31/12/2026 sem mudar regra, número ne
 </section>
 
 
-<!-- um grupo de produtos da conta de ICMS -->
+{%- comment -%} um grupo de produtos da conta de ICMS {%- endcomment -%}
 <template id="modelo-grupo">
   <div class="grupo">
     <div class="campos">

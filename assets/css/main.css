@@ -511,6 +511,7 @@
   .passo h2 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1.02; }
   .passo p { font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty; max-width: 36em; }
   .passo-acao { display: grid; gap: 8px; justify-items: center; }
+  .related__atalhos { display: flex; flex-wrap: wrap; gap: 10px 34px; margin: 0 0 clamp(18px, 2.4vw, 30px); }
   .passo-assina { font-size: .9375rem !important; line-height: 1.5; margin-top: 6px; }
   .passo-assina b { font-weight: 600; }
   .passo-assina a { color: inherit; text-decoration: underline; text-decoration-color: var(--brasa); text-underline-offset: .25em; }

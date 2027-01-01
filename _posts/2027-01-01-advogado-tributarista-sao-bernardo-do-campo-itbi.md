@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Advogado tributarista em São Bernardo do Campo. Paguei o ITBI e a compra caiu
-seo_title: 'Advogado tributarista em São Bernardo do Campo: ITBI'
+title: ITBI em São Bernardo do Campo. Paguei e a compra caiu
+seo_title: 'Restituição de ITBI em São Bernardo: compra desfeita'
 date: 2027-01-01 11:00:47 -0300
 categoria: pratica
 categoria_label: Da prática

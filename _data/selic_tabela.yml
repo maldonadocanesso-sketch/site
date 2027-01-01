@@ -1,0 +1,217 @@
+# Gerado por design/ferramentas/selic-tabela.mjs a partir de ferramentas/selic/taxas.js. Não editar à mão.
+# taxa = Selic do mês (série 4390 do Banco Central). acumulada = juros de um tributo federal vencido naquele mês e pago
+# no mês de referência: soma das taxas do mês seguinte ao vencimento até o mês anterior ao pagamento, mais 1% no mês do pagamento.
+gravado: "2026-12-31"
+ultimo_mes: "novembro de 2026"
+referencia: "dezembro de 2026"
+primeiro_ano: 2012
+anos:
+  - ano: 2026
+    meses:
+      - { mes: "janeiro", taxa: "1,16%", acumulada: "11,92%" }
+      - { mes: "fevereiro", taxa: "1,00%", acumulada: "10,92%" }
+      - { mes: "março", taxa: "1,21%", acumulada: "9,71%" }
+      - { mes: "abril", taxa: "1,09%", acumulada: "8,62%" }
+      - { mes: "maio", taxa: "1,07%", acumulada: "7,55%" }
+      - { mes: "junho", taxa: "1,12%", acumulada: "6,43%" }
+      - { mes: "julho", taxa: "1,22%", acumulada: "5,21%" }
+      - { mes: "agosto", taxa: "1,09%", acumulada: "4,12%" }
+      - { mes: "setembro", taxa: "1,08%", acumulada: "3,04%" }
+      - { mes: "outubro", taxa: "1,07%", acumulada: "1,97%" }
+      - { mes: "novembro", taxa: "0,97%", acumulada: "1,00%" }
+  - ano: 2025
+    meses:
+      - { mes: "janeiro", taxa: "1,01%", acumulada: "25,54%" }
+      - { mes: "fevereiro", taxa: "0,99%", acumulada: "24,55%" }
+      - { mes: "março", taxa: "0,96%", acumulada: "23,59%" }
+      - { mes: "abril", taxa: "1,06%", acumulada: "22,53%" }
+      - { mes: "maio", taxa: "1,14%", acumulada: "21,39%" }
+      - { mes: "junho", taxa: "1,10%", acumulada: "20,29%" }
+      - { mes: "julho", taxa: "1,28%", acumulada: "19,01%" }
+      - { mes: "agosto", taxa: "1,16%", acumulada: "17,85%" }
+      - { mes: "setembro", taxa: "1,22%", acumulada: "16,63%" }
+      - { mes: "outubro", taxa: "1,28%", acumulada: "15,35%" }
+      - { mes: "novembro", taxa: "1,05%", acumulada: "14,30%" }
+      - { mes: "dezembro", taxa: "1,22%", acumulada: "13,08%" }
+  - ano: 2024
+    meses:
+      - { mes: "janeiro", taxa: "0,97%", acumulada: "35,96%" }
+      - { mes: "fevereiro", taxa: "0,80%", acumulada: "35,16%" }
+      - { mes: "março", taxa: "0,83%", acumulada: "34,33%" }
+      - { mes: "abril", taxa: "0,89%", acumulada: "33,44%" }
+      - { mes: "maio", taxa: "0,83%", acumulada: "32,61%" }
+      - { mes: "junho", taxa: "0,79%", acumulada: "31,82%" }
+      - { mes: "julho", taxa: "0,91%", acumulada: "30,91%" }
+      - { mes: "agosto", taxa: "0,87%", acumulada: "30,04%" }
+      - { mes: "setembro", taxa: "0,84%", acumulada: "29,20%" }
+      - { mes: "outubro", taxa: "0,93%", acumulada: "28,27%" }
+      - { mes: "novembro", taxa: "0,79%", acumulada: "27,48%" }
+      - { mes: "dezembro", taxa: "0,93%", acumulada: "26,55%" }
+  - ano: 2023
+    meses:
+      - { mes: "janeiro", taxa: "1,12%", acumulada: "48,12%" }
+      - { mes: "fevereiro", taxa: "0,92%", acumulada: "47,20%" }
+      - { mes: "março", taxa: "1,17%", acumulada: "46,03%" }
+      - { mes: "abril", taxa: "0,92%", acumulada: "45,11%" }
+      - { mes: "maio", taxa: "1,12%", acumulada: "43,99%" }
+      - { mes: "junho", taxa: "1,07%", acumulada: "42,92%" }
+      - { mes: "julho", taxa: "1,07%", acumulada: "41,85%" }
+      - { mes: "agosto", taxa: "1,14%", acumulada: "40,71%" }
+      - { mes: "setembro", taxa: "0,97%", acumulada: "39,74%" }
+      - { mes: "outubro", taxa: "1,00%", acumulada: "38,74%" }
+      - { mes: "novembro", taxa: "0,92%", acumulada: "37,82%" }
+      - { mes: "dezembro", taxa: "0,89%", acumulada: "36,93%" }
+  - ano: 2022
+    meses:
+      - { mes: "janeiro", taxa: "0,73%", acumulada: "60,24%" }
+      - { mes: "fevereiro", taxa: "0,76%", acumulada: "59,48%" }
+      - { mes: "março", taxa: "0,93%", acumulada: "58,55%" }
+      - { mes: "abril", taxa: "0,83%", acumulada: "57,72%" }
+      - { mes: "maio", taxa: "1,03%", acumulada: "56,69%" }
+      - { mes: "junho", taxa: "1,02%", acumulada: "55,67%" }
+      - { mes: "julho", taxa: "1,03%", acumulada: "54,64%" }
+      - { mes: "agosto", taxa: "1,17%", acumulada: "53,47%" }
+      - { mes: "setembro", taxa: "1,07%", acumulada: "52,40%" }
+      - { mes: "outubro", taxa: "1,02%", acumulada: "51,38%" }
+      - { mes: "novembro", taxa: "1,02%", acumulada: "50,36%" }
+      - { mes: "dezembro", taxa: "1,12%", acumulada: "49,24%" }
+  - ano: 2021
+    meses:
+      - { mes: "janeiro", taxa: "0,15%", acumulada: "65,17%" }
+      - { mes: "fevereiro", taxa: "0,13%", acumulada: "65,04%" }
+      - { mes: "março", taxa: "0,20%", acumulada: "64,84%" }
+      - { mes: "abril", taxa: "0,21%", acumulada: "64,63%" }
+      - { mes: "maio", taxa: "0,27%", acumulada: "64,36%" }
+      - { mes: "junho", taxa: "0,31%", acumulada: "64,05%" }
+      - { mes: "julho", taxa: "0,36%", acumulada: "63,69%" }
+      - { mes: "agosto", taxa: "0,43%", acumulada: "63,26%" }
+      - { mes: "setembro", taxa: "0,44%", acumulada: "62,82%" }
+      - { mes: "outubro", taxa: "0,49%", acumulada: "62,33%" }
+      - { mes: "novembro", taxa: "0,59%", acumulada: "61,74%" }
+      - { mes: "dezembro", taxa: "0,77%", acumulada: "60,97%" }
+  - ano: 2020
+    meses:
+      - { mes: "janeiro", taxa: "0,38%", acumulada: "67,66%" }
+      - { mes: "fevereiro", taxa: "0,29%", acumulada: "67,37%" }
+      - { mes: "março", taxa: "0,34%", acumulada: "67,03%" }
+      - { mes: "abril", taxa: "0,28%", acumulada: "66,75%" }
+      - { mes: "maio", taxa: "0,24%", acumulada: "66,51%" }
+      - { mes: "junho", taxa: "0,21%", acumulada: "66,30%" }
+      - { mes: "julho", taxa: "0,19%", acumulada: "66,11%" }
+      - { mes: "agosto", taxa: "0,16%", acumulada: "65,95%" }
+      - { mes: "setembro", taxa: "0,16%", acumulada: "65,79%" }
+      - { mes: "outubro", taxa: "0,16%", acumulada: "65,63%" }
+      - { mes: "novembro", taxa: "0,15%", acumulada: "65,48%" }
+      - { mes: "dezembro", taxa: "0,16%", acumulada: "65,32%" }
+  - ano: 2019
+    meses:
+      - { mes: "janeiro", taxa: "0,54%", acumulada: "73,29%" }
+      - { mes: "fevereiro", taxa: "0,49%", acumulada: "72,80%" }
+      - { mes: "março", taxa: "0,47%", acumulada: "72,33%" }
+      - { mes: "abril", taxa: "0,52%", acumulada: "71,81%" }
+      - { mes: "maio", taxa: "0,54%", acumulada: "71,27%" }
+      - { mes: "junho", taxa: "0,47%", acumulada: "70,80%" }
+      - { mes: "julho", taxa: "0,57%", acumulada: "70,23%" }
+      - { mes: "agosto", taxa: "0,50%", acumulada: "69,73%" }
+      - { mes: "setembro", taxa: "0,46%", acumulada: "69,27%" }
+      - { mes: "outubro", taxa: "0,48%", acumulada: "68,79%" }
+      - { mes: "novembro", taxa: "0,38%", acumulada: "68,41%" }
+      - { mes: "dezembro", taxa: "0,37%", acumulada: "68,04%" }
+  - ano: 2018
+    meses:
+      - { mes: "janeiro", taxa: "0,58%", acumulada: "79,49%" }
+      - { mes: "fevereiro", taxa: "0,47%", acumulada: "79,02%" }
+      - { mes: "março", taxa: "0,53%", acumulada: "78,49%" }
+      - { mes: "abril", taxa: "0,52%", acumulada: "77,97%" }
+      - { mes: "maio", taxa: "0,52%", acumulada: "77,45%" }
+      - { mes: "junho", taxa: "0,52%", acumulada: "76,93%" }
+      - { mes: "julho", taxa: "0,54%", acumulada: "76,39%" }
+      - { mes: "agosto", taxa: "0,57%", acumulada: "75,82%" }
+      - { mes: "setembro", taxa: "0,47%", acumulada: "75,35%" }
+      - { mes: "outubro", taxa: "0,54%", acumulada: "74,81%" }
+      - { mes: "novembro", taxa: "0,49%", acumulada: "74,32%" }
+      - { mes: "dezembro", taxa: "0,49%", acumulada: "73,83%" }
+  - ano: 2017
+    meses:
+      - { mes: "janeiro", taxa: "1,09%", acumulada: "88,51%" }
+      - { mes: "fevereiro", taxa: "0,87%", acumulada: "87,64%" }
+      - { mes: "março", taxa: "1,05%", acumulada: "86,59%" }
+      - { mes: "abril", taxa: "0,79%", acumulada: "85,80%" }
+      - { mes: "maio", taxa: "0,93%", acumulada: "84,87%" }
+      - { mes: "junho", taxa: "0,81%", acumulada: "84,06%" }
+      - { mes: "julho", taxa: "0,80%", acumulada: "83,26%" }
+      - { mes: "agosto", taxa: "0,80%", acumulada: "82,46%" }
+      - { mes: "setembro", taxa: "0,64%", acumulada: "81,82%" }
+      - { mes: "outubro", taxa: "0,64%", acumulada: "81,18%" }
+      - { mes: "novembro", taxa: "0,57%", acumulada: "80,61%" }
+      - { mes: "dezembro", taxa: "0,54%", acumulada: "80,07%" }
+  - ano: 2016
+    meses:
+      - { mes: "janeiro", taxa: "1,06%", acumulada: "101,74%" }
+      - { mes: "fevereiro", taxa: "1,00%", acumulada: "100,74%" }
+      - { mes: "março", taxa: "1,16%", acumulada: "99,58%" }
+      - { mes: "abril", taxa: "1,06%", acumulada: "98,52%" }
+      - { mes: "maio", taxa: "1,11%", acumulada: "97,41%" }
+      - { mes: "junho", taxa: "1,16%", acumulada: "96,25%" }
+      - { mes: "julho", taxa: "1,11%", acumulada: "95,14%" }
+      - { mes: "agosto", taxa: "1,22%", acumulada: "93,92%" }
+      - { mes: "setembro", taxa: "1,11%", acumulada: "92,81%" }
+      - { mes: "outubro", taxa: "1,05%", acumulada: "91,76%" }
+      - { mes: "novembro", taxa: "1,04%", acumulada: "90,72%" }
+      - { mes: "dezembro", taxa: "1,12%", acumulada: "89,60%" }
+  - ano: 2015
+    meses:
+      - { mes: "janeiro", taxa: "0,94%", acumulada: "114,40%" }
+      - { mes: "fevereiro", taxa: "0,82%", acumulada: "113,58%" }
+      - { mes: "março", taxa: "1,04%", acumulada: "112,54%" }
+      - { mes: "abril", taxa: "0,95%", acumulada: "111,59%" }
+      - { mes: "maio", taxa: "0,99%", acumulada: "110,60%" }
+      - { mes: "junho", taxa: "1,07%", acumulada: "109,53%" }
+      - { mes: "julho", taxa: "1,18%", acumulada: "108,35%" }
+      - { mes: "agosto", taxa: "1,11%", acumulada: "107,24%" }
+      - { mes: "setembro", taxa: "1,11%", acumulada: "106,13%" }
+      - { mes: "outubro", taxa: "1,11%", acumulada: "105,02%" }
+      - { mes: "novembro", taxa: "1,06%", acumulada: "103,96%" }
+      - { mes: "dezembro", taxa: "1,16%", acumulada: "102,80%" }
+  - ano: 2014
+    meses:
+      - { mes: "janeiro", taxa: "0,85%", acumulada: "124,89%" }
+      - { mes: "fevereiro", taxa: "0,79%", acumulada: "124,10%" }
+      - { mes: "março", taxa: "0,77%", acumulada: "123,33%" }
+      - { mes: "abril", taxa: "0,82%", acumulada: "122,51%" }
+      - { mes: "maio", taxa: "0,87%", acumulada: "121,64%" }
+      - { mes: "junho", taxa: "0,82%", acumulada: "120,82%" }
+      - { mes: "julho", taxa: "0,95%", acumulada: "119,87%" }
+      - { mes: "agosto", taxa: "0,87%", acumulada: "119,00%" }
+      - { mes: "setembro", taxa: "0,91%", acumulada: "118,09%" }
+      - { mes: "outubro", taxa: "0,95%", acumulada: "117,14%" }
+      - { mes: "novembro", taxa: "0,84%", acumulada: "116,30%" }
+      - { mes: "dezembro", taxa: "0,96%", acumulada: "115,34%" }
+  - ano: 2013
+    meses:
+      - { mes: "janeiro", taxa: "0,60%", acumulada: "133,06%" }
+      - { mes: "fevereiro", taxa: "0,49%", acumulada: "132,57%" }
+      - { mes: "março", taxa: "0,55%", acumulada: "132,02%" }
+      - { mes: "abril", taxa: "0,61%", acumulada: "131,41%" }
+      - { mes: "maio", taxa: "0,60%", acumulada: "130,81%" }
+      - { mes: "junho", taxa: "0,61%", acumulada: "130,20%" }
+      - { mes: "julho", taxa: "0,72%", acumulada: "129,48%" }
+      - { mes: "agosto", taxa: "0,71%", acumulada: "128,77%" }
+      - { mes: "setembro", taxa: "0,71%", acumulada: "128,06%" }
+      - { mes: "outubro", taxa: "0,81%", acumulada: "127,25%" }
+      - { mes: "novembro", taxa: "0,72%", acumulada: "126,53%" }
+      - { mes: "dezembro", taxa: "0,79%", acumulada: "125,74%" }
+  - ano: 2012
+    meses:
+      - { mes: "janeiro", taxa: "0,89%", acumulada: "140,94%" }
+      - { mes: "fevereiro", taxa: "0,75%", acumulada: "140,19%" }
+      - { mes: "março", taxa: "0,82%", acumulada: "139,37%" }
+      - { mes: "abril", taxa: "0,71%", acumulada: "138,66%" }
+      - { mes: "maio", taxa: "0,74%", acumulada: "137,92%" }
+      - { mes: "junho", taxa: "0,64%", acumulada: "137,28%" }
+      - { mes: "julho", taxa: "0,68%", acumulada: "136,60%" }
+      - { mes: "agosto", taxa: "0,69%", acumulada: "135,91%" }
+      - { mes: "setembro", taxa: "0,54%", acumulada: "135,37%" }
+      - { mes: "outubro", taxa: "0,61%", acumulada: "134,76%" }
+      - { mes: "novembro", taxa: "0,55%", acumulada: "134,21%" }
+      - { mes: "dezembro", taxa: "0,55%", acumulada: "133,66%" }

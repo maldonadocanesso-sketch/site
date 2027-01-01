@@ -25,7 +25,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
   <a href="#contato"><b>VIII</b><span>Contato</span></a>
 </nav>
 
-<!-- I. ABERTURA: quem é, para quem trabalha e como falar com ele. O Hefesto fica parado e o texto sobe por cima -->
+{%- comment -%} I. ABERTURA: quem é, para quem trabalha e como falar com ele. O Hefesto fica parado e o texto sobe por cima {%- endcomment -%}
 <section class="abertura" id="abertura" data-tom="escuro" aria-labelledby="h-nome">
   <div class="palco">
     <picture>
@@ -89,7 +89,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
   </div>
 </section>
 
-<!-- II. ATUAÇÃO: a segunda voz. Friso, a ânfora que gira com a rolagem (uma cena por área) e friso -->
+{%- comment -%} II. ATUAÇÃO: a segunda voz. Friso, a ânfora que gira com a rolagem (uma cena por área) e friso {%- endcomment -%}
 {% include friso.html tom="negra" %}
 <div data-tom="engobe">
 {% include anfora.html cenas=site.data.atuacao id="atuacao" capitulo="II" rotulo="Atuação" titulo="Advocacia <em>tributária</em>" texto="A orientação jurídica pode começar antes da assinatura de um contrato ou tornar-se urgente com a chegada de uma citação. Conheça o trabalho que desenvolvo em cada situação." %}
@@ -97,7 +97,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
 </div>
 {% include friso.html figuras="nao" %}
 
-<!-- III. QUEM SOU: o advogado, com a foto e as publicações -->
+{%- comment -%} III. QUEM SOU: o advogado, com a foto e as publicações {%- endcomment -%}
 <section class="h-autor" id="sobre" data-tom="claro" aria-labelledby="h-sobre">
   <header class="h-cab">
     <p class="capitulo"><b>III</b><span>Quem sou</span></p>
@@ -148,7 +148,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
   </div>
 </section>
 
-<!-- IV. EMPRESA OU CONTADOR -->
+{%- comment -%} IV. EMPRESA OU CONTADOR {%- endcomment -%}
 <section class="h-portas" id="portas" data-tom="escuro" aria-labelledby="h-portas">
   <header class="h-portas__cabeca">
     <p class="capitulo"><b>IV</b><span>Empresa ou contador</span></p>
@@ -190,7 +190,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
   <p class="nota h-portas__mais">Atendo a partir de <a href="/atuacao/abc-paulista/">São Caetano do Sul, no ABC paulista</a>, e acompanho questões tributárias de empresas em todo o Brasil.</p>
 </section>
 
-<!-- V. ARTIGOS -->
+{%- comment -%} V. ARTIGOS {%- endcomment -%}
 <section class="h-diario" id="diario" data-tom="claro" aria-labelledby="h-diario">
   <header class="h-cab">
     <p class="capitulo"><b>V</b><span>Artigos</span></p>
@@ -212,7 +212,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
   <p class="adiante"><a class="seta" href="{{ '/diario/' | relative_url }}">Ver todos os {{ site.posts.size }} artigos</a></p>
 </section>
 
-<!-- VI. CALCULADORAS -->
+{%- comment -%} VI. CALCULADORAS {%- endcomment -%}
 <section class="oficina" id="oficina" aria-labelledby="h-oficina">
   <div class="h-faixa" data-tom="escuro">
     <picture>
@@ -269,7 +269,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
   </div>
 </section>
 
-<!-- VII. VÍDEOS: os últimos vídeos e as redes -->
+{%- comment -%} VII. VÍDEOS: os últimos vídeos e as redes {%- endcomment -%}
 <div data-tom="escuro" class="h-cartaz">
 {%- if site.data.ultimos.videos %}
 {% include painel-videos.html capitulo="VII" id="videos" arte="mascara" %}
@@ -308,7 +308,7 @@ Nada de lista escrita à mão: ferramentas, áreas, vídeos, redes, artigos e pu
 
 {% include friso.html figuras="nao" %}
 
-<!-- VIII. CONTATO -->
+{%- comment -%} VIII. CONTATO {%- endcomment -%}
 <section class="fecho" id="contato" data-tom="escuro" aria-labelledby="h-contato">
   <div class="fecho__fundo">
   <picture>

@@ -196,7 +196,7 @@ def confere_ld(p, u, site, e):
     if u == '/' and 'WebPage' not in tipos: e('json-ld', 'página inicial sem WebPage')
     if u == '/sobre/' and 'ProfilePage' not in tipos: e('json-ld', '/sobre/ sem ProfilePage')
     if re.match(r'/diario/.+', u) and 'BlogPosting' not in tipos: e('json-ld', 'texto do diário sem BlogPosting')
-    if re.match(r'/ferramentas/.+', u) and 'WebApplication' not in tipos: e('json-ld', 'calculadora sem WebApplication (falta ferramenta: "Nome" no front matter)')
+    if re.match(r'/ferramentas/.+', u) and not u.endswith('/tabela/') and 'WebApplication' not in tipos: e('json-ld', 'calculadora sem WebApplication (falta ferramenta: "Nome" no front matter)')
     if u not in ('/', '/404.html') and 'BreadcrumbList' not in tipos: e('json-ld', 'página interna sem trilha (BreadcrumbList)')
 
 

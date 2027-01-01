@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Advogado tributarista em São Paulo. Como ler um auto de infração de ISS
-seo_title: 'Advogado tributarista em São Paulo: defesa de ISS'
+title: Auto de infração de ISS em São Paulo. Como ler e apresentar defesa
+seo_title: 'Auto de infração de ISS em São Paulo: como se defender'
 date: 2027-01-01 11:00:46 -0300
 categoria: pratica
 categoria_label: Da prática

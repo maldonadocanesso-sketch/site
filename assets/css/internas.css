@@ -195,3 +195,23 @@
 .in .pub-book-foto { display: block; width: 100%; max-width: 760px; height: auto; border: 1px solid var(--verniz); background: var(--noite); }
 
 .in-acoes { margin-top: 22px; }
+
+/* ---------- contato: os atalhos de assunto ---------- */
+.ct-atalhos { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); }
+.ct-atalhos > li { display: grid; gap: 8px; justify-items: start; align-content: start; padding: 22px 0 26px; border-top: 1px solid var(--fio-escuro); }
+.ct-atalhos > li:nth-child(-n+2) { border-top-color: var(--tinta); }
+.ct-atalhos b { font: 400 clamp(1.45rem, 2vw, 1.85rem)/1.06 var(--serifa); }
+.ct-atalhos span { font-size: 1.0625rem; line-height: 1.5; color: var(--tinta-2); max-width: 30em; }
+.ct-atalhos .botao { margin-top: 8px; }
+@media (max-width: 800px) { .ct-atalhos { grid-template-columns: 1fr; } .ct-atalhos > li:nth-child(2) { border-top-color: var(--fio-escuro); } .ct-atalhos .botao { width: 100%; } }
+/* ---------- tabela da Selic ---------- */
+.st-anos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 52px) clamp(24px, 3.4vw, 56px); }
+.st-tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 1rem; }
+.st-tabela caption { text-align: left; font: 400 clamp(2rem, 3vw, 2.8rem)/1 var(--serifa); color: var(--brasa-funda); padding-bottom: 10px; border-bottom: 2px solid var(--tinta); }
+.st-tabela th, .st-tabela td { padding: 7px 0 7px 16px; border-bottom: 1px solid var(--fio-escuro); text-align: right; }
+.st-tabela th:first-child { padding-left: 0; }
+.st-tabela th[scope="row"], .st-tabela thead th:first-child { text-align: left; font-weight: 400; }
+.st-tabela thead th { font: 600 .75rem/1.2 var(--rotulo); letter-spacing: .1em; vertical-align: bottom; text-transform: uppercase; color: var(--tinta-2); padding-top: 10px; }
+.st-tabela td:last-child { font-weight: 600; }
+@media (max-width: 1100px) { .st-anos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .st-anos { grid-template-columns: 1fr; } }

@@ -31,7 +31,6 @@ perfis:
   - "https://www.migalhas.com.br/autor/rafael-maldonado-canesso"
   - "https://www.instagram.com/canesso.tributario/"
   - "https://www.tiktok.com/@canesso.tributario"
-  - "https://revistas.apet.org.br/index.php/rdta/article/view/825"
 url: "https://rafaelcanesso.com"
 baseurl: ""
 lang: "pt-BR"
@@ -84,6 +83,7 @@ defaults:
 exclude:
   - README.md
   - CLAUDE.md
+  - AGENTS.md
   - Gemfile
   - Gemfile.lock
   - design

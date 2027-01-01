@@ -38,7 +38,7 @@ leitura em osso com coluna de 68 caracteres e, no fim, a escultura do texto (`ar
         {%- assign as_linha = site.data.assina.linhas[as_chave] | default: site.data.assina.padrao -%}
         <div class="assina">
           <p class="assina__quem"><a href="{{ '/sobre/' | relative_url }}" rel="author">Rafael Maldonado Canesso</a>, advogado tributarista, OAB/SP 462.853. {{ as_linha }}</p>
-          <p class="assina__links"><a href="{{ '/sobre/' | relative_url }}">Sobre o autor</a>{%- assign as_passo = site.data.passos.textos[as_chave] -%}{% include contato-botao.html assunto=as_passo.assunto origem="artigo-topo" classe="assina__contato" botao="Falar com o autor" %}</p>
+          <p class="assina__links"><a href="{{ '/sobre/' | relative_url }}">Sobre o autor</a>{%- capture as_msg -%}Olá, Rafael. Li o seu artigo "{{ page.title }}" e gostaria de conversar sobre esse assunto.{%- endcapture -%}{% include contato-botao.html mensagem=as_msg posicao="artigo-topo" classe="assina__contato" botao="Falar com o autor" %}</p>
         </div>
         {%- if page.resumo %}<p class="lede">{{ page.resumo }}</p>{% endif %}
         <p class="byline">
@@ -98,27 +98,45 @@ leitura em osso com coluna de 68 caracteres e, no fim, a escultura do texto (`ar
   </footer>
 </article>
 
-{% assign mostrados = 0 %}
+{%- comment -%} Relacionados por assunto (_data/grupos.yml, pela chave `passo`): primeiro o mesmo assunto, depois a mesma frente. {%- endcomment -%}
+{%- assign rl_padrao = site.data.passos.padrao[page.categoria] | default: "empresa" -%}
+{%- assign rl_passo = page.passo | default: rl_padrao -%}
+{%- assign rl_g = site.data.grupos.de_passo[rl_passo] -%}
+{%- assign rl_grupo = site.data.grupos.grupos[rl_g] -%}
+{% assign mostrados = 0 %}{% assign rl_vistos = "|" %}
 <section class="related wrap" aria-labelledby="h-rel">
   <div class="inner">
     <div class="sec-head">
-      <h2 id="h-rel">Continue por aqui</h2>
+      <h2 id="h-rel">{% if rl_grupo %}Mais sobre {{ rl_grupo.nome | downcase }}{% else %}Continue por aqui{% endif %}</h2>
       <p><a href="{{ '/diario/' | relative_url }}">Todos os artigos</a></p>
     </div>
+    {%- if rl_grupo %}
+    <p class="related__atalhos">
+      {%- assign rl_at = site.pages | where: "url", rl_grupo.atuacao | first -%}
+      {% if rl_at %}<a class="seta" href="{{ rl_grupo.atuacao | relative_url }}">{{ rl_grupo.atuacao_texto }}</a>{% endif %}
+      {% if rl_grupo.conta %}<a class="seta" href="{{ rl_grupo.conta.url | relative_url }}">{{ rl_grupo.conta.texto }}</a>{% endif %}
+      {% if rl_grupo.conta2 %}<a class="seta" href="{{ rl_grupo.conta2.url | relative_url }}">{{ rl_grupo.conta2.texto }}</a>{% endif %}
+    </p>
+    {%- endif %}
     <ol class="rows">
+      {%- if rl_g %}
       {% for post in site.posts %}
+        {%- assign rl_pp = post.passo | default: "-" -%}
+        {% if post.url != page.url and site.data.grupos.de_passo[rl_pp] == rl_g and mostrados < 4 %}
+          {% assign mostrados = mostrados | plus: 1 %}{% assign rl_vistos = rl_vistos | append: post.url | append: "|" %}
+          {% assign n = site.posts.size | minus: forloop.index0 %}
+          {% include row.html post=post n=n %}
+        {% endif %}
+      {% endfor %}
+      {%- endif %}
+      {% for post in site.posts %}
+        {% unless rl_vistos contains post.url %}
         {% if post.url != page.url and post.categoria == page.categoria and mostrados < 3 %}
           {% assign mostrados = mostrados | plus: 1 %}
           {% assign n = site.posts.size | minus: forloop.index0 %}
           {% include row.html post=post n=n %}
         {% endif %}
-      {% endfor %}
-      {% for post in site.posts %}
-        {% if post.url != page.url and post.categoria != page.categoria and mostrados < 3 %}
-          {% assign mostrados = mostrados | plus: 1 %}
-          {% assign n = site.posts.size | minus: forloop.index0 %}
-          {% include row.html post=post n=n %}
-        {% endif %}
+        {% endunless %}
       {% endfor %}
     </ol>
   </div>

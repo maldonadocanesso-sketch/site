@@ -1,0 +1,73 @@
+---
+layout: pagina
+title: "Tabela Selic acumulada para tributos federais, mês a mês"
+description: "Tabela da Selic mensal (série 4390 do Banco Central) e dos juros acumulados de tributo federal em atraso, por mês de vencimento, de 2012 em diante."
+nav: ferramentas
+trilha_pai: "Calculadoras"
+trilha_pai_url: "/ferramentas/"
+trilha_nome: "Tabela Selic"
+estilos: [internas]
+rotulo: "Selic para tributo federal"
+h1: "Tabela Selic acumulada, <em>mês a mês</em>"
+lede: "A tabela traz a Selic de cada mês e os juros acumulados de um tributo federal vencido naquele mês e pago em {{ site.data.selic_tabela.referencia }}. Para outro mês de pagamento ou para um valor em reais, a calculadora faz a conta e gera a memória em Excel."
+figura: hefesto
+---
+{%- comment -%}
+Página de estatística citável (parecer de SEO de 01/01/2027). Os números saem de _data/selic_tabela.yml, gerado por
+design/ferramentas/selic-tabela.mjs a partir dos mesmos dados e da mesma conta da calculadora. Não escrever número à mão aqui.
+A regra dos juros já está conferida em /ferramentas/selic/ (Lei 9.430/1996, art. 61, § 3º; Lei 9.250/1995, art. 39, § 4º).
+{%- endcomment -%}
+{%- assign st = site.data.selic_tabela -%}
+<div class="in">
+
+  <section class="in-sec" id="como-ler" aria-labelledby="h-ler">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>I</b><span>Como ler</span></p>
+      <h2 id="h-ler">Duas colunas, <em>duas taxas</em></h2>
+    </header>
+    <div class="in-sec__corpo">
+      <div class="in-texto">
+        <p><b>Selic do mês</b> é a taxa que o Banco Central divulga para aquele mês, na série 4390. <b>Juros acumulados</b> é quanto um tributo federal vencido naquele mês rende de juros se for pago em {{ st.referencia }}: a soma das taxas do mês seguinte ao do vencimento até o mês anterior ao do pagamento, mais 1% no mês do pagamento.</p>
+        <p>A regra está no art. 61, § 3º, da Lei 9.430/1996, para o tributo em atraso, e no art. 39, § 4º, da Lei 9.250/1995, para restituição e compensação. A multa de mora é outra conta e fica fora desta tabela.</p>
+        <p>Os números vão até {{ st.ultimo_mes }}, o último mês fechado quando a série foi lida no Banco Central, em {{ st.gravado | date: "%d/%m/%Y" }}. A tabela é refeita todo mês. Para conferir um valor em reais, com a memória de cálculo, use a <a href="{{ '/ferramentas/selic/' | relative_url }}">calculadora Selic para tributo federal</a>.</p>
+      </div>
+      <p class="in-acoes"><a class="botao cheio" href="{{ '/ferramentas/selic/' | relative_url }}">Fazer a conta com o meu valor</a></p>
+    </div>
+  </section>
+
+  <section class="in-sec in-sec--cheia" id="tabela" aria-labelledby="h-tabela">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>II</b><span>A tabela</span></p>
+      <h2 id="h-tabela">Selic de {{ st.primeiro_ano }} a {{ st.anos.first.ano }}, <em>por mês de vencimento</em></h2>
+      <p>Juros acumulados para pagamento em {{ st.referencia }}.</p>
+    </header>
+    <div class="in-sec__corpo st-anos">
+      {%- for a in st.anos %}
+      <table class="st-tabela">
+        <caption>{{ a.ano }}</caption>
+        <thead><tr><th scope="col">Vencimento</th><th scope="col">Selic do mês</th><th scope="col">Juros acumulados</th></tr></thead>
+        <tbody>
+          {%- for m in a.meses %}
+          <tr><th scope="row">{{ m.mes }}</th><td>{{ m.taxa }}</td><td>{{ m.acumulada }}</td></tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="in-sec" id="fonte" aria-labelledby="h-fonte">
+    <header class="in-sec__cab">
+      <p class="capitulo"><b>III</b><span>Fonte</span></p>
+      <h2 id="h-fonte">De onde vêm os números e <em>como citar</em></h2>
+    </header>
+    <div class="in-sec__corpo">
+      <div class="in-texto">
+        <p>A Selic do mês vem da <a href="https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepararTelaLocalizarSeries" target="_blank" rel="noopener">série 4390 do Sistema Gerenciador de Séries Temporais do Banco Central</a>. A Receita Federal publica a própria <a href="https://sicalc.receita.fazenda.gov.br/sicalc/selic/consulta" target="_blank" rel="noopener">tabela de juros Selic</a>, e o arredondamento de um sistema oficial pode variar em centavos.</p>
+        <p>Para citar: CANESSO, Rafael Maldonado. Tabela Selic acumulada para tributos federais, mês a mês. Disponível em: https://rafaelcanesso.com/ferramentas/selic/tabela/. Dados do Banco Central lidos em {{ st.gravado | date: "%d/%m/%Y" }}.</p>
+        <p class="in-nota">Por Rafael Maldonado Canesso, advogado, OAB/SP 462.853. A tabela é informativa e não substitui o cálculo do sistema da Receita Federal na hora de emitir a guia.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
