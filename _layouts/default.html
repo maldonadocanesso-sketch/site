@@ -27,6 +27,8 @@ Especulação: prefetch em todo link interno; pré-renderização só em página
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  {%- comment -%} Verificação do Bing Webmaster Tools (conta do Rafael, 01/01/2027). Não apagar: sem a marca o site perde a verificação. {%- endcomment %}
+  <meta name="msvalidate.01" content="BF0F1A521821899F8E26FACD73CC5D20">
   <title>{{ titulo | escape }}</title>
   <meta name="description" content="{{ descricao | escape }}">
   <link rel="canonical" href="{{ endereco }}">
