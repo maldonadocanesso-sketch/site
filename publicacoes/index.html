@@ -50,6 +50,10 @@ O bloco de dados estruturados daqui (Book e ScholarlyArticle) soma ao de _includ
           <p class="placa">{{ a.veiculo }} · {{ a.ano }}</p>
           <h3><a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.titulo | replace: " — ", " - " }}</a></h3>
           <p class="pub-abstract"><strong>{{ a.autores }}.</strong> {{ a.desc }}</p>
+          {% if a.url contains '/article/view/825' %}
+          <p class="pub-abstract"><strong>Como citar</strong><br>LEÃO, Martha Toribio. CANESSO, Rafael Maldonado. {{ a.titulo }}. <em>Revista de Direito Tributário da APET</em>, n. 53, p. 329 a 347, 2026.</p>
+          <p><a href="/materiais/ir-minimo-apet.ris" download>Salvar referência para Zotero ou Mendeley (RIS)</a></p>
+          {% endif %}
           <p><a class="botao" href="{{ a.url }}" target="_blank" rel="noopener">Ler na revista</a></p>
         </div>
       </div>
@@ -128,7 +132,7 @@ O bloco de dados estruturados daqui (Book e ScholarlyArticle) soma ao de _includ
       "url": "{{ a.url }}",
       "headline": {{ a.titulo | jsonify }},
       "inLanguage": "pt-BR",
-      "datePublished": "{{ a.ano }}",
+      {% if a.url contains '/article/view/825' %}"datePublished": "2026-05-29", "pageStart": 329, "pageEnd": 347,{% else %}"datePublished": "{{ a.ano }}",{% endif %}
       "author": [
         { "@type": "Person", "name": "Martha Toribio Leão" },
         { "@id": "{{ sc_autor }}" }

@@ -216,7 +216,7 @@ O Liquid daqui fica no que a prévia sem Ruby entende (design/ferramentas/previa
       "serviceType": "Advocacia tributária",
       "description": {{ sc_desc | jsonify }},
       "provider": { "@id": "{{ sc_sobre }}#rafael" },
-      "areaServed": {% if page.tipo == 'local' %}{ "@type": "AdministrativeArea", "name": "Região Metropolitana de São Paulo" }{% else %}{ "@type": "Country", "name": "Brasil" }{% endif %}
+      "areaServed": {% if page.url == '/atuacao/abc-paulista/' %}[{% for city in site.data.iss_abc %}{"@type":"City","name":{{ city.cidade | jsonify }},"containedInPlace":{"@type":"State","name":"São Paulo"}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% elsif page.tipo == 'local' %}{ "@type": "AdministrativeArea", "name": "Região Metropolitana de São Paulo" }{% else %}{ "@type": "Country", "name": "Brasil" }{% endif %}
     }
     {%- elsif sc_tipo == "colecao" %},
     {
@@ -263,7 +263,8 @@ O Liquid daqui fica no que a prévia sem Ruby entende (design/ferramentas/previa
     }
     {%- elsif sc_tipo == "pagina" %},
     {
-      "@type": "WebPage",
+      {% if page.url == '/contato/' %}"@type": "ContactPage",
+      "mainEntity": { "@id": "{{ sc_sobre }}#rafael" },{% else %}"@type": "WebPage",{% endif %}
       "@id": "{{ sc_url }}#pagina",
       "url": "{{ sc_url }}",
       "name": {{ page.title | jsonify }},

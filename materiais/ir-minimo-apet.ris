@@ -1,0 +1,17 @@
+---
+layout: null
+sitemap: false
+---
+{% assign a = site.data.publicacoes.academicos | where: "url", "https://revistas.apet.org.br/index.php/rdta/article/view/825" | first -%}
+TY  - JOUR
+AU  - Leão, Martha Toribio
+AU  - Canesso, Rafael Maldonado
+TI  - {{ a.titulo }}
+JO  - Revista de Direito Tributário da APET
+PY  - 2026
+DA  - 2026/05/29
+IS  - 53
+SP  - 329
+EP  - 347
+UR  - {{ a.url }}
+ER  -

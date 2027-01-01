@@ -1,0 +1,7 @@
+---
+layout: null
+sitemap: false
+---
+﻿"Município";"Serviço";"Consulta";"Fonte oficial";"Conferência"
+{% for item in site.data.iss_abc %}"{{ item.cidade }}";"{{ item.link }}";"{{ item.uso }}";"{{ item.url }}";"01/01/2027"
+{% endfor -%}

@@ -1,0 +1,44 @@
+[
+  {
+    "cidade": "São Caetano do Sul",
+    "url": "https://iss.saocaetanodosul.sp.gov.br/TributosMobiliarios/InformacoesNFe",
+    "link": "Portal do ISS",
+    "uso": "Para conferir uma nota recebida, consulte as orientações de validação. Se houver substituição, guarde também a identificação da nota original."
+  },
+  {
+    "cidade": "São Bernardo do Campo",
+    "url": "https://guiadeservicos.saobernardo.sp.gov.br/guia-de-servicos/formularios/manual_primeiro-acesso-gissonline-atualizado-02.06.25.pdf#page=1",
+    "link": "Manual de primeiro acesso ao GissOnline (PDF)",
+    "uso": "Se a empresa ainda não acessou o sistema, confira no manual as etapas do cadastro antes de tentar emitir a primeira nota."
+  },
+  {
+    "cidade": "Santo André",
+    "url": "https://web.santoandre.sp.gov.br/nota-fiscal-eletronica",
+    "link": "Nota fiscal eletrônica",
+    "uso": "Para localizar o canal de emissão, comece pela página de nota fiscal da prefeitura. Tenha à mão a inscrição municipal do prestador."
+  },
+  {
+    "cidade": "Diadema",
+    "url": "https://eprocesso.diadema.sp.gov.br/atendimento/servico-info/118",
+    "link": "Cancelamento de nota fiscal",
+    "uso": "Se o sistema já não permite cancelar a nota, consulte os requisitos do pedido administrativo e confira quem pode apresentá-lo."
+  },
+  {
+    "cidade": "Mauá",
+    "url": "https://www.maua.sp.gov.br/Servicos/Detalhes/144",
+    "link": "Nota fiscal de serviços eletrônica",
+    "uso": "Para consultar uma nota antiga, verifique primeiro a data de emissão. A prefeitura distingue os canais de acesso conforme o período."
+  },
+  {
+    "cidade": "Ribeirão Pires",
+    "url": "https://www.ribeiraopires.sp.gov.br/",
+    "link": "Portal da prefeitura",
+    "uso": "No portal, procure “Nota Fiscal de Serviços Eletrônica” para acessar o sistema indicado pelo município."
+  },
+  {
+    "cidade": "Rio Grande da Serra",
+    "url": "https://www.riograndedaserra.sp.gov.br/wp-content/uploads/decretos/DECRETO-2515.pdf#page=18",
+    "link": "Decreto municipal 2.515 (PDF)",
+    "uso": "Ao reconstituir uma operação, procure no decreto os termos “NFS-e” e “RPS” e confira a redação aplicável à época do serviço."
+  }
+]

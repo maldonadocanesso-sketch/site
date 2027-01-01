@@ -15,6 +15,7 @@ blocos:
 - id: atendimento
   titulo: Como funciona o atendimento no ABC
   paragrafos:
+  - Para localizar uma nota ou verificar o procedimento de cancelamento, consulte o <a href="#iss-abc">guia de ISS e NFS-e das sete cidades do ABC</a>.
   - Na primeira mensagem, indique o município, o assunto e a data de eventual intimação. Com essas informações, podemos delimitar a consulta e orientar a organização dos documentos. Na análise de operações empresariais, a participação
     de quem acompanha a contabilidade ajuda a esclarecer divergências entre as notas e o contrato.
   - Para consultar uma situação local, selecione <a href="#sao-caetano">São Caetano do Sul</a>, <a href="#santo-andre">Santo André</a>, <a href="#sao-bernardo">São Bernardo do Campo</a> ou <a href="#maua">Mauá</a>.
@@ -68,3 +69,19 @@ contato:
   assunto: uma consulta tributária
   mensagem: Olá, Rafael. Gostaria de conversar sobre uma questão tributária no ABC paulista.
 ---
+
+<section class="at-sec wrap" id="iss-abc" aria-labelledby="h-iss-abc">
+  <div class="inner at-grade">
+    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-iss-abc">ISS e NFS-e no Grande ABC</h2></div>
+    <div class="at-miolo">
+      <p>Uma prestadora de São Caetano emite a nota e o cliente, em Santo André, retém o ISS. Por onde começar? Localize a nota no sistema de origem e peça ao tomador o comprovante da retenção. Compare o serviço descrito, o valor e o mês de referência nos dois documentos.</p>
+      <p>O portal de emissão, por si só, não determina a qual município o imposto é devido. Essa análise exige identificar o serviço contratado e examinar as regras dos arts. 3º e 4º da Lei Complementar 116/2003.</p>
+      <p><a href="/materiais/iss-grande-abc.csv" download>Baixar a planilha com os sete canais oficiais (CSV)</a></p>
+      {% for item in site.data.iss_abc %}
+      <p><strong>{{ item.cidade }}.</strong> {{ item.uso }} <a href="{{ item.url | escape }}">{{ item.link }} de {{ item.cidade }}</a>.</p>
+      {% endfor %}
+      <p>Antes de encaminhar uma divergência ao contador, reúna o contrato, a nota, o comprovante de retenção, se houver, e o protocolo de eventual cancelamento. Registre também a data em que recebeu qualquer comunicação da prefeitura.</p>
+      <p class="nota">Fontes consultadas em 1º de janeiro de 2027. Para citar este guia, use <a href="/atuacao/abc-paulista/#iss-abc">Canesso, Rafael Maldonado. ISS e NFS-e no Grande ABC</a>.</p>
+    </div>
+  </div>
+</section>
