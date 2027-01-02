@@ -215,3 +215,9 @@
 .st-tabela td:last-child { font-weight: 600; }
 @media (max-width: 1100px) { .st-anos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .st-anos { grid-template-columns: 1fr; } }
+
+#consultas-municipais details { border-top: 1px solid currentColor; padding: .6rem 0; }
+#consultas-municipais summary { cursor: pointer; padding: .65rem 0; line-height: 1.5; }
+#consultas-municipais ul { list-style: none; padding: 0; margin: 1rem 0; }
+#consultas-municipais li { padding: .45rem 0; line-height: 1.55; }
+#consultas-municipais a { text-decoration: underline; text-underline-offset: .18em; }

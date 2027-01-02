@@ -26,11 +26,14 @@ Sem priority nem changefreq, que o Google ignora.
 {%- assign sm_chave = "|" | append: sm_p.url | append: "|" -%}
 {%- assign sm_data = sm_p.revisado_em | default: sm_p.last_modified_at -%}
 {%- if sm_indices contains sm_chave and sm_recente -%}
+  {%- assign sm_revisao = sm_data | date: "%Y-%m-%d" -%}
   {%- assign sm_data = sm_recente.date -%}
   {%- if sm_p.url != "/" and sm_p.url != "/diario/" -%}
     {%- assign sm_da_frente = site.posts | where: "categoria", sm_p.nav | first -%}
     {%- if sm_da_frente -%}{%- assign sm_data = sm_da_frente.date -%}{%- endif -%}
   {%- endif -%}
+  {%- assign sm_publicacao = sm_data | date: "%Y-%m-%d" -%}
+  {%- if sm_revisao and sm_revisao > sm_publicacao -%}{%- assign sm_data = sm_revisao -%}{%- endif -%}
 {%- endif -%}
 {%- include sitemap-url.html p=sm_p data=sm_data -%}
 {%- endif %}
