@@ -216,7 +216,7 @@ O Liquid daqui fica no que a prévia sem Ruby entende (design/ferramentas/previa
       "serviceType": "Advocacia tributária",
       "description": {{ sc_desc | jsonify }},
       "provider": { "@id": "{{ sc_sobre }}#rafael" },
-      "areaServed": {% if page.url == '/atuacao/abc-paulista/' %}[{% for city in site.data.iss_abc %}{"@type":"City","name":{{ city.cidade | jsonify }},"containedInPlace":{"@type":"State","name":"São Paulo"}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% elsif page.tipo == 'local' %}{ "@type": "AdministrativeArea", "name": "Região Metropolitana de São Paulo" }{% else %}{ "@type": "Country", "name": "Brasil" }{% endif %}
+      "areaServed": {% if page.tipo == 'municipal' %}{"@type":"City","name":{{ page.municipio | jsonify }},"containedInPlace":{"@type":"State","name":"São Paulo"}}{% elsif page.url == '/atuacao/abc-paulista/' %}[{% for city in site.data.iss_abc %}{"@type":"City","name":{{ city.cidade | jsonify }},"containedInPlace":{"@type":"State","name":"São Paulo"}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% elsif page.tipo == 'local' %}{ "@type": "AdministrativeArea", "name": "Região Metropolitana de São Paulo" }{% else %}{ "@type": "Country", "name": "Brasil" }{% endif %}
     }
     {%- elsif sc_tipo == "colecao" %},
     {

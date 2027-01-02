@@ -39,7 +39,7 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
 <header class="cabeca wrap at-cabeca at-cabeca--{{ page.tipo | default: 'area' }}">
   <div class="inner">
     <div class="cabeca-texto">
-      <nav class="crumbs placa" aria-label="Você está em"><a href="{{ '/' | relative_url }}">Início</a>{% if page.tipo != 'indice' %} <span aria-hidden="true">/</span> <a href="{{ '/atuacao/' | relative_url }}">Atuação</a>{% endif %}</nav>
+      <nav class="crumbs placa" aria-label="Você está em"><a href="{{ '/' | relative_url }}">Início</a>{% if page.tipo == 'municipal' %} <span aria-hidden="true">/</span> <a href="{{ page.trilha_pai_url | relative_url }}">{{ page.trilha_pai }}</a>{% elsif page.tipo != 'indice' %} <span aria-hidden="true">/</span> <a href="{{ '/atuacao/' | relative_url }}">Atuação</a>{% endif %}</nav>
       {%- if at_n > 0 %}
       <p class="placa at-ordem"><b>{{ at_rom[at_i] }}</b> de {{ at_rom[5] }} <span aria-hidden="true">·</span> {{ page.rotulo | default: "Área de atuação" }}</p>
       {%- elsif page.rotulo %}
@@ -47,6 +47,10 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
       {%- endif %}
       <h1>{{ page.h1 | default: page.title }}</h1>
       {%- if page.resposta %}<p class="lede at-resposta">{{ page.resposta }}</p>{% endif %}
+      {% if page.tipo == 'municipal' %}
+      <p class="at-video">Atendemos por vídeo a partir de São Caetano do Sul, no ABC paulista. A consulta pode incluir o seu contador.</p>
+      <p class="at-video">{% include contato-botao.html assunto=page.contato.assunto mensagem=page.contato.mensagem origem=at_origem posicao="municipio-topo" classe="at-mensagem" botao="Falar sobre a consulta" %} · <a href="/atuacao/#honorarios">Como são definidos os honorários</a></p>
+      {% endif %}
       {% if page.tipo == 'local' %}
       <nav class="at-cidades" aria-label="Atendimento por cidade">
         {% for b in page.blocos %}{% if b.cidade %}<a href="#{{ b.id }}">{{ b.cidade }}</a>{% elsif b.id == 'barueri' or b.id == 'itaqua' or b.id == 'cajamar' or b.id == 'demais' %}<a href="#{{ b.id }}">{{ b.titulo | split: ' · ' | first }}</a>{% endif %}{% endfor %}
@@ -227,6 +231,15 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
 </section>
 {%- endif %}
 
+{% if page.tipo == 'indice' %}
+<section class="at-sec wrap" aria-labelledby="h-cidades" id="cidades">
+  <div class="inner at-grade">
+    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-cidades">Consultas por município</h2></div>
+    <div class="at-miolo"><p>Selecione a cidade para consultar os serviços da prefeitura e identificar os documentos úteis à análise do seu caso.</p>
+    <p>{% include municipios-atendidos.html %}</p></div>
+  </div>
+</section>
+{% endif %}
 {{ content }}
 
 {%- if page.fontes %}
@@ -264,7 +277,7 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
 <nav class="at-outras wrap" data-tom="engobe" aria-labelledby="h-outras">
   <div class="inner">
     <div class="at-outras__cab">
-      <h2 id="h-outras">{% if page.tipo == 'local' %}Assuntos em que atuamos{% else %}As outras áreas{% endif %}</h2>
+      <h2 id="h-outras">{% if page.tipo == 'local' or page.tipo == 'municipal' %}Assuntos em que atuamos{% else %}As outras áreas{% endif %}</h2>
       {%- assign at_idx = site.pages | where: "url", "/atuacao/" | first -%}
       {% if at_idx %}<a class="seta" href="{{ '/atuacao/' | relative_url }}">Todas as áreas de atuação</a>{% else %}<a class="seta" href="{{ '/#atuacao' | relative_url }}">Todas as áreas de atuação</a>{% endif %}
     </div>

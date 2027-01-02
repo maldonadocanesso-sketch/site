@@ -1,0 +1,2 @@
+{% assign municipais = site.pages | where: 'tipo', 'municipal' | sort: 'municipio' %}
+{% for m in municipais %}<a href="{{ m.url | relative_url }}">{{ m.municipio }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}

@@ -221,3 +221,8 @@
 .at-cidades a { color:var(--brasa-funda); font:600 1rem/1.5 var(--texto); padding-block:.22rem; text-decoration:underline; text-underline-offset:.22em; }
 .at-cidades a:hover { color:var(--tinta); }
 .at-sec[id] { scroll-margin-top:6rem; }
+
+.at-cabeca--municipal h1 { overflow-wrap:anywhere; font-size:clamp(2.15rem,5vw,5.5rem); line-height:1; }
+.at-video { max-width:39rem; margin:.85rem 0; font:400 1.1rem/1.5 var(--texto); }
+.at-video a { color:var(--brasa-funda); text-underline-offset:.2em; text-decoration:underline; }
+.at-video .at-mensagem { font-weight:600; }
