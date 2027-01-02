@@ -216,3 +216,8 @@
 .reg-sp th:first-child { text-align: left; }
 .reg-sp thead th { position: sticky; top: 0; background: var(--osso, #f6f1e9); }
 .reg-sp .nota { margin: 1em 0; }
+
+.at-cidades { display:flex; flex-wrap:wrap; gap:.45rem 1.1rem; max-width:42rem; margin-block:1.2rem; }
+.at-cidades a { color:var(--brasa-funda); font:600 1rem/1.5 var(--texto); padding-block:.22rem; text-decoration:underline; text-underline-offset:.22em; }
+.at-cidades a:hover { color:var(--tinta); }
+.at-sec[id] { scroll-margin-top:6rem; }

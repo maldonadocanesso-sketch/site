@@ -47,6 +47,12 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
       {%- endif %}
       <h1>{{ page.h1 | default: page.title }}</h1>
       {%- if page.resposta %}<p class="lede at-resposta">{{ page.resposta }}</p>{% endif %}
+      {% if page.tipo == 'local' %}
+      <nav class="at-cidades" aria-label="Atendimento por cidade">
+        {% for b in page.blocos %}{% if b.cidade %}<a href="#{{ b.id }}">{{ b.cidade }}</a>{% elsif b.id == 'barueri' or b.id == 'itaqua' or b.id == 'cajamar' or b.id == 'demais' %}<a href="#{{ b.id }}">{{ b.titulo | split: ' · ' | first }}</a>{% endif %}{% endfor %}
+        {% if page.url == '/atuacao/grande-sao-paulo/' %}<a href="/atuacao/abc-paulista/">ABC paulista</a><a href="#municipios">Demais cidades</a>{% endif %}
+      </nav>
+      {% endif %}
       {%- if page.revisado_em %}<p class="byline"><span><a href="{{ '/sobre/' | relative_url }}" rel="author">Rafael Maldonado Canesso</a>, OAB/SP 462.853</span><span>Atualização em <time datetime="{{ page.revisado_em | date: '%Y-%m-%d' }}">{{ page.revisado_em | date: "%d/%m/%Y" }}</time></span></p>{% endif %}
     </div>
     {% include prancha.html figura=page.figura %}
