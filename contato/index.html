@@ -83,7 +83,7 @@ Cada atalho abre o WhatsApp com a mensagem do assunto; a posição do botão vai
         <div><dt>Registro</dt><dd>OAB/SP 462.853</dd></div>
         <div><dt>E-mail</dt><dd>{% include contato-email.html %}</dd></div>
       </dl>
-      <p class="in-nota">Atendimento por município<br>{% include municipios-atendidos.html %}</p>
+      <details class="in-nota"><summary>Atendimento nos 39 municípios da Grande São Paulo</summary>{% include municipios-atendidos.html %}</details>
       <p class="in-nota">Se ainda estiver procurando informações sobre o seu caso, <a href="/comece/">comece por aqui</a>. A página <a href="{{ '/sobre/' | relative_url }}">Sobre</a> tem a formação, as publicações e o registro na OAB.</p>
     </div>
   </section>

@@ -53,6 +53,7 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
       {% endif %}
       {% if page.tipo == 'local' %}
       <nav class="at-cidades" aria-label="Atendimento por cidade">
+        <a href="#municipais">Encontrar minha cidade</a>
         {% for b in page.blocos %}{% if b.cidade %}<a href="#{{ b.id }}">{{ b.cidade }}</a>{% elsif b.id == 'barueri' or b.id == 'itaqua' or b.id == 'cajamar' or b.id == 'demais' %}<a href="#{{ b.id }}">{{ b.titulo | split: ' · ' | first }}</a>{% endif %}{% endfor %}
         {% if page.url == '/atuacao/grande-sao-paulo/' %}<a href="/atuacao/abc-paulista/">ABC paulista</a><a href="#municipios">Demais cidades</a>{% endif %}
       </nav>
@@ -236,7 +237,16 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
   <div class="inner at-grade">
     <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-cidades">Consultas por município</h2></div>
     <div class="at-miolo"><p>Selecione a cidade para consultar os serviços da prefeitura e identificar os documentos úteis à análise do seu caso.</p>
-    <p>{% include municipios-atendidos.html %}</p></div>
+    {% include municipios-atendidos.html %}</div>
+  </div>
+</section>
+{% endif %}
+{% if page.tipo == 'local' %}
+<section class="at-sec wrap" aria-labelledby="h-municipais" id="municipais">
+  <div class="inner at-grade">
+    <div class="at-lado"><span class="at-num" aria-hidden="true"></span><h2 id="h-municipais">Consulta na sua cidade</h2></div>
+    <div class="at-miolo"><p>Escolha o município para ver como preparar a consulta e onde conferir os registros da prefeitura.</p>
+    {% if page.url == '/atuacao/abc-paulista/' %}{% include municipios-atendidos.html abc=true %}{% else %}{% include municipios-atendidos.html %}{% endif %}</div>
   </div>
 </section>
 {% endif %}

@@ -1,0 +1,90 @@
+- nome: ABC paulista
+  cidades:
+  - nome: Diadema
+    url: /atuacao/advogado-tributarista-diadema/
+  - nome: Mauá
+    url: /atuacao/advogado-tributarista-maua/
+  - nome: Ribeirão Pires
+    url: /atuacao/advogado-tributarista-ribeirao-pires/
+  - nome: Rio Grande da Serra
+    url: /atuacao/advogado-tributarista-rio-grande-da-serra/
+  - nome: Santo André
+    url: /atuacao/advogado-tributarista-santo-andre/
+  - nome: São Bernardo do Campo
+    url: /atuacao/advogado-tributarista-sao-bernardo-do-campo/
+  - nome: São Caetano do Sul
+    url: /atuacao/advogado-tributarista-sao-caetano-do-sul/
+- nome: Capital
+  cidades:
+  - nome: São Paulo
+    url: /atuacao/advogado-tributarista-sao-paulo/
+- nome: Leste
+  cidades:
+  - nome: Arujá
+    url: /atuacao/advogado-tributarista-aruja/
+  - nome: Biritiba Mirim
+    url: /atuacao/advogado-tributarista-biritiba-mirim/
+  - nome: Ferraz de Vasconcelos
+    url: /atuacao/advogado-tributarista-ferraz-de-vasconcelos/
+  - nome: Guararema
+    url: /atuacao/advogado-tributarista-guararema/
+  - nome: Guarulhos
+    url: /atuacao/advogado-tributarista-guarulhos/
+  - nome: Itaquaquecetuba
+    url: /atuacao/advogado-tributarista-itaquaquecetuba/
+  - nome: Mogi das Cruzes
+    url: /atuacao/advogado-tributarista-mogi-das-cruzes/
+  - nome: Poá
+    url: /atuacao/advogado-tributarista-poa/
+  - nome: Salesópolis
+    url: /atuacao/advogado-tributarista-salesopolis/
+  - nome: Santa Isabel
+    url: /atuacao/advogado-tributarista-santa-isabel/
+  - nome: Suzano
+    url: /atuacao/advogado-tributarista-suzano/
+- nome: Oeste
+  cidades:
+  - nome: Barueri
+    url: /atuacao/advogado-tributarista-barueri/
+  - nome: Carapicuíba
+    url: /atuacao/advogado-tributarista-carapicuiba/
+  - nome: Itapevi
+    url: /atuacao/advogado-tributarista-itapevi/
+  - nome: Jandira
+    url: /atuacao/advogado-tributarista-jandira/
+  - nome: Osasco
+    url: /atuacao/advogado-tributarista-osasco/
+  - nome: Pirapora do Bom Jesus
+    url: /atuacao/advogado-tributarista-pirapora-do-bom-jesus/
+  - nome: Santana de Parnaíba
+    url: /atuacao/advogado-tributarista-santana-de-parnaiba/
+- nome: Norte
+  cidades:
+  - nome: Caieiras
+    url: /atuacao/advogado-tributarista-caieiras/
+  - nome: Cajamar
+    url: /atuacao/advogado-tributarista-cajamar/
+  - nome: Francisco Morato
+    url: /atuacao/advogado-tributarista-francisco-morato/
+  - nome: Franco da Rocha
+    url: /atuacao/advogado-tributarista-franco-da-rocha/
+  - nome: Mairiporã
+    url: /atuacao/advogado-tributarista-mairipora/
+- nome: Sudoeste
+  cidades:
+  - nome: Cotia
+    url: /atuacao/advogado-tributarista-cotia/
+  - nome: Embu das Artes
+    url: /atuacao/advogado-tributarista-embu-das-artes/
+  - nome: Embu-Guaçu
+    url: /atuacao/advogado-tributarista-embu-guacu/
+  - nome: Itapecerica da Serra
+    url: /atuacao/advogado-tributarista-itapecerica-da-serra/
+  - nome: Juquitiba
+    url: /atuacao/advogado-tributarista-juquitiba/
+  - nome: São Lourenço da Serra
+    url: /atuacao/advogado-tributarista-sao-lourenco-da-serra/
+  - nome: Taboão da Serra
+    url: /atuacao/advogado-tributarista-taboao-da-serra/
+  - nome: Vargem Grande Paulista
+    url: /atuacao/advogado-tributarista-vargem-grande-paulista/
