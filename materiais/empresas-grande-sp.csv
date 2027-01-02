@@ -1,0 +1,7 @@
+---
+layout: null
+sitemap: false
+---
+﻿"Município";"Empresas ativas MEMP 31/10/2026";"Assalariados na indústria de transformação IBGE 2024";"Assalariados em transporte, armazenagem e correio IBGE 2024"
+{% for e in site.data.empresas_sp %}"{{ e.cidade }}";{{ e.ativas | remove: "." }};{{ e.industria | remove: "." }};{{ e.transporte | remove: "." }}
+{% endfor -%}

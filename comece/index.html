@@ -1,7 +1,7 @@
 ---
 layout: pagina
 title: "Contato e consulta tributária com Rafael Canesso"
-description: "Calculadoras tributárias sem cadastro, os textos dos vídeos e o contato de Rafael Maldonado Canesso, advogado tributarista, para empresa, contador e aula."
+description: "Consultas tributárias para empresas, autônomos e pessoas físicas. Veja como falar com Rafael Canesso e acesse as calculadoras e os textos dos vídeos."
 nav: comece
 trilha_nome: "Contato e consultas"
 estilos: [internas]
@@ -41,6 +41,22 @@ no fim da mensagem dos botões). As âncoras #contas, #videos, #falar, #empresa,
           <p>Descreva a questão fiscal sem identificar o cliente. Podemos delimitar juntos os pontos que exigem interpretação jurídica.</p>
           <a class="in-mais" href="{{ '/contadores/' | relative_url }}">Como trabalhamos com contadores</a>
           {% include contato-botao.html assunto="um caso de cliente" mensagem="Olá, Rafael. Sou contador e quero conversar sobre um caso de cliente." origem="comece-contador" botao="Escrever como contador" campos="O assunto|Minha dúvida" %}
+        </section>
+        <section class="porta" id="pequenos-negocios">
+          <h3>Pequenos negócios e autônomos</h3>
+          <p>Se recebeu uma cobrança ou teve dificuldade para emitir uma nota, informe a cidade, sua atividade e o que aconteceu.</p>
+          {% include contato-botao.html assunto="uma dúvida fiscal do meu negócio" origem="comece-pequena" posicao="comece-pequena" botao="Descrever a questão" %}
+        </section>
+        <section class="porta" id="pessoa-fisica">
+          <h3>Pessoas físicas</h3>
+          <p>Podemos examinar uma questão específica sobre renda ou patrimônio. Se recebeu uma notificação, indique a data de recebimento.</p>
+          {% include contato-botao.html assunto="uma consulta tributária como pessoa física" origem="comece-pessoa" posicao="comece-pessoa" botao="Escrever sobre a dúvida" %}
+        </section>
+        <section class="porta" id="operacao">
+          <h3>Contratos empresariais</h3>
+          <p>Na negociação de uma empresa ou de um contrato de fornecimento, indique a decisão em aberto e a data prevista para assinatura.</p>
+          <a class="in-mais" href="/atuacao/#empresarial">A análise tributária do contrato</a>
+          {% include contato-botao.html assunto="uma operação empresarial" origem="comece-operacao" posicao="comece-operacao" botao="Descrever a operação" %}
         </section>
         <section class="porta" id="aula">
           <h3>Aulas e palestras</h3>

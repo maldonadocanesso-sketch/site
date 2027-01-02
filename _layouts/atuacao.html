@@ -173,6 +173,9 @@ local, o front matter leva schema: servico, trilha_pai: "Atuação", trilha_pai_
       {%- for at_p in at_b.paragrafos %}
       <p>{{ at_p }}</p>
       {%- endfor %}
+      {%- if at_b.cidade %}
+      <p class="nota">{% assign assunto_local = "uma questão tributária em " | append: at_b.cidade %}{% assign codigo_local = "cidade-" | append: at_b.id %}{% assign botao_local = "Escrever sobre uma questão em " | append: at_b.cidade %}{% include contato-botao.html assunto=assunto_local origem=codigo_local posicao=codigo_local botao=botao_local classe="at-contato-local" %}</p>
+      {%- endif %}
       {%- if at_b.itens %}
       <ol class="at-passos">
         {%- for at_p in at_b.itens %}

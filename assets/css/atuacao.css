@@ -206,3 +206,13 @@
 .at-indice ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem 1.8rem;list-style:none;margin:.9rem 0 0;padding:0}
 .at-indice a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;line-height:1.5}
 .at-sec[id]{scroll-margin-top:7rem}
+
+.reg-sp { margin: 1.3em 0; border-block: 1px solid currentColor; }
+.reg-sp summary { cursor: pointer; padding: .85em 0; color: var(--brasa-funda); }
+.reg-sp > div { max-height: 62vh; overflow: auto; }
+.reg-sp table { width: 100%; border-collapse: collapse; font: 400 1rem/1.45 var(--rotulo); font-variant-numeric: tabular-nums; }
+.reg-sp caption { padding-bottom: .85em; text-align: left; }
+.reg-sp th, .reg-sp td { text-align: right; padding: .65em .55em; border-bottom: 1px solid rgb(65 47 32 / .16); white-space: nowrap; }
+.reg-sp th:first-child { text-align: left; }
+.reg-sp thead th { position: sticky; top: 0; background: var(--osso, #f6f1e9); }
+.reg-sp .nota { margin: 1em 0; }

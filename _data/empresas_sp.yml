@@ -1,0 +1,236 @@
+[
+  {
+    "cidade": "São Paulo",
+    "ativas": "2.600.844",
+    "industria": "331.571",
+    "transporte": "237.908"
+  },
+  {
+    "cidade": "Guarulhos",
+    "ativas": "201.863",
+    "industria": "93.246",
+    "transporte": "77.115"
+  },
+  {
+    "cidade": "São Bernardo do Campo",
+    "ativas": "128.224",
+    "industria": "72.618",
+    "transporte": "30.330"
+  },
+  {
+    "cidade": "Santo André",
+    "ativas": "122.409",
+    "industria": "21.982",
+    "transporte": "9.478"
+  },
+  {
+    "cidade": "Osasco",
+    "ativas": "108.624",
+    "industria": "15.999",
+    "transporte": "42.858"
+  },
+  {
+    "cidade": "Barueri",
+    "ativas": "82.039",
+    "industria": "28.287",
+    "transporte": "24.950"
+  },
+  {
+    "cidade": "Mogi das Cruzes",
+    "ativas": "68.743",
+    "industria": "18.411",
+    "transporte": "5.388"
+  },
+  {
+    "cidade": "Diadema",
+    "ativas": "52.301",
+    "industria": "41.101",
+    "transporte": "4.804"
+  },
+  {
+    "cidade": "Carapicuíba",
+    "ativas": "48.747",
+    "industria": "4.926",
+    "transporte": "4.775"
+  },
+  {
+    "cidade": "Mauá",
+    "ativas": "47.731",
+    "industria": "20.634",
+    "transporte": "5.458"
+  },
+  {
+    "cidade": "Cotia",
+    "ativas": "47.420",
+    "industria": "21.021",
+    "transporte": "4.143"
+  },
+  {
+    "cidade": "Suzano",
+    "ativas": "43.592",
+    "industria": "15.533",
+    "transporte": "3.006"
+  },
+  {
+    "cidade": "Itaquaquecetuba",
+    "ativas": "40.321",
+    "industria": "21.453",
+    "transporte": "2.716"
+  },
+  {
+    "cidade": "Taboão da Serra",
+    "ativas": "39.522",
+    "industria": "11.914",
+    "transporte": "1.611"
+  },
+  {
+    "cidade": "São Caetano do Sul",
+    "ativas": "37.940",
+    "industria": "16.926",
+    "transporte": "2.968"
+  },
+  {
+    "cidade": "Embu das Artes",
+    "ativas": "32.113",
+    "industria": "10.569",
+    "transporte": "6.600"
+  },
+  {
+    "cidade": "Santana de Parnaíba",
+    "ativas": "30.007",
+    "industria": "15.408",
+    "transporte": "5.178"
+  },
+  {
+    "cidade": "Itapevi",
+    "ativas": "26.432",
+    "industria": "11.240",
+    "transporte": "3.167"
+  },
+  {
+    "cidade": "Ferraz de Vasconcelos",
+    "ativas": "19.600",
+    "industria": "10.135",
+    "transporte": "603"
+  },
+  {
+    "cidade": "Itapecerica da Serra",
+    "ativas": "18.687",
+    "industria": "4.436",
+    "transporte": "3.658"
+  },
+  {
+    "cidade": "Francisco Morato",
+    "ativas": "17.137",
+    "industria": "396",
+    "transporte": "533"
+  },
+  {
+    "cidade": "Franco da Rocha",
+    "ativas": "16.207",
+    "industria": "3.935",
+    "transporte": "1.057"
+  },
+  {
+    "cidade": "Poá",
+    "ativas": "16.113",
+    "industria": "6.376",
+    "transporte": "490"
+  },
+  {
+    "cidade": "Cajamar",
+    "ativas": "15.850",
+    "industria": "13.214",
+    "transporte": "16.039"
+  },
+  {
+    "cidade": "Jandira",
+    "ativas": "14.888",
+    "industria": "8.147",
+    "transporte": "1.730"
+  },
+  {
+    "cidade": "Ribeirão Pires",
+    "ativas": "14.872",
+    "industria": "7.745",
+    "transporte": "1.839"
+  },
+  {
+    "cidade": "Arujá",
+    "ativas": "14.300",
+    "industria": "11.138",
+    "transporte": "1.361"
+  },
+  {
+    "cidade": "Caieiras",
+    "ativas": "13.866",
+    "industria": "8.473",
+    "transporte": "1.151"
+  },
+  {
+    "cidade": "Mairiporã",
+    "ativas": "12.552",
+    "industria": "4.448",
+    "transporte": "873"
+  },
+  {
+    "cidade": "Vargem Grande Paulista",
+    "ativas": "8.911",
+    "industria": "5.559",
+    "transporte": "354"
+  },
+  {
+    "cidade": "Embu-Guaçu",
+    "ativas": "7.747",
+    "industria": "3.238",
+    "transporte": "137"
+  },
+  {
+    "cidade": "Santa Isabel",
+    "ativas": "6.787",
+    "industria": "2.746",
+    "transporte": "1.390"
+  },
+  {
+    "cidade": "Guararema",
+    "ativas": "4.702",
+    "industria": "n/d",
+    "transporte": "n/d"
+  },
+  {
+    "cidade": "Rio Grande da Serra",
+    "ativas": "4.020",
+    "industria": "n/d",
+    "transporte": "n/d"
+  },
+  {
+    "cidade": "Juquitiba",
+    "ativas": "3.033",
+    "industria": "n/d",
+    "transporte": "n/d"
+  },
+  {
+    "cidade": "Biritiba Mirim",
+    "ativas": "2.966",
+    "industria": "n/d",
+    "transporte": "n/d"
+  },
+  {
+    "cidade": "Pirapora do Bom Jesus",
+    "ativas": "2.172",
+    "industria": "n/d",
+    "transporte": "n/d"
+  },
+  {
+    "cidade": "Salesópolis",
+    "ativas": "1.718",
+    "industria": "n/d",
+    "transporte": "n/d"
+  },
+  {
+    "cidade": "São Lourenço da Serra",
+    "ativas": "1.653",
+    "industria": "n/d",
+    "transporte": "n/d"
+  }
+]

@@ -408,3 +408,4 @@
     .palco__luz { display: none !important; }
   }
 }
+.fecho__contato .texto a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
